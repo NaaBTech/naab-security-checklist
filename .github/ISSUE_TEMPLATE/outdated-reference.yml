@@ -1,0 +1,65 @@
+name: Outdated Reference
+
+description: Report a cited source whose version, status or URL is no longer current.
+labels: ["content: reference", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template when a control cites a source that has been superseded,
+        deprecated, obsoleted, withdrawn, or whose canonical URL has moved.
+
+        The project's source registry records, for every source, its current
+        version, publication date, verification date and lifecycle status. A
+        source that is `deprecated`, `obsolete` or `under-review` may still be
+        cited, but the reference line must state the status.
+
+  - type: input
+    id: location
+    attributes:
+      label: Where is the outdated reference?
+      description: File path and, where applicable, the control identifier.
+      placeholder: docs/05-api-web-services-security/oauth-2.md — API-OAUTH2-004
+    validations:
+      required: true
+
+  - type: input
+    id: source-id
+    attributes:
+      label: Source
+      description: The registry source ID, or the name of the source if it is not registered.
+      placeholder: SRC-RFC8446
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: What is current now?
+      description: >
+        The current version of the source, the publication date, and the canonical
+        URL. If the previous version was obsoleted or deprecated, say which.
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: What changes in the affected controls?
+      description: >
+        Which cited requirements changed, and do the controls need to be
+        amended? If a requirement identifier changed, give the old and new forms.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I confirmed the current version from the publisher's own page or release feed.
+          required: true
+        - label: I checked whether the previous version is marked obsolete, deprecated or archived.
+          required: true
+        - label: I am not asking for third-party text to be copied — only for the reference to be updated.
+          required: true

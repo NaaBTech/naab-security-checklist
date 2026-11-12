@@ -1,0 +1,86 @@
+# 09 · DevSecOps & Software Development Security
+
+**Status:** Planned
+
+## Scope
+
+This domain covers the practices that make software secure *before* it is exposed: the
+secure development lifecycle, secure coding and architectural practice, source code and
+repository hygiene, CI/CD pipeline integrity, the static and dynamic analysis that runs
+inside the pipeline, dependency and software composition analysis, secrets scanning, the
+software bill of materials, artefact integrity, build environment security, release and
+deployment controls, and the software supply chain as a whole.
+
+It is written against **NIST SP 800-218 (SSDF v1.1)** as the primary source, which gives a
+versioned, verifiable practice set across the four practice families — Prepare the
+Organization (PO), Protect the Software (PW), Produce Well-Secured Software (PS) and Provide
+Responses (PP) — plus the Respond to Vulnerabilities (RV) family for disclosure handling.
+
+This domain describes the *process* that produces secure software. The security
+requirements of the resulting artefact are specified in
+[04 · Web Application Security](../04-web-application-security/index.md) and
+[05 · API & Web Services Security](../05-api-web-services-security/index.md).
+
+## Planned Checklists
+
+| Checklist | Checklist ID | Status |
+|---|---|---|
+| Secure Software Development Lifecycle (SSDLC) | `DEV-SDLC` | Planned |
+| Secure Coding | `DEV-CODING` | Planned |
+| Source Code Security | `DEV-SOURCE` | Planned |
+| Git Repository Security | `DEV-GIT` | Planned |
+| CI/CD Pipeline Security | `DEV-CICD` | Planned |
+| Static Application Security Testing (SAST) | `DEV-SAST` | Planned |
+| Dynamic Application Security Testing (DAST) | `DEV-DAST` | Planned |
+| Software Composition Analysis (SCA) | `DEV-SCA` | Planned |
+| Dependency Security | `DEV-DEPS` | Planned |
+| Secrets Scanning | `DEV-SECRETS` | Planned |
+| Software Bill of Materials (SBOM) | `DEV-SBOM` | Planned |
+| Artifact Integrity | `DEV-ARTIFACT` | Planned |
+| Build Environment Security | `DEV-BUILD` | Planned |
+| Release and Deployment Security | `DEV-RELEASE` | Planned |
+| Software Supply Chain Security | `DEV-SUPPLY` | Planned |
+| Code Review Security | `DEV-REVIEW` | Planned |
+| Infrastructure as Code Security | `DEV-IAC` | Planned |
+
+## Relevant Standards
+
+| Source | Version | Relevance |
+|---|---|---|
+| NIST SP 800-218 (SSDF) | 1.1 | PO, PW, PS, PP and RV practice families — the organising structure for this domain. |
+| NIST SP 800-218A | Rev. 1 | SSDF practices for cyber-AI enabled development. |
+| NIST SP 800-161 | Rev. 1 | Cybersecurity supply chain risk management practices. |
+| NIST SP 800-53 Rev. 5 | Release 5.2.0 | SA, SR, CM, SI and RA families as applied to development and build environments. |
+| OWASP ASVS | v5.0.0 | V15 Secure Coding and Architecture; V13 Configuration. |
+| OWASP Top 10 | 2025 | A03 Software Supply Chain Failures and A08 Software or Data Integrity Failures. |
+| OWASP Cheat Sheet Series | — | Secure Coding, Code Review, Dependency Management, Secrets Management, CI/CD and Docker cheat sheets. |
+| CIS Controls | v8.1 | Software supply chain and development safeguards. |
+| CISA Secure Software Development Practices | — | Secure by Design guidance referenced alongside the SSDF. |
+| SLSA | current | Build provenance and artefact integrity levels. |
+| CycloneDX / SPDX | current | SBOM formats referenced by the SBOM checklist. |
+
+## Development Notes
+
+- **Pipeline controls are the focus.** A scanner that runs only on a developer's laptop
+  provides no assurance. Each analysis checklist verifies that the check runs in the
+  pipeline, that the pipeline trigger is enforced rather than advisory, and that findings
+  block the release.
+- **Supply chain integrity is treated as a chain.** The `DEV-SUPPLY` checklist follows a
+  source commit through build, publication, signing and deployment, and identifies for each
+  control which link of the chain it protects and what an attacker would need to compromise.
+- **Secrets scanning is complemented by prevention.** Detection alone leaves credentials in
+  history. The checklist covers push protection, pre-commit hooks, repository history
+  remediation and rotation of any exposed value.
+- **CI/CD execution safety.** Commands that execute repository-supplied content — including
+  pull-request-triggered workflows — are assessed with the untrusted-input risk in mind.
+
+## Related Domains
+
+- [08 · Container & Orchestration Security](../08-container-orchestration-security/index.md) —
+  images produced by this pipeline run there.
+- [12 · Cryptography & Secrets Management](../12-cryptography-secrets/index.md) — signing
+  keys and CI secrets.
+- [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) — third-party
+  dependency and vendor risk.
+- [20 · Artificial Intelligence Security](../20-ai-security/index.md) — model and dataset
+  supply chain.

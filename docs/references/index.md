@@ -1,0 +1,104 @@
+# Reference Registry
+
+**Status:** Active — the source registry is seeded and maintained; the control registry is
+established and currently contains no published controls.
+
+## Contents
+
+| Artefact | Purpose |
+|---|---|
+| [`source-registry.csv`](source-registry.csv) | Machine-readable registry of every authoritative source: current version, publication date, verification date, lifecycle status, canonical URL and licence. |
+| [`source-registry.md`](source-registry.md) | Human-readable companion to the CSV, grouped by publisher. |
+| [`control-registry.csv`](control-registry.csv) | The append-only ledger of control identifiers. |
+| [`vendor/`](vendor/README.md) | The vendored OWASP ASVS 5.0.0 requirement export and its attribution. |
+
+## Source registry
+
+Every source used as the basis for a control is recorded before it is cited. The registry
+answers, for each source:
+
+| Question | Column |
+|---|---|
+| What exactly is this? | `name` |
+| Which version is current? | `current_version` |
+| When was it published? | `publication_date` |
+| When did we last verify it against the publisher? | `verification_date` |
+| Is it still current? | `status` |
+| Where is the authoritative copy? | `canonical_url` |
+| What licence applies? | `licence` |
+| What should a reader know about it? | `notes` |
+
+### Lifecycle status
+
+| Status | Meaning |
+|---|---|
+| `stable` | The current published version. Safe to cite as normative. |
+| `draft` | A draft or initial public draft. Cite with the draft status stated. |
+| `archived` | Superseded but retained by the publisher. Do not cite as current. |
+| `deprecated` | Explicitly deprecated by the publisher. Cite only to explain history. |
+| `obsolete` | Obsoleted by a successor. Historical reference only. |
+| `under-review` | Currently under revision by the publisher. Cite, but state the status. |
+
+A source that is `deprecated`, `obsolete` or `under-review` may still be cited — the CIS
+Benchmarks and NIST SP 800-52 Rev. 2 are both cited in this repository — but the control's
+reference line states the status. Citing a superseded source as though it were current is a
+finding.
+
+### Adding or updating a source
+
+1. Fetch the source from the publisher. Not from a mirror, a summary or a search result.
+2. Confirm the current version and its publication date.
+3. Confirm the licence. **Do not assume that all resources from the same organisation
+   carry the same licence** — each OWASP project was verified individually, and they are
+   not identical.
+4. Record the verification date. This is what makes drift detectable.
+5. Add the row to `source-registry.csv` and the matching entry to `source-registry.md`.
+
+## Control registry
+
+The control registry is the project's ledger of identifiers. It is **append-only**.
+
+| Rule | Reason |
+|---|---|
+| An identifier is never reused. | A reused identifier silently changes the meaning of every mapping, profile and assessment record that references it. |
+| A renamed control keeps its identifier. | The requirement did not change; only its wording did. |
+| A materially different requirement gets a new identifier. | The old identifier still describes the old requirement. |
+| A withdrawn control is marked `Retired` and records its successor. | History stays auditable, and readers of an old assessment can follow the trail. |
+
+### Registry statuses
+
+| Status | Meaning |
+|---|---|
+| `Published` | The control is defined in a published checklist and verified by the validator. |
+| `Reserved` | The identifier is reserved — typically for a planned control or for an identifier cited in documentation — but no content is published yet. |
+| `Retired` | The control has been withdrawn. The identifier is permanently unavailable. |
+
+The validator enforces the registry against the documents: a control defined in a document
+but missing from the registry is an error, and a registry row marked `Published` with no
+defining document is an error.
+
+### Updating the registry
+
+```text
+py -3 scripts/build-registry.py --check     # verify consistency
+py -3 scripts/build-registry.py --update    # append newly defined controls
+```
+
+`--update` appends only. It never removes or rewrites a row. Retiring a control is a manual
+edit that changes the `status` to `Retired` and records the `successor_id`.
+
+## Vendored artefact
+
+The one third-party file redistributed in this repository is the **OWASP ASVS 5.0.0
+machine-readable requirement export**, vendored so that every ASVS citation in the
+repository can be verified offline and deterministically.
+
+Its licence, attribution, redistribution terms and the update procedure are documented in
+[`vendor/README.md`](vendor/README.md).
+
+## Related documents
+
+- [`../00-overview/index.md`](../00-overview/index.md) — how the registry is used
+  from a checklist.
+- `THIRD_PARTY_NOTICES.md` — the full third-party
+  attribution record.

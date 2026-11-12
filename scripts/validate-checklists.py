@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Validate the NaaB Security Checklist repository.
+
+Licensed under the Apache License, Version 2.0. See ``LICENSE`` in the
+repository root and ``NOTICE`` for attribution requirements.
+
+Usage
+-----
+    py -3 scripts/validate-checklists.py            # Windows (this repository)
+    python3 scripts/validate-checklists.py          # Linux / macOS
+    py -3 scripts/validate-checklists.py --strict   # treat warnings as errors
+
+The validator exits with status ``0`` when the repository is valid and with a
+non-zero status when one or more errors were found.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+# Allow execution as a plain script from the repository root.
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from naabcheck import checks  # noqa: E402
+from naabcheck.model import REPO_ROOT, Report  # noqa: E402
+from naabcheck.registry import (  # noqa: E402
+    load_control_registry,
+    load_source_registry,
+    load_asvs_requirements,
+)
+from naabcheck.report import load_documents, render_report  # noqa: E402
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Return the command-line argument parser."""
+    parser = argparse.ArgumentParser(
+        prog="validate-checklists.py",
+        description=(
+            "Validate the structure, control identifiers, links, references and "
+            "licensing metadata of the NaaB Security Checklist repository."
+        ),
+    )
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="treat warnings as errors (used by CI)",
+    )
+    parser.add_argument(
+        "--root",
+        type=Path,
+        default=None,
+        help="repository root to validate (defaults to the repository containing "
+        "this script)",
+    )
+    parser.add_argument(
+        "--quiet",
+        action="store_true",
+        help="print only the summary and the result",
+    )
+    return parser
+
+
+def validate(root: Path, strict: bool = False) -> Report:
+    """Run every check against ``root`` and return the populated report."""
+    report = Report()
+
+    documents = load_documents(root)
+    report.stats["documents scanned"] = len(documents)
+
+    try:
+        sources = load_source_registry(root)
+    except (FileNotFoundError, ValueError) as error:
+        sources = []
+        report.error(
+            "SOURCE-REGISTRY-UNREADABLE",
+            f"cannot read the source registry: {error}",
+            "references/source-registry.csv",
+        )
+    report.stats["sources registered"] = len(sources)
+
+    try:
+        control_registry = load_control_registry(root)
+    except (FileNotFoundError, ValueError) as error:
+        control_registry = {}
+        report.error(
+            "CONTROL-REGISTRY-UNREADABLE",
+            f"cannot read the control registry: {error}",
+            "references/control-registry.csv",
+        )
+    report.stats["controls registered"] = len(control_registry)
+
+    asvs_requirements = load_asvs_requirements(root)
+    report.stats["asvs requirements vendored"] = len(asvs_requirements)
+
+    defined_controls = sum(len(doc.controls) for doc in documents.values())
+    report.stats["controls defined in documents"] = defined_controls
+
+    checks.check_repository_structure(root, report)
+    checks.check_domain_indexes(root, documents, report)
+    checks.check_checklist_structure(root, documents, report)
+    checks.check_assessment_statuses(documents, report)
+    checks.check_control_ids(documents, control_registry, report)
+    checks.check_control_references(documents, control_registry, report)
+    checks.check_internal_links(root, documents, report)
+    checks.check_source_registry(documents, sources, report)
+    checks.check_asvs_citations(documents, asvs_requirements, report)
+    checks.check_mappings(root, documents, control_registry, asvs_requirements, report)
+    checks.check_markdown_hygiene(root, documents, report)
+    checks.check_filenames(root, report)
+    checks.check_orphaned_documents(root, documents, report)
+
+    return report
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Entry point. Returns the process exit code."""
+    args = build_parser().parse_args(argv)
+    root = (args.root or REPO_ROOT).resolve()
+
+    # Windows consoles frequently default to a code page that cannot render the
+    # typographic characters used in the report. Switch to UTF-8 where the
+    # stream supports it, and fall back to replacing unencodable characters.
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except (ValueError, OSError):  # pragma: no cover - platform dependent
+                pass
+
+    report = validate(root, strict=args.strict)
+
+    if args.quiet:
+        print(render_report(report, root, strict=args.strict).split("Summary", 1)[-1])
+    else:
+        print(render_report(report, root, strict=args.strict))
+
+    if report.errors:
+        return 1
+    if args.strict and report.warnings:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

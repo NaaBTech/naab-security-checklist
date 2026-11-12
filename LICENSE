@@ -1,0 +1,70 @@
+# License
+
+**NaaB Security Checklist** is distributed under a **split licensing model**. This repository
+does **not** have a single licence covering the whole tree. Each component has its own terms,
+and third-party material retains its original licence.
+
+## Components
+
+| Component | Path | Licence | Full text |
+|---|---|---|---|
+| Project-authored documentation, checklists, profiles, mappings and repository documentation | `docs/`, `docs/profiles/`, `docs/mappings/`, `docs/references/` (excluding `docs/references/vendor/`), `templates/`, and the repository-root Markdown files | **CC BY-SA 4.0** — Creative Commons Attribution-ShareAlike 4.0 International | [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt) |
+| Original Python scripts, validators and other tooling | `scripts/`, `tests/` | **Apache License 2.0** | [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt) |
+| Vendored third-party artefact (OWASP ASVS 5.0.0 requirement export) | `docs/references/vendor/` | **CC BY-SA 4.0** (upstream terms, unmodified) | [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt) and [`docs/references/vendor/README.md`](docs/references/vendor/README.md) |
+| Referenced external standards (OWASP, NIST, IETF, CIS, vendor documentation) | not redistributed | **their respective original licences** | see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
+
+## Why a split licence
+
+The two licences are chosen for the nature of each artefact:
+
+- **CC BY-SA 4.0** suits the documentation because it is designed for works whose value comes
+  from being shared and adapted. It requires attribution, permits reuse and modification, and
+  requires that adaptations be shared under the same terms. This keeps derivative checklists
+  open, which is the intent of a community security knowledge base.
+- **Apache License 2.0** suits the tooling because it is a permissive software licence with an
+  explicit patent grant, and because it requires a NOTICE-style attribution for redistributed
+  software — matching the practical needs of CI pipelines and downstream automation.
+
+The split does not apply within a single component: every file under `scripts/` and `tests/`
+is Apache-2.0, and every project-authored document elsewhere is CC BY-SA 4.0. There are no
+files carrying a mixed or ambiguous licence.
+
+## Attribution
+
+When reusing project-authored content, credit:
+
+> "NaaB Security Checklist" contributors, licensed under CC BY-SA 4.0.
+> Source: <insert the canonical repository URL once published>.
+
+When reusing the vendored OWASP artefact, credit OWASP and observe the ShareAlike condition —
+see [`docs/references/vendor/README.md`](docs/references/vendor/README.md).
+
+## Third-party material
+
+External standards, guidelines and vendor documentation are **referenced by identifier and
+URL**. This repository does not redistribute them and does not claim any licence over them.
+Consult the original source for the authoritative wording.
+
+**CIS Controls and CIS Benchmarks receive particular care.** These are member-gated. This
+repository references their control identifiers and names only. It does **not** reproduce
+their descriptions, safeguard text, assessment procedures or implementation guidance, and it
+does not publish derivative content derived from them.
+
+Full details, including the licence verified for each individual OWASP project, are in
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+## No claim of certification or compliance
+
+This repository provides **assessment guidance**. It does not certify, attest, or claim that
+any system is compliant with any standard, regulation or framework. A mapping in
+`docs/mappings/` records a relationship between an internal control and an external requirement;
+it is **not** a statement of equivalence and is **not** an audit result.
+
+## Contributing
+
+By contributing you agree that your contribution is licensed under the terms above for its
+component type. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+---
+
+*Last reviewed: 2026-11-12.*

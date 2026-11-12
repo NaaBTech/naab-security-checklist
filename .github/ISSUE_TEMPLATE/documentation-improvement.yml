@@ -1,0 +1,74 @@
+name: Documentation Improvement
+
+description: Suggest a clarification, correction or restructuring of the documentation.
+labels: ["documentation", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for changes to the documentation that do not change a
+        security requirement: structure, wording, navigation, examples, tables,
+        templates, tooling documentation or the overview pages.
+
+        If a control's *requirement* is wrong, use the
+        **Incorrect Security Recommendation** template instead.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which area?
+      options:
+        - Domain index page
+        - Overview page (docs/00-overview)
+        - Template
+        - Reference registry
+        - Mapping documentation
+        - Profile documentation
+        - README or governance document
+        - Tooling or validation
+        - Website navigation
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Where?
+      placeholder: docs/02-network-security/index.md
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is unclear or improvable?
+      description: >
+        What did you find confusing, missing or hard to follow? Quote the passage
+        if it helps.
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested change
+      description: >
+        Your proposed wording or structure. If you have a preference, say which
+        part is essential and which is optional.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Who does this affect?
+      options:
+        - An assessor running a checklist
+        - A system owner deciding what to implement
+        - A developer building the system
+        - A contributor authoring content
+        - A reader browsing the site
+        - Maintainers of the tooling
+    validations:
+      required: true

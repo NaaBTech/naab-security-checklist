@@ -1,0 +1,86 @@
+name: Bug Report
+
+description: Report a defect in the validation tooling, the website build or the repository structure.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for defects in the **tooling or the repository itself** —
+        the validator, the link checker, the registry builder, the MkDocs build,
+        the CI workflows, or the repository structure.
+
+        If the problem is that a *security requirement* in a checklist is wrong,
+        use the **Incorrect Security Recommendation** template instead.
+
+        If this is a security vulnerability in the tooling, do not open a public
+        issue. Use the private channel described in `SECURITY.md`.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Which component?
+      options:
+        - scripts/validate-checklists.py
+        - scripts/check-links.py
+        - scripts/build-registry.py
+        - Documentation site build (mkdocs)
+        - GitHub Actions workflow
+        - Repository structure
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Environment
+      description: >
+        Operating system, Python version and the command you ran. Include the
+        output of `py -3 --version` (or `python3 --version`).
+      placeholder: Windows 11, Python 3.14.7
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: >
+        The exact commands you ran and what happened. For a validator defect,
+        include the smallest input that produces the wrong result.
+      placeholder: |
+        1. py -3 scripts/validate-checklists.py --strict
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What the correct output should have been.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: >
+        The output you got, including the full error or warning text. Please paste
+        it rather than describing it.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I ran the validator from the repository root.
+          required: true
+        - label: I installed the pinned development dependencies from requirements-dev.txt.
+          required: true
+        - label: This is a defect in the tooling, not a disagreement with the content.
+          required: true

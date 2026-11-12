@@ -1,0 +1,137 @@
+# Markdown lint configuration for NaaB Security Checklist.
+#
+# The rules are chosen for a documentation repository: long prose lines are
+# allowed (they are hard-wrapped by the author's editor, not by the linter),
+# but structural problems are not.
+#
+# Run with:  npx markdownlint-cli2 "**/*.md" "#site" "#.venv"
+
+config:
+  default: true
+
+  # MD013 — line length. Long lines are acceptable in prose and tables; the
+  # validator reports over-long lines as a warning with its own threshold.
+  MD013: false
+
+  # MD024 — duplicate headings. Domain and template documents legitimately
+  # repeat section names across files; the validator checks structure instead.
+  MD024:
+    siblings_only: true
+
+  # MD033 — inline HTML. Some tables use alignment markers that Markdown
+  # renderers interpret as HTML.
+  MD033: false
+
+  # MD041 — first line heading. The root README and some governance files
+  # intentionally open with an introductory paragraph.
+  MD041: false
+
+  # MD046 — code block style. Fenced blocks only.
+  MD046:
+    style: fenced
+
+  # MD029 — ordered list numbering. Sequence numbers are used to show the
+  # verification step order, and each list restarts at 1 by convention.
+  MD029:
+    style: ordered
+
+  # MD036 — emphasis used as a heading. A few compact tables use bold text as
+  # a de facto header.
+  MD036: false
+
+  # MD034 — bare URLs. Bare URLs are wrapped in angle brackets or a link where
+  # they appear; the validator reports unregistered ones.
+  MD034: true
+
+  # MD004 — unordered list style. Consistent dash style throughout.
+  MD004:
+    style: dash
+
+  # MD007 — unordered list indentation.
+  MD007:
+    indent: 2
+
+  # MD005 — list indentation consistency.
+  MD005: true
+
+  # MD012 — no multiple consecutive blank lines.
+  MD012: true
+
+  # MD022 — headings surrounded by blank lines.
+  MD022: true
+
+  # MD031 — fenced code blocks surrounded by blank lines.
+  MD031: true
+
+  # MD032 — lists surrounded by blank lines.
+  MD032: true
+
+  # MD040 — fenced code blocks must declare a language.
+  MD040: true
+
+  # MD047 — file should end with a single newline character.
+  MD047: true
+
+  # MD009 — trailing spaces. Allowed exactly two, for a hard line break.
+  MD009:
+    br_spaces: 2
+    strict: false
+
+  # MD010 — hard tabs. Use spaces.
+  MD010: true
+
+  # MD026 — trailing punctuation in heading.
+  MD026:
+    punctuation: ".,;:!。，；：！"
+
+  # MD025 — only one top-level heading.
+  MD025: true
+
+  # MD001 — heading levels should only increment by one at a time.
+  MD001: true
+
+  # MD003 — heading style.
+  MD003:
+    style: atx
+
+  # MD018 — space after hash.
+  MD018: true
+
+  # MD019 — multiple spaces after hash.
+  MD019: true
+
+  # MD023 — heading start line.
+  MD023: true
+
+  # MD035 — horizontal rule style.
+  MD035:
+    style: "---"
+
+  # MD037 — spaces inside emphasis markers.
+  MD037: true
+
+  # MD038 — spaces inside code span markers.
+  MD038: true
+
+  # MD039 — spaces inside link text.
+  MD039: true
+
+  # MD044 — proper names. Not enforced; the repository refers to products by
+  # their official names in prose.
+  MD044: false
+
+  # MD060 — table column alignment style. The repository uses the conventional
+  # `| --- |` separator row; the rule's "compact" expectation is a matter of
+  # taste and produces a great deal of noise.
+  MD060: false
+
+# Ignore paths that are not Markdown documentation.
+ignores:
+  - "site/**"
+  - ".venv/**"
+  - "venv/**"
+  - "node_modules/**"
+  - ".pytest_cache/**"
+  - "LICENSES/**"
+  - "docs/references/vendor/**"
+  - "tests/**"

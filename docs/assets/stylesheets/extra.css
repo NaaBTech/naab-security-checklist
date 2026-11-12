@@ -1,0 +1,37 @@
+/* NaaB Security Checklist — documentation site overrides. */
+
+:root {
+  --md-primary-fg-color: #1f3a5f;
+  --md-primary-fg-color--light: #35587f;
+  --md-primary-fg-color--dark: #14263e;
+  --md-accent-fg-color: #0b6e4f;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #6d9ddb;
+  --md-primary-fg-color--light: #8fb4e4;
+  --md-primary-fg-color--dark: #4a7cb8;
+  --md-accent-fg-color: #4fd1a5;
+}
+
+/* Control identifier headings are scannable when rendered as a table of
+   contents entry; keep them from wrapping awkwardly. */
+.md-typeset code {
+  word-break: break-word;
+}
+
+/* Tables in the domain indexes carry many rows; let them scroll rather than
+   compress every column. */
+.md-typeset__table {
+  font-size: 0.72rem;
+}
+
+.md-typeset__table table {
+  display: table;
+  width: 100%;
+}
+
+/* Keep long requirement and verification text readable. */
+.md-typeset h3 {
+  font-weight: 600;
+}

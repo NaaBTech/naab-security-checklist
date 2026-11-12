@@ -1,0 +1,94 @@
+# 06 · Database Security
+
+**Status:** In Progress
+
+## Scope
+
+This domain covers the protection of the data store itself: who may connect, how they
+authenticate, what they may do once connected, how the listener is exposed, how data is
+encrypted at rest and in transit, how the engine is configured, how access and security events
+are audited, how backups are protected, and how the platform is monitored and patched.
+
+It contains two distinct kinds of content:
+
+1. **Universal database controls.** Requirements that apply to any relational or
+   document database: least-privilege access, separate administrative accounts, no default
+   credentials, encryption at rest and in transit, auditing of privileged activity, tested
+   restores, and exposure minimisation.
+2. **Vendor-specific profiles.** Concrete configuration for MySQL, MariaDB, PostgreSQL,
+   Microsoft SQL Server, Oracle Database and MongoDB.
+
+The separation is deliberate and is enforced by the control identifier scheme: vendor-specific
+controls use the vendor as the topic segment (`DB-MYSQL-001`, `DB-PGSQL-001`,
+`DB-MSSQL-001`, `DB-ORACLE-001`, `DB-MONGODB-001`), so no vendor's recommendation can ever be
+read as another vendor's. A MySQL setting is never presented as a PostgreSQL setting, and a
+control that is genuinely cross-vendor is stated once in the universal family.
+
+Each vendor profile states the exact product and major version it applies to, and records
+where a parameter differs between major versions.
+
+## Planned Checklists
+
+| Checklist | Checklist ID | Status |
+|---|---|---|
+| Database Access Control | `DB-ACCESS` | Planned |
+| Database Authentication | `DB-AUTH` | Planned |
+| Database Privilege Management | `DB-PRIV` | Planned |
+| Database Network Exposure | `DB-NETWORK` | Planned |
+| Encryption at Rest | `DB-ENC-REST` | Planned |
+| Encryption in Transit | `DB-ENC-TRANSIT` | Planned |
+| Database Configuration Hardening | `DB-HARDENING` | Planned |
+| SQL Injection Protection | `DB-SQLI` | Planned |
+| Database Auditing | `DB-AUDIT` | Planned |
+| Database Backup Security | `DB-BACKUP` | Planned |
+| Database Replication Security | `DB-REPLICATION` | Planned |
+| Database Monitoring | `DB-MONITOR` | Planned |
+| Sensitive Data Protection | `DB-DATA` | Planned |
+| Database Patch Management | `DB-PATCH` | Planned |
+| Database Availability and Resilience | `DB-AVAIL` | Planned |
+| MySQL Profile | `DB-MYSQL` | Planned |
+| MariaDB Profile | `DB-MARIADB` | Planned |
+| PostgreSQL Profile | `DB-PGSQL` | Planned |
+| Microsoft SQL Server Profile | `DB-MSSQL` | Planned |
+| Oracle Database Profile | `DB-ORACLE` | Planned |
+| MongoDB Profile | `DB-MONGODB` | Planned |
+
+## Relevant Standards
+
+| Source | Version | Relevance |
+|---|---|---|
+| OWASP ASVS | v5.0.0 | V1.2 Injection Prevention, V14 Data Protection, V12 Secure Communication, V16 Security Logging and Error Handling. |
+| OWASP Top 10 | 2025 | A02 Security Misconfiguration, A05 Injection, A04 Cryptographic Failures. |
+| OWASP Cheat Sheet Series | — | SQL Injection Prevention, Database Security, and MySQL, PostgreSQL and MongoDB cheat sheets. |
+| NIST SP 800-53 Rev. 5 | Release 5.2.0 | AC, IA, SC, AU and CP families applied to database systems. |
+| NIST SP 800-52 Rev. 2 | Aug 2019 | TLS configuration for database connections. **Status: under review.** |
+| IETF RFC 9846 | Jul 2026 | TLS 1.3 for in-transit encryption. |
+| CIS Benchmarks | per product | MySQL, MariaDB, PostgreSQL, Microsoft SQL Server and MongoDB configuration baselines. Referenced as **alignment** only — the benchmark text is member-gated and is not reproduced. |
+| Vendor documentation | per product | Oracle, Microsoft, PostgreSQL, MySQL and MongoDB official security and configuration guides. |
+
+## Development Notes
+
+- **Injection prevention is split by layer.** The database-side defence (least privilege for
+  the application account, no `EXECUTE` on arbitrary routines, restricted dynamic SQL) is
+  distinct from the application-side defence (parameterised queries). Both are specified;
+  neither is presented as sufficient alone.
+- **Administrative separation is a first-class control.** Separating the account used for
+  schema administration from the account used by the application, and from the account used
+  by the monitoring tooling, prevents a single compromise from reaching every layer.
+- **Dynamic SQL and stored procedures get their own treatment.** Both are legitimate tools
+  and both are common injection vectors. The checklists state how to permit them safely
+  rather than banning them by default.
+- **Version dependence is explicit.** A configuration parameter is stated together with the
+  product and major version it applies to, because defaults and parameter names change
+  between major versions.
+
+## Related Domains
+
+- [04 · Web Application Security](../04-web-application-security/index.md) — the
+  application-side half of injection prevention and the origin of database traffic.
+- [05 · API & Web Services Security](../05-api-web-services-security/index.md) — APIs that
+  expose database-backed objects directly.
+- [14 · Backup, Recovery & Disaster Recovery](../14-backup-disaster-recovery/index.md) —
+  the general framework for the database backup requirements specified here.
+- [12 · Cryptography & Secrets Management](../12-cryptography-secrets/index.md) — storage of
+  database encryption keys and connection credentials.

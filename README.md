@@ -1,0 +1,426 @@
+# NaaB Security Checklist
+
+**A research-backed, verifiable cybersecurity checklist knowledge base.**
+
+Twenty security domains, technology and environment profiles, cross-standard mappings, and
+automated validation — built for system administrators, network engineers, security
+engineers, DevSecOps and DevSecOps practitioners, developers, application security
+specialists, cloud engineers, security auditors and IT managers.
+
+Every control in this repository states a **testable requirement**, the exact **verification
+procedure** including the privilege level required, the **expected result**, the **evidence**
+to collect, how to **remediate** a failure, and the **authoritative source** it derives from
+— with the version and the exact requirement identifier.
+
+---
+
+## Table of contents
+
+- [Why this project exists](#why-this-project-exists)
+- [What makes a control here different](#what-makes-a-control-here-different)
+- [Security domains](#security-domains)
+- [Profiles](#profiles)
+- [Standards mappings](#standards-mappings)
+- [How to use the checklists](#how-to-use-the-checklists)
+- [The assessment model](#the-assessment-model)
+- [Control identifier scheme](#control-identifier-scheme)
+- [Official source policy](#official-source-policy)
+- [Licensing](#licensing)
+- [Documentation website](#documentation-website)
+- [Repository layout](#repository-layout)
+- [Validation and CI](#validation-and-ci)
+- [Contributing](#contributing)
+- [Security reporting](#security-reporting)
+- [Project status](#project-status)
+- [Roadmap](#roadmap)
+
+---
+
+## Why this project exists
+
+Most cybersecurity checklists fail at one of three things: they are unverifiable, they are
+untethered from any standard, or they quietly go stale.
+
+A checklist that says *"ensure the firewall is properly configured"* cannot be assessed
+twice and produce the same answer. A checklist that cites no source cannot be audited
+against a recognised control framework. A checklist that cites a source version that was
+superseded two years ago actively misleads.
+
+This repository is built against those three failure modes:
+
+- **Verifiable.** Controls are decomposed so that each is a single, independently testable
+  condition. Verification procedures name the command, the configuration location, the
+  privilege level and the expected output shape.
+- **Traceable.** Every control cites a source with its version and exact requirement
+  identifier. ASVS requirement identifiers are checked mechanically against the
+  authoritative requirement list on every build — an invented identifier cannot survive.
+- **Current.** The source registry records, for every standard, its current version, its
+  publication date, its status (`stable`, `draft`, `archived`, `deprecated`, `obsolete`,
+  `under-review`) and the date it was last verified.
+
+That last point matters more than it sounds. During Phase 0 research, **ten of the
+sources most commonly cited were found to be superseded**:
+
+| Commonly cited | Verified current |
+|---|---|
+| OWASP Top 10:2021 | **OWASP Top 10:2025** |
+| OWASP ASVS 4.x | **OWASP ASVS 5.0.0** (30 May 2025) |
+| OWASP WSTG (unversioned) | **OWASP WSTG v4.2** |
+| OWASP MASVS 1.x | **OWASP MASVS v2.1.0** |
+| OWASP LLM Top 10 2023/24 | **OWASP Top 10 for LLM and GenAI 2025** |
+| IETF RFC 8446 (TLS 1.3) | **IETF RFC 9846** (July 2026) |
+| IETF RFC 6125 (TLS identity) | **IETF RFC 9525** |
+| NIST SP 800-61 Rev. 2 | **NIST SP 800-61 Rev. 3** (April 2025) |
+| NIST SP 800-218 (SSDF 1.0) | **NIST SP 800-218 SSDF 1.1** |
+| NIST SP 800-53 Rev. 5 (2020) | **SP 800-53 Rev. 5, Release 5.2.0** |
+
+## What makes a control here different
+
+Every control has eleven fields:
+
+| Field | Purpose |
+|---|---|
+| Requirement | The testable condition that must hold. |
+| Security Objective | The security outcome the requirement produces. |
+| Risk | What happens if the requirement is not met. |
+| Applicability | When the control binds, with platform and version dependencies stated. |
+| Priority | `Required`, `Recommended` or `Advanced`. |
+| Verification Type | `Manual`, `Automated` or `Hybrid`. |
+| Verification Procedure | Exact steps, including the privilege level and the expected output shape. |
+| Expected Result | The observable pass condition, phrased so two assessors agree. |
+| Evidence | The artefact to collect. |
+| Remediation | How to correct the failure, including the order of operations and rollback. |
+| References | Source, version, exact requirement identifier, URL. |
+
+---
+
+## Security domains
+
+Each domain has an index page stating its scope, the checklists planned for it, the standards
+it draws on, and its honest development status. **No checklist document is created until its
+content is real.**
+
+| # | Domain | Status |
+|---|---|---|
+| 01 | [Governance, Risk & Compliance](docs/01-governance-risk/index.md) | Planned |
+| 02 | [Network Security](docs/02-network-security/index.md) | In Progress |
+| 03 | [Server & OS Security](docs/03-server-os-security/index.md) | In Progress |
+| 04 | [Web Application Security](docs/04-web-application-security/index.md) | In Progress |
+| 05 | [API & Web Services Security](docs/05-api-web-services-security/index.md) | In Progress |
+| 06 | [Database Security](docs/06-database-security/index.md) | In Progress |
+| 07 | [Cloud Security](docs/07-cloud-security/index.md) | Planned |
+| 08 | [Container & Orchestration Security](docs/08-container-orchestration-security/index.md) | Planned |
+| 09 | [DevSecOps & Software Development Security](docs/09-devsecops-security/index.md) | Planned |
+| 10 | [Identity & Access Management](docs/10-identity-access-security/index.md) | Planned |
+| 11 | [Data Protection & Privacy](docs/11-data-privacy-security/index.md) | Planned |
+| 12 | [Cryptography & Secrets Management](docs/12-cryptography-secrets/index.md) | Planned |
+| 13 | [Logging, Monitoring & SIEM](docs/13-logging-monitoring/index.md) | Planned |
+| 14 | [Backup, Recovery & Disaster Recovery](docs/14-backup-disaster-recovery/index.md) | Planned |
+| 15 | [Incident Response](docs/15-incident-response/index.md) | Planned |
+| 16 | [Email, DNS & Domain Security](docs/16-email-dns-domain-security/index.md) | Planned |
+| 17 | [Endpoint Security](docs/17-endpoint-security/index.md) | Planned |
+| 18 | [Mobile Security](docs/18-mobile-security/index.md) | Planned |
+| 19 | [Physical Security](docs/19-physical-security/index.md) | Planned |
+| 20 | [Artificial Intelligence Security](docs/20-ai-security/index.md) | Planned |
+
+Plus [00 · Overview](docs/00-overview/index.md) — scope, the assessment model, the identifier
+scheme, authoring standards and the roadmap.
+
+## Profiles
+
+Profiles assemble controls from multiple domains for a specific environment. They reference
+the **original control identifiers** rather than repeating control text, so there is exactly
+one authoritative statement of each requirement in the repository.
+
+Planned profiles: production server · internet-facing web application · public API service ·
+Linux production server · Windows production server · enterprise network · cloud environment ·
+SaaS multi-tenant platform · Docker host · Kubernetes cluster · production database ·
+CI/CD environment · security operations environment.
+
+See [`docs/profiles/index.md`](docs/profiles/index.md).
+
+## Standards mappings
+
+Mappings record the relationship between an internal control and an external requirement.
+The relationship is typed, and is never a claim of equivalence.
+
+| Relationship | Meaning |
+|---|---|
+| `Direct` | The external requirement and the internal control address the same security requirement. |
+| `Partial` | One covers part of the other. The scope difference is recorded. |
+| `Related` | Same topic, different or non-overlapping obligations. The difference is recorded. |
+
+Planned mappings: OWASP ASVS · OWASP Top 10 · OWASP API Security Top 10 · OWASP WSTG ·
+OWASP MASVS · NIST CSF · NIST SP 800-53 · NIST SSDF · CIS Controls · CIS Benchmarks.
+
+See [`docs/mappings/index.md`](docs/mappings/index.md).
+
+## How to use the checklists
+
+**For an assessor**
+
+1. Choose the domain that matches the system, or start from a
+   [profile](docs/profiles/index.md).
+2. Work through the controls. For each, follow the *Verification Procedure* and record the
+   result using the *Assessment Summary* table.
+3. Where a control fails, write a finding using
+   [`templates/assessment-report-template.md`](templates/assessment-report-template.md).
+4. Where a finding is accepted rather than fixed, record the decision using
+   [`templates/risk-acceptance-template.md`](templates/risk-acceptance-template.md).
+
+**For a system owner**
+
+Start with the *Required* controls of the relevant profile. They define the minimum state
+that must hold for the environment to be considered secure within the stated scope.
+
+**For a developer**
+
+Start with the domain that covers the layer you are building. Each domain index lists the
+standards it draws on, so you can see which requirements your code will be measured against
+before you write it.
+
+### Verification safety
+
+Testing must be authorised. The project classifies every check:
+
+| Class | Meaning | Precondition |
+|---|---|---|
+| Passive | Read-only inspection of configuration, logs and artefacts. | Access to the system. |
+| Active | Generates traffic, sends payloads, attempts authentication. | Written authorisation, defined scope. |
+| Disruptive | Could interrupt service or change state. | Maintenance window and rollback plan. |
+
+Controls whose verification is active state the authorisation requirement in the control
+body. Controls whose remediation risks locking an administrator out state the order of
+operations and the rollback path.
+
+## The assessment model
+
+Four things are described, and this project keeps them strictly separate.
+
+| Axis | Values |
+|---|---|
+| **Priority** | `Required` · `Recommended` · `Advanced` |
+| **Risk** | Free text — the consequence of not meeting the requirement |
+| **Applicability** | Free text — when the control binds |
+| **Assessment status** | `PASS` · `FAIL` · `PARTIAL` · `NOT-TESTED` · `N/A` |
+
+`N/A` requires a written justification. Priority is an implementation expectation — it is
+not a severity, not a risk rating, and not an assessment result.
+
+## Control identifier scheme
+
+```text
+<DOMAIN-CODE>-<TOPIC-CODE>-<NNN>
+```
+
+| Element | Rule |
+|---|---|
+| `DOMAIN-CODE` | Two to five uppercase letters, mapped to one domain directory. There are **22 domain codes** for the **20 domain directories** — domain 03 is subdivided into `SRV`, `LNX` and `WND`. |
+| `TOPIC-CODE` | Two to five uppercase letters. Vendor-specific content uses the vendor: `DB-MYSQL-001`, `DB-PGSQL-001`, `CLD-AWS-001`. |
+| `NNN` | Three digits, monotonically increasing, **never reused**. |
+
+Identifiers are **append-only**. A withdrawn control is marked `Retired` in
+[`docs/references/control-registry.csv`](docs/references/control-registry.csv) and points to its
+successor. The registry is validated in CI.
+
+## Official source policy
+
+Every source is registered in
+[`docs/references/source-registry.csv`](docs/references/source-registry.csv) with its current version,
+publication date, verification date, lifecycle status, canonical URL and licence.
+
+- **Standards are referenced, not reproduced.** Requirements are cited by identifier,
+  version and section. OWASP ASVS identifiers are checked mechanically against the
+  authoritative requirement list on every build.
+- **Requirement keywords are preserved.** Where a standard says `MUST`, the control says
+  `MUST`. Normative strength is not softened in paraphrase.
+- **Interpretation is marked.** Where a control expresses this project's reading rather
+  than a direct requirement of the standard, the reference line says so.
+- **Vendor-specific guidance is separated from universal rules.** A MySQL setting is never
+  presented as a PostgreSQL setting, and a vendor value is never presented as a universal
+  requirement without its dependency being stated.
+- **Sources are re-verified.** Each registry row carries the date it was last checked
+  against the publisher.
+
+### CIS material
+
+CIS Controls and CIS Benchmarks are **member-gated**. This project references their control
+identifiers and names only. It does not reproduce their descriptions, safeguard text,
+assessment procedures or implementation guidance, and it does not publish derivative content
+derived from them. CIS Benchmark alignment is stated as *alignment*, with the benchmark name
+and the verification date, never as a requirement.
+
+## Licensing
+
+This repository uses a **split licensing model**. It does not have a single licence over the
+whole tree.
+
+| Component | Path | Licence |
+|---|---|---|
+| Project-authored documentation, checklists, profiles, mappings, templates, repository documentation | `docs/`, `docs/profiles/`, `docs/mappings/`, `docs/references/` (except `docs/references/vendor/`), `templates/`, root Markdown files | **CC BY-SA 4.0** |
+| Original Python scripts, validators and tooling | `scripts/`, `tests/` | **Apache-2.0** |
+| Vendored OWASP ASVS 5.0.0 requirement export | `docs/references/vendor/` | **CC BY-SA 4.0** (upstream terms, unmodified) |
+| Referenced external standards | not redistributed | **their respective licences** |
+
+Complete licence texts are in [`LICENSES/`](LICENSES/). Per-component scope is in
+[`LICENSE`](LICENSE); attribution requirements are in [`NOTICE`](NOTICE) and
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+**This project does not claim a single licence for the whole repository.** The two licences
+were chosen for the nature of each artefact: CC BY-SA 4.0 suits documentation that is
+intended to be shared and adapted while keeping derivatives open; Apache-2.0 suits tooling
+because it is permissive and carries an explicit patent grant.
+
+**No claim of certification.** This repository provides assessment guidance. It does not
+certify or attest that any system is compliant with any standard, and a mapping is a
+traceability record, not an audit result.
+
+## Documentation website
+
+Built with **MkDocs** and the **Material for MkDocs** theme, with client-side search,
+generated navigation, syntax highlighting, and a reserved locale directory so future
+translations — including Persian — can be added without restructuring the English content
+tree. Markdown remains the single source of truth; no content is duplicated into
+website-only files.
+
+```text
+py -3 -m pip install -r requirements-dev.txt
+py -3 -m mkdocs serve      # local preview
+py -3 -m mkdocs build --strict
+```
+
+The build output is written to `site/`.
+
+## Repository layout
+
+```text
+naab-security-checklist/
+├── README.md                  # this file
+├── CONTRIBUTING.md            # contribution process and review expectations
+├── CODE_OF_CONDUCT.md         # community expectations
+├── SECURITY.md                # how to report a security issue
+├── CHANGELOG.md               # release history
+├── LICENSE                    # split-licence summary
+├── NOTICE                     # Apache-2.0 notice and third-party scope
+├── THIRD_PARTY_NOTICES.md     # external sources, licences, redistribution terms
+├── LICENSES/                  # complete licence texts
+├── mkdocs.yml                 # documentation site configuration
+├── requirements-dev.txt       # development dependencies
+├── pytest.ini                 # test runner configuration
+├── templates/                 # checklist, control, report and memo templates
+├── scripts/                   # validator, link checker, build helpers
+├── tests/                     # automated tests
+├── .github/                   # issue templates, PR template, CI workflows
+└── docs/                      # documentation site source
+    ├── index.md               # site home
+    ├── 00-overview/           # scope, assessment model, authoring guide, roadmap
+    ├── 01-governance-risk/    # 20 security domains
+    ├── 02-network-security/
+    │   …
+    ├── 20-ai-security/
+    ├── profiles/              # environment and technology profiles
+    ├── mappings/              # standards cross-reference files
+    ├── references/            # source registry, control registry, vendored export
+    └── assets/                # documentation site assets
+```
+
+> **Why `profiles/`, `mappings/` and `references/` live under `docs/` but `templates/` does
+> not.** MkDocs requires the documentation source to be a subdirectory of the
+> configuration file, and every navigation entry to be a file inside it — so
+> everything the site serves lives under `docs/`. `templates/` is the exception: MkDocs
+> reserves the name `templates/` for theme template overrides, which would silently
+> exclude the checklist templates from the site. It therefore stays at the repository
+> root, as does every root governance document. No content is duplicated anywhere.
+
+## Validation and CI
+
+The validator is the project's quality gate. It checks:
+
+| Check | Severity |
+|---|---|
+| Repository structure and required files | error |
+| All 20 domain index pages present and substantive | error |
+| Control identifier uniqueness, format and domain-code validity | error |
+| Control identifier registered in the append-only registry | error |
+| Checklist structure and the eight required sections | error |
+| Checklist metadata completeness | error |
+| All eleven required control fields present and non-empty | error |
+| Priority, verification type, assessment status and mapping relationship enumerations | error |
+| Internal link resolution | error |
+| Control identifier references resolve to a defined or reserved control | error |
+| ASVS citations verified against the authoritative 5.0.0 requirement list | error |
+| Mapping integrity, including notes on `Partial` and `Related` rows | error |
+| Source registry completeness and status values | error |
+| External URLs recorded in the source registry | warning |
+| Markdown hygiene — trailing whitespace, tabs, line length | warning |
+| Filename conventions | error |
+| Orphaned documents | warning |
+
+Run it locally:
+
+```text
+py -3 scripts/validate-checklists.py --strict
+```
+
+On Linux, macOS and GitHub Actions, use `python3` in place of `py -3`.
+
+Run the tests:
+
+```text
+py -3 -m pytest tests -q
+```
+
+### Continuous integration
+
+| Workflow | Trigger | Purpose |
+|---|---|---|
+| `validate.yml` | push, pull request | Strict repository validation |
+| `lint-markdown.yml` | push, pull request | Markdown linting |
+| `links.yml` | schedule, manual | External link liveness |
+| `docs-build.yml` | push to `main`, manual | Strict documentation build and Pages deploy |
+| `codeql.yml` | push, pull request, schedule | CodeQL analysis of the Python tooling |
+
+All workflows run with minimal permissions (`contents: read` by default), third-party
+actions are pinned to reviewed commit SHAs, and no pull request can execute code with
+write permissions.
+
+## Contributing
+
+Contributions are welcome — content, corrections, tooling and issue reports. See
+[`CONTRIBUTING.md`](CONTRIBUTING.md) for the process, the authoring standards
+([`docs/00-overview/contributing-checklist.md`](docs/00-overview/contributing-checklist.md))
+and the review expectations.
+
+By contributing you agree that your contribution is licensed under the terms that apply to
+its component type.
+
+## Security reporting
+
+Do not open a public issue for a security defect in this repository's content. Follow
+[`SECURITY.md`](SECURITY.md) to report it privately to the maintainers.
+
+For a security defect in a system that these checklists assess, use your organisation's
+normal vulnerability disclosure process.
+
+## Project status
+
+**Version 0.1.0 — repository foundation.**
+
+The foundation is complete and validated: the architecture, the twenty domain indexes, the
+templates, the reference registry, the licensing, the tooling and the CI. **No security
+checklist content is published yet.** Every domain index states its honest development
+status; none is presented as complete.
+
+The first content release covers Network Security, Server & OS Security, Web Application
+Security, API & Web Services Security and Database Security, at full depth.
+
+## Roadmap
+
+See [`docs/00-overview/roadmap.md`](docs/00-overview/roadmap.md) for the full plan, the
+per-phase scope and the maintenance model.
+
+---
+
+*Licensed under a split model: documentation under CC BY-SA 4.0, tooling under Apache-2.0.
+Third-party material retains its original licence — see [`LICENSE`](LICENSE) and
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).*

@@ -1,0 +1,80 @@
+# 07 · Cloud Security
+
+**Status:** Planned
+
+## Scope
+
+This domain covers security in public cloud environments: how identity and access is
+managed, how networks are segmented, how storage and compute are configured, how
+configuration is governed across the estate, how logging and monitoring are enabled, how
+encryption is applied, how backups and recovery work, how cloud resources are exposed to the
+internet unintentionally, how SaaS applications are governed, and how responsibility is
+divided between the cloud provider and the customer.
+
+It contains universal cloud controls plus provider profiles for AWS, Microsoft Azure and
+Google Cloud Platform. As in the database domain, provider-specific material uses the
+provider as the topic segment (`CLD-AWS-001`, `CLD-AZURE-001`, `CLD-GCP-001`) so that an AWS
+control is never read as an Azure or GCP control.
+
+This domain does **not** cover the virtual machines running inside the cloud; their operating
+system configuration is [03 · Server & OS Security](../03-server-os-security/index.md), and
+their containerised form is [08 · Container & Orchestration Security](../08-container-orchestration-security/index.md).
+
+## Planned Checklists
+
+| Checklist | Checklist ID | Status |
+|---|---|---|
+| Cloud Architecture Security | `CLD-ARCH` | Planned |
+| Cloud IAM | `CLD-IAM` | Planned |
+| Cloud Network Security | `CLD-NETWORK` | Planned |
+| Cloud Storage Security | `CLD-STORAGE` | Planned |
+| Cloud Compute Security | `CLD-COMPUTE` | Planned |
+| Cloud Configuration Management | `CLD-CONFIG` | Planned |
+| Cloud Logging and Monitoring | `CLD-LOGGING` | Planned |
+| Cloud Encryption | `CLD-ENCRYPTION` | Planned |
+| Cloud Backup and Recovery | `CLD-BACKUP` | Planned |
+| Cloud Resource Exposure | `CLD-EXPOSURE` | Planned |
+| SaaS Security | `CLD-SAAS` | Planned |
+| Multi-Tenant Cloud Security | `CLD-MULTITENANT` | Planned |
+| Cloud Workload Protection | `CLD-WORKLOAD` | Planned |
+| Cloud Shared Responsibility Model | `CLD-SHARED` | Planned |
+| Amazon Web Services Profile | `CLD-AWS` | Planned |
+| Microsoft Azure Profile | `CLD-AZURE` | Planned |
+| Google Cloud Platform Profile | `CLD-GCP` | Planned |
+
+## Relevant Standards
+
+| Source | Version | Relevance |
+|---|---|---|
+| NIST SP 800-145 | — | Cloud computing definitions and the shared responsibility model. |
+| NIST SP 800-207 | Aug 2020 | Zero Trust Architecture — the basis for cloud identity and network controls. |
+| NIST SP 800-190 | — | Application container security. |
+| NIST SP 800-53 Rev. 5 | Release 5.2.0 | Control families applied to cloud workloads. |
+| NIST CSF 2.0 | — | Organising framework, with the CSF 2.0 Informative References providing provider mappings. |
+| CIS Controls | v8.1 | Cloud and data centre protection safeguards. |
+| CIS Benchmarks | per provider | Cloud provider configuration baselines — referenced as **alignment** only. |
+| Provider documentation | current | AWS, Microsoft Azure and Google Cloud official security, IAM and logging documentation, cited per page. |
+
+## Development Notes
+
+- **The shared responsibility model is a control, not a disclaimer.** The `CLD-SHARED`
+  checklist verifies that responsibility boundaries are documented per workload, that the
+  customer's responsibilities are actually implemented, and that misattribution of the model
+  ("the provider handles it") is identified as a finding.
+- **Service-specific capability is version-pinned.** A provider feature — for example an
+  organisation-level policy or a key management service — is cited with the service and the
+  provider documentation page date at the time of verification.
+- **Public exposure is checked continuously.** The `CLD-EXPOSURE` checklist covers internet
+  reachable resources, public storage buckets, permissive ingress rules, and unused public
+  addresses, with the verification framed as repeatable discovery rather than a one-off audit.
+
+## Related Domains
+
+- [08 · Container & Orchestration Security](../08-container-orchestration-security/index.md) —
+  container platforms operate inside the cloud constructs specified here.
+- [10 · Identity & Access Management](../10-identity-access-security/index.md) — cloud IAM is
+  the largest identity estate in most organisations.
+- [13 · Logging, Monitoring & SIEM](../13-logging-monitoring/index.md) — cloud audit logs
+  are a primary detection source.
+- [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) — supplier risk for
+  cloud providers and SaaS vendors.

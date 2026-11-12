@@ -1,0 +1,33 @@
+# Normalise line endings so that the repository behaves identically on
+# Windows, macOS and Linux. Text files are stored in the index with LF and
+# checked out with the platform's native convention.
+
+* text=auto eol=lf
+
+*.md      text eol=lf
+*.csv     text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.py      text eol=lf
+*.txt     text eol=lf
+*.css     text eol=lf
+*.ini     text eol=lf
+*.cfg     text eol=lf
+
+# The vendored ASVS requirement export is a byte-for-byte copy of the
+# upstream release asset and must not be modified.
+docs/references/vendor/asvs-5.0.0-requirements.csv -text
+
+# The licence texts are byte-for-byte copies of the published legal codes.
+LICENSES/CC-BY-SA-4.0.txt -text
+LICENSES/Apache-2.0.txt -text
+
+# Binary assets.
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.ico     binary
+*.pdf     binary
+*.woff    binary
+*.woff2   binary

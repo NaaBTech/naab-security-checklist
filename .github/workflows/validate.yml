@@ -1,0 +1,84 @@
+# Strict validation of the repository.
+#
+# Runs the project's own validator in strict mode: any error, and in strict mode
+# any warning, fails the job.
+#
+# Security properties:
+#   - `contents: read` is the only permission this workflow needs.
+#   - No secrets are exposed.
+#   - The workflow runs on pull requests but never executes repository code with
+#     write permissions.
+#   - Third-party actions are pinned to reviewed commit SHAs.
+
+name: Validate
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: "3.12"
+
+      - name: Install development dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Run strict checklist validation
+        run: python scripts/validate-checklists.py --strict
+
+      - name: Run automated tests
+        run: python -m pytest tests -q
+
+      - name: Verify the control registry is consistent
+        run: python scripts/build-registry.py --check
+
+      - name: Verify the documentation navigation matches the content
+        run: python scripts/build-nav.py --check
+
+  workflows:
+    name: Validate GitHub Actions workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Validate the workflow files
+        run: python scripts/check-workflows.py

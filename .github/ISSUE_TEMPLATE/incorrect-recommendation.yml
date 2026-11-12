@@ -1,0 +1,86 @@
+name: Incorrect Security Recommendation
+
+description: Report a control whose guidance is technically wrong or unsafe.
+labels: ["content: correction", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template when a control states something that is incorrect, would
+        mislead an assessor, or would cause harm if followed as written.
+
+        If the issue is that a cited source has been superseded, use the
+        **Outdated Reference** template instead.
+
+  - type: input
+    id: location
+    attributes:
+      label: Where is the problem?
+      description: File path and, where applicable, the control identifier.
+      placeholder: docs/04-web-application-security/session-management.md — WEB-SESS-003
+    validations:
+      required: true
+
+  - type: textarea
+    id: quoted
+    attributes:
+      label: The text as written
+      description: Quote the incorrect passage exactly.
+    validations:
+      required: true
+
+  - type: textarea
+    id: why-wrong
+    attributes:
+      label: Why it is wrong
+      description: >
+        What is inaccurate, and what would a reader do wrongly as a result?
+        If the statement is not what the cited source says, quote the source.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: >
+        The upstream documentation, the official configuration reference, a
+        specification section, or a reproducible observation that shows the
+        current text is wrong. Include the version of the source you consulted.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Suggested correction
+      description: >
+        The wording you would use instead. If you are not sure of the correct
+        wording, say so and describe what is known to be wrong.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Impact if followed as written
+      options:
+        - A reader could make a materially insecure decision.
+        - A reader could be prevented from detecting a real weakness.
+        - The requirement is ambiguous and two assessors would disagree.
+        - The requirement is correct but the verification procedure is misleading.
+        - Cosmetic only — wording, formatting or consistency.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I have verified this against the original source, not a summary.
+          required: true
+        - label: I have included the version of the source I consulted.
+          required: true
+        - label: This is not a security vulnerability in the repository itself. (If it is, use the private channel described in SECURITY.md instead.)
+          required: true

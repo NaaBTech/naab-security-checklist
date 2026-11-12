@@ -1,0 +1,781 @@
+"""Automated tests for the NaaB Security Checklist validation tooling.
+
+Licensed under the Apache License, Version 2.0.
+
+Run with::
+
+    py -3 -m pytest tests -q
+
+The tests use the repository's own documents where a realistic fixture is
+useful, and purpose-built fixtures under ``tests/fixtures`` where a document
+must deliberately violate a rule.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS_DIR = REPO_ROOT / "scripts"
+
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from naabcheck.checks import (  # noqa: E402
+    check_asvs_citations,
+    check_checklist_structure,
+    check_control_ids,
+    check_control_references,
+    check_domain_indexes,
+    check_internal_links,
+    check_markdown_hygiene,
+    check_mappings,
+    check_source_registry,
+)
+from naabcheck.model import Report  # noqa: E402
+from naabcheck.nav import navigation_problems  # noqa: E402
+from naabcheck.parser import github_anchor, parse_document  # noqa: E402
+from naabcheck.registry import (  # noqa: E402
+    load_asvs_requirements,
+    load_control_registry,
+    load_source_registry,
+)
+from naabcheck.report import load_documents  # noqa: E402
+from naabcheck.workflows import (  # noqa: E402
+    check_action_pins,
+    check_workflow,
+    check_workflows,
+    load_workflow,
+)
+
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+
+
+# --------------------------------------------------------------------------- #
+# Helpers
+# --------------------------------------------------------------------------- #
+
+
+def parse(tmp_path: Path, name: str, content: str):
+    """Write ``content`` to a temporary file and parse it."""
+    path = tmp_path / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+    return parse_document(path, name, content)
+
+
+def codes(report: Report) -> set[str]:
+    """Return the set of finding codes recorded in ``report``."""
+    return {finding.code for finding in report.findings}
+
+
+# --------------------------------------------------------------------------- #
+# Parser
+# --------------------------------------------------------------------------- #
+
+
+class TestParser:
+    """Unit tests for the Markdown parser."""
+
+    def test_finds_headings_with_line_numbers(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "a.md",
+            "# Title\n\nSome text.\n\n## Section One\n\nMore text.\n",
+        )
+        assert ("Title", 1) in [(text, line) for _, text, line in doc.headings]
+        assert ("Section One", 5) in [(text, line) for _, text, line in doc.headings]
+
+    def test_ignores_headings_inside_fenced_code(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "a.md",
+            "# Title\n\n```bash\n# not a heading\n```\n\n## Real\n",
+        )
+        headings = [text for _, text, _ in doc.headings]
+        assert "not a heading" not in headings
+        assert "Real" in headings
+
+    def test_collects_control_fields(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "a.md",
+            "### WEB-SESS-001 Session Cookies\n\n"
+            "- **Requirement:** The cookie is Secure.\n"
+            "- **Priority:** Required\n"
+            "- **Verification Procedure:**\n"
+            "  1. Inspect the header.\n"
+            "  2. Record the result.\n",
+        )
+        assert len(doc.controls) == 1
+        control = doc.controls[0]
+        assert control.control_id == "WEB-SESS-001"
+        assert control.field("Priority").value == "Required"
+        procedure = control.field("Verification Procedure")
+        assert any("Inspect the header" in line for line in procedure.continuation_lines)
+
+    def test_extracts_inline_links_and_bare_urls(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "a.md",
+            "See [the docs](https://example.com/docs) and https://example.org/x\n",
+        )
+        targets = [target for target, _ in doc.links]
+        assert "https://example.com/docs" in targets
+        assert any(url.startswith("https://example.org") for url, _ in doc.bare_urls)
+
+    def test_ignores_links_inside_code_blocks(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "a.md",
+            "```\n[not a link](https://example.com)\n```\n\n"
+            "[real](https://example.org)\n",
+        )
+        targets = [target for target, _ in doc.links]
+        assert targets == ["https://example.org"]
+
+    def test_github_anchor_matches_github_behaviour(self) -> None:
+        assert github_anchor("Security Logging") == "security-logging"
+        assert github_anchor("1. Purpose") == "1-purpose"
+        assert github_anchor("API & Web Services") == "api--web-services"
+        assert github_anchor("CORS Configuration") == "cors-configuration"
+
+    def test_detects_checklist_document(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "a.md",
+            "## Metadata\n\n- **Checklist ID:** WEB-SESS\n",
+        )
+        assert doc.is_checklist is True
+
+    def test_non_checklist_document_is_not_flagged(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", "# Just a page\n")
+        assert doc.is_checklist is False
+
+
+# --------------------------------------------------------------------------- #
+# Registry
+# --------------------------------------------------------------------------- #
+
+
+class TestRegistries:
+    """Tests for the shipped registries."""
+
+    def test_source_registry_loads(self) -> None:
+        sources = load_source_registry(REPO_ROOT)
+        assert len(sources) > 30
+        assert all(source.source_id for source in sources)
+        assert all(source.license for source in sources)
+
+    def test_control_registry_loads(self) -> None:
+        registry = load_control_registry(REPO_ROOT)
+        assert isinstance(registry, dict)
+        for control_id, record in registry.items():
+            assert control_id == record.control_id
+
+    def test_asvs_requirements_are_vendored(self) -> None:
+        requirements = load_asvs_requirements(REPO_ROOT)
+        assert len(requirements) == 345
+        assert "V6.2.1" in requirements
+        assert "V17.3.2" in requirements
+
+    def test_asvs_export_contains_no_unknown_chapter(self) -> None:
+        requirements = load_asvs_requirements(REPO_ROOT)
+        chapters = {requirement.split(".")[0] for requirement in requirements}
+        assert chapters == {f"V{index}" for index in range(1, 18)}
+
+
+# --------------------------------------------------------------------------- #
+# Checks — negative fixtures
+# --------------------------------------------------------------------------- #
+
+VALID_CONTROL = """
+### WEB-SESS-001 Session Cookies Are Secure
+
+- **Requirement:** The session cookie carries the Secure attribute.
+- **Security Objective:** The cookie is not transmitted over plaintext.
+- **Risk:** An intercepted session cookie allows impersonation.
+- **Applicability:** Applies to all session-bearing cookies.
+- **Priority:** Required
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Capture the Set-Cookie header.
+  2. Confirm the attribute is present.
+- **Expected Result:** The attribute is present on the session cookie.
+- **Evidence:** Captured header excerpt.
+- **Remediation:** Set the attribute in the session configuration.
+- **References:** OWASP ASVS v5.0.0, V7.2.1 — https://asvs.owasp.org/
+"""
+
+
+class TestControlIdChecks:
+    """Tests for control identifier uniqueness and registry consistency."""
+
+    def test_duplicate_control_id_is_an_error(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", VALID_CONTROL + VALID_CONTROL)
+        report = Report()
+        check_control_ids({"a.md": doc}, {}, report)
+        assert "DUPLICATE-CONTROL-ID" in codes(report)
+
+    def test_unregistered_control_is_an_error(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", VALID_CONTROL)
+        report = Report()
+        check_control_ids({"a.md": doc}, {}, report)
+        assert "CONTROL-NOT-REGISTERED" in codes(report)
+
+    def test_unknown_domain_code_is_an_error(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", VALID_CONTROL.replace("WEB-SESS", "ZZZ-SESS"))
+        report = Report()
+        check_control_ids({"a.md": doc}, {}, report)
+        assert "CONTROL-ID-UNKNOWN-DOMAIN" in codes(report)
+
+    def test_valid_control_produces_no_identifier_errors(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", VALID_CONTROL)
+        report = Report()
+        check_control_ids(
+            {"a.md": doc},
+            {
+                "WEB-SESS-001": type(
+                    "R", (), {"status": "Published", "control_id": "WEB-SESS-001"}
+                )()
+            },
+            report,
+        )
+        assert "DUPLICATE-CONTROL-ID" not in codes(report)
+        assert "CONTROL-NOT-REGISTERED" not in codes(report)
+        assert "CONTROL-ID-UNKNOWN-DOMAIN" not in codes(report)
+
+
+class TestStructureChecks:
+    """Tests for checklist structure and required control fields."""
+
+    def test_missing_section_is_an_error(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "a.md",
+            "## Metadata\n\n- **Checklist ID:** WEB-SESS\n\n## 1. Purpose\n\nText.\n",
+        )
+        report = Report()
+        check_checklist_structure(REPO_ROOT, {"a.md": doc}, report)
+        assert "CHECKLIST-MISSING-SECTION" in codes(report)
+
+    def test_missing_metadata_key_is_an_error(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "a.md",
+            "## Metadata\n\n- **Checklist ID:** WEB-SESS\n",
+        )
+        report = Report()
+        check_checklist_structure(REPO_ROOT, {"a.md": doc}, report)
+        assert "CHECKLIST-MISSING-METADATA" in codes(report)
+
+    def test_missing_control_field_is_an_error(self, tmp_path: Path) -> None:
+        broken = VALID_CONTROL.replace("- **Remediation:** Set the attribute in the session configuration.\n", "")
+        doc = parse(tmp_path, "a.md", broken)
+        report = Report()
+        check_checklist_structure(REPO_ROOT, {"a.md": doc}, report)
+        assert "CONTROL-MISSING-FIELD" in codes(report)
+
+    def test_invalid_priority_is_an_error(self, tmp_path: Path) -> None:
+        broken = VALID_CONTROL.replace("- **Priority:** Required", "- **Priority:** Critical")
+        doc = parse(tmp_path, "a.md", broken)
+        report = Report()
+        check_checklist_structure(REPO_ROOT, {"a.md": doc}, report)
+        assert "CONTROL-INVALID-PRIORITY" in codes(report)
+
+    def test_invalid_verification_type_is_an_error(self, tmp_path: Path) -> None:
+        broken = VALID_CONTROL.replace(
+            "- **Verification Type:** Manual", "- **Verification Type:** Semi-Automatic"
+        )
+        doc = parse(tmp_path, "a.md", broken)
+        report = Report()
+        check_checklist_structure(REPO_ROOT, {"a.md": doc}, report)
+        assert "CONTROL-INVALID-VERIFICATION-TYPE" in codes(report)
+
+    def test_invalid_checklist_status_is_an_error(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "a.md",
+            "## Metadata\n\n- **Checklist ID:** WEB-SESS\n- **Status:** Final\n",
+        )
+        report = Report()
+        check_checklist_structure(REPO_ROOT, {"a.md": doc}, report)
+        assert "CHECKLIST-STATUS-VALUE" in codes(report)
+
+    def test_weak_procedure_is_reported(self, tmp_path: Path) -> None:
+        broken = VALID_CONTROL.replace(
+            "- **Verification Procedure:**\n  1. Capture the Set-Cookie header.\n  2. Confirm the attribute is present.\n",
+            "- **Verification Procedure:** Look at the cookie.\n",
+        )
+        doc = parse(tmp_path, "a.md", broken)
+        report = Report()
+        check_checklist_structure(REPO_ROOT, {"a.md": doc}, report)
+        assert "CONTROL-WEAK-PROCEDURE" in codes(report)
+
+
+class TestLinkChecks:
+    """Tests for internal link resolution."""
+
+    def test_broken_internal_link_is_an_error(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", "See [missing](./does-not-exist.md).\n")
+        report = Report()
+        check_internal_links(tmp_path, {"a.md": doc}, report)
+        assert "BROKEN-LINK" in codes(report)
+
+    def test_valid_internal_link_passes(self, tmp_path: Path) -> None:
+        (tmp_path / "target.md").write_text("# Target\n", encoding="utf-8")
+        doc = parse(tmp_path, "a.md", "See [target](./target.md).\n")
+        report = Report()
+        check_internal_links(tmp_path, {"a.md": doc}, report)
+        assert "BROKEN-LINK" not in codes(report)
+
+    def test_external_links_are_not_checked_locally(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", "[x](https://example.com/never/exists)\n")
+        report = Report()
+        check_internal_links(tmp_path, {"a.md": doc}, report)
+        assert "BROKEN-LINK" not in codes(report)
+
+    def test_link_escaping_the_repository_is_an_error(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", "[x](../../outside.md)\n")
+        report = Report()
+        check_internal_links(tmp_path, {"a.md": doc}, report)
+        assert "BROKEN-LINK" in codes(report)
+
+
+class TestAsvsChecks:
+    """Tests for ASVS citation authenticity."""
+
+    def test_known_requirement_passes(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "a.md",
+            "Reference: OWASP ASVS v5.0.0, V6.2.1 — https://asvs.owasp.org/\n",
+        )
+        report = Report()
+        check_asvs_citations({"a.md": doc}, load_asvs_requirements(REPO_ROOT), report)
+        assert "ASVS-UNKNOWN-REQUIREMENT" not in codes(report)
+
+    def test_invented_requirement_fails(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "a.md",
+            "Reference: OWASP ASVS v5.0.0, V6.2.99 — https://asvs.owasp.org/\n",
+        )
+        report = Report()
+        check_asvs_citations({"a.md": doc}, load_asvs_requirements(REPO_ROOT), report)
+        assert "ASVS-UNKNOWN-REQUIREMENT" in codes(report)
+
+    def test_wrong_version_fails(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "a.md",
+            "Reference: OWASP ASVS v4.0.3, V6.2.1 — https://asvs.owasp.org/\n",
+        )
+        report = Report()
+        check_asvs_citations({"a.md": doc}, load_asvs_requirements(REPO_ROOT), report)
+        assert "ASVS-UNKNOWN-VERSION" in codes(report)
+
+    def test_missing_export_is_an_error(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", "text\n")
+        report = Report()
+        check_asvs_citations({"a.md": doc}, {}, report)
+        assert "ASVS-EXPORT-MISSING" in codes(report)
+
+
+class TestSourceRegistryChecks:
+    """Tests for source registry integrity and URL coverage."""
+
+    def test_unregistered_url_is_reported(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "docs/04-web-application-security/index.md",
+            "See https://not-registered.example.org/page for details.\n",
+        )
+        report = Report()
+        check_source_registry(
+            {"docs/04-web-application-security/index.md": doc},
+            load_source_registry(REPO_ROOT),
+            report,
+        )
+        assert "UNREGISTERED-SOURCE-URL" in codes(report)
+
+    def test_registered_url_passes(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "docs/04-web-application-security/index.md",
+            "See https://asvs.owasp.org/ for details.\n",
+        )
+        report = Report()
+        check_source_registry(
+            {"docs/04-web-application-security/index.md": doc},
+            load_source_registry(REPO_ROOT),
+            report,
+        )
+        assert "UNREGISTERED-SOURCE-URL" not in codes(report)
+
+    def test_repository_governance_documents_are_exempt(self, tmp_path: Path) -> None:
+        """Root governance documents may link to non-standard resources."""
+        doc = parse(
+            tmp_path,
+            "CODE_OF_CONDUCT.md",
+            "See https://example.org/conduct for the full text.\n",
+        )
+        report = Report()
+        check_source_registry(
+            {"CODE_OF_CONDUCT.md": doc},
+            load_source_registry(REPO_ROOT),
+            report,
+        )
+        assert "UNREGISTERED-SOURCE-URL" not in codes(report)
+
+
+class TestControlReferenceChecks:
+    """Tests for control identifier references in prose."""
+
+    def test_unknown_control_reference_is_an_error(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", "The control WEB-SESS-999 applies here.\n")
+        report = Report()
+        check_control_references({"a.md": doc}, {}, report)
+        assert "UNKNOWN-CONTROL-REFERENCE" in codes(report)
+
+    def test_non_control_identifier_is_ignored(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", "See NIST-SP800-218 and XXX-YYY-001.\n")
+        report = Report()
+        check_control_references({"a.md": doc}, {}, report)
+        assert "UNKNOWN-CONTROL-REFERENCE" not in codes(report)
+
+    def test_known_control_reference_passes(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", "The control WEB-SESS-001 applies here.\n")
+        report = Report()
+        check_control_references(
+            {"a.md": doc},
+            {
+                "WEB-SESS-001": type(
+                    "R", (), {"status": "Published", "control_id": "WEB-SESS-001"}
+                )()
+            },
+            report,
+        )
+        assert "UNKNOWN-CONTROL-REFERENCE" not in codes(report)
+
+
+class TestPlaceholderChecks:
+    """Tests for unresolved template slots."""
+
+    def test_template_slot_is_reported(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", "The value is [Checklist Title] here.\n")
+        report = Report()
+        check_markdown_hygiene(tmp_path, {"a.md": doc}, report)
+        assert "PLACEHOLDER-SLOT" in codes(report)
+
+    def test_link_text_is_not_a_placeholder(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", "[Required](./x.md) is a priority.\n")
+        report = Report()
+        check_markdown_hygiene(tmp_path, {"a.md": doc}, report)
+        assert "PLACEHOLDER-SLOT" not in codes(report)
+
+    def test_assessment_status_in_brackets_is_allowed(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", "| Status | `PASS` | `N/A` |\n")
+        report = Report()
+        check_markdown_hygiene(tmp_path, {"a.md": doc}, report)
+        assert "PLACEHOLDER-SLOT" not in codes(report)
+
+    def test_editorial_marker_is_reported(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", "TODO: write this section.\n")
+        report = Report()
+        check_markdown_hygiene(tmp_path, {"a.md": doc}, report)
+        assert "PLACEHOLDER-TEXT" in codes(report)
+
+    def test_templates_are_exempt(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "templates/checklist-template.md", "[Checklist Title]\n")
+        report = Report()
+        check_markdown_hygiene(tmp_path, {"templates/checklist-template.md": doc}, report)
+        assert "PLACEHOLDER-SLOT" not in codes(report)
+
+
+class TestDomainIndexChecks:
+    """Tests for the domain index pages."""
+
+    def test_missing_index_is_an_error(self, tmp_path: Path) -> None:
+        report = Report()
+        check_domain_indexes(tmp_path, {}, report)
+        assert "DOMAIN-MISSING-INDEX" in codes(report)
+
+    def test_thin_index_is_an_error(self, tmp_path: Path) -> None:
+        index = tmp_path / "docs" / "02-network-security"
+        index.mkdir(parents=True)
+        (index / "index.md").write_text("# Short\n\nToo short.\n", encoding="utf-8")
+        documents = load_documents(tmp_path)
+        report = Report()
+        check_domain_indexes(tmp_path, documents, report)
+        assert "DOMAIN-THIN-INDEX" in codes(report)
+
+    def test_invalid_status_is_an_error(self, tmp_path: Path) -> None:
+        index = tmp_path / "docs" / "02-network-security"
+        index.mkdir(parents=True)
+        (index / "index.md").write_text(
+            "# Network\n\n" + ("Content. " * 60) + "\n\n**Status:** Not Real\n",
+            encoding="utf-8",
+        )
+        documents = load_documents(tmp_path)
+        report = Report()
+        check_domain_indexes(tmp_path, documents, report)
+        assert "DOMAIN-INDEX-STATUS-VALUE" in codes(report)
+
+
+class TestMappingChecks:
+    """Tests for the standards mapping files."""
+
+    def _write_mapping(self, tmp_path: Path, body: str) -> Path:
+        mappings = tmp_path / "mappings"
+        mappings.mkdir(parents=True, exist_ok=True)
+        path = mappings / "owasp-asvs.csv"
+        path.write_text(
+            "internal_control_id,external_standard,external_control_id,"
+            "external_version,relationship,notes\n" + body,
+            encoding="utf-8",
+        )
+        return path
+
+    def test_bad_header_is_an_error(self, tmp_path: Path) -> None:
+        mappings = tmp_path / "mappings"
+        mappings.mkdir(parents=True, exist_ok=True)
+        (mappings / "x.csv").write_text("a,b,c\n1,2,3\n", encoding="utf-8")
+        report = Report()
+        check_mappings(tmp_path, {}, {}, {}, report)
+        assert "MAPPING-BAD-HEADER" in codes(report)
+
+    def test_unknown_internal_control_is_an_error(self, tmp_path: Path) -> None:
+        self._write_mapping(
+            tmp_path,
+            "WEB-SESS-001,OWASP Application Security Verification Standard,"
+            "V7.2.1,5.0.0,Direct,\n",
+        )
+        report = Report()
+        check_mappings(tmp_path, {}, {}, load_asvs_requirements(REPO_ROOT), report)
+        assert "MAPPING-UNKNOWN-CONTROL" in codes(report)
+
+    def test_missing_notes_on_partial_is_an_error(self, tmp_path: Path) -> None:
+        self._write_mapping(
+            tmp_path,
+            "WEB-SESS-001,OWASP Application Security Verification Standard,"
+            "V7.2.1,5.0.0,Partial,\n",
+        )
+        control = type("R", (), {"status": "Published", "control_id": "WEB-SESS-001"})()
+        report = Report()
+        check_mappings(
+            tmp_path,
+            {},
+            {"WEB-SESS-001": control},
+            load_asvs_requirements(REPO_ROOT),
+            report,
+        )
+        assert "MAPPING-MISSING-NOTES" in codes(report)
+
+    def test_unknown_asvs_requirement_is_an_error(self, tmp_path: Path) -> None:
+        self._write_mapping(
+            tmp_path,
+            "WEB-SESS-001,OWASP Application Security Verification Standard,"
+            "V7.2.99,5.0.0,Direct,\n",
+        )
+        control = type("R", (), {"status": "Published", "control_id": "WEB-SESS-001"})()
+        report = Report()
+        check_mappings(
+            tmp_path,
+            {},
+            {"WEB-SESS-001": control},
+            load_asvs_requirements(REPO_ROOT),
+            report,
+        )
+        assert "MAPPING-UNKNOWN-ASVS-REQUIREMENT" in codes(report)
+
+
+# --------------------------------------------------------------------------- #
+# The repository itself
+# --------------------------------------------------------------------------- #
+
+
+class TestRepositoryState:
+    """Assertions about the repository as shipped."""
+
+    def test_all_twenty_domain_indexes_exist(self) -> None:
+        from naabcheck.model import SECURITY_DOMAINS
+
+        for domain in SECURITY_DOMAINS:
+            index = REPO_ROOT / "docs" / domain / "index.md"
+            assert index.is_file(), f"missing domain index: {domain}"
+
+    def test_twenty_domain_directories_and_twenty_two_codes(self) -> None:
+        from naabcheck.model import DOMAIN_CODES, SECURITY_DOMAINS
+
+        assert len(SECURITY_DOMAINS) == 20
+        assert len(DOMAIN_CODES) == 22
+        assert len(set(DOMAIN_CODES)) == 22
+
+    def test_control_ids_in_the_repository_are_unique(self) -> None:
+        documents = load_documents(REPO_ROOT)
+        seen: dict[str, str] = {}
+        for relative, doc in documents.items():
+            for control in doc.controls:
+                assert control.control_id not in seen, (
+                    f"{control.control_id} defined in both "
+                    f"{seen.get(control.control_id)} and {relative}"
+                )
+                seen[control.control_id] = relative
+
+    def test_registry_control_ids_are_unique(self) -> None:
+        registry = load_control_registry(REPO_ROOT)
+        assert len(registry) == len(set(registry))
+
+    def test_every_registered_control_has_a_known_domain_code(self) -> None:
+        from naabcheck.model import DOMAIN_CODES
+
+        for control_id in load_control_registry(REPO_ROOT):
+            assert control_id.split("-")[0] in DOMAIN_CODES
+
+    def test_licence_files_are_present_and_non_trivial(self) -> None:
+        for name in ("CC-BY-SA-4.0.txt", "Apache-2.0.txt"):
+            path = REPO_ROOT / "LICENSES" / name
+            assert path.is_file()
+            assert path.stat().st_size > 5000, f"{name} looks truncated"
+
+    def test_third_party_notices_names_every_owasp_source(self) -> None:
+        notices = (REPO_ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
+        for project in (
+            "Application Security Verification Standard",
+            "Top 10",
+            "API Security Top 10",
+            "Web Security Testing Guide",
+            "Mobile Application Security Verification Standard",
+            "Top 10 for LLM and GenAI",
+            "Cheat Sheet Series",
+        ):
+            assert project in notices, f"{project} is missing from the notices"
+
+    def test_cis_content_is_not_reproduced(self) -> None:
+        """CIS material must be referenced by identifier only."""
+        notices = (REPO_ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
+        lowered = notices.lower()
+        assert "identifiers and names only" in lowered
+        assert "member-gated" in lowered
+        assert "not reproduce" in lowered
+
+    def test_no_checklist_document_exists_yet(self) -> None:
+        """Phase 1 publishes no checklist content."""
+        documents = load_documents(REPO_ROOT)
+        checklists = [name for name, doc in documents.items() if doc.is_checklist]
+        assert checklists == [], f"unexpected published checklists: {checklists}"
+
+    def test_workflows_are_pinned_to_commit_shas(self) -> None:
+        import glob
+        import re
+
+        pattern = re.compile(r"uses:\s*[\w.-]+/[\w.-]+@(?P<ref>\S+)")
+        for path in glob.glob(str(REPO_ROOT / ".github" / "workflows" / "*.yml")):
+            for line in Path(path).read_text(encoding="utf-8").splitlines():
+                match = pattern.search(line)
+                if not match:
+                    continue
+                ref = match.group("ref")
+                assert re.fullmatch(r"[0-9a-f]{40}", ref), (
+                    f"{path}: action pinned to '{ref}' rather than a commit SHA"
+                )
+
+
+class TestWorkflowChecks:
+    """Tests for the GitHub Actions workflow validation."""
+
+    def test_repository_workflows_are_valid(self) -> None:
+        problems = check_workflows(REPO_ROOT)
+        assert problems == [], "\n".join(problems)
+
+    def test_on_key_is_read_as_a_string(self) -> None:
+        """YAML 1.1 parses a bare ``on`` as a boolean; the loader must avoid that."""
+        path = REPO_ROOT / ".github" / "workflows" / "validate.yml"
+        document = load_workflow(path)
+        assert "on" in document
+        assert True not in document
+
+    def test_broad_job_permission_is_rejected(self, tmp_path: Path) -> None:
+        path = tmp_path / "bad.yml"
+        path.write_text(
+            "name: Bad\n"
+            "on: [push]\n"
+            "permissions:\n"
+            "  contents: read\n"
+            "jobs:\n"
+            "  build:\n"
+            "    permissions:\n"
+            "      contents: write\n"
+            "    runs-on: ubuntu-latest\n",
+            encoding="utf-8",
+        )
+        problems = check_workflow(path)
+        assert any("write access" in problem for problem in problems)
+
+    def test_unpinned_action_is_rejected(self, tmp_path: Path) -> None:
+        path = tmp_path / "unpinned.yml"
+        path.write_text(
+            "name: Unpinned\n"
+            "on: [push]\n"
+            "permissions:\n"
+            "  contents: read\n"
+            "jobs:\n"
+            "  build:\n"
+            "    runs-on: ubuntu-latest\n"
+            "    steps:\n"
+            "      - uses: actions/checkout@v4\n",
+            encoding="utf-8",
+        )
+        problems = check_action_pins(path)
+        assert any("commit SHA" in problem for problem in problems)
+
+
+class TestNavigationChecks:
+    """Tests for the documentation navigation consistency check."""
+
+    def test_repository_navigation_is_consistent(self) -> None:
+        problems = navigation_problems(REPO_ROOT)
+        assert problems == [], "\n".join(problems)
+
+    def test_every_domain_index_is_reachable(self) -> None:
+        from naabcheck.model import SECURITY_DOMAINS
+
+        for domain in SECURITY_DOMAINS:
+            index = REPO_ROOT / "docs" / domain / "index.md"
+            assert index.is_file(), f"missing domain index: {domain}"
+
+
+@pytest.mark.parametrize(
+    ("name", "expected_code"),
+    [
+        ("valid-checklist.md", None),
+        ("duplicate-control.md", "DUPLICATE-CONTROL-ID"),
+        ("missing-field.md", "CONTROL-MISSING-FIELD"),
+        ("bad-priority.md", "CONTROL-INVALID-PRIORITY"),
+    ],
+)
+def test_fixtures_exercise_the_expected_check(name: str, expected_code: str | None) -> None:
+    """Each purpose-built fixture triggers the check it was written for."""
+    path = FIXTURES / name
+    assert path.is_file()
+
+    document = parse_document(
+        path, name, path.read_text(encoding="utf-8")
+    )
+    assert document.is_checklist, f"{name} should be recognised as a checklist"
+    assert document.controls, f"{name} should define at least one control"
+
+    report = Report()
+    check_control_ids({name: document}, {}, report)
+    check_checklist_structure(REPO_ROOT, {name: document}, report)
+
+    if expected_code is None:
+        assert "DUPLICATE-CONTROL-ID" not in codes(report)
+        assert "CONTROL-MISSING-FIELD" not in codes(report)
+        assert "CONTROL-INVALID-PRIORITY" not in codes(report)
+    else:
+        assert expected_code in codes(report)

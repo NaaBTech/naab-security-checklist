@@ -1,0 +1,173 @@
+# Roadmap
+
+This document records the development phases of NaaB Security Checklist, what is in scope for
+each, and what remains.
+
+## Principles
+
+1. **Quality over quantity.** A smaller number of controls that are technically accurate,
+   verifiable and traceable is worth more than a large number of generic entries. No
+   checklist is published to inflate a count.
+2. **No placeholder content.** An empty checklist file, or one whose controls contain
+   filler, is a defect. Domain indexes state honest development status instead.
+3. **Stable identifiers.** A published control identifier is never reused and never
+   reassigned. The registry is append-only.
+4. **Verify before publishing.** A checklist moves to `Published` only after it passes the
+   validator, its references are confirmed against the original source, and it has been
+   technically reviewed.
+
+## Phase 0 — Discovery and Architecture ✅
+
+**Status: complete.**
+
+- Environment discovery and toolchain confirmation.
+- Verification of every primary source, including confirmation that several commonly cited
+  versions had been superseded (OWASP Top 10 2021 → 2025, ASVS 4.x → 5.0.0, WSTG → v4.2,
+  MASVS 1.x → 2.1.0, RFC 8446 → RFC 9846, SP 800-61r2 → r3, SSDF 1.0 → 1.1).
+- Control identifier scheme, four-axis assessment model, checklist template, reference
+  management approach, validation strategy, CI design and website architecture.
+
+Deliverable: [`phase-0-architecture.md`](phase-0-architecture.md).
+
+## Phase 1 — Repository Foundation ✅
+
+**Status: complete.**
+
+- Directory structure for all 20 domains, plus profiles, mappings, references, templates,
+  scripts, tests and GitHub configuration.
+- Root `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`.
+- Split licensing model with complete licence texts, `NOTICE` and `THIRD_PARTY_NOTICES.md`.
+- Seeded source registry and append-only control registry.
+- The OWASP ASVS 5.0.0 machine-readable requirement export, vendored unmodified.
+- Checklist, control, assessment report and risk acceptance templates.
+- Python validation tooling with automated tests.
+- GitHub Actions workflows for validation, Markdown linting, link checking, documentation
+  build and CodeQL.
+- MkDocs with Material for MkDocs, generated navigation and a reserved locale directory for
+  future translations.
+- Index page for each of the 20 domains, with scope, planned checklists, relevant standards
+  and honest development status.
+
+No security checklist content is published in this phase.
+
+## Phase 2 — Core Security Checklists
+
+**Status: planned.** Five domains receive full-depth development. Every published control
+carries all eleven required fields with technically accurate verification procedures,
+expected results, evidence requirements, remediation guidance and authoritative references.
+
+| Priority | Domain | Index |
+|---|---|---|
+| 1 | Network Security | [`../02-network-security/index.md`](../02-network-security/index.md) |
+| 2 | Server & OS Security (Linux and Windows) | [`../03-server-os-security/index.md`](../03-server-os-security/index.md) |
+| 3 | Web Application Security | [`../04-web-application-security/index.md`](../04-web-application-security/index.md) |
+| 4 | API & Web Services Security | [`../05-api-web-services-security/index.md`](../05-api-web-services-security/index.md) |
+| 5 | Database Security | [`../06-database-security/index.md`](../06-database-security/index.md) |
+
+Within each domain, the index lists the complete set of planned checklists and their
+identifiers. Checklists are authored and published incrementally; the index status reflects
+what has actually been published.
+
+**Deliverable per checklist:** a document that passes the strict validator, whose references
+have been confirmed against the original source, and whose controls are covered by the
+relevant mapping file.
+
+## Phase 3 — Advanced Security Domains
+
+**Status: planned.** The remaining fifteen domains.
+
+| Domain | Index |
+|---|---|
+| 01 · Governance, Risk & Compliance | [`../01-governance-risk/index.md`](../01-governance-risk/index.md) |
+| 07 · Cloud Security | [`../07-cloud-security/index.md`](../07-cloud-security/index.md) |
+| 08 · Container & Orchestration Security | [`../08-container-orchestration-security/index.md`](../08-container-orchestration-security/index.md) |
+| 09 · DevSecOps & Software Development Security | [`../09-devsecops-security/index.md`](../09-devsecops-security/index.md) |
+| 10 · Identity & Access Management | [`../10-identity-access-security/index.md`](../10-identity-access-security/index.md) |
+| 11 · Data Protection & Privacy | [`../11-data-privacy-security/index.md`](../11-data-privacy-security/index.md) |
+| 12 · Cryptography & Secrets Management | [`../12-cryptography-secrets/index.md`](../12-cryptography-secrets/index.md) |
+| 13 · Logging, Monitoring & SIEM | [`../13-logging-monitoring/index.md`](../13-logging-monitoring/index.md) |
+| 14 · Backup, Recovery & Disaster Recovery | [`../14-backup-disaster-recovery/index.md`](../14-backup-disaster-recovery/index.md) |
+| 15 · Incident Response | [`../15-incident-response/index.md`](../15-incident-response/index.md) |
+| 16 · Email, DNS & Domain Security | [`../16-email-dns-domain-security/index.md`](../16-email-dns-domain-security/index.md) |
+| 17 · Endpoint Security | [`../17-endpoint-security/index.md`](../17-endpoint-security/index.md) |
+| 18 · Mobile Security | [`../18-mobile-security/index.md`](../18-mobile-security/index.md) |
+| 19 · Physical Security | [`../19-physical-security/index.md`](../19-physical-security/index.md) |
+| 20 · Artificial Intelligence Security | [`../20-ai-security/index.md`](../20-ai-security/index.md) |
+
+Domains 10 (Identity & Access Management), 13 (Logging, Monitoring & SIEM) and 14 (Backup,
+Recovery & Disaster Recovery) were in the original priority ordering and remain in the
+roadmap; they are sequenced after the five Phase 2 domains because the Phase 2 content
+establishes the control identifiers and reference patterns they will follow.
+
+## Phase 4 — Profiles and Standards Mappings
+
+**Status: planned.**
+
+### Environment and technology profiles
+
+| Profile | Scope |
+|---|---|
+| `production-server` | A general-purpose production server |
+| `internet-facing-web-application` | A web application reachable from the internet |
+| `public-api-service` | A documented, publicly consumed API |
+| `linux-production-server` | A Linux production host |
+| `windows-production-server` | A Windows Server production host |
+| `enterprise-network` | An enterprise internal network |
+| `cloud-environment` | A public cloud environment |
+| `saas-multi-tenant-platform` | A multi-tenant SaaS platform |
+| `docker-host` | A host running Docker workloads |
+| `kubernetes-cluster` | A Kubernetes cluster |
+| `production-database` | A production database platform |
+| `cicd-environment` | A CI/CD environment |
+| `security-operations-environment` | A SOC or security operations platform |
+
+A profile names its target environment, the domains it draws from, required, recommended and
+advanced controls, important dependencies between controls, and the **original control
+identifiers** it references. It never restates control text.
+
+### Standards mappings
+
+| File | Standard |
+|---|---|
+| `owasp-asvs.csv` | OWASP Application Security Verification Standard v5.0.0 |
+| `owasp-top10.csv` | OWASP Top 10:2025 |
+| `owasp-api-top10.csv` | OWASP API Security Top 10:2023 |
+| `owasp-wstg.csv` | OWASP Web Security Testing Guide v4.2 |
+| `owasp-masvs.csv` | OWASP MASVS v2.1.0 |
+| `nist-csf.csv` | NIST Cybersecurity Framework 2.0 |
+| `nist-sp-800-53.csv` | NIST SP 800-53 Rev. 5 Release 5.2.0 |
+| `nist-ssdf.csv` | NIST SP 800-218 SSDF v1.1 |
+| `cis-controls.csv` | CIS Controls v8.1 — identifiers only |
+| `cis-benchmarks.csv` | CIS Benchmarks — alignment only |
+
+## Phase 5 — Final Quality Review
+
+**Status: planned.**
+
+- Every expected directory and index page exists and is reachable.
+- Every published checklist follows the standard template.
+- Control identifiers are unique and registry-consistent.
+- Important recommendations have traceable references.
+- Official links resolve.
+- Markdown is clean and internal links work.
+- CI workflows pass.
+- The documentation site builds with `--strict`.
+- No placeholder content is presented as complete documentation.
+- Contribution and maintenance instructions are clear.
+
+The phase produces a development report recording completed domains, published checklists,
+control counts, standards referenced, validation results, known limitations and remaining
+roadmap items.
+
+## Maintenance beyond the initial release
+
+- **Source re-verification.** Every source in the registry carries a verification date.
+  Sources are re-checked on a schedule and immediately when a successor version is
+  announced.
+- **Deprecation handling.** When a source is superseded, affected controls are updated and
+  the change is recorded in `CHANGELOG.md`. Identifiers are preserved.
+- **Deprecation notices.** Where a control cites a source that is `obsolete` or
+  `under-review` in the registry, the reference line says so.
+- **Translations.** The documentation site reserves a locale directory so that a
+  translation — including Persian — can be added without restructuring the English content
+  tree.

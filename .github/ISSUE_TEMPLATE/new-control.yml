@@ -1,0 +1,98 @@
+name: New Security Control
+
+description: Propose a control to add to an existing checklist.
+labels: ["content: new-control", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for a control that belongs in a checklist that already
+        exists. If the checklist itself does not exist yet, use the
+        **New Security Checklist** template instead.
+
+  - type: input
+    id: checklist
+    attributes:
+      label: Target checklist
+      description: Which checklist does this control belong to?
+      placeholder: Session Management (WEB-SESS)
+    validations:
+      required: true
+
+  - type: input
+    id: control-id
+    attributes:
+      label: Proposed control ID
+      description: >
+        Format DOMAIN-TOPIC-NNN, using a registered domain code and the next free
+        number within that domain code. Confirm the number is not already in
+        `references/control-registry.csv`.
+      placeholder: WEB-SESS-004
+    validations:
+      required: true
+
+  - type: input
+    id: title
+    attributes:
+      label: Control title
+      placeholder: Session Cookies Are Marked Secure and HttpOnly
+    validations:
+      required: true
+
+  - type: textarea
+    id: requirement
+    attributes:
+      label: Requirement
+      description: >
+        A single testable condition. State what must be true, not what to
+        configure — unless the configuration value is itself the requirement.
+        Do not combine two independently verifiable requirements.
+    validations:
+      required: true
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification procedure
+      description: >
+        The exact steps, including the required privilege level, the platform and
+        version it applies to, and the expected output shape. State whether the
+        check is passive, active or disruptive.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: The observable pass condition, phrased so two assessors would agree.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official sources
+      description: >
+        The source, version and exact section or requirement identifier. If this is
+        the project's own engineering judgement rather than a standard's
+        requirement, say so and explain the basis.
+      placeholder: OWASP ASVS v5.0.0, V7.2.1 — https://asvs.owasp.org/
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: This is one requirement that can be verified independently.
+          required: true
+        - label: The requirement is not already stated elsewhere in the repository.
+          required: true
+        - label: I opened the cited source and confirmed the version and section.
+          required: true
+        - label: The procedure states the required privilege level.
+          required: true
+        - label: The procedure contains no real credential, token or key.
+          required: true

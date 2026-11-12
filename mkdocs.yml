@@ -1,0 +1,152 @@
+site_name: NaaB Security Checklist
+site_description: >-
+  A research-backed, verifiable cybersecurity checklist knowledge base covering
+  twenty security domains, with technology profiles, standards mappings and
+  automated validation.
+site_author: NaaB Security Checklist Maintainers
+
+# The Markdown in this repository is the single source of truth.
+#
+# MkDocs requires the documentation source to be a subdirectory of the
+# configuration file's directory, so everything the site serves lives under
+# `docs/`. The repository-root documents — README.md, CONTRIBUTING.md,
+# CODE_OF_CONDUCT.md, SECURITY.md, CHANGELOG.md, LICENSE, NOTICE and
+# THIRD_PARTY_NOTICES.md — are the GitHub front door for the project and are
+# deliberately not duplicated into the site.
+docs_dir: docs
+site_dir: site
+
+exclude_docs: |
+  references/vendor/asvs-5.0.0-requirements.csv
+
+repo_url: ""
+edit_uri: ""
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.top
+    - navigation.sections
+    - navigation.expand
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+
+extra:
+  # A plain version string keeps the site buildable without the optional `mike`
+  # plugin. To publish versioned documentation later, install `mike` and replace
+  # this with:
+  #   version:
+  #     provider: mike
+  version: "0.1.0"
+  social:
+    - icon: fontawesome/brands/github
+      link: ""
+  generator: false
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+plugins:
+  - search:
+      lang: en
+      separator: '[\s\-\.\/]+'
+  - tags:
+      enabled: true
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.betterem
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+nav:
+  - Home: index.md
+  - Overview: 00-overview/index.md
+  - Authoring a Checklist: 00-overview/contributing-checklist.md
+  - Roadmap: 00-overview/roadmap.md
+  - Phase 0 Architecture: 00-overview/phase-0-architecture.md
+  - Security Domains:
+      - 01 · Governance, Risk & Compliance: 01-governance-risk/index.md
+      - 02 · Network Security: 02-network-security/index.md
+      - 03 · Server & OS Security: 03-server-os-security/index.md
+      - 04 · Web Application Security: 04-web-application-security/index.md
+      - 05 · API & Web Services Security: 05-api-web-services-security/index.md
+      - 06 · Database Security: 06-database-security/index.md
+      - 07 · Cloud Security: 07-cloud-security/index.md
+      - 08 · Container & Orchestration Security: 08-container-orchestration-security/index.md
+      - 09 · DevSecOps & Software Development Security: 09-devsecops-security/index.md
+      - 10 · Identity & Access Management: 10-identity-access-security/index.md
+      - 11 · Data Protection & Privacy: 11-data-privacy-security/index.md
+      - 12 · Cryptography & Secrets Management: 12-cryptography-secrets/index.md
+      - 13 · Logging, Monitoring & SIEM: 13-logging-monitoring/index.md
+      - 14 · Backup, Recovery & Disaster Recovery: 14-backup-disaster-recovery/index.md
+      - 15 · Incident Response: 15-incident-response/index.md
+      - 16 · Email, DNS & Domain Security: 16-email-dns-domain-security/index.md
+      - 17 · Endpoint Security: 17-endpoint-security/index.md
+      - 18 · Mobile Security: 18-mobile-security/index.md
+      - 19 · Physical Security: 19-physical-security/index.md
+      - 20 · Artificial Intelligence Security: 20-ai-security/index.md
+  - Profiles: profiles/index.md
+  - Standards Mappings: mappings/index.md
+  - References:
+      - Overview: references/index.md
+      - Source Registry: references/source-registry.md
+
+not_in_nav: |
+  references/source-registry.csv
+  references/control-registry.csv
+  references/vendor/README.md
+  references/vendor/asvs-5.0.0-requirements.csv
