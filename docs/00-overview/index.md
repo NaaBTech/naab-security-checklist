@@ -136,14 +136,58 @@ a control does not apply has not finished the assessment.
 | `TOPIC-CODE` | Two to five uppercase letters for the subject. Vendor-specific subjects use the vendor, for example `DB-MYSQL-001` and `CLD-AWS-001`. |
 | `NNN` | Three digits, monotonically increasing, **never reused**. |
 
-Identifiers are **append-only**. A retired control is marked `Retired` in
+Identifiers are **append-only**: a retired control is marked `Retired` in
 [`references/control-registry.csv`](../references/control-registry.csv) and points to its
 successor. A renamed control keeps its identifier. A materially different requirement gets a
-new identifier.
+new identifier. The four distinct kinds of identifier in this repository are set out in
+[Identifier taxonomy](#identifier-taxonomy) below.
 
 This design is what makes one vendor's configuration guidance impossible to mistake for
 another's: a MySQL control is `DB-MYSQL-*` and a PostgreSQL control is `DB-PGSQL-*`, and
 neither ever appears in the other's checklist.
+
+## Identifier taxonomy
+
+Four different kinds of identifier appear in this repository. They are deliberately
+distinct, and confusing them is a common source of error in assessment records.
+
+| Concept | Form | Example | Where it lives | Lifecycle |
+|---|---|---|---|---|
+| **Checklist document identifier** | `DOMAIN-TOPIC` | `NET-FW` | The `Checklist ID` field of a checklist's metadata block, and the "Planned Checklists" table of a domain index | Stable for the life of the checklist. Renaming a checklist keeps its identifier. |
+| **Security control identifier** | `DOMAIN-TOPIC-NNN` | `NET-FW-001` | The level-three heading of a control inside a checklist | Append-only. Never reused, never reassigned. |
+| **Reserved control identifier** | `DOMAIN-TOPIC-NNN` | `NET-FW-001` | `references/control-registry.csv` with status `Reserved` | An identifier that has been claimed but whose control is not yet published. |
+| **Planned checklist topic** | A row in a domain index | "Firewall Security" → `NET-FW` | The "Planned Checklists" table of a domain index | A statement of intent. It is not a published document and it contains no controls. |
+
+### How they relate
+
+1. A **planned checklist topic** is a promise that a checklist with a given **document
+   identifier** will exist. It contains no controls.
+2. A **checklist document** is published with its **document identifier** and contains
+   security controls.
+3. Each **control** inside it receives a **control identifier**.
+4. A control identifier is added to the **control registry** when the control is authored.
+   While a control is planned but not yet written, its identifier may be **reserved** so
+   that a later author does not reuse it for something else.
+
+### Why reservation matters
+
+The 18 identifiers currently in the registry are **reservations**, not published controls.
+They exist because the documentation already cites them as examples — `NET-FW-001`,
+`LNX-SSH-002`, `DB-PGSQL-001`, `CLD-AWS-001` and so on. Reserving them means that when
+the corresponding checklist is authored, the example in the documentation and the real
+control are the same control, and no unrelated requirement can take an identifier that
+readers have already seen associated with a specific topic.
+
+### The append-only rule
+
+A control identifier, once published, is **never** reused for an unrelated requirement and
+is **never** reassigned. If a control is withdrawn, its registry row changes to `Retired`
+and records the `successor_id`. The identifier is then permanently unavailable. Renaming a
+control keeps its identifier; a materially different requirement receives a new one.
+
+The registry is validated on every build: a control defined in a document but absent from
+the registry is an error, and a registry row marked `Published` with no defining document is
+an error.
 
 ## How to use a checklist
 

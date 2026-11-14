@@ -685,6 +685,64 @@ class TestRepositoryState:
                 )
 
 
+class TestMarkdownLintCoverage:
+    """Tests for the Markdown lint discovery policy."""
+
+    def _discover(self):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "check_markdown", REPO_ROOT / "scripts" / "check-markdown.py"
+        )
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module.discover(REPO_ROOT)
+
+    def test_every_markdown_file_is_accounted_for(self) -> None:
+        """Every Markdown file is either linted or ignored with a stated reason."""
+        applicable, ignored = self._discover()
+        assert applicable, "no Markdown files were discovered"
+        assert all(reason for _, reason in ignored), "an ignored file has no reason"
+
+        on_disk = {
+            path.relative_to(REPO_ROOT).as_posix()
+            for path in REPO_ROOT.rglob("*.md")
+            if path.is_file()
+            and not any(
+                part in {".git", "site", "node_modules", ".pytest_cache"}
+                for part in path.relative_to(REPO_ROOT).parts
+            )
+        }
+        accounted = {path.as_posix() for path in applicable} | {
+            path.as_posix() for path, _ in ignored
+        }
+        assert accounted == on_disk, (
+            "files not accounted for by the lint policy: "
+            f"{sorted(on_disk - accounted)}"
+        )
+
+    def test_project_authored_files_are_not_ignored(self) -> None:
+        """The pull request template and vendor notes are project-authored."""
+        applicable, _ = self._discover()
+        names = {path.as_posix() for path in applicable}
+        assert ".github/PULL_REQUEST_TEMPLATE.md" in names
+        assert "docs/references/vendor/README.md" in names
+        assert "LICENSES/README.md" in names
+
+    def test_fixtures_are_ignored(self) -> None:
+        """The deliberately imperfect fixtures are excluded from linting."""
+        applicable, ignored = self._discover()
+        names = {path.as_posix() for path in applicable}
+        for fixture in (
+            "tests/fixtures/valid-checklist.md",
+            "tests/fixtures/duplicate-control.md",
+            "tests/fixtures/missing-field.md",
+            "tests/fixtures/bad-priority.md",
+        ):
+            assert fixture not in names
+            assert fixture in {path.as_posix() for path, _ in ignored}
+
+
 class TestWorkflowChecks:
     """Tests for the GitHub Actions workflow validation."""
 

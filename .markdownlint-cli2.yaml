@@ -125,13 +125,21 @@ config:
   # taste and produces a great deal of noise.
   MD060: false
 
-# Ignore paths that are not Markdown documentation.
+# Ignore paths that are not Markdown documentation, and the two kinds of file
+# that are deliberately imperfect:
+#   - `tests/**` holds fixtures that are intentionally broken so that the
+#     validator's negative paths can be exercised.
+#   - `LICENSES/*.txt` and `docs/references/vendor/*.csv` are byte-for-byte
+#     copies of third-party material and must not be modified.
+# Every other Markdown file in the repository is linted, including
+# `LICENSES/README.md` and `docs/references/vendor/README.md`, both of which
+# are project-authored.
 ignores:
   - "site/**"
   - ".venv/**"
   - "venv/**"
   - "node_modules/**"
   - ".pytest_cache/**"
-  - "LICENSES/**"
-  - "docs/references/vendor/**"
+  - "LICENSES/*.txt"
+  - "docs/references/vendor/*.csv"
   - "tests/**"

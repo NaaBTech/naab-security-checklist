@@ -52,9 +52,10 @@ No security checklist content is published in this phase.
 
 ## Phase 2 — Core Security Checklists
 
-**Status: planned.** Five domains receive full-depth development. Every published control
-carries all eleven required fields with technically accurate verification procedures,
+**Status: in progress.** **Five** domains receive full-depth development. Every published
+control carries all eleven required fields with technically accurate verification procedures,
 expected results, evidence requirements, remediation guidance and authoritative references.
+Technical depth is not reduced to increase the number of published controls.
 
 | Priority | Domain | Index |
 |---|---|---|
@@ -74,7 +75,18 @@ relevant mapping file.
 
 ## Phase 3 — Advanced Security Domains
 
-**Status: planned.** The remaining fifteen domains.
+**Status: planned.** The remaining **fifteen** domains.
+
+**Domain accounting.** The knowledge base has **20 security domains** in total. **5** are
+developed at full depth in Phase 2 and **15** follow in Phase 3. No domain is merged into
+another and none is omitted: every one of the 20 has its own directory and its own index
+page, and the two phases together account for all 20.
+
+| Phase | Domains | Count |
+|---|---|---|
+| Phase 2 | 02, 03, 04, 05, 06 | 5 |
+| Phase 3 | 01, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 | 15 |
+| **Total** | | **20** |
 
 | Domain | Index |
 |---|---|
@@ -97,9 +109,7 @@ relevant mapping file.
 Domains 10 (Identity & Access Management), 13 (Logging, Monitoring & SIEM) and 14 (Backup,
 Recovery & Disaster Recovery) were in the original priority ordering and remain in the
 roadmap; they are sequenced after the five Phase 2 domains because the Phase 2 content
-establishes the control identifiers and reference patterns they will follow.
-
-## Phase 4 — Profiles and Standards Mappings
+establishes the control identifiers and reference patterns they will follow.## Phase 4 — Profiles and Standards Mappings
 
 **Status: planned.**
 

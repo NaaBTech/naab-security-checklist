@@ -12,7 +12,38 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
-- Nothing yet.
+- `scripts/check-markdown.py` — a Markdown lint runner that discovers the applicable
+  files, runs `markdownlint-cli2` against an explicit file list, and reports how many
+  files were discovered, processed and ignored, with a reason for each exclusion.
+- `scripts/check-workflows.py` — a GitHub Actions workflow validator that checks
+  workflow structure, permission hygiene and commit-SHA action pinning.
+- `docs/00-overview/index.md` — an **Identifier taxonomy** section distinguishing the
+  checklist document identifier, the security control identifier, the reserved control
+  identifier and the planned checklist topic.
+- Regression tests for the Markdown lint discovery policy.
+
+### Fixed
+
+- **Markdown lint coverage.** The lint configuration excluded the pull request template
+  and two project-authored index pages that should have been linted. The exclusion list
+  is now narrowed to the third-party files and the deliberately malformed test fixtures:
+  47 Markdown files are discovered, 43 are linted and 4 are ignored with a stated reason.
+- **Markdown linter version.** The CI workflow pinned `markdownlint-cli2` v0.17.2 while
+  local runs resolved v0.24.1, so CI and local runs could disagree. The workflow is now
+  pinned to v0.24.1, the version the configuration was written and verified against.
+- **Roadmap domain accounting.** The domain counts are now stated explicitly: 20 security
+  domains, 5 in Phase 2 and 15 in Phase 3, with no domain merged or omitted.
+- **ASVS requirement count.** The authoritative OWASP ASVS 5.0.0 export contains **345**
+  requirements, not 346. The Phase 0 report stated 346; the vendored dataset was always
+  correct and its SHA-256 matches the upstream release asset exactly. All downstream
+  counts, tests and documentation now state 345.
+
+### Verified
+
+- The vendored ASVS export is byte-for-byte identical to the upstream v5.0.0 release
+  asset (SHA-256 `6124dba176dc563f66363a11ae0c47f9b86b8a4a84c66a793670bd196ed86cd5`),
+  and an independent count of the requirement identifiers in the 17 upstream chapter
+  files also returns 345.
 
 ## [0.1.0] — 2026-11-12
 

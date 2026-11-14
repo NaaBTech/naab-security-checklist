@@ -30,12 +30,18 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Set up Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: "3.12"
+
+      - name: Report Markdown lint coverage
+        run: |
+          python -m pip install --upgrade pip
+          python scripts/check-markdown.py --report
+
       - name: Lint Markdown files
-        uses: DavidAnson/markdownlint-cli2@d174eb7a8f35e05d4065c82d375ad84aa0b32352 # v0.17.2
+        uses: DavidAnson/markdownlint-cli2@c01a1853c19b175aee6a09f24e2ad9b748c485ad # v0.24.1
         with:
           globs: |
             "**/*.md"
-            "!site/**"
-            "!node_modules/**"
-            "!LICENSES/**"
-            "!references/vendor/**"
