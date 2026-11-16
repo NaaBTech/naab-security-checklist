@@ -133,7 +133,7 @@ a control does not apply has not finished the assessment.
 | Element | Rule |
 |---|---|
 | `DOMAIN-CODE` | Two to five uppercase letters mapped to exactly one domain directory. Domain 03 is subdivided into `SRV`, `LNX` and `WND`. |
-| `TOPIC-CODE` | Two to five uppercase letters for the subject. Vendor-specific subjects use the vendor, for example `DB-MYSQL-001` and `CLD-AWS-001`. |
+| `TOPIC-CODE` | Two to eight uppercase letters or digits for the subject. Vendor-specific subjects use the vendor, for example `DB-MYSQL-001` and `CLD-AWS-001`. The upper bound is eight because the published checklist identifiers include `NET-REMOTE`, `NET-WIRELESS`, `NET-IDSIPS` and `NET-EXPOSE`; the original rule of two to five was corrected during Phase 2, when authoring the first document under one of those identifiers revealed that the validator silently parsed it as containing no controls. |
 | `NNN` | Three digits, monotonically increasing, **never reused**. |
 
 Identifiers are **append-only**: a retired control is marked `Retired` in

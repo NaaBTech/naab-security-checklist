@@ -1,6 +1,6 @@
 # Standards Mappings
 
-**Status:** Planned — no mapping content is published yet.
+**Status:** In progress — Domain 02 (Network Security) is mapped.
 
 ## What a mapping is
 
@@ -12,23 +12,42 @@ requirement, and so that an organisation can show which standards its controls a
 A mapping is a **traceability record**. It is not a certification, not an audit result, and
 not a claim of equivalence.
 
-## Planned mapping files
+## Mapping files
 
-| File | External standard | Version |
-|---|---|---|
-| `owasp-asvs.csv` | OWASP Application Security Verification Standard | v5.0.0 |
-| `owasp-top10.csv` | OWASP Top 10 | 2025 |
-| `owasp-api-top10.csv` | OWASP API Security Top 10 | 2023 |
-| `owasp-wstg.csv` | OWASP Web Security Testing Guide | v4.2 |
-| `owasp-masvs.csv` | OWASP Mobile Application Security Verification Standard | v2.1.0 |
-| `nist-csf.csv` | NIST Cybersecurity Framework | 2.0 |
-| `nist-sp-800-53.csv` | NIST SP 800-53 | Rev. 5, Release 5.2.0 |
-| `nist-ssdf.csv` | NIST SP 800-218 Secure Software Development Framework | 1.1 |
-| `cis-controls.csv` | CIS Critical Security Controls | v8.1 |
-| `cis-benchmarks.csv` | CIS Benchmarks | per product — alignment only |
+| File | External standard | Version | Rows | State |
+|---|---|---|---|---|
+| [`owasp-asvs.csv`](owasp-asvs.csv) | OWASP Application Security Verification Standard | v5.0.0 | 7 | Domain 02 |
+| [`nist-csf.csv`](nist-csf.csv) | NIST Cybersecurity Framework | 2.0 | 50 | Domain 02 |
+| [`nist-sp-800-53.csv`](nist-sp-800-53.csv) | NIST SP 800-53 | Rev. 5, Release 5.2.0 | 87 | Domain 02 |
+| `owasp-top10.csv` | OWASP Top 10 | 2025 | — | Planned |
+| `owasp-api-top10.csv` | OWASP API Security Top 10 | 2023 | — | Planned |
+| `owasp-wstg.csv` | OWASP Web Security Testing Guide | v4.2 | — | Planned |
+| `owasp-masvs.csv` | OWASP Mobile Application Security Verification Standard | v2.1.0 | — | Planned |
+| `nist-ssdf.csv` | NIST SP 800-218 Secure Software Development Framework | 1.1 | — | Planned |
+| `cis-controls.csv` | CIS Critical Security Controls | v8.1 | — | Planned |
+| `cis-benchmarks.csv` | CIS Benchmarks | per product — alignment only | — | Planned |
 
-The files are created in **Phase 4**, when the controls they reference exist. Creating them
-earlier would produce files full of rows that point at nothing.
+A mapping file is created **when the controls it references exist**. A file written before
+its internal controls were authored would contain rows pointing at nothing, which the
+validator rejects. The rows for Domain 02 are therefore the only ones present; the files for
+the OWASP Top 10, the OWASP API Security Top 10, the WSTG, the MASVS, the SSDF and the CIS
+material follow as the domains they describe are developed.
+
+### How the external identifiers were verified
+
+Each mapping file is written only after every external identifier in it has been checked
+against the authoritative publication of that standard, not against a remembered list:
+
+| Standard | Authoritative source used |
+|---|---|
+| OWASP ASVS 5.0.0 | The machine-readable requirement export vendored unmodified in `docs/references/vendor/`, whose identifiers the validator also checks on every build. |
+| NIST SP 800-53 Rev. 5 | The control catalogue published by NIST in the `usnistgov/oscal-content` repository, which supplies the 324 base control identifiers and their statements. |
+| NIST CSF 2.0 | *NIST Cybersecurity Framework (CSF) 2.0*, NIST CSWP 29, the core publication itself, from which all 106 subcategory identifiers were extracted. |
+
+The CIS files are deferred until an authoritative list of CIS Controls v8.1 identifiers and
+safeguard names is available for verification. The repository's licence position permits the
+**identifier and name only** of a CIS control or safeguard, and requires that no description
+or guidance be reproduced, so a mapping row cannot be written from a remembered identifier.
 
 ## Schema
 

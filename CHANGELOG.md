@@ -12,6 +12,46 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **Domain 02 — Network Security.** Seventeen checklists, **153** controls, all authored to
+  the Phase 1 standard: every control carries all eleven required fields, one independently
+  verifiable requirement, a verification procedure with the exact command or configuration
+  path, the platform and version it applies to, the privilege level required, an
+  interpretation of the expected output, a disruptive-effect warning and a rollback where
+  one applies, and a reference to a source recorded in the source registry.
+  - `NET-ARCH` Network Architecture Security — 9 controls
+  - `NET-SEG` Network Segmentation and Isolation — 9 controls
+  - `NET-FW` Firewall Security — 12 controls
+  - `NET-DEV` Router and Switch Security — 10 controls
+  - `NET-VPN` VPN Security — 10 controls
+  - `NET-REMOTE` Remote Access Security — 8 controls
+  - `NET-WIRELESS` Wireless Network Security — 9 controls
+  - `NET-DNS` DNS Security — 9 controls
+  - `NET-DHCP` DHCP Security — 8 controls
+  - `NET-NAC` Network Access Control — 8 controls
+  - `NET-IDSIPS` IDS/IPS Security — 9 controls
+  - `NET-DDOS` DDoS Protection — 8 controls
+  - `NET-MON` Network Traffic Monitoring — 9 controls
+  - `NET-PROTO` Secure Network Protocols — 10 controls
+  - `NET-TLS` TLS Configuration — 9 controls
+  - `NET-ZTNA` Zero Trust Network Architecture — 8 controls
+  - `NET-EXPOSE` Network Exposure Management — 8 controls
+- **Thirty-three further sources** registered in the source registry, each verified against
+  its canonical URL at the time of authoring: the IETF specifications for SSH, SNMPv3 and
+  its access control model, IPsec, RADIUS, TACACS+, Kerberos, LDAP, syslog, NTP and
+  Network Time Security, plus DNS over TLS and HTTPS, DANE, the DOTS signal channel, TSIG
+  and the routing protocol security specifications.
+- **Standards mappings for Domain 02.**
+  - `docs/mappings/nist-sp-800-53.csv` — 87 rows. Every control identifier was verified
+    against the NIST control catalogue published in the `usnistgov/oscal-content`
+    repository, which supplies the 324 base control identifiers and their statements.
+  - `docs/mappings/nist-csf.csv` — 50 rows. Every subcategory identifier was extracted
+    from the CSF 2.0 core publication itself (NIST CSWP 29), which yields all 106
+    subcategories.
+  - `docs/mappings/owasp-asvs.csv` — 7 rows. Every requirement identifier was verified
+    against the vendored ASVS 5.0.0 export, which the validator also checks on every
+    build.
+  - `docs/mappings/index.md` now records which files exist, which are still planned, and
+    how each external identifier was verified.
 - `scripts/check-markdown.py` — a Markdown lint runner that discovers the applicable
   files, runs `markdownlint-cli2` against an explicit file list, and reports how many
   files were discovered, processed and ignored, with a reason for each exclusion.
@@ -20,10 +60,38 @@ Version numbering applies to the **content release** of the knowledge base. The 
 - `docs/00-overview/index.md` — an **Identifier taxonomy** section distinguishing the
   checklist document identifier, the security control identifier, the reserved control
   identifier and the planned checklist topic.
-- Regression tests for the Markdown lint discovery policy.
+- Regression tests for the Markdown lint discovery policy, the control identifier scheme,
+  the registry reservation-to-publication transition and the navigation generator.
 
 ### Fixed
 
+- **Control identifiers with a long topic code were silently rejected.** The identifier
+  scheme limited the topic code to five characters, but the Phase 1 domain indexes had
+  already published `NET-REMOTE`, `NET-WIRELESS`, `NET-IDSIPS` and `NET-EXPOSE`. The
+  validator rejected those identifiers and parsed the documents as containing no controls
+  at all — an error that produces no diagnostic. The topic code now permits up to eight
+  characters; the published identifiers are unchanged, and the rule is documented in the
+  architecture report, the overview and the authoring guide. A regression test asserts
+  that every published checklist parses as defining at least one control.
+- **The navigation generator could not reproduce the navigation it validated.** It emitted
+  paths relative to the repository root rather than to the documentation directory, and
+  derived entry titles from file names, which produced labels such as "Ids Ips Security".
+  It now reads each document's own heading and emits documentation-relative paths, so its
+  output can be pasted into `mkdocs.yml` and satisfies the navigation check.
+- **A reservation could not become a published control.** `build-registry.py --update` was
+  strictly append-only, so a control whose identifier had been reserved in advance was
+  appended a second time with a different status and the registry became inconsistent. The
+  tool now promotes a reservation in place, preserving the row's position and its history.
+- **`DB-ACCESS-001` was cited in the architecture report but never reserved.** The
+  identifier is now reserved, so that the example in the report cannot be reused for an
+  unrelated requirement.
+- **Two source registry entries were mislabelled.** RFC 7208 is the SPF specification, not
+  DANE, and RFC 6376 is the DKIM specification, not SPF. Both entries now carry their
+  correct titles, DANE is registered as RFC 7671, and the corrections are recorded in the
+  registry notes.
+- **The ASVS source registry note still stated the old requirement count.** The note
+  recorded 346 requirements after the count was corrected to 345 elsewhere. It now states
+  345.
 - **Markdown lint coverage.** The lint configuration excluded the pull request template
   and two project-authored index pages that should have been linted. The exclusion list
   is now narrowed to the third-party files and the deliberately malformed test fixtures:

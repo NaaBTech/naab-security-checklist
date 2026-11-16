@@ -151,7 +151,7 @@ becomes a CI failure rather than a silent error.
 | Element | Rule |
 |---|---|
 | `DOMAIN-CODE` | 2–5 uppercase letters. Maps to exactly one directory under `docs/`. A directory may define more than one code when it is naturally subdivided (domain 03 → `SRV`, `LNX`, `WND`). Never reused or reassigned. |
-| `TOPIC-CODE` | 2–5 uppercase letters. The subject area within the domain. Vendor-specific subjects use the vendor as the topic code (`DB-MYSQL-001`, `CLD-AWS-001`) so that one database vendor's configuration guidance is never presented as another's. |
+| `TOPIC-CODE` | 2–8 uppercase letters or digits. The subject area within the domain. Vendor-specific subjects use the vendor as the topic code (`DB-MYSQL-001`, `CLD-AWS-001`) so that one database vendor's configuration guidance is never presented as another's. **Amended in Phase 2** from 2–5: the checklist identifiers published in the Phase 1 domain indexes (`NET-REMOTE`, `NET-WIRELESS`, `NET-IDSIPS`, `NET-EXPOSE`) use topic codes of six to eight characters. The original rule was inconsistent with those published identifiers, and the inconsistency was discovered when the first document using one of them was authored — the validator rejected the identifier and parsed the document as containing no controls at all. The identifiers are retained because the scheme is append-only; the rule is widened instead. |
 | `NNN` | Three digits, monotonically increasing within the domain code, never reused. |
 
 **Registered domain codes**

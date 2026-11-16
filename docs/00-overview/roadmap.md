@@ -57,17 +57,27 @@ control carries all eleven required fields with technically accurate verificatio
 expected results, evidence requirements, remediation guidance and authoritative references.
 Technical depth is not reduced to increase the number of published controls.
 
-| Priority | Domain | Index |
-|---|---|---|
-| 1 | Network Security | [`../02-network-security/index.md`](../02-network-security/index.md) |
-| 2 | Server & OS Security (Linux and Windows) | [`../03-server-os-security/index.md`](../03-server-os-security/index.md) |
-| 3 | Web Application Security | [`../04-web-application-security/index.md`](../04-web-application-security/index.md) |
-| 4 | API & Web Services Security | [`../05-api-web-services-security/index.md`](../05-api-web-services-security/index.md) |
-| 5 | Database Security | [`../06-database-security/index.md`](../06-database-security/index.md) |
+| Priority | Domain | Index | State |
+|---|---|---|---|
+| 1 | Network Security | [`../02-network-security/index.md`](../02-network-security/index.md) | 17 checklists, 153 controls — authored, validation-clean, awaiting review |
+| 2 | Server & OS Security (Linux and Windows) | [`../03-server-os-security/index.md`](../03-server-os-security/index.md) | Not started |
+| 3 | Web Application Security | [`../04-web-application-security/index.md`](../04-web-application-security/index.md) | Not started |
+| 4 | API & Web Services Security | [`../05-api-web-services-security/index.md`](../05-api-web-services-security/index.md) | Not started |
+| 5 | Database Security | [`../06-database-security/index.md`](../06-database-security/index.md) | Not started |
 
 Within each domain, the index lists the complete set of planned checklists and their
 identifiers. Checklists are authored and published incrementally; the index status reflects
 what has actually been published.
+
+**Domain 02 — Network Security.** Seventeen checklists are authored: network architecture,
+segmentation, firewall, router and switch, VPN, remote access, wireless, DNS, DHCP, network
+access control, IDS/IPS, DDoS protection, traffic monitoring, secure network protocols, TLS
+configuration, Zero Trust network architecture and network exposure management. They carry
+**153** controls in total. Every control has all eleven required fields, an exact
+verification procedure with its platform, privilege level, output interpretation and
+disruptive-effect warning, and a reference to a source recorded in the source registry.
+The checklists are at `Draft`: they pass every automated gate, and they await the
+independent technical review that publication requires.
 
 **Deliverable per checklist:** a document that passes the strict validator, whose references
 have been confirmed against the original source, and whose controls are covered by the

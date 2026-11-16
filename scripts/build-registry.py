@@ -126,6 +126,7 @@ def update(root: Path) -> int:
         return 1
 
     added = 0
+    promoted = 0
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.reader(handle))
 
@@ -138,21 +139,37 @@ def update(root: Path) -> int:
         )
         return 1
 
-    existing = {row[0] for row in rows[1:] if row}
+    existing = {row[0]: row for row in rows[1:] if row}
     for control_id in sorted(defined):
-        if control_id in existing:
-            continue
         entry = defined[control_id]
-        rows.append([entry[field] for field in REGISTRY_FIELDS])
-        existing.add(control_id)
-        added += 1
-        print(f"appended: {control_id} — {entry['title']}")
+        row = existing.get(control_id)
+        if row is None:
+            rows.append([entry[field] for field in REGISTRY_FIELDS])
+            existing[control_id] = rows[-1]
+            added += 1
+            print(f"appended: {control_id} — {entry['title']}")
+            continue
 
-    if added:
+        # The identifier already exists in the registry. If it was reserved,
+        # the reservation has now been fulfilled by a published control, and
+        # the row moves from 'Reserved' to 'Published'. The row itself stays
+        # where it is: the append-only rule is about identifiers, not about
+        # the status of a row that was claimed in advance.
+        if row[4] == "Reserved":
+            row[1] = entry["title"]
+            row[4] = "Published"
+            row[6] = entry["last_reviewed"]
+            promoted += 1
+            print(f"promoted: {control_id} — {entry['title']}")
+
+    if added or promoted:
         with path.open("w", encoding="utf-8", newline="") as handle:
             writer = csv.writer(handle, lineterminator="\n")
             writer.writerows(rows)
-        print(f"\n{added} control(s) appended to {CONTROL_REGISTRY_CSV}.")
+        print(
+            f"\n{added} control(s) appended, {promoted} reservation(s) promoted "
+            f"in {CONTROL_REGISTRY_CSV}."
+        )
     else:
         print("Registry already up to date; nothing appended.")
     return 0

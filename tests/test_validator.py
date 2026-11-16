@@ -14,6 +14,7 @@ must deliberately violate a rule.
 from __future__ import annotations
 
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -663,11 +664,25 @@ class TestRepositoryState:
         assert "member-gated" in lowered
         assert "not reproduce" in lowered
 
-    def test_no_checklist_document_exists_yet(self) -> None:
-        """Phase 1 publishes no checklist content."""
+    def test_published_checklists_are_registered(self) -> None:
+        """Every published checklist's controls are in the registry."""
+        from naabcheck.registry import load_control_registry
+
         documents = load_documents(REPO_ROOT)
-        checklists = [name for name, doc in documents.items() if doc.is_checklist]
-        assert checklists == [], f"unexpected published checklists: {checklists}"
+        checklists = {name: doc for name, doc in documents.items() if doc.is_checklist}
+        assert checklists, "no checklist documents were found"
+
+        registry = load_control_registry(REPO_ROOT)
+        for name, document in sorted(checklists.items()):
+            assert document.controls, f"{name} defines no controls"
+            for control in document.controls:
+                assert control.control_id in registry, (
+                    f"{name}: control '{control.control_id}' is not registered"
+                )
+                assert registry[control.control_id].status == "Published", (
+                    f"{name}: control '{control.control_id}' is registered as "
+                    f"'{registry[control.control_id].status}', expected 'Published'"
+                )
 
     def test_workflows_are_pinned_to_commit_shas(self) -> None:
         import glob
@@ -683,6 +698,186 @@ class TestRepositoryState:
                 assert re.fullmatch(r"[0-9a-f]{40}", ref), (
                     f"{path}: action pinned to '{ref}' rather than a commit SHA"
                 )
+
+
+class TestControlIdentifierScheme:
+    """Tests for the control identifier scheme and its parsing."""
+
+    def test_long_topic_codes_are_recognised(self) -> None:
+        """A topic code of up to eight characters parses as a control.
+
+        The Phase 1 scheme allowed two to five characters, which silently
+        rejected the published checklist identifiers ``NET-REMOTE``,
+        ``NET-WIRELESS``, ``NET-IDSIPS`` and ``NET-EXPOSE`` and made the
+        validator parse those documents as containing no controls at all.
+        """
+        from naabcheck.model import (
+            CHECKLIST_ID_RE,
+            CONTROL_HEADING_RE,
+            CONTROL_ID_RE,
+            CONTROL_ID_TOKEN_RE,
+        )
+
+        for topic in ("REMOTE", "WIRELESS", "IDSIPS", "EXPOSE"):
+            control_id = f"NET-{topic}-001"
+            assert CONTROL_ID_RE.match(control_id), f"{control_id} rejected"
+            assert CONTROL_ID_TOKEN_RE.search(f"see {control_id} for details")
+            assert CHECKLIST_ID_RE.match(f"NET-{topic}")
+
+            match = CONTROL_HEADING_RE.match(f"{control_id} A Control Title")
+            assert match is not None, f"{control_id} heading rejected"
+            assert match.group("id") == control_id
+            assert match.group("title") == "A Control Title"
+
+    def test_published_checklists_yield_controls(self) -> None:
+        """Every checklist document is parsed as defining at least one control.
+
+        A document that fails to parse produces no controls and therefore
+        no errors, so this check guards against the whole class of silent
+        parse failures.
+        """
+        documents = load_documents(REPO_ROOT)
+        checklists = {
+            name: doc for name, doc in documents.items() if doc.is_checklist
+        }
+        assert checklists, "no checklist documents were found"
+        for name, document in sorted(checklists.items()):
+            assert document.controls, f"{name} parsed as defining no controls"
+
+    def test_control_identifiers_are_unique(self) -> None:
+        """No control identifier is defined in two documents."""
+        seen: dict[str, str] = {}
+        documents = load_documents(REPO_ROOT)
+        for name, document in sorted(documents.items()):
+            for control in document.controls:
+                assert control.control_id not in seen, (
+                    f"{control.control_id} is defined in both "
+                    f"{seen.get(control.control_id)} and {name}"
+                )
+                seen[control.control_id] = name
+
+
+class TestRegistryUpdate:
+    """Tests for the control registry update behaviour."""
+
+    def _update(self, root: Path) -> None:
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "build_registry", REPO_ROOT / "scripts" / "build-registry.py"
+        )
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.update(root)
+
+    def test_a_reserved_identifier_is_promoted_when_its_control_is_published(
+        self,
+    ) -> None:
+        """A reservation becomes Published when the control is authored.
+
+        The reservation exists so that the identifier is not reused for
+        something else. Publishing the control that fulfils it must change
+        the row's status in place, not delete the row and append a new one,
+        so that the registry's ordering and its history are preserved.
+        """
+        import csv
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "docs" / "references").mkdir(parents=True)
+            (root / "scripts").mkdir()
+
+            registry = root / "docs" / "references" / "control-registry.csv"
+            registry.write_text(
+                "control_id,title,checklist_id,domain_code,status,"
+                "first_published,last_reviewed,successor_id\n"
+                "NET-TEST-001,Reserved for the first test control,NET-TEST,NET,"
+                "Reserved,2026-11-12,2026-11-12,\n",
+                encoding="utf-8",
+            )
+
+            document = root / "docs" / "sample.md"
+            document.write_text(
+                "# Sample\n\n"
+                "## Metadata\n\n"
+                "- **Checklist ID:** NET-TEST\n"
+                "- **Domain:** 02 · Network Security\n"
+                "- **Version:** 1.0.0\n"
+                "- **Status:** Draft\n"
+                "- **Created:** 2026-11-12\n"
+                "- **Last Reviewed:** 2026-11-12\n"
+                "- **Review Frequency:** Annual\n"
+                "- **Applicable Environments:** Test\n"
+                "- **Maintainer:** NaaB Security Checklist Maintainers\n\n"
+                "## 1. Purpose\n\nPurpose.\n\n"
+                "## 2. Scope\n\n**In scope**\n\n- A\n\n"
+                "**Out of scope**\n\n- B\n\n"
+                "## 3. Applicability\n\nText.\n\n"
+                "## 4. Prerequisites\n\nText.\n\n"
+                "## 5. Security Checklist\n\n"
+                "### NET-TEST-001 The First Test Control\n\n"
+                "- **Requirement:** A requirement.\n"
+                "- **Security Objective:** An objective.\n"
+                "- **Risk:** A risk.\n"
+                "- **Applicability:** Applies.\n"
+                "- **Priority:** Required\n"
+                "- **Verification Type:** Manual\n"
+                "- **Verification Procedure:**\n"
+                "  1. A step.\n"
+                "- **Expected Result:** A result.\n"
+                "- **Evidence:** Evidence.\n"
+                "- **Remediation:** Remediation.\n"
+                "- **References:** A reference.\n\n"
+                "## 6. Assessment Summary\n\n"
+                "| Control ID | Control Title | Priority | Status |\n"
+                "|---|---|---|---|\n"
+                "| NET-TEST-001 | The First Test Control | Required | NOT-TESTED |\n\n"
+                "## 7. References\n\n- A reference.\n",
+                encoding="utf-8",
+            )
+
+            self._update(root)
+
+            with registry.open("r", encoding="utf-8-sig", newline="") as handle:
+                rows = list(csv.reader(handle))
+
+            assert len(rows) == 2, "the reservation row must not be duplicated"
+            assert rows[1][0] == "NET-TEST-001"
+            assert rows[1][4] == "Published"
+            assert rows[1][1] == "The First Test Control"
+
+            # The operation is idempotent.
+            self._update(root)
+            with registry.open("r", encoding="utf-8-sig", newline="") as handle:
+                assert len(list(csv.reader(handle))) == 2
+
+
+class TestNavigation:
+    """Tests for the navigation generator."""
+
+    def test_generated_navigation_matches_the_declared_navigation(self) -> None:
+        """The generator's output must satisfy the navigation check."""
+        from naabcheck.nav import build_nav_yaml, navigation_problems
+
+        build_nav_yaml(REPO_ROOT)
+        assert navigation_problems(REPO_ROOT) == []
+
+    def test_navigation_entries_use_the_document_title(self) -> None:
+        """A navigation entry is titled from the document's own heading."""
+        from naabcheck.nav import _document_title
+
+        path = REPO_ROOT / "docs" / "02-network-security" / "ids-ips-security.md"
+        assert _document_title(path) == "Intrusion Detection and Prevention Security"
+
+    def test_navigation_paths_are_relative_to_the_documentation_directory(
+        self,
+    ) -> None:
+        """MkDocs resolves a navigation entry relative to ``docs_dir``."""
+        from naabcheck.nav import build_nav_yaml
+
+        generated = build_nav_yaml(REPO_ROOT)
+        assert "02-network-security/dns-security.md" in generated
+        assert "docs/02-network-security/dns-security.md" not in generated
 
 
 class TestMarkdownLintCoverage:

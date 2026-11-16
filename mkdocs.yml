@@ -113,37 +113,76 @@ markdown_extensions:
   - pymdownx.tilde
 
 nav:
-  - Home: index.md
-  - Overview: 00-overview/index.md
-  - Authoring a Checklist: 00-overview/contributing-checklist.md
-  - Roadmap: 00-overview/roadmap.md
-  - Phase 0 Architecture: 00-overview/phase-0-architecture.md
-  - Security Domains:
-      - 01 · Governance, Risk & Compliance: 01-governance-risk/index.md
-      - 02 · Network Security: 02-network-security/index.md
-      - 03 · Server & OS Security: 03-server-os-security/index.md
-      - 04 · Web Application Security: 04-web-application-security/index.md
-      - 05 · API & Web Services Security: 05-api-web-services-security/index.md
-      - 06 · Database Security: 06-database-security/index.md
-      - 07 · Cloud Security: 07-cloud-security/index.md
-      - 08 · Container & Orchestration Security: 08-container-orchestration-security/index.md
-      - 09 · DevSecOps & Software Development Security: 09-devsecops-security/index.md
-      - 10 · Identity & Access Management: 10-identity-access-security/index.md
-      - 11 · Data Protection & Privacy: 11-data-privacy-security/index.md
-      - 12 · Cryptography & Secrets Management: 12-cryptography-secrets/index.md
-      - 13 · Logging, Monitoring & SIEM: 13-logging-monitoring/index.md
-      - 14 · Backup, Recovery & Disaster Recovery: 14-backup-disaster-recovery/index.md
-      - 15 · Incident Response: 15-incident-response/index.md
-      - 16 · Email, DNS & Domain Security: 16-email-dns-domain-security/index.md
-      - 17 · Endpoint Security: 17-endpoint-security/index.md
-      - 18 · Mobile Security: 18-mobile-security/index.md
-      - 19 · Physical Security: 19-physical-security/index.md
-      - 20 · Artificial Intelligence Security: 20-ai-security/index.md
-  - Profiles: profiles/index.md
-  - Standards Mappings: mappings/index.md
-  - References:
-      - Overview: references/index.md
-      - Source Registry: references/source-registry.md
+- Home: index.md
+- Overview: 00-overview/index.md
+- Authoring a Checklist: 00-overview/contributing-checklist.md
+- Roadmap: 00-overview/roadmap.md
+- Phase 0 Architecture: 00-overview/phase-0-architecture.md
+- Security Domains:
+  - 01 · Governance, Risk & Compliance:
+      - Overview: 01-governance-risk/index.md
+  - 02 · Network Security:
+      - Overview: 02-network-security/index.md
+      - DDoS Protection: 02-network-security/ddos-protection.md
+      - DHCP Security: 02-network-security/dhcp-security.md
+      - DNS Security: 02-network-security/dns-security.md
+      - Firewall Security: 02-network-security/firewall-security.md
+      - Intrusion Detection and Prevention Security: 02-network-security/ids-ips-security.md
+      - Network Access Control: 02-network-security/network-access-control.md
+      - Network Architecture Security: 02-network-security/network-architecture.md
+      - Network Device Security: 02-network-security/network-device-security.md
+      - Network Exposure Management: 02-network-security/network-exposure-management.md
+      - Network Segmentation and Isolation: 02-network-security/network-segmentation.md
+      - Network Traffic Monitoring: 02-network-security/network-traffic-monitoring.md
+      - Remote Access Security: 02-network-security/remote-access-security.md
+      - Secure Network Protocols: 02-network-security/secure-network-protocols.md
+      - TLS Configuration: 02-network-security/tls-configuration.md
+      - VPN Security: 02-network-security/vpn-security.md
+      - Wireless Network Security: 02-network-security/wireless-network-security.md
+      - Zero Trust Network Architecture: 02-network-security/zero-trust-network-architecture.md
+  - 03 · Server & OS Security:
+      - Overview: 03-server-os-security/index.md
+  - 04 · Web Application Security:
+      - Overview: 04-web-application-security/index.md
+  - 05 · API & Web Services Security:
+      - Overview: 05-api-web-services-security/index.md
+  - 06 · Database Security:
+      - Overview: 06-database-security/index.md
+  - 07 · Cloud Security:
+      - Overview: 07-cloud-security/index.md
+  - 08 · Container & Orchestration Security:
+      - Overview: 08-container-orchestration-security/index.md
+  - 09 · DevSecOps & Software Development Security:
+      - Overview: 09-devsecops-security/index.md
+  - 10 · Identity & Access Management:
+      - Overview: 10-identity-access-security/index.md
+  - 11 · Data Protection & Privacy:
+      - Overview: 11-data-privacy-security/index.md
+  - 12 · Cryptography & Secrets Management:
+      - Overview: 12-cryptography-secrets/index.md
+  - 13 · Logging, Monitoring & SIEM:
+      - Overview: 13-logging-monitoring/index.md
+  - 14 · Backup, Recovery & Disaster Recovery:
+      - Overview: 14-backup-disaster-recovery/index.md
+  - 15 · Incident Response:
+      - Overview: 15-incident-response/index.md
+  - 16 · Email, DNS & Domain Security:
+      - Overview: 16-email-dns-domain-security/index.md
+  - 17 · Endpoint Security:
+      - Overview: 17-endpoint-security/index.md
+  - 18 · Mobile Security:
+      - Overview: 18-mobile-security/index.md
+  - 19 · Physical Security:
+      - Overview: 19-physical-security/index.md
+  - 20 · Artificial Intelligence Security:
+      - Overview: 20-ai-security/index.md
+- Technology & Environment Profiles:
+  - Overview: profiles/index.md
+- Standards Mappings:
+  - Overview: mappings/index.md
+- Reference Registry:
+  - Overview: references/index.md
+  - Source Registry: references/source-registry.md
 
 not_in_nav: |
   references/source-registry.csv

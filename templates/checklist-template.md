@@ -123,11 +123,11 @@ and is independent of the assessment result.
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
-**Assessor:** [Name or role]
-**Assessment date:** [YYYY-MM-DD]
-**Authorisation reference:** [Change ticket or written authorisation identifier]
-**Scope boundaries:** [Systems, networks, applications and accounts actually in scope, and
-those explicitly excluded.]
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+applications and accounts actually in scope, and those explicitly excluded.
 
 ## 7. References
 
@@ -135,5 +135,5 @@ those explicitly excluded.]
 
 ---
 
-*Contributions to this checklist are welcome. See `CONTRIBUTING.md` for the authoring
-standards, the control identifier rules and the validation requirements.*
+_Contributions to this checklist are welcome. See `CONTRIBUTING.md` for the authoring
+standards, the control identifier rules and the validation requirements._

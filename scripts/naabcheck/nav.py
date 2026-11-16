@@ -46,29 +46,74 @@ SECTION_TITLES = {
     "templates": "Templates",
 }
 
+#: Overview pages that appear above the security domains, with their titles.
+OVERVIEW_TITLES = {
+    "00-overview/contributing-checklist.md": "Authoring a Checklist",
+    "00-overview/roadmap.md": "Roadmap",
+    "00-overview/phase-0-architecture.md": "Phase 0 Architecture",
+}
+
+#: The overview pages, in the order they should appear.
+OVERVIEW_PAGES = (
+    "00-overview/contributing-checklist.md",
+    "00-overview/roadmap.md",
+    "00-overview/phase-0-architecture.md",
+)
+
 
 def _yaml_quote(value: str) -> str:
     """Quote a value for safe inclusion in a YAML scalar context."""
     return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+def _document_title(path: Path) -> str:
+    """Return the level-one heading of a document, or a title derived from its name.
+
+    The level-one heading is the document's own title, which is the one a reader
+    sees in the site. Deriving a title from the file name instead produces
+    poor labels — ``ids-ips-security.md`` becomes "Ids Ips Security" — so the
+    heading is preferred and the file name is only a fallback.
+    """
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return path.stem.replace("-", " ").title()
+    for line in text.splitlines():
+        if line.startswith("# "):
+            title = line[2:].strip()
+            if title:
+                return title
+    return path.stem.replace("-", " ").title()
+
+
 def _collect(root: Path, directory: str) -> list[tuple[str, str]]:
-    """Return ``(title, relative_path)`` pairs for the documents in a directory."""
+    """Return ``(title, relative_path)`` pairs for the documents in a directory.
+
+    The path is relative to the documentation directory, because that is how
+    MkDocs resolves a navigation entry.
+    """
     base = root / directory
     if not base.is_dir():
         return []
 
+    docs_dir = root / "docs"
     entries: list[tuple[str, str]] = []
     for path in sorted(base.rglob("*.md")):
-        relative = path.relative_to(root)
         if path.name == "README.md":
             continue
-        entries.append((path.stem.replace("-", " ").title(), relative.as_posix()))
+        relative = path.relative_to(docs_dir).as_posix()
+        entries.append((_document_title(path), relative))
     return entries
 
 
 def build_nav_yaml(root: Path) -> str:
-    """Return the YAML text for the MkDocs navigation implied by the tree."""
+    """Return the YAML text for the MkDocs navigation implied by the tree.
+
+    The output is intended to be pasted verbatim into the ``nav`` key of
+    ``mkdocs.yml``, so it uses the same shape as the checked-in file: the
+    overview pages first, the security domains as a single group, and the
+    remaining sections after them.
+    """
     lines: list[str] = []
 
     lines.append("# GENERATED FILE — do not edit by hand.")
@@ -76,15 +121,21 @@ def build_nav_yaml(root: Path) -> str:
     lines.append("- Home: index.md")
     lines.append("- Overview: 00-overview/index.md")
 
+    for name in OVERVIEW_PAGES:
+        target = root / "docs" / name
+        if target.is_file():
+            lines.append(f"- {OVERVIEW_TITLES[name]}: {name}")
+
+    lines.append("- Security Domains:")
     for domain in SECURITY_DOMAINS:
         title = DOMAIN_TITLES.get(domain, domain.replace("-", " ").title())
         entries = _collect(root, f"docs/{domain}")
-        lines.append(f"- {title}:")
-        lines.append(f"  - Overview: {domain}/index.md")
+        lines.append(f"  - {title}:")
+        lines.append(f"      - Overview: {domain}/index.md")
         for entry_title, entry_path in entries:
             if entry_path.endswith("index.md"):
                 continue
-            lines.append(f"  - {entry_title}: {entry_path}")
+            lines.append(f"      - {entry_title}: {entry_path}")
 
     for directory, title in (
         ("docs/profiles", SECTION_TITLES["profiles"]),
@@ -96,7 +147,10 @@ def build_nav_yaml(root: Path) -> str:
             continue
         lines.append(f"- {title}:")
         for entry_title, entry_path in entries:
-            lines.append(f"  - {entry_title}: {entry_path}")
+            if entry_path.endswith("index.md"):
+                lines.append(f"  - Overview: {entry_path}")
+            else:
+                lines.append(f"  - {entry_title}: {entry_path}")
 
     return "\n".join(lines) + "\n"
 

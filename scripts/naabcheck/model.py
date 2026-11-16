@@ -131,20 +131,32 @@ DOMAIN_CODES = (
 # --------------------------------------------------------------------------- #
 
 #: A control identifier: ``DOMAIN-TOPIC-NNN``.
-CONTROL_ID_RE = re.compile(r"^[A-Z]{2,5}-[A-Z0-9]{2,5}-\d{3}$")
+#:
+#: The topic code is two to eight uppercase letters or digits. The upper bound
+#: is eight rather than five because the checklist identifiers published in
+#: the Phase 1 domain indexes — ``NET-REMOTE``, ``NET-WIRELESS``,
+#: ``NET-IDSIPS`` and ``NET-EXPOSE`` — use topic codes of six to eight
+#: characters. The original two-to-five rule was documented in the same
+#: release that published those identifiers, and the inconsistency was found
+#: only when the first document using one of them was authored: the validator
+#: rejected the identifier and parsed the document as containing no controls
+#: at all. The identifiers are retained, because the control identifier scheme
+#: is append-only and renaming them would break published references; the
+#: rule is widened instead.
+CONTROL_ID_RE = re.compile(r"^[A-Z]{2,5}-[A-Z0-9]{2,8}-\d{3}$")
 
 #: A control identifier appearing anywhere in text.
-CONTROL_ID_TOKEN_RE = re.compile(r"\b([A-Z]{2,5}-[A-Z0-9]{2,5}-\d{3})\b")
+CONTROL_ID_TOKEN_RE = re.compile(r"\b([A-Z]{2,5}-[A-Z0-9]{2,8}-\d{3})\b")
 
 #: A checklist identifier: ``DOMAIN-TOPIC`` (no numeric suffix).
-CHECKLIST_ID_RE = re.compile(r"^[A-Z]{2,5}-[A-Z0-9]{2,5}$")
+CHECKLIST_ID_RE = re.compile(r"^[A-Z]{2,5}-[A-Z0-9]{2,8}$")
 
 #: A heading that defines a control: ``DOMAIN-TOPIC-NNN Title``.
 #:
 #: This is matched against the heading *text* (the part after the ``###``
 #: marker), not against the raw Markdown line.
 CONTROL_HEADING_RE = re.compile(
-    r"^(?P<id>[A-Z]{2,5}-[A-Z0-9]{2,5}-\d{3})\s+(?P<title>.+?)\s*$"
+    r"^(?P<id>[A-Z]{2,5}-[A-Z0-9]{2,8}-\d{3})\s+(?P<title>.+?)\s*$"
 )
 
 #: A checklist metadata bullet: ``- **Checklist ID:** value``.
@@ -229,15 +241,18 @@ ALLOWED_SOURCE_STATUSES = (
 ALLOWED_CONTROL_STATUSES = ("Published", "Reserved", "Retired")
 
 #: Required section headings of a checklist document, in order.
+#:
+#: These are heading *texts*, without the leading ``##`` marker, because that
+#: is what the parser records.
 CHECKLIST_SECTIONS = (
-    "## Metadata",
-    "## 1. Purpose",
-    "## 2. Scope",
-    "## 3. Applicability",
-    "## 4. Prerequisites",
-    "## 5. Security Checklist",
-    "## 6. Assessment Summary",
-    "## 7. References",
+    "Metadata",
+    "1. Purpose",
+    "2. Scope",
+    "3. Applicability",
+    "4. Prerequisites",
+    "5. Security Checklist",
+    "6. Assessment Summary",
+    "7. References",
 )
 
 #: Required metadata keys of a checklist document.
