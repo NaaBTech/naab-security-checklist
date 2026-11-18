@@ -146,6 +146,61 @@ This design is what makes one vendor's configuration guidance impossible to mist
 another's: a MySQL control is `DB-MYSQL-*` and a PostgreSQL control is `DB-PGSQL-*`, and
 neither ever appears in the other's checklist.
 
+## Checklist and control lifecycle
+
+The release state of a **document** and the lifecycle state of a **control** are
+different questions, and the repository keeps them apart.
+
+### The document
+
+A checklist declares two fields:
+
+| Field | Question it answers | Values |
+|---|---|---|
+| `Status` | Has the document been released? | `Draft`, `Review`, `Published`, `Retired` |
+| `Review State` | How far through authoring and review has it reached? | `Authoring In Progress`, `Authoring Complete`, `Technical Review`, `Published` |
+
+The two fields are paired, and the pairing is enforced by the validator:
+
+| `Status` | `Review State` | Meaning |
+|---|---|---|
+| `Draft` | `Authoring In Progress` | The content is still being written. |
+| `Draft` | `Authoring Complete` | The content is complete and passes every automated gate. It has not been submitted for independent technical review, and it is not released. |
+| `Review` | `Technical Review` | The document is with a reviewer. Findings may be open. |
+| `Published` | `Published` | The independent technical review is complete, its findings are closed, and the document is released. |
+
+**Passing the automated validation does not promote a checklist.** The validator
+establishes that a document is internally consistent, that its control identifiers
+are registered, that its references resolve and that its links are valid. It cannot
+establish that the technical content is correct. Only a human technical review can do
+that, and only a reviewed document moves to `Published`.
+
+### The control
+
+Each row of the append-only
+[control registry](../references/control-registry.csv) carries the lifecycle state of
+that control:
+
+| Registry state | Meaning |
+|---|---|
+| `Reserved` | The identifier has been allocated in advance. No control is written yet. The identifier must not be reused for anything else. |
+| `Draft` | The control is written and registered, but the checklist that defines it has not passed its independent technical review. |
+| `Published` | The control has passed its independent technical review and is released with its checklist. |
+| `Retired` | The control has been withdrawn. The identifier is permanently unavailable and its successor is recorded. |
+
+A control's registry state follows the checklist that defines it: a control in a
+checklist at `Authoring Complete` is registered as `Draft`, and it becomes `Published`
+only when the checklist is released. The registry tool enforces this correspondence, so
+a control cannot be represented as published before its document has been reviewed.
+
+### The identifier policy
+
+Identifiers are **append-only**. A published identifier is never reused for a
+different requirement and never reassigned. A reserved identifier is claimed in
+advance so that it cannot be taken by something else; when the control that fulfils it
+is authored, the reservation is promoted in place and the row keeps its position and
+its history.
+
 ## Identifier taxonomy
 
 Four different kinds of identifier appear in this repository. They are deliberately

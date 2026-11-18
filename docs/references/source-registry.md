@@ -184,6 +184,23 @@ canonical URL and its license.
 | [IETF RFC 7457 Summarizing Known Attacks on Transport Layer Security (TLS) and Datagram TLS (DTLS)](https://www.rfc-editor.org/info/rfc7457) | — | 2015-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF RFC 8782 Distributed Denial-of-Service Open Threat Signaling (DOTS) Signal Channel Specification](https://www.rfc-editor.org/info/rfc8782) | — | 2020-06 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF RFC 8945 Secret Key Transaction Authentication for DNS (TSIG)](https://www.rfc-editor.org/info/rfc8945) | — | 2021-02 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [ISO/IEC/IEEE 8802-1Q:2024 Bridges and Bridged Networks (adoption of IEEE Std 802.1Q-2022)](https://www.iso.org/standard/86733.html) | 2024 | 2024-11 | 2026-11-16 | `stable` | IEEE-STANDARDS-REFERENCE-ONLY |
+| [IEEE 802.1 Working Group 802.1Q-2022 Revision](https://1.ieee802.org/maintenance/802-1q-2022-rev/) | P802.1Q-2022-Rev | — | 2026-11-16 | `stable` | IEEE-STANDARDS-REFERENCE-ONLY |
+| [IEEE Std 802.1X Port-Based Network Access Control](https://standards.ieee.org/ieee/802.1X/6044/) | 802.1X-2020 | 2020-02 | 2026-11-16 | `stable` | IEEE-STANDARDS-REFERENCE-ONLY |
+| [Cisco Catalyst 9300 VLAN Configuration Guide, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
+| [Cisco Catalyst 9300 Layer 2 Configuration Guide, Configuring Optional Spanning-Tree Features, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/lyr2/b_1712_lyr2_9300_cg/configuring_optional_spanning_tree_features.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
+| [Cisco Catalyst 9300 Interface and Hardware Components Configuration Guide, Configuring Interface Characteristics, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/int_hw/b_1712_int_and_hw_9300_cg/configuring_interface_characteristics.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
+| [Cisco Catalyst 9300 Security Configuration Guide, Port Security, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/port_security.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
+| [Cisco Nexus 9000 Series NX-OS Layer 2 Switching Configuration Guide, Configuring STP Extensions, Release 10.6(x)](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-106x/m-configuring-stp-extensions.html) | 10.6(x) | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
+| [Cisco Understand Spanning Tree PortFast and BPDU Guard Features](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/10586-65.html) | — | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
+| [Cisco Catalyst 9000 Series Switches Deployment Guide](https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/guide-c07-744813.pdf) | — | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
+| [Juniper interface (BPDU Blocking) — Junos OS CLI reference](https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/statement/interface-edit-protocols-layer2-control-bpdu-block.html) | — | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
+| [Juniper Understanding BPDU Protection for STP, RSTP, and MSTP on EX Series Switches](https://www.juniper.net/documentation/en_US/junos13.2/topics/concept/spanning-trees-bpdu-protection-understanding-ex-series.html) | — | 2015-04 | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
+| [Juniper Configuring RSTP — Junos OS](https://www.juniper.net/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-configuring-rstp.html) | — | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
+| [Juniper Switch Configuration Best Practices — Mist](https://www.juniper.net/documentation/us/en/software/mist/mist-wired/topics/concept/best-practices-wired-config.html) | — | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
+| [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring VLANs, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_vlans.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
+| [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring VLAN Trunks, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_vlan_trunks.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
+| [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring Private VLANs, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_private_vlans.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
 
 ## Notes
 
@@ -197,4 +214,4 @@ canonical URL and its license.
 - CIS Benchmarks are product- and date-specific. No benchmark version number is asserted
   anywhere in this repository unless it was verified on the CIS site at authoring time.
 
-*134 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
+*151 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*

@@ -19,6 +19,7 @@ from urllib.parse import unquote, urlparse
 from .model import (
     ALLOWED_ASSESSMENT_STATUSES,
     ALLOWED_BRACKET_SLOTS,
+    ALLOWED_CHECKLIST_REVIEW_STATES,
     ALLOWED_CHECKLIST_STATUSES,
     ALLOWED_CONTROL_STATUSES,
     ALLOWED_DEVELOPMENT_STATUSES,
@@ -33,6 +34,7 @@ from .model import (
     CHECKLIST_ID_RE,
     CHECKLIST_METADATA_KEYS,
     CHECKLIST_SECTIONS,
+    CHECKLIST_STATUS_REVIEW_STATES,
     CONTROL_ID_RE,
     CONTROL_ID_TOKEN_RE,
     DOMAIN_CODES,
@@ -41,6 +43,7 @@ from .model import (
     PLACEHOLDER_TOKENS,
     REF_LINK_DEF_RE,
     REQUIRED_CONTROL_FIELD_KEYS,
+    REVIEW_STATE_CONTROL_STATUS,
     SECURITY_DOMAINS,
     Control,
     Document,
@@ -300,6 +303,32 @@ def _check_checklist_sections(doc: Document, report: Report) -> None:
                 hint="allowed values: " + ", ".join(ALLOWED_CHECKLIST_STATUSES),
             )
 
+    review_state = doc.metadata.get("Review State")
+    if review_state:
+        value = review_state.value.strip()
+        if value not in ALLOWED_CHECKLIST_REVIEW_STATES:
+            report.error(
+                "CHECKLIST-REVIEW-STATE-VALUE",
+                f"invalid checklist review state '{value}'",
+                relative,
+                review_state.line,
+                hint="allowed values: "
+                + ", ".join(ALLOWED_CHECKLIST_REVIEW_STATES),
+            )
+        elif status:
+            release_state = status.value.strip()
+            permitted = CHECKLIST_STATUS_REVIEW_STATES.get(release_state, ())
+            if value not in permitted:
+                report.error(
+                    "CHECKLIST-STATUS-REVIEW-STATE",
+                    f"checklist status '{release_state}' is not consistent with "
+                    f"review state '{value}'",
+                    relative,
+                    review_state.line,
+                    hint="status '" + release_state + "' permits: "
+                    + ", ".join(permitted),
+                )
+
 
 def _check_control_fields(doc: Document, control: Control, report: Report) -> None:
     """Verify that a single control defines all eleven required fields."""
@@ -479,7 +508,22 @@ def check_control_ids(
                 hint=f"other definitions: {rendered}",
             )
 
-    # Every defined control must be present in the append-only registry.
+    # Every defined control must be present in the append-only registry, and
+    # its registry state must match the review state of the document that
+    # defines it. A control in a checklist that has not been independently
+    # reviewed is registered as Draft, never as Published.
+    expected_status: dict[str, str] = {}
+    for relative, doc in sorted(documents.items()):
+        review_state = doc.metadata.get("Review State")
+        derived = (
+            REVIEW_STATE_CONTROL_STATUS.get(review_state.value.strip())
+            if review_state
+            else None
+        )
+        for control in doc.controls:
+            if derived is not None:
+                expected_status[control.control_id] = derived
+
     for control_id, locations in sorted(definitions.items()):
         record = control_registry.get(control_id)
         if record is None:
@@ -490,6 +534,19 @@ def check_control_ids(
                 locations[0][0],
                 locations[0][1],
                 hint="run 'py -3 scripts/build-registry.py --update' to append it",
+            )
+            continue
+
+        expected = expected_status.get(control_id)
+        if expected is not None and record.status != expected:
+            report.error(
+                "REGISTRY-STATUS-MISMATCH",
+                f"control '{control_id}' is registered as '{record.status}' but "
+                f"the checklist that defines it is at a review state that "
+                f"implies '{expected}'",
+                "references/control-registry.csv",
+                hint="run 'py -3 scripts/build-registry.py --update' to "
+                "synchronise the registry with the documents",
             )
 
     # Every registry entry must correspond to a defined control, or be an
@@ -504,12 +561,24 @@ def check_control_ids(
                 "references/control-registry.csv",
                 hint="allowed values: " + ", ".join(ALLOWED_CONTROL_STATUSES),
             )
-        if control_id not in defined_ids and record.status == "Published":
+        if control_id not in defined_ids and record.status in {
+            "Draft",
+            "Published",
+        }:
             report.error(
-                "REGISTRY-ORPHAN-PUBLISHED",
-                f"control '{control_id}' is marked Published in the registry but "
+                "REGISTRY-ORPHAN-ALLOCATED",
+                f"control '{control_id}' is registered as '{record.status}' but "
                 "is not defined in any document",
                 "references/control-registry.csv",
+            )
+        if control_id in defined_ids and record.status == "Reserved":
+            report.error(
+                "REGISTRY-RESERVED-BUT-DEFINED",
+                f"control '{control_id}' is still reserved in the registry but "
+                "is defined in a document; the reservation has been allocated",
+                "references/control-registry.csv",
+                hint="run 'py -3 scripts/build-registry.py --update' to "
+                "promote the reservation",
             )
 
 
@@ -906,6 +975,14 @@ def _load_sources(root: Path) -> list[SourceRecord]:
 # --------------------------------------------------------------------------- #
 
 
+#: A line that consists only of a URL, bare or as an autolink.
+#:
+#: A URL is an atomic token. It cannot be wrapped without breaking it, so a
+#: line that carries nothing but a URL is exempt from the line-length rule in
+#: the same way that a table row and a fenced code block are.
+_URL_ONLY_LINE_RE = re.compile(r'^\s*<?https?://\S+>?\s*$')
+
+
 def check_markdown_hygiene(root: Path, documents: dict[str, Document], report: Report) -> None:
     """Check line length, trailing whitespace, tabs and placeholder text.
 
@@ -934,8 +1011,14 @@ def check_markdown_hygiene(root: Path, documents: dict[str, Document], report: R
                 )
             stripped = prose[index]
             # Markdown table rows cannot be wrapped without breaking the table,
-            # so the line-length rule applies to prose only.
-            if stripped and len(stripped) > MAX_LINE_LENGTH and not stripped.lstrip().startswith("|"):
+            # and a URL is an atomic token that cannot be split, so the
+            # line-length rule applies to neither.
+            if (
+                stripped
+                and len(stripped) > MAX_LINE_LENGTH
+                and not stripped.lstrip().startswith("|")
+                and not _URL_ONLY_LINE_RE.match(stripped)
+            ):
                 report.warning(
                     "MD-LONG-LINE",
                     f"line is {len(stripped)} characters; the limit is "

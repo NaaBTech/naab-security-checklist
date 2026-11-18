@@ -177,6 +177,7 @@ nav:
   - 20 · Artificial Intelligence Security:
       - Overview: 20-ai-security/index.md
 - Technology & Environment Profiles:
+  - Cisco Catalyst Switching — Technology Profile: profiles/cisco-catalyst-switching.md
   - Overview: profiles/index.md
 - Standards Mappings:
   - Overview: mappings/index.md

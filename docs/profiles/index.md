@@ -1,6 +1,6 @@
 # Technology & Environment Profiles
 
-**Status:** Planned — no profile content is published yet.
+**Status:** In progress — one profile is published (Cisco Catalyst switching).
 
 ## What a profile is
 
@@ -44,6 +44,12 @@ eventually exists in two versions, and the reader cannot tell which one was asse
 | `saas-multi-tenant-platform` | A multi-tenant SaaS platform | 04, 05, 07, 10, 11 | Planned |
 | `docker-host` | A host running Docker workloads | 03, 08, 12 | Planned |
 | `kubernetes-cluster` | A Kubernetes cluster | 08, 10, 12, 13 | Planned |
+
+## Published profiles
+
+| Profile | Covers | Primary domains | Status |
+|---|---|---|---|
+| [`cisco-catalyst-switching.md`](cisco-catalyst-switching.md) | Catalyst 9000 / 9200 / 9300 switches running Cisco IOS XE | 02 (NET-DEV), 10, 13 | Published |
 | `production-database` | A production database platform | 06, 12, 13, 14 | Planned |
 | `cicd-environment` | A CI/CD environment | 09, 10, 12, 13 | Planned |
 | `security-operations-environment` | A SOC or security operations platform | 13, 15, 19 | Planned |

@@ -238,7 +238,23 @@ ALLOWED_SOURCE_STATUSES = (
 )
 
 #: Allowed control registry lifecycle states.
-ALLOWED_CONTROL_STATUSES = ("Published", "Reserved", "Retired")
+#:
+#: The registry's state is the *control's* state, and it is separate from the
+#: state of the document that defines it:
+#:
+#: ``Reserved``
+#:     The identifier has been allocated in advance. No control is written yet,
+#:     and the identifier must not be reused for anything else.
+#: ``Draft``
+#:     The control is written and registered, but the checklist that defines it
+#:     has not yet passed its independent technical review. A control is only
+#:     promoted to ``Published`` when its checklist is released.
+#: ``Published``
+#:     The control has passed its independent technical review and is released
+#:     with its checklist.
+#: ``Retired``
+#:     The control has been withdrawn. The identifier is permanently unavailable.
+ALLOWED_CONTROL_STATUSES = ("Reserved", "Draft", "Published", "Retired")
 
 #: Required section headings of a checklist document, in order.
 #:
@@ -261,6 +277,7 @@ CHECKLIST_METADATA_KEYS = (
     "Domain",
     "Version",
     "Status",
+    "Review State",
     "Created",
     "Last Reviewed",
     "Review Frequency",
@@ -269,7 +286,44 @@ CHECKLIST_METADATA_KEYS = (
 )
 
 #: Allowed checklist document statuses.
+#:
+#: ``Status`` is the **release** state: whether the document is released.
 ALLOWED_CHECKLIST_STATUSES = ("Draft", "Review", "Published", "Retired")
+
+#: Allowed review states of a checklist document.
+#:
+#: ``Review State`` is the **milestone** the document has reached, and it is
+#: deliberately a separate field from ``Status`` so that the two questions —
+#: *has the content been written?* and *has it been independently reviewed and
+#: released?* — are never conflated.
+ALLOWED_CHECKLIST_REVIEW_STATES = (
+    "Authoring In Progress",
+    "Authoring Complete",
+    "Technical Review",
+    "Published",
+)
+
+#: The review state permitted for each release status.
+#:
+#: A document that is still being written, or whose authoring is complete but
+#: which has not been submitted for review, is a ``Draft``: it is not released,
+#: and its controls are ``Draft`` in the registry. A document under review is a
+#: ``Review``. A released document is ``Published``, and only then are its
+#: controls ``Published``.
+CHECKLIST_STATUS_REVIEW_STATES = {
+    "Draft": ("Authoring In Progress", "Authoring Complete"),
+    "Review": ("Technical Review",),
+    "Published": ("Published",),
+    "Retired": ("Published",),
+}
+
+#: The control registry status implied by a checklist's review state.
+REVIEW_STATE_CONTROL_STATUS = {
+    "Authoring In Progress": "Draft",
+    "Authoring Complete": "Draft",
+    "Technical Review": "Draft",
+    "Published": "Published",
+}
 
 #: Allowed development-status values used on domain index pages.
 ALLOWED_DEVELOPMENT_STATUSES = (
@@ -322,6 +376,9 @@ ALLOWED_BRACKET_SLOTS = frozenset(
         "Planned",
         "Researching",
         "In Progress",
+        "Authoring In Progress",
+        "Authoring Complete",
+        "Technical Review",
     }
 )
 

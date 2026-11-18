@@ -26,7 +26,11 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from naabcheck.model import CONTROL_REGISTRY_CSV, REPO_ROOT  # noqa: E402
+from naabcheck.model import (  # noqa: E402
+    CONTROL_REGISTRY_CSV,
+    REPO_ROOT,
+    REVIEW_STATE_CONTROL_STATUS,
+)
 from naabcheck.registry import load_control_registry, load_source_registry  # noqa: E402
 from naabcheck.report import load_documents  # noqa: E402
 
@@ -48,6 +52,12 @@ def collect_defined_controls(root: Path) -> dict[str, dict[str, str]]:
     """Return every control defined in the documents, keyed by control id."""
     defined: dict[str, dict[str, str]] = {}
     for relative, doc in load_documents(root).items():
+        review_state = doc.metadata.get("Review State")
+        status = (
+            REVIEW_STATE_CONTROL_STATUS.get(review_state.value.strip(), "Draft")
+            if review_state
+            else "Draft"
+        )
         for control in doc.controls:
             control_id = control.control_id
             entry = {
@@ -55,7 +65,7 @@ def collect_defined_controls(root: Path) -> dict[str, dict[str, str]]:
                 "title": control.title,
                 "checklist_id": _checklist_id(doc),
                 "domain_code": control_id.split("-")[0],
-                "status": "Published",
+                "status": status,
                 "first_published": TODAY,
                 "last_reviewed": TODAY,
                 "successor_id": "",
@@ -89,18 +99,24 @@ def check(root: Path) -> int:
                 f"missing from registry: {control_id} ({entry['checklist_id']})"
             )
             problems += 1
-        elif registry[control_id].status != "Published":
+        elif registry[control_id].status != entry["status"]:
             print(
                 f"registry status for {control_id} is "
-                f"'{registry[control_id].status}', expected 'Published'"
+                f"'{registry[control_id].status}', expected "
+                f"'{entry['status']}'"
             )
             problems += 1
 
     for control_id, record in sorted(registry.items()):
-        if control_id not in defined and record.status == "Published":
+        if control_id not in defined and record.status in {"Draft", "Published"}:
             print(
-                f"registry marks {control_id} as Published but no document "
+                f"registry marks {control_id} as {record.status} but no document "
                 "defines it"
+            )
+            problems += 1
+        if control_id in defined and record.status == "Reserved":
+            print(
+                f"registry still reserves {control_id} but a document defines it"
             )
             problems += 1
 
@@ -127,6 +143,7 @@ def update(root: Path) -> int:
 
     added = 0
     promoted = 0
+    resynchronised = 0
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.reader(handle))
 
@@ -150,25 +167,38 @@ def update(root: Path) -> int:
             print(f"appended: {control_id} — {entry['title']}")
             continue
 
-        # The identifier already exists in the registry. If it was reserved,
-        # the reservation has now been fulfilled by a published control, and
-        # the row moves from 'Reserved' to 'Published'. The row itself stays
-        # where it is: the append-only rule is about identifiers, not about
-        # the status of a row that was claimed in advance.
-        if row[4] == "Reserved":
+        # The identifier already exists in the registry. Three cases matter:
+        #
+        # * The row was **reserved**: the reservation has now been allocated by
+        #   a published control, and the row moves to the state implied by the
+        #   checklist's review state. The row itself stays where it is — the
+        #   append-only rule is about identifiers, not about the status of a
+        #   row that was claimed in advance.
+        # * The row was **Draft** or **Published** and the checklist has since
+        #   moved between review states: the row follows the document.
+        # * The row is **Retired**: it is never rewritten. A retired identifier
+        #   is permanently unavailable and a new control gets a new one.
+        if row[4] == "Retired":
+            continue
+
+        if row[1] != entry["title"]:
             row[1] = entry["title"]
-            row[4] = "Published"
-            row[6] = entry["last_reviewed"]
+        if row[4] == "Reserved":
             promoted += 1
             print(f"promoted: {control_id} — {entry['title']}")
+        elif row[4] != entry["status"]:
+            resynchronised += 1
+        row[4] = entry["status"]
+        row[6] = entry["last_reviewed"]
 
-    if added or promoted:
+    if added or promoted or resynchronised:
         with path.open("w", encoding="utf-8", newline="") as handle:
             writer = csv.writer(handle, lineterminator="\n")
             writer.writerows(rows)
         print(
-            f"\n{added} control(s) appended, {promoted} reservation(s) promoted "
-            f"in {CONTROL_REGISTRY_CSV}."
+            f"\n{added} control(s) appended, {promoted} reservation(s) promoted, "
+            f"{resynchronised} control(s) re-synchronised in "
+            f"{CONTROL_REGISTRY_CSV}."
         )
     else:
         print("Registry already up to date; nothing appended.")

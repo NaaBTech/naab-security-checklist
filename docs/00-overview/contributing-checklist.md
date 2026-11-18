@@ -212,6 +212,46 @@ This appends newly defined controls. It never removes or rewrites an existing ro
 validator reports a control as missing from the registry, run this command and include the
 resulting diff in your pull request.
 
+The registry records the **control's** lifecycle state, which is separate from the
+document's release state:
+
+| Registry state | Meaning |
+|---|---|
+| `Reserved` | The identifier was allocated in advance; no control is written yet. |
+| `Draft` | The control is written, but its checklist has not passed independent technical review. |
+| `Published` | The control has passed its independent technical review and is released. |
+| `Retired` | The control is withdrawn. The identifier is permanently unavailable. |
+
+The tool derives the state from the checklist's `Review State` field, so a control in a
+checklist whose authoring is complete but which has not been reviewed is registered as
+`Draft`, never as `Published`. When a checklist moves to `Published`, running the tool
+again promotes its controls.
+
+## The lifecycle of a checklist
+
+A new checklist declares two fields in its metadata:
+
+```text
+- **Status:** Draft
+- **Review State:** Authoring Complete
+```
+
+`Status` records whether the document has been **released**; `Review State` records
+**how far through authoring and review it has reached**. The permitted pairs are:
+
+| `Status` | `Review State` | Meaning |
+|---|---|---|
+| `Draft` | `Authoring In Progress` | The content is still being written. |
+| `Draft` | `Authoring Complete` | The content is complete and passes the automated gate; it awaits independent technical review. |
+| `Review` | `Technical Review` | The document is with a reviewer; findings may be open. |
+| `Published` | `Published` | The review is complete, its findings are closed, and the document is released. |
+
+**Passing the automated validation does not promote a checklist.** The validator
+establishes that the document is internally consistent and that its identifiers and
+references resolve. It cannot establish that the technical content is correct. A
+checklist moves to `Review` when a technical reviewer picks it up, and to `Published`
+only when that review is complete.
+
 ## Review checklist
 
 A reviewer checks, in this order:

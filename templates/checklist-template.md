@@ -6,6 +6,8 @@
 - **Domain:** [Security domain name and directory]
 - **Version:** [x.y.z — semantic version of this checklist]
 - **Status:** Draft
+- **Review State:** Authoring Complete
+
 - **Created:** [YYYY-MM-DD]
 - **Last Reviewed:** [YYYY-MM-DD]
 - **Review Frequency:** [Quarterly | Semiannual | Annual | On change]

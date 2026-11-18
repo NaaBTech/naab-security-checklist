@@ -9,6 +9,8 @@ validation scan and must never be published as documentation.
 - **Domain:** 04 · Web Application Security
 - **Version:** 1.0.0
 - **Status:** Draft
+- **Review State:** Authoring Complete
+
 - **Created:** 2026-11-12
 - **Last Reviewed:** 2026-11-12
 - **Review Frequency:** Annual

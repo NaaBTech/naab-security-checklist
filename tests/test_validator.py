@@ -36,7 +36,11 @@ from naabcheck.checks import (  # noqa: E402
     check_mappings,
     check_source_registry,
 )
-from naabcheck.model import Report  # noqa: E402
+from naabcheck.model import (  # noqa: E402
+    PUBLISHED_CHECKLIST_STATUSES,
+    REVIEW_STATE_CONTROL_STATUS,
+    Report,
+)
 from naabcheck.nav import navigation_problems  # noqa: E402
 from naabcheck.parser import github_anchor, parse_document  # noqa: E402
 from naabcheck.registry import (  # noqa: E402
@@ -665,7 +669,7 @@ class TestRepositoryState:
         assert "not reproduce" in lowered
 
     def test_published_checklists_are_registered(self) -> None:
-        """Every published checklist's controls are in the registry."""
+        """Every control of every checklist is registered in the matching state."""
         from naabcheck.registry import load_control_registry
 
         documents = load_documents(REPO_ROOT)
@@ -675,14 +679,67 @@ class TestRepositoryState:
         registry = load_control_registry(REPO_ROOT)
         for name, document in sorted(checklists.items()):
             assert document.controls, f"{name} defines no controls"
+            review_state = document.metadata.get("Review State")
+            assert review_state is not None, f"{name} declares no review state"
+            expected = REVIEW_STATE_CONTROL_STATUS[review_state.value.strip()]
             for control in document.controls:
                 assert control.control_id in registry, (
                     f"{name}: control '{control.control_id}' is not registered"
                 )
-                assert registry[control.control_id].status == "Published", (
+                assert registry[control.control_id].status == expected, (
                     f"{name}: control '{control.control_id}' is registered as "
-                    f"'{registry[control.control_id].status}', expected 'Published'"
+                    f"'{registry[control.control_id].status}', expected "
+                    f"'{expected}'"
                 )
+
+    def test_unreviewed_controls_are_not_registered_as_published(self) -> None:
+        """A control that has not been reviewed must not be `Published`.
+
+        Passing the automated validation is not a technical review. A
+        checklist that is still at `Authoring Complete` therefore has its
+        controls registered as `Draft`.
+        """
+        from naabcheck.registry import load_control_registry
+
+        registry = load_control_registry(REPO_ROOT)
+        documents = load_documents(REPO_ROOT)
+
+        unreviewed = 0
+        for name, document in sorted(documents.items()):
+            review_state = document.metadata.get("Review State")
+            if review_state is None:
+                continue
+            if review_state.value.strip() == "Published":
+                continue
+            unreviewed += 1
+            for control in document.controls:
+                record = registry.get(control.control_id)
+                assert record is not None
+                assert record.status != "Published", (
+                    f"{name}: control '{control.control_id}' is registered as "
+                    "Published although the checklist has not been reviewed"
+                )
+        assert unreviewed, "no unreviewed checklist was found"
+
+    def test_reserved_identifiers_are_not_reused(self) -> None:
+        """A reserved identifier is not defined in any document."""
+        from naabcheck.registry import load_control_registry
+
+        registry = load_control_registry(REPO_ROOT)
+        documents = load_documents(REPO_ROOT)
+        defined = {
+            control.control_id
+            for document in documents.values()
+            for control in document.controls
+        }
+        for control_id, record in sorted(registry.items()):
+            if record.status != "Reserved":
+                continue
+            assert control_id not in defined, (
+                f"'{control_id}' is reserved in the registry but defined in a "
+                "document; the reservation has been allocated and must be "
+                "promoted"
+            )
 
     def test_workflows_are_pinned_to_commit_shas(self) -> None:
         import glob
@@ -773,12 +830,16 @@ class TestRegistryUpdate:
     def test_a_reserved_identifier_is_promoted_when_its_control_is_published(
         self,
     ) -> None:
-        """A reservation becomes Published when the control is authored.
+        """A reservation becomes `Draft` when the control is authored.
 
         The reservation exists so that the identifier is not reused for
-        something else. Publishing the control that fulfils it must change
+        something else. Authoring the control that fulfils it must change
         the row's status in place, not delete the row and append a new one,
         so that the registry's ordering and its history are preserved.
+
+        The state it moves to depends on the checklist's review state: a
+        control in a checklist whose authoring is complete but which has not
+        been independently reviewed is `Draft`, not `Published`.
         """
         import csv
 
@@ -804,6 +865,7 @@ class TestRegistryUpdate:
                 "- **Domain:** 02 · Network Security\n"
                 "- **Version:** 1.0.0\n"
                 "- **Status:** Draft\n"
+                "- **Review State:** Authoring Complete\n"
                 "- **Created:** 2026-11-12\n"
                 "- **Last Reviewed:** 2026-11-12\n"
                 "- **Review Frequency:** Annual\n"
@@ -843,13 +905,140 @@ class TestRegistryUpdate:
 
             assert len(rows) == 2, "the reservation row must not be duplicated"
             assert rows[1][0] == "NET-TEST-001"
-            assert rows[1][4] == "Published"
+            assert rows[1][4] == "Draft", (
+                "a control in an unreviewed checklist must not be registered "
+                "as Published"
+            )
             assert rows[1][1] == "The First Test Control"
 
             # The operation is idempotent.
             self._update(root)
             with registry.open("r", encoding="utf-8-sig", newline="") as handle:
                 assert len(list(csv.reader(handle))) == 2
+
+    def test_a_control_is_published_only_when_its_checklist_is(self) -> None:
+        """A checklist at `Published` has its controls registered as published."""
+        import csv
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "docs" / "references").mkdir(parents=True)
+            (root / "scripts").mkdir()
+
+            registry = root / "docs" / "references" / "control-registry.csv"
+            registry.write_text(
+                "control_id,title,checklist_id,domain_code,status,"
+                "first_published,last_reviewed,successor_id\n"
+                "NET-TEST-001,The First Test Control,NET-TEST,NET,"
+                "Draft,2026-11-12,2026-11-12,\n",
+                encoding="utf-8",
+            )
+
+            document = root / "docs" / "sample.md"
+            document.write_text(
+                "# Sample\n\n"
+                "## Metadata\n\n"
+                "- **Checklist ID:** NET-TEST\n"
+                "- **Domain:** 02 · Network Security\n"
+                "- **Version:** 1.0.0\n"
+                "- **Status:** Published\n"
+                "- **Review State:** Published\n"
+                "- **Created:** 2026-11-12\n"
+                "- **Last Reviewed:** 2026-11-12\n"
+                "- **Review Frequency:** Annual\n"
+                "- **Applicable Environments:** Test\n"
+                "- **Maintainer:** NaaB Security Checklist Maintainers\n\n"
+                "## 1. Purpose\n\nPurpose.\n\n"
+                "## 2. Scope\n\n**In scope**\n\n- A\n\n"
+                "**Out of scope**\n\n- B\n\n"
+                "## 3. Applicability\n\nText.\n\n"
+                "## 4. Prerequisites\n\nText.\n\n"
+                "## 5. Security Checklist\n\n"
+                "### NET-TEST-001 The First Test Control\n\n"
+                "- **Requirement:** A requirement.\n"
+                "- **Security Objective:** An objective.\n"
+                "- **Risk:** A risk.\n"
+                "- **Applicability:** Applies.\n"
+                "- **Priority:** Required\n"
+                "- **Verification Type:** Manual\n"
+                "- **Verification Procedure:**\n"
+                "  1. A step.\n"
+                "- **Expected Result:** A result.\n"
+                "- **Evidence:** Evidence.\n"
+                "- **Remediation:** Remediation.\n"
+                "- **References:** A reference.\n\n"
+                "## 6. Assessment Summary\n\n"
+                "| Control ID | Control Title | Priority | Status |\n"
+                "|---|---|---|---|\n"
+                "| NET-TEST-001 | The First Test Control | Required | NOT-TESTED |\n\n"
+                "## 7. References\n\n- A reference.\n",
+                encoding="utf-8",
+            )
+
+            self._update(root)
+
+            with registry.open("r", encoding="utf-8-sig", newline="") as handle:
+                rows = list(csv.reader(handle))
+            assert rows[1][4] == "Published"
+
+
+class TestChecklistLifecycle:
+    """Tests for the distinction between document release and control state."""
+
+    def test_review_state_must_agree_with_status(self) -> None:
+        """A `Published` checklist must also be at the `Published` milestone."""
+        from naabcheck.model import (
+            ALLOWED_CHECKLIST_REVIEW_STATES,
+            CHECKLIST_STATUS_REVIEW_STATES,
+        )
+
+        assert set(CHECKLIST_STATUS_REVIEW_STATES) == {
+            "Draft",
+            "Review",
+            "Published",
+            "Retired",
+        }
+        for review_state in ALLOWED_CHECKLIST_REVIEW_STATES:
+            permitted = [
+                status
+                for status, states in CHECKLIST_STATUS_REVIEW_STATES.items()
+                if review_state in states
+            ]
+            assert permitted, f"{review_state} maps to no release status"
+
+    def test_a_draft_checklist_cannot_be_marked_published(self) -> None:
+        """`Draft` and `Published` are never permitted together."""
+        from naabcheck.model import CHECKLIST_STATUS_REVIEW_STATES
+
+        assert "Published" not in CHECKLIST_STATUS_REVIEW_STATES["Draft"]
+        assert "Published" in CHECKLIST_STATUS_REVIEW_STATES["Published"]
+
+    def test_review_state_field_is_required(self) -> None:
+        """Every checklist declares its review state."""
+        from naabcheck.model import CHECKLIST_METADATA_KEYS
+
+        assert "Review State" in CHECKLIST_METADATA_KEYS
+
+    def test_domain_02_is_not_published(self) -> None:
+        """Domain 02 remains unreviewed, so it is neither released nor promoted."""
+        from naabcheck.model import PUBLISHED_CHECKLIST_STATUSES
+
+        documents = load_documents(REPO_ROOT)
+        domain = {
+            name: doc
+            for name, doc in documents.items()
+            if name.startswith("docs/02-network-security/")
+            and doc.is_checklist
+        }
+        assert domain, "no Domain 02 checklists were found"
+        for name, document in domain.items():
+            assert document.metadata["Status"].value.strip() not in (
+                PUBLISHED_CHECKLIST_STATUSES
+            ), f"{name} is marked Published before its technical review"
+            assert (
+                document.metadata["Review State"].value.strip()
+                == "Authoring Complete"
+            ), f"{name} does not declare the expected review state"
 
 
 class TestNavigation:

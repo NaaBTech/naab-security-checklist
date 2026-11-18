@@ -29,42 +29,49 @@ status, and each entry links to the document. Every published control carries al
 required fields, and every control identifier is registered in the append-only
 [control registry](../references/control-registry.csv).
 
-| Checklist | Checklist ID | Status | Controls | Document |
+| Checklist | Checklist ID | Status | Review state | Controls | Document |
 |---|---|---|---|---|
-| Network Architecture Security | `NET-ARCH` | Draft | 9 | [network-architecture.md](network-architecture.md) |
-| Network Segmentation and Isolation | `NET-SEG` | Draft | 9 | [network-segmentation.md](network-segmentation.md) |
-| Firewall Security | `NET-FW` | Draft | 12 | [firewall-security.md](firewall-security.md) |
-| Router and Switch Security | `NET-DEV` | Draft | 10 | [network-device-security.md](network-device-security.md) |
-| VPN Security | `NET-VPN` | Draft | 10 | [vpn-security.md](vpn-security.md) |
-| Remote Access Security | `NET-REMOTE` | Draft | 8 | [remote-access-security.md](remote-access-security.md) |
-| Wireless Network Security | `NET-WIRELESS` | Draft | 9 | [wireless-network-security.md](wireless-network-security.md) |
-| DNS Security | `NET-DNS` | Draft | 9 | [dns-security.md](dns-security.md) |
-| DHCP Security | `NET-DHCP` | Draft | 8 | [dhcp-security.md](dhcp-security.md) |
-| Network Access Control | `NET-NAC` | Draft | 8 | [network-access-control.md](network-access-control.md) |
-| IDS/IPS Security | `NET-IDSIPS` | Draft | 9 | [ids-ips-security.md](ids-ips-security.md) |
-| DDoS Protection | `NET-DDOS` | Draft | 8 | [ddos-protection.md](ddos-protection.md) |
-| Network Traffic Monitoring | `NET-MON` | Draft | 9 | [network-traffic-monitoring.md](network-traffic-monitoring.md) |
-| Secure Network Protocols | `NET-PROTO` | Draft | 10 | [secure-network-protocols.md](secure-network-protocols.md) |
-| TLS Configuration | `NET-TLS` | Draft | 9 | [tls-configuration.md](tls-configuration.md) |
-| Zero Trust Network Architecture | `NET-ZTNA` | Draft | 8 | [zero-trust-network-architecture.md](zero-trust-network-architecture.md) |
-| Network Exposure Management | `NET-EXPOSE` | Draft | 8 | [network-exposure-management.md](network-exposure-management.md) |
-| **Total** | | | **153** | |
+| Network Architecture Security | `NET-ARCH` | Draft | Authoring Complete | 9 | [network-architecture.md](network-architecture.md) |
+| Network Segmentation and Isolation | `NET-SEG` | Draft | Authoring Complete | 9 | [network-segmentation.md](network-segmentation.md) |
+| Firewall Security | `NET-FW` | Draft | Authoring Complete | 12 | [firewall-security.md](firewall-security.md) |
+| Router and Switch Security | `NET-DEV` | Draft | Authoring Complete | 10 | [network-device-security.md](network-device-security.md) |
+| VPN Security | `NET-VPN` | Draft | Authoring Complete | 10 | [vpn-security.md](vpn-security.md) |
+| Remote Access Security | `NET-REMOTE` | Draft | Authoring Complete | 8 | [remote-access-security.md](remote-access-security.md) |
+| Wireless Network Security | `NET-WIRELESS` | Draft | Authoring Complete | 9 | [wireless-network-security.md](wireless-network-security.md) |
+| DNS Security | `NET-DNS` | Draft | Authoring Complete | 9 | [dns-security.md](dns-security.md) |
+| DHCP Security | `NET-DHCP` | Draft | Authoring Complete | 8 | [dhcp-security.md](dhcp-security.md) |
+| Network Access Control | `NET-NAC` | Draft | Authoring Complete | 8 | [network-access-control.md](network-access-control.md) |
+| IDS/IPS Security | `NET-IDSIPS` | Draft | Authoring Complete | 9 | [ids-ips-security.md](ids-ips-security.md) |
+| DDoS Protection | `NET-DDOS` | Draft | Authoring Complete | 8 | [ddos-protection.md](ddos-protection.md) |
+| Network Traffic Monitoring | `NET-MON` | Draft | Authoring Complete | 9 | [network-traffic-monitoring.md](network-traffic-monitoring.md) |
+| Secure Network Protocols | `NET-PROTO` | Draft | Authoring Complete | 10 | [secure-network-protocols.md](secure-network-protocols.md) |
+| TLS Configuration | `NET-TLS` | Draft | Authoring Complete | 9 | [tls-configuration.md](tls-configuration.md) |
+| Zero Trust Network Architecture | `NET-ZTNA` | Draft | Authoring Complete | 8 | [zero-trust-network-architecture.md](zero-trust-network-architecture.md) |
+| Network Exposure Management | `NET-EXPOSE` | Draft | Authoring Complete | 8 | [network-exposure-management.md](network-exposure-management.md) |
+| **Total** | | | | **163** | |
 
 ### Status meaning
 
-| Status | Meaning |
-|---|---|
-| `Planned` | The topic is identified; no document exists. |
-| `Draft` | The document is authored and passes validation, and awaits independent technical review. |
-| `Review` | The document has been reviewed and the review findings are being applied. |
-| `Published` | The document has been reviewed, its findings are closed and it is released. |
+| Field | Value | Meaning |
+|---|---|---|
+| `Status` | `Draft` | The document is not released. |
+| `Review State` | `Authoring Complete` | The content is complete and passes every automated gate; it awaits independent technical review. |
+| `Review State` | `Technical Review` | The document is with a reviewer; findings may be open. |
+| `Review State` | `Published` | The independent technical review is complete, its findings are closed, and the document is released. |
 
-The checklists in this domain are at `Draft`. They are complete in structure — all eleven fields
-on every control, an exact verification procedure for each, and an authoritative reference for
-each — and they pass every automated gate. They are not yet at `Published`, because publication
-requires the independent technical review described in
-[contributing-checklist.md](../00-overview/contributing-checklist.md), and that review has not
-happened yet.
+The checklists in this domain are at `Draft` / `Authoring Complete`. They are complete
+in structure — all eleven fields on every control, an exact verification procedure for
+each, and an authoritative reference for each — and they pass every automated gate.
+They are not yet at `Published`, because publication requires the independent technical
+review described in [contributing-checklist.md](../00-overview/contributing-checklist.md),
+and that review has not happened yet. Passing the automated validation does not promote
+a checklist.
+
+The 153 controls of this domain are registered in the
+[control registry](../references/control-registry.csv) with the state `Draft`, which
+records that the control is written but has not been independently reviewed. Sixteen
+identifiers allocated in advance for later domains remain `Reserved`; none of them has
+been reused.
 
 ### Amendment to the planned topic list
 
