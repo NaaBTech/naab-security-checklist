@@ -142,6 +142,36 @@ nav:
       - Zero Trust Network Architecture: 02-network-security/zero-trust-network-architecture.md
   - 03 · Server & OS Security:
       - Overview: 03-server-os-security/index.md
+      - Linux Filesystem Permissions: 03-server-os-security/linux-filesystem-permissions.md
+      - Linux Firewall Security: 03-server-os-security/linux-firewall-security.md
+      - Linux Kernel Security: 03-server-os-security/linux-kernel-security.md
+      - Linux Mandatory Access Control: 03-server-os-security/linux-mandatory-access-control.md
+      - Linux Package Management and Updates: 03-server-os-security/linux-package-management.md
+      - Linux Privilege Management: 03-server-os-security/linux-privilege-management.md
+      - Linux Server Hardening: 03-server-os-security/linux-server-hardening.md
+      - Linux SSH Security: 03-server-os-security/linux-ssh-security.md
+      - Linux sudo Security: 03-server-os-security/linux-sudo-security.md
+      - Linux System Services: 03-server-os-security/linux-system-services.md
+      - Linux User and Group Management: 03-server-os-security/linux-user-group-management.md
+      - Server Backup Security: 03-server-os-security/server-backup-security.md
+      - General Server Hardening: 03-server-os-security/server-hardening.md
+      - Server Logging and Auditing: 03-server-os-security/server-logging-auditing.md
+      - Server Remote Administration: 03-server-os-security/server-remote-administration.md
+      - Server Time Synchronisation: 03-server-os-security/server-time-synchronisation.md
+      - Active Directory Security: 03-server-os-security/windows-active-directory.md
+      - Windows Authentication: 03-server-os-security/windows-authentication.md
+      - Windows Defender Security: 03-server-os-security/windows-defender-security.md
+      - Windows Event Logging: 03-server-os-security/windows-event-logging.md
+      - Windows Firewall Security: 03-server-os-security/windows-firewall-security.md
+      - Group Policy Security: 03-server-os-security/windows-group-policy.md
+      - Windows Local Security Policy: 03-server-os-security/windows-local-security-policy.md
+      - Windows NTFS Permissions: 03-server-os-security/windows-ntfs-permissions.md
+      - Windows Patch Management: 03-server-os-security/windows-patch-management.md
+      - Windows PowerShell Security: 03-server-os-security/windows-powershell-security.md
+      - Windows RDP Security: 03-server-os-security/windows-rdp-security.md
+      - Windows Remote Management: 03-server-os-security/windows-remote-management.md
+      - Windows Server Hardening: 03-server-os-security/windows-server-hardening.md
+      - Windows Service Account Security: 03-server-os-security/windows-service-account-security.md
   - 04 · Web Application Security:
       - Overview: 04-web-application-security/index.md
   - 05 · API & Web Services Security:

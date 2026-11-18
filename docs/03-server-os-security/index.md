@@ -29,23 +29,70 @@ is [10 · Identity & Access Management](../10-identity-access-security/index.md)
 
 ## Planned Checklists
 
-| Checklist | Checklist ID | Status |
+Thirty checklists cover this domain: five general server controls, eleven Linux-specific
+controls and fourteen Windows-specific controls. Every control carries all eleven required
+fields, and every control identifier is registered in the append-only
+[control registry](../references/control-registry.csv).
+
+### General server (`SRV`)
+
+| Checklist | Checklist ID | Status | Review state | Controls | Document |
+|---|---|---|---|---|---|
+| General Server Hardening | `SRV-HARDEN` | Draft | Authoring Complete | 9 | [server-hardening.md](server-hardening.md) |
+| Server Logging and Auditing | `SRV-AUDIT` | Draft | Authoring Complete | 8 | [server-logging-auditing.md](server-logging-auditing.md) |
+| Server Time Synchronisation | `SRV-TIME` | Draft | Authoring Complete | 6 | [server-time-synchronisation.md](server-time-synchronisation.md) |
+| Server Remote Administration | `SRV-REMOTE` | Draft | Authoring Complete | 8 | [server-remote-administration.md](server-remote-administration.md) |
+| Server Backup Security | `SRV-BACKUP` | Draft | Authoring Complete | 7 | [server-backup-security.md](server-backup-security.md) |
+
+### Linux (`LNX`)
+
+| Checklist | Checklist ID | Status | Review state | Controls | Document |
+|---|---|---|---|---|---|
+| Linux Server Hardening | `LNX-HARDEN` | Draft | Authoring Complete | 9 | [linux-server-hardening.md](linux-server-hardening.md) |
+| Linux SSH Security | `LNX-SSH` | Draft | Authoring Complete | 9 | [linux-ssh-security.md](linux-ssh-security.md) |
+| Linux User and Group Management | `LNX-USERS` | Draft | Authoring Complete | 8 | [linux-user-group-management.md](linux-user-group-management.md) |
+| Linux Privilege Management | `LNX-PRIV` | Draft | Authoring Complete | 7 | [linux-privilege-management.md](linux-privilege-management.md) |
+| Linux sudo Security | `LNX-SUDO` | Draft | Authoring Complete | 8 | [linux-sudo-security.md](linux-sudo-security.md) |
+| Linux Mandatory Access Control | `LNX-MAC` | Draft | Authoring Complete | 8 | [linux-mandatory-access-control.md](linux-mandatory-access-control.md) |
+| Linux Firewall Security | `LNX-FW` | Draft | Authoring Complete | 8 | [linux-firewall-security.md](linux-firewall-security.md) |
+| Linux Filesystem Permissions | `LNX-FS` | Draft | Authoring Complete | 8 | [linux-filesystem-permissions.md](linux-filesystem-permissions.md) |
+| Linux System Services | `LNX-SVC` | Draft | Authoring Complete | 8 | [linux-system-services.md](linux-system-services.md) |
+| Linux Kernel Security | `LNX-KERNEL` | Draft | Authoring Complete | 8 | [linux-kernel-security.md](linux-kernel-security.md) |
+| Linux Package Management and Updates | `LNX-PKG` | Draft | Authoring Complete | 7 | [linux-package-management.md](linux-package-management.md) |
+
+### Windows (`WND`)
+
+| Checklist | Checklist ID | Status | Review state | Controls | Document |
+|---|---|---|---|---|---|
+| Windows Server Hardening | `WND-HARDEN` | Draft | Authoring Complete | 9 | [windows-server-hardening.md](windows-server-hardening.md) |
+| Active Directory Security | `WND-AD` | Draft | Authoring Complete | 9 | [windows-active-directory.md](windows-active-directory.md) |
+| Group Policy Security | `WND-GPO` | Draft | Authoring Complete | 7 | [windows-group-policy.md](windows-group-policy.md) |
+| Windows Authentication | `WND-AUTH` | Draft | Authoring Complete | 8 | [windows-authentication.md](windows-authentication.md) |
+| Windows Local Security Policy | `WND-LSP` | Draft | Authoring Complete | 7 | [windows-local-security-policy.md](windows-local-security-policy.md) |
+| Windows Firewall Security | `WND-FW` | Draft | Authoring Complete | 7 | [windows-firewall-security.md](windows-firewall-security.md) |
+| PowerShell Security | `WND-PS` | Draft | Authoring Complete | 8 | [windows-powershell-security.md](windows-powershell-security.md) |
+| Windows RDP Security | `WND-RDP` | Draft | Authoring Complete | 8 | [windows-rdp-security.md](windows-rdp-security.md) |
+| Windows Defender Security | `WND-DEF` | Draft | Authoring Complete | 7 | [windows-defender-security.md](windows-defender-security.md) |
+| Windows Event Logging | `WND-EVT` | Draft | Authoring Complete | 7 | [windows-event-logging.md](windows-event-logging.md) |
+| Windows Service Account Security | `WND-SVC` | Draft | Authoring Complete | 7 | [windows-service-account-security.md](windows-service-account-security.md) |
+| Windows NTFS Permissions | `WND-NTFS` | Draft | Authoring Complete | 7 | [windows-ntfs-permissions.md](windows-ntfs-permissions.md) |
+| Windows Patch Management | `WND-PATCH` | Draft | Authoring Complete | 7 | [windows-patch-management.md](windows-patch-management.md) |
+| Windows Remote Management | `WND-WRM` | Draft | Authoring Complete | 7 | [windows-remote-management.md](windows-remote-management.md) |
+| **Total** | | | | **231** | |
+
+### Status meaning
+
+| Field | Value | Meaning |
 |---|---|---|
-| Linux Server Security | `LNX-SERVER` | Planned |
-| Windows Server Security | `WND-SERVER` | Planned |
-| SSH Security | `LNX-SSH` | Planned |
-| RDP Security | `WND-RDP` | Planned |
-| User and Group Permissions | `SRV-PERM` | Planned |
-| Privilege Management | `SRV-PRIV` | Planned |
-| Kernel and OS Hardening | `SRV-HARDEN` | Planned |
-| System Services Hardening | `SRV-SVC` | Planned |
-| Patch and Update Management | `SRV-PATCH` | Planned |
-| Filesystem Security | `SRV-FS` | Planned |
-| SELinux and AppArmor | `SRV-MAC` | Planned |
-| Host Firewall Security | `SRV-HFW` | Planned |
-| Endpoint Detection and Response | `SRV-EDR` | Planned |
-| Server Configuration Auditing | `SRV-AUDIT` | Planned |
-| Server Remote Management Security | `SRV-REMOTE` | Planned |
+| `Status` | `Draft` | The document is not released. |
+| `Review State` | `Authoring Complete` | The content is complete and passes every automated gate; it awaits independent technical review. |
+| `Review State` | `Technical Review` | The document is with a reviewer; findings may be open. |
+| `Review State` | `Published` | The independent technical review is complete, its findings are closed, and the document is released. |
+
+The checklists in this domain are at `Draft` / `Authoring Complete`. They are not yet at
+`Published`, because publication requires the independent technical review described in
+[contributing-checklist.md](../00-overview/contributing-checklist.md), and that review has not
+happened yet. Passing the automated validation does not promote a checklist.
 
 ## Relevant Standards
 
@@ -58,6 +105,10 @@ is [10 · Identity & Access Management](../10-identity-access-security/index.md)
 | CIS Benchmarks | per product | Configuration hardening baselines for the specific distribution or operating system version under assessment. Referenced as **alignment** only; benchmark text is member-gated and is not reproduced. |
 | Red Hat / AlmaLinux / Ubuntu / Debian security documentation | per release | Distribution-specific guidance for `sshd`, PAM, systemd, SELinux and AppArmor, and the distribution's own hardening profiles. |
 | Microsoft Windows security baselines and guidance | per release | Group Policy, Defender, BitLocker, RDP and Windows event logging configuration. |
+
+Every source cited by a control in this domain is recorded in the
+[source registry](../references/source-registry.csv) with its version, publication date,
+canonical URL, licence and verification date.
 
 ## Development Notes
 
@@ -72,7 +123,7 @@ is [10 · Identity & Access Management](../10-identity-access-security/index.md)
   procedure.
 - **Verification combines configuration inspection with runtime observation.** A correct
   `sshd_config` that is overridden by an included file is a failure; the procedure therefore
-  reads the *effective* configuration, not the file alone.
+  reads the _effective_ configuration, not the file alone.
 - **Universal versus platform-specific.** The `SRV` family states the requirement once; the
   `LNX` and `WND` families state the implementation. Neither duplicates the other.
 
