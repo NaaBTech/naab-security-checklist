@@ -38,7 +38,7 @@ Add the checklist to the domain index with its identifier and status.
 - `DOMAIN-CODE` must be one of the registered codes: `GRC`, `NET`, `SRV`, `LNX`, `WND`,
   `WEB`, `API`, `DB`, `CLD`, `CTR`, `DEV`, `IAM`, `DPB`, `CRY`, `LOG`, `BDR`, `IR`, `EDM`,
   `END`, `MOB`, `PHY`, `AIS`.
-- `TOPIC-CODE` is two to eight uppercase letters or digits. Use the vendor name for
+- `TOPIC-CODE` is two to fifteen uppercase letters or digits. Use the vendor name for
   vendor-specific content: `DB-MYSQL-001`, `CLD-AWS-001`. The upper bound is eight
   because the published checklist identifiers include `NET-REMOTE`, `NET-WIRELESS`,
   `NET-IDSIPS` and `NET-EXPOSE`; the original rule of two to five was stated in the

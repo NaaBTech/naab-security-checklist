@@ -143,20 +143,20 @@ DOMAIN_CODES = (
 #: at all. The identifiers are retained, because the control identifier scheme
 #: is append-only and renaming them would break published references; the
 #: rule is widened instead.
-CONTROL_ID_RE = re.compile(r"^[A-Z]{2,5}-[A-Z0-9]{2,8}-\d{3}$")
+CONTROL_ID_RE = re.compile(r"^[A-Z]{2,5}-[A-Z0-9]{2,15}-\d{3}$")
 
 #: A control identifier appearing anywhere in text.
-CONTROL_ID_TOKEN_RE = re.compile(r"\b([A-Z]{2,5}-[A-Z0-9]{2,8}-\d{3})\b")
+CONTROL_ID_TOKEN_RE = re.compile(r"\b([A-Z]{2,5}-[A-Z0-9]{2,15}-\d{3})\b")
 
 #: A checklist identifier: ``DOMAIN-TOPIC`` (no numeric suffix).
-CHECKLIST_ID_RE = re.compile(r"^[A-Z]{2,5}-[A-Z0-9]{2,8}$")
+CHECKLIST_ID_RE = re.compile(r"^[A-Z]{2,5}-[A-Z0-9]{2,15}$")
 
 #: A heading that defines a control: ``DOMAIN-TOPIC-NNN Title``.
 #:
 #: This is matched against the heading *text* (the part after the ``###``
 #: marker), not against the raw Markdown line.
 CONTROL_HEADING_RE = re.compile(
-    r"^(?P<id>[A-Z]{2,5}-[A-Z0-9]{2,8}-\d{3})\s+(?P<title>.+?)\s*$"
+    r"^(?P<id>[A-Z]{2,5}-[A-Z0-9]{2,15}-\d{3})\s+(?P<title>.+?)\s*$"
 )
 
 #: A checklist metadata bullet: ``- **Checklist ID:** value``.

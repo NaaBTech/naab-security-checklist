@@ -426,6 +426,16 @@ Web Services Security and Database Security — follow in turn.
 See [`docs/00-overview/roadmap.md`](docs/00-overview/roadmap.md) for the full plan, the
 per-phase scope and the maintenance model.
 
+## For AI coding agents
+
+This repository is designed to be continued by any AI coding agent. Start by reading:
+
+- [`AGENTS.md`](AGENTS.md) - agent instructions and development rules.
+- [`docs/00-overview/project-status.md`](docs/00-overview/project-status.md) - current state.
+- [`docs/00-overview/project-handover.md`](docs/00-overview/project-handover.md) - handover document.
+
+Do not assume previous conversation context is available.
+
 ---
 
 *Licensed under a split model: documentation under CC BY-SA 4.0, tooling under Apache-2.0.

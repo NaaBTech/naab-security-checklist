@@ -18,6 +18,16 @@ site_dir: site
 
 exclude_docs: |
   references/vendor/asvs-5.0.0-requirements.csv
+  00-overview/project-handover.md
+  00-overview/project-status.md
+  00-overview/registry-reconciliation.md
+  00-overview/decisions/adr-001-control-id-strategy.md
+  00-overview/decisions/adr-002-assessment-model.md
+  00-overview/decisions/adr-003-licensing-strategy.md
+  00-overview/decisions/adr-004-asvs-mapping-strategy.md
+  00-overview/decisions/adr-005-reference-registry-design.md
+  00-overview/decisions/adr-006-validation-architecture.md
+  00-overview/decisions/adr-007-publication-lifecycle.md
 
 repo_url: ""
 edit_uri: ""
@@ -258,3 +268,13 @@ not_in_nav: |
   references/control-registry.csv
   references/vendor/README.md
   references/vendor/asvs-5.0.0-requirements.csv
+  00-overview/project-handover.md
+  00-overview/project-status.md
+  00-overview/registry-reconciliation.md
+  00-overview/decisions/adr-001-control-id-strategy.md
+  00-overview/decisions/adr-002-assessment-model.md
+  00-overview/decisions/adr-003-licensing-strategy.md
+  00-overview/decisions/adr-004-asvs-mapping-strategy.md
+  00-overview/decisions/adr-005-reference-registry-design.md
+  00-overview/decisions/adr-006-validation-architecture.md
+  00-overview/decisions/adr-007-publication-lifecycle.md
