@@ -1,0 +1,279 @@
+# Web Session Control
+
+## Metadata
+
+- **Checklist ID:** WEB-SESSCTRL
+- **Domain:** 04 · Web Application Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-19
+- **Last Reviewed:** 2026-11-19
+- **Review Frequency:** Quarterly
+- **Applicable Environments:** Every web application in the estate
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
+
+A session that never expires, that cannot be revoked, or that survives a password
+change is a session that can be stolen and used indefinitely. This checklist states
+the requirements for controlling the session lifecycle after it is created.
+
+## 2. Scope
+
+**In scope**
+
+- Idle timeout
+- Absolute timeout
+- Session revocation on logout
+- Concurrent session limits
+- Secure logout
+- Session invalidation on password change
+- Session invalidation on privilege change
+- Session management after authentication changes
+- Session monitoring
+
+**Out of scope**
+
+- Session creation and identifiers — see
+  [Web Session Management](web-session-management.md)
+- Cookie attributes — see
+  [Web Cookie Security](web-cookie-security.md)
+
+## 3. Applicability
+
+Every control applies to every web application.
+
+## 4. Prerequisites
+
+- **Access required:** the application's session configuration and the source code.
+- **Permissions:** read access to the source code.
+- **Preparation:** record the session mechanism in use.
+- **Authorisation:** all verification procedures are passive.
+
+### Verification safety
+
+All controls are read-only.
+
+## 5. Security Checklist
+
+### WEB-SESSCTRL-001 Idle Timeout Is Configured
+
+- **Requirement:** The application terminates a session after a defined period of
+  inactivity, and the timeout is appropriate for the application's risk level.
+- **Security Objective:** An unattended session does not remain available.
+- **Risk:** A session that never times out is a session that is available to
+  anyone who gains access to the device.
+- **Applicability:** Applies to every web application.
+- **Priority:** Required
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Log in and remain inactive.
+  2. Confirm that the session is terminated after the timeout.
+  3. Confirm that the timeout is enforced server-side.
+  4. Confirm that the timeout is appropriate for the risk level.
+- **Expected Result:** Idle timeout is configured and enforced.
+- **Evidence:** The configuration and the test result.
+- **Remediation:** Configure the idle timeout.
+- **References:** OWASP ASVS v5.0.0, V7.3.1 — <https://asvs.owasp.org/>; NIST SP
+  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### WEB-SESSCTRL-002 Absolute Timeout Is Configured
+
+- **Requirement:** The application terminates a session after a defined absolute
+  duration, regardless of activity.
+- **Security Objective:** A session cannot persist indefinitely.
+- **Risk:** An idle timeout alone allows a session to persist indefinitely if the
+  user keeps it active. An absolute timeout ensures that every session ends.
+- **Applicability:** Applies to every web application.
+- **Priority:** Required
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Log in and remain active.
+  2. Confirm that the session is terminated after the absolute duration.
+  3. Confirm that the duration is enforced server-side.
+- **Expected Result:** Absolute timeout is configured and enforced.
+- **Evidence:** The configuration and the test result.
+- **Remediation:** Configure the absolute timeout.
+- **References:** OWASP ASVS v5.0.0, V7.3.2 — <https://asvs.owasp.org/>; NIST SP
+  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### WEB-SESSCTRL-003 Session Revocation on Logout Is Enforced
+
+- **Requirement:** When a user logs out, the session is revoked server-side, and
+  the session identifier is invalidated.
+- **Security Objective:** A logged-out session cannot be reused.
+- **Risk:** A logout that only clears the client-side cookie leaves the session
+  valid on the server. An attacker who captured the identifier can still use it.
+- **Applicability:** Applies to every web application.
+- **Priority:** Required
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Log in and capture the session identifier.
+  2. Log out.
+  3. Attempt to use the captured identifier.
+  4. Confirm that it is rejected.
+- **Expected Result:** Logout revokes the session server-side.
+- **Evidence:** The test result.
+- **Remediation:** Revoke the session on logout.
+- **References:** OWASP ASVS v5.0.0, V7.3.2 — <https://asvs.owasp.org/>; NIST SP
+  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### WEB-SESSCTRL-004 Concurrent Sessions Are Limited
+
+- **Requirement:** The application limits the number of concurrent sessions per
+  user, and the limit is appropriate for the application's risk level.
+- **Security Objective:** A stolen credential cannot be used from many places at
+  once.
+- **Risk:** An application that allows unlimited concurrent sessions cannot detect
+  a stolen credential. The limit is the detection mechanism.
+- **Applicability:** Applies to every web application.
+- **Priority:** Required
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Log in from multiple clients.
+  2. Confirm that the limit is enforced.
+  3. Confirm that the oldest session is revoked when the limit is exceeded.
+- **Expected Result:** Concurrent sessions are limited.
+- **Evidence:** The configuration and the test result.
+- **Remediation:** Limit concurrent sessions.
+- **References:** OWASP ASVS v5.0.0, V7.3.2 — <https://asvs.owasp.org/>; NIST SP
+  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### WEB-SESSCTRL-005 Logout Is Secure
+
+- **Requirement:** Logout clears the session on the client and the server, and
+  clears any cached data.
+- **Security Objective:** No session data remains after logout.
+- **Risk:** A logout that leaves session data in the browser cache allows a
+  subsequent user to see the previous user's data.
+- **Applicability:** Applies to every web application.
+- **Priority:** Required
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Log in and access sensitive data.
+  2. Log out.
+  3. Confirm that the session is cleared on the client.
+  4. Confirm that the session is cleared on the server.
+  5. Confirm that cached data is cleared.
+- **Expected Result:** Logout clears all session data.
+- **Evidence:** The test result.
+- **Remediation:** Clear all session data on logout.
+- **References:** OWASP ASVS v5.0.0, V7.3.2 — <https://asvs.owasp.org/>; NIST SP
+  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### WEB-SESSCTRL-006 Session Is Invalidated on Password Change
+
+- **Requirement:** When a user changes their password, all existing sessions are
+  invalidated.
+- **Security Objective:** A stolen session cannot persist after a password change.
+- **Risk:** A session that persists after a password change allows an attacker who
+  stole the session to keep using it. The session must be invalidated.
+- **Applicability:** Applies to every web application.
+- **Priority:** Required
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Log in from two clients.
+  2. Change the password on one client.
+  3. Confirm that the other client's session is invalidated.
+- **Expected Result:** Password change invalidates all sessions.
+- **Evidence:** The test result.
+- **Remediation:** Invalidate all sessions on password change.
+- **References:** OWASP ASVS v5.0.0, V7.3.2 — <https://asvs.owasp.org/>; NIST SP
+  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### WEB-SESSCTRL-007 Session Is Invalidated on Privilege Change
+
+- **Requirement:** When a user's privileges change, all existing sessions are
+  invalidated and re-authentication is required.
+- **Security Objective:** A session that was established with lower privileges does
+  not persist with higher privileges.
+- **Risk:** A session that persists after a privilege change allows a user to
+  continue with their old privileges, or to use a stolen session with new
+  privileges.
+- **Applicability:** Applies to every web application.
+- **Priority:** Required
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Change a user's privileges.
+  2. Confirm that existing sessions are invalidated.
+  3. Confirm that re-authentication is required.
+- **Expected Result:** Privilege change invalidates sessions.
+- **Evidence:** The test result.
+- **Remediation:** Invalidate sessions on privilege change.
+- **References:** OWASP ASVS v5.0.0, V7.3.2 — <https://asvs.owasp.org/>; NIST SP
+  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### WEB-SESSCTRL-008 Session Is Monitored
+
+- **Requirement:** Session activity is monitored for anomalies — unusual locations,
+  unusual times, and concurrent sessions from different locations — and alerts
+  are raised.
+- **Security Objective:** Session theft is detected.
+- **Risk:** A stolen session that is not monitored is used until it expires. The
+  monitoring is the detection mechanism.
+- **Applicability:** Applies to every web application.
+- **Priority:** Recommended
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Confirm that session monitoring exists.
+  2. Confirm that alerts are raised for anomalies.
+  3. Confirm that the alerts reach a named destination.
+  4. Review the alert records.
+- **Expected Result:** Session activity is monitored with alerts.
+- **Evidence:** The monitoring configuration and the alert records.
+- **Remediation:** Add session monitoring.
+- **References:** OWASP ASVS v5.0.0, V7.3.2 — <https://asvs.owasp.org/>; NIST SP
+  800-53 Rev. 5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+## 6. Assessment Summary
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| WEB-SESSCTRL-001 | Idle Timeout Is Configured | Required | NOT-TESTED | | | | |
+| WEB-SESSCTRL-002 | Absolute Timeout Is Configured | Required | NOT-TESTED | | | | |
+| WEB-SESSCTRL-003 | Session Revocation on Logout Is Enforced | Required | NOT-TESTED | | | | |
+| WEB-SESSCTRL-004 | Concurrent Sessions Are Limited | Required | NOT-TESTED | | | | |
+| WEB-SESSCTRL-005 | Logout Is Secure | Required | NOT-TESTED | | | | |
+| WEB-SESSCTRL-006 | Session Is Invalidated on Password Change | Required | NOT-TESTED | | | | |
+| WEB-SESSCTRL-007 | Session Is Invalidated on Privilege Change | Required | NOT-TESTED | | | | |
+| WEB-SESSCTRL-008 | Session Is Monitored | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 8 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+applications and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-53 Rev. 5, _Security and Privacy Controls for Information Systems and
+  Organizations_ (Release 5.2.0) —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
+- OWASP ASVS v5.0.0 — <https://asvs.owasp.org/> — CC BY-SA 4.0
+- OWASP Top 10:2025 — <https://top10.owasp.org/> — CC BY-SA 4.0
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

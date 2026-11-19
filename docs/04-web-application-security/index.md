@@ -22,30 +22,47 @@ This domain does **not** cover the API-only surface; see
 
 ## Planned Checklists
 
-| Checklist | Checklist ID | Status |
-|---|---|---|
-| Web Application Architecture Security | `WEB-ARCH` | Planned |
-| Authentication Security | `WEB-AUTH` | Planned |
-| Authorization and Access Control | `WEB-AUTHZ` | Planned |
-| Session Management | `WEB-SESS` | Planned |
-| Input Validation | `WEB-INPUT` | Planned |
-| Output Encoding | `WEB-OUTPUT` | Planned |
-| SQL Injection Prevention | `WEB-SQLI` | Planned |
-| Cross-Site Scripting (XSS) | `WEB-XSS` | Planned |
-| Cross-Site Request Forgery (CSRF) | `WEB-CSRF` | Planned |
-| Server-Side Request Forgery (SSRF) | `WEB-SSRF` | Planned |
-| File Upload Security | `WEB-UPLOAD` | Planned |
-| File Download Security | `WEB-DOWNLOAD` | Planned |
-| Path Traversal | `WEB-PATH` | Planned |
-| Security Headers | `WEB-HEADERS` | Planned |
-| CORS Configuration | `WEB-CORS` | Planned |
-| Cookie Security | `WEB-COOKIE` | Planned |
-| Cryptographic Security | `WEB-CRYPTO` | Planned |
-| Error Handling | `WEB-ERRORS` | Planned |
-| Business Logic Security | `WEB-BIZLOGIC` | Planned |
-| Multi-Tenant Application Security | `WEB-MULTITENANT` | Planned |
-| Web Application Configuration | `WEB-CONFIG` | Planned |
-| Web Application Security Testing | `WEB-TESTING` | Planned |
+| Checklist | Checklist ID | Status | Review state | Controls | Document |
+|---|---|---|---|---|---|
+| Web Account Abuse Protection | WEB-ACCTABUSE | Draft | Authoring Complete | 9 | [web-account-abuse-protection.md](web-account-abuse-protection.md) |
+| Web Application Architecture Security | WEB-ARCH | Draft | Authoring Complete | 9 | [web-application-architecture-security.md](web-application-architecture-security.md) |
+| Web Application Security Monitoring | WEB-APPMON | Draft | Authoring Complete | 6 | [web-application-monitoring.md](web-application-monitoring.md) |
+| Web Application Security Testing | WEB-TESTING | Draft | Authoring Complete | 7 | [web-application-security-testing.md](web-application-security-testing.md) |
+| Web Authentication Recovery | WEB-AUTHRECOVERY | Draft | Authoring Complete | 9 | [web-authentication-recovery.md](web-authentication-recovery.md) |
+| Web Authentication Security | WEB-AUTH | Draft | Authoring Complete | 9 | [web-authentication-security.md](web-authentication-security.md) |
+| Web Authorization Security | WEB-AUTHZ | Draft | Authoring Complete | 9 | [web-authorization-security.md](web-authorization-security.md) |
+| Web Browser Security | WEB-BROWSERSEC | Draft | Authoring Complete | 7 | [web-browser-security.md](web-browser-security.md) |
+| Web Business Logic Security | WEB-BIZLOGIC | Draft | Authoring Complete | 9 | [web-business-logic-security.md](web-business-logic-security.md) |
+| Web Command and Template Injection | WEB-CMDTEMPL | Draft | Authoring Complete | 8 | [web-command-template-injection.md](web-command-template-injection.md) |
+| Web Cookie Security | WEB-COOKIE | Draft | Authoring Complete | 7 | [web-cookie-security.md](web-cookie-security.md) |
+| CORS Security | WEB-CORS | Draft | Authoring Complete | 9 | [web-cors-security.md](web-cors-security.md) |
+| Web Cryptographic Security | WEB-CRYPTO | Draft | Authoring Complete | 9 | [web-cryptographic-security.md](web-cryptographic-security.md) |
+| Web CSRF Protection | WEB-CSRF | Draft | Authoring Complete | 9 | [web-csrf-protection.md](web-csrf-protection.md) |
+| Error Handling | WEB-ERRLOG | Draft | Authoring Complete | 9 | [web-error-handling.md](web-error-handling.md) |
+| File Storage, Download and Temporary File Security | WEB-FILESTORE | Draft | Authoring Complete | 9 | [web-file-storage-download.md](web-file-storage-download.md) |
+| File Upload Security | WEB-FILEUPLOAD | Draft | Authoring Complete | 9 | [web-file-upload-security.md](web-file-upload-security.md) |
+| Web Input Validation | WEB-INPUT | Draft | Authoring Complete | 8 | [web-input-validation.md](web-input-validation.md) |
+| Web Multi-Factor Authentication | WEB-MFA | Draft | Authoring Complete | 7 | [web-multi-factor-authentication.md](web-multi-factor-authentication.md) |
+| Multi-Tenant Application Architecture | WEB-MTARCH | Draft | Authoring Complete | 8 | [web-multi-tenant-architecture.md](web-multi-tenant-architecture.md) |
+| Web Object and Function Authorization | WEB-OBJAUTHZ | Draft | Authoring Complete | 9 | [web-object-function-authorization.md](web-object-function-authorization.md) |
+| Web Output Encoding and XSS | WEB-OUTENC | Draft | Authoring Complete | 8 | [web-output-encoding-xss.md](web-output-encoding-xss.md) |
+| Web Password Security | WEB-PWD | Draft | Authoring Complete | 8 | [web-password-security.md](web-password-security.md) |
+| Web Password Storage | WEB-PWDSTORE | Draft | Authoring Complete | 6 | [web-password-storage.md](web-password-storage.md) |
+| Race Conditions and Concurrency Abuse | WEB-RACE | Draft | Authoring Complete | 7 | [web-race-conditions.md](web-race-conditions.md) |
+| Web Security Boundaries and Trust Zones | WEB-BOUNDARY | Draft | Authoring Complete | 8 | [web-security-boundaries-trust-zones.md](web-security-boundaries-trust-zones.md) |
+| Security Event Logging | WEB-SECEVTLOG | Draft | Authoring Complete | 9 | [web-security-event-logging.md](web-security-event-logging.md) |
+| Sensitive Business Operation Protection | WEB-SENSBIZOP | Draft | Authoring Complete | 8 | [web-sensitive-business-operations.md](web-sensitive-business-operations.md) |
+| Sensitive Data Exposure | WEB-SENSDATA | Draft | Authoring Complete | 9 | [web-sensitive-data-exposure.md](web-sensitive-data-exposure.md) |
+| Web Session Control | WEB-SESSCTRL | Draft | Authoring Complete | 8 | [web-session-control.md](web-session-control.md) |
+| Web Session Management | WEB-SESS | Draft | Authoring Complete | 7 | [web-session-management.md](web-session-management.md) |
+| Web SQL Injection Prevention | WEB-SQLI | Draft | Authoring Complete | 9 | [web-sql-injection-prevention.md](web-sql-injection-prevention.md) |
+| SSRF, Header Injection, Parameter Pollution and Path Traversal | WEB-SSRFHPP | Draft | Authoring Complete | 9 | [web-ssrf-header-pollution.md](web-ssrf-header-pollution.md) |
+| Web Tenant Authorization | WEB-TENANTAUTHZ | Draft | Authoring Complete | 8 | [web-tenant-authorization.md](web-tenant-authorization.md) |
+| Tenant Data Leakage Prevention | WEB-TENANTLEAK | Draft | Authoring Complete | 9 | [web-tenant-data-leakage.md](web-tenant-data-leakage.md) |
+| Tenant Isolation | WEB-TENANTISO | Draft | Authoring Complete | 9 | [web-tenant-isolation.md](web-tenant-isolation.md) |
+| Tenant Resource Isolation | WEB-TENANTRES | Draft | Authoring Complete | 8 | [web-tenant-resource-isolation.md](web-tenant-resource-isolation.md) |
+| Web Threat Modeling | WEB-THREAT | Draft | Authoring Complete | 7 | [web-threat-modeling.md](web-threat-modeling.md) |
+| **Total** | | | | **312** | |
 
 ## Relevant Standards
 

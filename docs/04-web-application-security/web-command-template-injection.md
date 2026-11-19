@@ -1,0 +1,282 @@
+# Web Command and Template Injection
+
+## Metadata
+
+- **Checklist ID:** WEB-CMDTEMPL
+- **Domain:** 04 · Web Application Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-19
+- **Last Reviewed:** 2026-11-19
+- **Review Frequency:** Quarterly
+- **Applicable Environments:** Every web application in the estate
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
+
+Command injection allows an attacker to execute arbitrary commands on the server.
+Template injection allows an attacker to execute arbitrary code in the template
+engine. Expression language injection allows an attacker to execute arbitrary
+expressions. All three are injection vulnerabilities, and all three are prevented by
+the same principle: never pass user input to an interpreter. This checklist states
+the requirements.
+
+## 2. Scope
+
+**In scope**
+
+- Command execution avoidance
+- Input validation for OS commands
+- Safe APIs
+- Template engine safety
+- Sandboxed template evaluation
+- Expression language injection prevention
+- Expression evaluation safety
+- Command injection testing
+
+**Out of scope**
+
+- General input validation — see
+  [Web Input Validation](web-input-validation.md)
+- SQL injection — see
+  [Web SQL Injection Prevention](web-sql-injection-prevention.md)
+
+## 3. Applicability
+
+Every control applies to every web application.
+
+## 4. Prerequisites
+
+- **Access required:** the application's source code.
+- **Permissions:** read access to the source code.
+- **Preparation:** record the template engine and command execution points.
+- **Authorisation:** all verification procedures are passive except where noted.
+
+### Verification safety
+
+All controls are read-only. Active tests require authorisation.
+
+## 5. Security Checklist
+
+### WEB-CMDTEMPL-001 Command Execution Is Avoided
+
+- **Requirement:** The application does not execute operating system commands
+  based on user input, and avoids command execution where possible.
+- **Security Objective:** No user input reaches a shell.
+- **Risk:** An application that executes commands based on user input allows an
+  attacker to execute arbitrary commands. The command is the injection.
+- **Applicability:** Applies to every web application.
+- **Priority:** Required
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Search the source code for command execution functions.
+  2. Confirm that none take user input.
+  3. Confirm that command execution is avoided where possible.
+- **Expected Result:** Command execution is avoided.
+- **Evidence:** The source code.
+- **Remediation:** Remove command execution or isolate it.
+- **References:** OWASP ASVS v5.0.0, V1.3.1 — <https://asvs.owasp.org/>; NIST SP
+  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### WEB-CMDTEMPL-002 Input Is Validated for OS Commands
+
+- **Requirement:** Where command execution cannot be avoided, input is validated
+  against an allowlist before it is used in a command.
+- **Security Objective:** Only known-good input reaches a command.
+- **Risk:** An application that does not validate input before command execution
+  allows an attacker to inject command separators and additional commands.
+- **Applicability:** Applies to every web application that executes commands.
+- **Priority:** Required
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Identify the command execution points.
+  2. Confirm that input is validated against an allowlist.
+  3. Confirm that the validation is enforced server-side.
+  4. Test with command separators.
+- **Expected Result:** Input is validated for OS commands.
+- **Evidence:** The source code and the test result.
+- **Remediation:** Add allowlist validation.
+- **References:** OWASP ASVS v5.0.0, V1.3.2 — <https://asvs.owasp.org/>; NIST SP
+  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### WEB-CMDTEMPL-003 Safe APIs Are Used
+
+- **Requirement:** The application uses safe APIs that do not invoke a shell, and
+  does not use functions that pass user input to a shell.
+- **Security Objective:** User input never reaches a shell interpreter.
+- **Risk:** An application that uses a shell function — system, exec, or
+  equivalent — passes user input to a shell interpreter. The interpreter
+  interprets metacharacters.
+- **Applicability:** Applies to every web application.
+- **Priority:** Required
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Search the source code for shell functions.
+  2. Confirm that none take user input.
+  3. Confirm that safe APIs are used instead.
+- **Expected Result:** Safe APIs are used.
+- **Evidence:** The source code.
+- **Remediation:** Replace shell functions with safe APIs.
+- **References:** OWASP ASVS v5.0.0, V1.3.3 — <https://asvs.owasp.org/>; NIST SP
+  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### WEB-CMDTEMPL-004 Template Engines Are Used Safely
+
+- **Requirement:** The application uses template engines safely — with
+  auto-escaping enabled, and without allowing user input to control the template.
+- **Security Objective:** User input cannot become template code.
+- **Risk:** An application that renders user input as a template allows an attacker
+  to inject template directives. The directives are executed by the engine.
+- **Applicability:** Applies to every web application that uses templates.
+- **Priority:** Required
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Identify the template engine.
+  2. Confirm that auto-escaping is enabled.
+  3. Confirm that user input is not used as a template.
+  4. Test with template syntax in user input.
+- **Expected Result:** Template engines are used safely.
+- **Evidence:** The source code and the test result.
+- **Remediation:** Enable auto-escaping and prevent user-controlled templates.
+- **References:** OWASP ASVS v5.0.0, V1.3.4 — <https://asvs.owasp.org/>; NIST SP
+  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### WEB-CMDTEMPL-005 Template Evaluation Is Sandboxed
+
+- **Requirement:** Where user-controlled templates are unavoidable, evaluation is
+  sandboxed — with restricted functions, no file access, and no network access.
+- **Security Objective:** A user-controlled template cannot escape the sandbox.
+- **Risk:** A sandboxed template that is not properly sandboxed allows an attacker
+  to escape and execute arbitrary code.
+- **Applicability:** Applies to every web application that allows user-controlled
+  templates.
+- **Priority:** Required
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Identify the sandbox.
+  2. Confirm that it restricts functions, file access, and network access.
+  3. Attempt to escape the sandbox.
+  4. Confirm that the escape is prevented.
+- **Expected Result:** Template evaluation is sandboxed.
+- **Evidence:** The source code and the test result.
+- **Remediation:** Sandbox template evaluation.
+- **References:** OWASP ASVS v5.0.0, V1.3.5 — <https://asvs.owasp.org/>; NIST SP
+  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### WEB-CMDTEMPL-006 Expression Language Injection Is Prevented
+
+- **Requirement:** The application prevents expression language injection — user
+  input is not evaluated as an expression.
+- **Security Objective:** User input cannot be evaluated as code.
+- **Risk:** An application that evaluates user input as an expression — in Spring
+  EL, OGNL, or similar — allows an attacker to execute arbitrary code.
+- **Applicability:** Applies to every web application that uses expression
+  languages.
+- **Priority:** Required
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Identify the expression language in use.
+  2. Confirm that user input is not evaluated as an expression.
+  3. Test with expression syntax in user input.
+  4. Confirm that the input is treated as data.
+- **Expected Result:** Expression language injection is prevented.
+- **Evidence:** The source code and the test result.
+- **Remediation:** Prevent user input from being evaluated as an expression.
+- **References:** OWASP ASVS v5.0.0, V1.3.6 — <https://asvs.owasp.org/>; NIST SP
+  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### WEB-CMDTEMPL-007 Expression Evaluation Is Safe
+
+- **Requirement:** Where expression evaluation is required, it is performed in a
+  sandboxed environment with restricted functions.
+- **Security Objective:** An evaluated expression cannot escape the sandbox.
+- **Risk:** An expression evaluated without a sandbox can access the runtime and
+  execute arbitrary code.
+- **Applicability:** Applies to every web application that evaluates expressions.
+- **Priority:** Required
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Identify the expression evaluation points.
+  2. Confirm that evaluation is sandboxed.
+  3. Attempt to escape the sandbox.
+  4. Confirm that the escape is prevented.
+- **Expected Result:** Expression evaluation is safe.
+- **Evidence:** The source code and the test result.
+- **Remediation:** Sandbox expression evaluation.
+- **References:** OWASP ASVS v5.0.0, V1.3.7 — <https://asvs.owasp.org/>; NIST SP
+  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### WEB-CMDTEMPL-008 Command Injection Is Tested
+
+- **Requirement:** The application is tested for command injection, template
+  injection, and expression language injection, and the tests are automated and
+  run in the pipeline.
+- **Security Objective:** Injection weaknesses are found before production.
+- **Risk:** Injection that is not tested is injection that is assumed to be absent.
+  The assumption is tested in production, by an attacker.
+- **Applicability:** Applies to every web application.
+- **Priority:** Required
+- **Verification Type:** Manual
+- **Verification Procedure:**
+  1. Confirm that injection tests exist.
+  2. Confirm that they cover command, template, and EL injection.
+  3. Confirm that they run in the pipeline.
+  4. Confirm that a failure blocks the build.
+- **Expected Result:** Injection is tested in the pipeline.
+- **Evidence:** The test suite and the pipeline configuration.
+- **Remediation:** Add injection tests to the pipeline.
+- **References:** OWASP ASVS v5.0.0, V1.3.8 — <https://asvs.owasp.org/>; NIST SP
+  800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+## 6. Assessment Summary
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| WEB-CMDTEMPL-001 | Command Execution Is Avoided | Required | NOT-TESTED | | | | |
+| WEB-CMDTEMPL-002 | Input Is Validated for OS Commands | Required | NOT-TESTED | | | | |
+| WEB-CMDTEMPL-003 | Safe APIs Are Used | Required | NOT-TESTED | | | | |
+| WEB-CMDTEMPL-004 | Template Engines Are Used Safely | Required | NOT-TESTED | | | | |
+| WEB-CMDTEMPL-005 | Template Evaluation Is Sandboxed | Required | NOT-TESTED | | | | |
+| WEB-CMDTEMPL-006 | Expression Language Injection Is Prevented | Required | NOT-TESTED | | | | |
+| WEB-CMDTEMPL-007 | Expression Evaluation Is Safe | Required | NOT-TESTED | | | | |
+| WEB-CMDTEMPL-008 | Command Injection Is Tested | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 8 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+applications and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-53 Rev. 5, _Security and Privacy Controls for Information Systems and
+  Organizations_ (Release 5.2.0) —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
+- OWASP ASVS v5.0.0 — <https://asvs.owasp.org/> — CC BY-SA 4.0
+- OWASP Top 10:2025 — <https://top10.owasp.org/> — CC BY-SA 4.0
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._
