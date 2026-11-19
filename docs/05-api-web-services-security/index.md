@@ -27,28 +27,28 @@ see [04 · Web Application Security](../04-web-application-security/index.md).
 
 ## Planned Checklists
 
-| Checklist | Checklist ID | Status |
-|---|---|---|
-| REST API Security | `API-REST` | Planned |
-| SOAP Web Services Security | `API-SOAP` | Planned |
-| GraphQL Security | `API-GRAPHQL` | Planned |
-| gRPC Security | `API-GRPC` | Planned |
-| API Authentication | `API-AUTH` | Planned |
-| API Authorization | `API-AUTHZ` | Planned |
-| Broken Object Level Authorization (BOLA) | `API-BOLA` | Planned |
-| Broken Function Level Authorization (BFLA) | `API-BFLA` | Planned |
-| Rate Limiting and Throttling | `API-RATELIMIT` | Planned |
-| API Gateway Security | `API-GATEWAY` | Planned |
-| API Key Management | `API-KEYS` | Planned |
-| OAuth 2.0 Security | `API-OAUTH2` | Planned |
-| OpenID Connect Security | `API-OIDC` | Planned |
-| JWT Security | `API-JWT` | Planned |
-| Webhook Security | `API-WEBHOOK` | Planned |
-| Input Validation | `API-INPUT` | Planned |
-| Output Filtering | `API-OUTPUT` | Planned |
-| API Versioning and Deprecation | `API-VERSION` | Planned |
-| API Inventory and Exposure Management | `API-INVENTORY` | Planned |
-| Third-Party API Integration Security | `API-THIRDPARTY` | Planned |
+| Checklist | Checklist ID | Status | Review state | Controls | Document |
+|---|---|---|---|---|---|
+| REST API Security | `API-REST` | Draft | Authoring Complete | 8 | [rest-api-security.md](rest-api-security.md) |
+| SOAP Web Services Security | `API-SOAP` | Draft | Authoring Complete | 7 | [soap-web-services-security.md](soap-web-services-security.md) |
+| GraphQL Security | `API-GRAPHQL` | Draft | Authoring Complete | 7 | [graphql-security.md](graphql-security.md) |
+| gRPC Security | `API-GRPC` | Draft | Authoring Complete | 7 | [grpc-security.md](grpc-security.md) |
+| API Authentication | `API-AUTH` | Planned | — | 0 | Planned |
+| API Authorization | `API-AUTHZ` | Planned | — | 0 | Planned |
+| Broken Object Level Authorization (BOLA) | `API-BOLA` | Planned | — | 0 | Planned |
+| Broken Function Level Authorization (BFLA) | `API-BFLA` | Planned | — | 0 | Planned |
+| Rate Limiting and Throttling | `API-RATELIMIT` | Planned | — | 0 | Planned |
+| API Gateway Security | `API-GATEWAY` | Draft | Authoring Complete | 7 | [api-gateway-security.md](api-gateway-security.md) |
+| API Key Management | `API-KEYS` | Planned | — | 0 | Planned |
+| OAuth 2.0 Security | `API-OAUTH2` | Planned | — | 0 | Planned |
+| OpenID Connect Security | `API-OIDC` | Planned | — | 0 | Planned |
+| JWT Security | `API-JWT` | Planned | — | 0 | Planned |
+| Webhook Security | `API-WEBHOOK` | Planned | — | 0 | Planned |
+| Input Validation | `API-INPUT` | Planned | — | 0 | Planned |
+| Output Filtering | `API-OUTPUT` | Planned | — | 0 | Planned |
+| API Versioning and Deprecation | `API-VERSION` | Planned | — | 0 | Planned |
+| API Inventory and Exposure Management | `API-INVENTORY` | Planned | — | 0 | Planned |
+| Third-Party API Integration Security | `API-THIRDPARTY` | Planned | — | 0 | Planned |
 
 ## Relevant Standards
 

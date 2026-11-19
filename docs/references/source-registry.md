@@ -50,7 +50,10 @@ canonical URL and its license.
 | [NIST SP 800-52 Guidelines for TLS Implementations](https://csrc.nist.gov/pubs/sp/800/52/r2/final) | 2 | 2019-08 | 2026-11-12 | `under-review` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-57 Key Management](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final) | — | 2020-05 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-56A Key Establishment Schemes](https://csrc.nist.gov/pubs/sp/800/56/a/r3/final) | 3 | 2018-04 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [NIST SP 800-63 Digital Identity Guidelines](https://csrc.nist.gov/pubs/sp/800/63/3/final) | 3 | 2020-06 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-63 Digital Identity Guidelines](https://csrc.nist.gov/pubs/sp/800/63/3/final) | 3 | 2020-06 | 2026-11-19 | `obsolete` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-63-4 Digital Identity Guidelines](https://csrc.nist.gov/pubs/sp/800/63/4/final) | 4 | 2025-07 | 2026-11-19 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-63B-4 Authentication and Authenticator Management](https://csrc.nist.gov/pubs/sp/800/63/b/4/final) | 4 | 2025-07 | 2026-11-19 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-63C-4 Federation and Assertions](https://csrc.nist.gov/pubs/sp/800/63/c/4/final) | 4 | 2025-07 | 2026-11-19 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-131A Transitioning Cryptographic Technologies](https://csrc.nist.gov/pubs/sp/800/131/a/r2/final) | 2 | 2018-11 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) | 1.0 | 2023-01-26 | 2026-11-12 | `under-review` | US-GOV-PUBLIC-DOMAIN |
 
@@ -83,6 +86,8 @@ canonical URL and its license.
 | [IETF Resource Indicators (RFC 8707)](https://www.rfc-editor.org/info/rfc8707) | — | 2020-02 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF HTTP/3 (RFC 9101)](https://www.rfc-editor.org/info/rfc9101) | — | 2022-02 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF HTTP Semantics (RFC 9110)](https://www.rfc-editor.org/info/rfc9110) | — | 2022-06 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF The Sunset HTTP Header Field (RFC 8594)](https://www.rfc-editor.org/info/rfc8594) | RFC 8594 | 2019-05 | 2026-11-19 | `stable` | IETF-TRUST-LEGAL |
+| [IETF The Deprecation HTTP Response Header Field (RFC 9745)](https://www.rfc-editor.org/info/rfc9745) | RFC 9745 | 2025-02 | 2026-11-19 | `stable` | IETF-TRUST-LEGAL |
 | [IETF Certificate Transparency (RFC 6962)](https://www.rfc-editor.org/info/rfc6962) | — | 2013-06 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF DNSSEC Protocol (RFC 4033)](https://www.rfc-editor.org/info/rfc4033) | — | 2005-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF DNSSEC Resource Records (RFC 4034)](https://www.rfc-editor.org/info/rfc4034) | — | 2005-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
@@ -214,4 +219,4 @@ canonical URL and its license.
 - CIS Benchmarks are product- and date-specific. No benchmark version number is asserted
   anywhere in this repository unless it was verified on the CIS site at authoring time.
 
-*151 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
+*156 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
