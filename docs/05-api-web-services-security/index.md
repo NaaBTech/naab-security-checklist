@@ -33,13 +33,13 @@ see [04 · Web Application Security](../04-web-application-security/index.md).
 | SOAP Web Services Security | `API-SOAP` | Draft | Authoring Complete | 7 | [soap-web-services-security.md](soap-web-services-security.md) |
 | GraphQL Security | `API-GRAPHQL` | Draft | Authoring Complete | 7 | [graphql-security.md](graphql-security.md) |
 | gRPC Security | `API-GRPC` | Draft | Authoring Complete | 7 | [grpc-security.md](grpc-security.md) |
-| API Authentication | `API-AUTH` | Planned | — | 0 | Planned |
-| API Authorization | `API-AUTHZ` | Planned | — | 0 | Planned |
-| Broken Object Level Authorization (BOLA) | `API-BOLA` | Planned | — | 0 | Planned |
-| Broken Function Level Authorization (BFLA) | `API-BFLA` | Planned | — | 0 | Planned |
+| API Authentication | `API-AUTH` | Draft | Authoring Complete | 8 | [api-authentication.md](api-authentication.md) |
+| API Authorization | `API-AUTHZ` | Draft | Authoring Complete | 8 | [api-authorization.md](api-authorization.md) |
+| Broken Object Level Authorization (BOLA) | `API-BOLA` | Draft | Authoring Complete | 7 | [broken-object-level-authorization.md](broken-object-level-authorization.md) |
+| Broken Function Level Authorization (BFLA) | `API-BFLA` | Draft | Authoring Complete | 7 | [broken-function-level-authorization.md](broken-function-level-authorization.md) |
 | Rate Limiting and Throttling | `API-RATELIMIT` | Planned | — | 0 | Planned |
 | API Gateway Security | `API-GATEWAY` | Draft | Authoring Complete | 7 | [api-gateway-security.md](api-gateway-security.md) |
-| API Key Management | `API-KEYS` | Planned | — | 0 | Planned |
+| API Key Management | `API-KEYS` | Draft | Authoring Complete | 7 | [api-key-management.md](api-key-management.md) |
 | OAuth 2.0 Security | `API-OAUTH2` | Planned | — | 0 | Planned |
 | OpenID Connect Security | `API-OIDC` | Planned | — | 0 | Planned |
 | JWT Security | `API-JWT` | Planned | — | 0 | Planned |

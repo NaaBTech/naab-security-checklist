@@ -224,7 +224,12 @@ nav:
       - Web Threat Modeling: 04-web-application-security/web-threat-modeling.md
   - 05 · API & Web Services Security:
       - Overview: 05-api-web-services-security/index.md
+      - API Authentication: 05-api-web-services-security/api-authentication.md
+      - API Authorization: 05-api-web-services-security/api-authorization.md
       - API Gateway Security: 05-api-web-services-security/api-gateway-security.md
+      - API Key Management: 05-api-web-services-security/api-key-management.md
+      - Broken Function Level Authorization (BFLA): 05-api-web-services-security/broken-function-level-authorization.md
+      - Broken Object Level Authorization (BOLA): 05-api-web-services-security/broken-object-level-authorization.md
       - GraphQL Security: 05-api-web-services-security/graphql-security.md
       - gRPC Security: 05-api-web-services-security/grpc-security.md
       - REST API Security: 05-api-web-services-security/rest-api-security.md
