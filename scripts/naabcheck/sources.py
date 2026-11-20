@@ -96,6 +96,8 @@ PUBLISHER_GROUPS = (
             "IETF JSON Web Encryption (RFC 7516)",
             "IETF JSON Web Key (RFC 7517)",
             "IETF RFC 2104 HMAC: Keyed-Hashing for Message Authentication",
+            "IETF JSON Web Algorithms (RFC 7518)",
+            "IETF Additional HTTP Status Codes (RFC 6585)",
         ),
     ),
     (
@@ -104,6 +106,14 @@ PUBLISHER_GROUPS = (
             "OpenID Connect Core 1.0",
             "OpenID Connect Discovery 1.0",
             "OpenID Connect RP-Initiated Logout 1.0",
+            "OpenID Connect Front-Channel Logout 1.0",
+            "OpenID Connect Back-Channel Logout 1.0",
+        ),
+    ),
+    (
+        "OpenAPI Initiative",
+        (
+            "OpenAPI Specification",
         ),
     ),
     (

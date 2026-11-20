@@ -100,6 +100,8 @@ canonical URL and its license.
 | [IETF JSON Web Encryption (RFC 7516)](https://www.rfc-editor.org/info/rfc7516) | RFC 7516 | 2015-05 | 2026-11-19 | `stable` | IETF Trust Legal Provisions |
 | [IETF JSON Web Key (RFC 7517)](https://www.rfc-editor.org/info/rfc7517) | RFC 7517 | 2015-05 | 2026-11-19 | `stable` | IETF Trust Legal Provisions |
 | [IETF RFC 2104 HMAC: Keyed-Hashing for Message Authentication](https://www.rfc-editor.org/info/rfc2104) | RFC 2104 | 1997-02 | 2026-11-19 | `stable` | IETF Trust Legal Provisions |
+| [IETF JSON Web Algorithms (RFC 7518)](https://www.rfc-editor.org/info/rfc7518) | RFC 7518 | 2015-05 | 2026-11-20 | `stable` | IETF Trust Legal Provisions |
+| [IETF Additional HTTP Status Codes (RFC 6585)](https://www.rfc-editor.org/info/rfc6585) | RFC 6585 | 2012-04 | 2026-11-20 | `stable` | IETF Trust Legal Provisions |
 
 ## OpenID Foundation
 
@@ -108,6 +110,14 @@ canonical URL and its license.
 | [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) | 1.0 | 2014-11-08 | 2026-11-19 | `stable` | OpenID Foundation IPR Policy |
 | [OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html) | 1.0 | 2014-11-08 | 2026-11-19 | `stable` | OpenID Foundation IPR Policy |
 | [OpenID Connect RP-Initiated Logout 1.0](https://openid.net/specs/openid-connect-rpinitiated-1_0.html) | 1.0 | 2022-09-12 | 2026-11-19 | `stable` | OpenID Foundation IPR Policy |
+| [OpenID Connect Front-Channel Logout 1.0](https://openid.net/specs/openid-connect-frontchannel-1_0.html) | 1.0 | 2022-09-12 | 2026-11-20 | `stable` | OpenID Foundation IPR Policy |
+| [OpenID Connect Back-Channel Logout 1.0](https://openid.net/specs/openid-connect-backchannel-1_0.html) | 1.0 | 2022-09-12 | 2026-11-20 | `stable` | OpenID Foundation IPR Policy |
+
+## OpenAPI Initiative
+
+| Source | Version | Published | Verified | Status | Licence |
+|---|---|---|---|---|---|
+| [OpenAPI Specification](https://spec.openapis.org/oas/v3.1.0) | 3.1.0 | 2021-02-15 | 2026-11-20 | `stable` | Apache-2.0 |
 
 ## Vendor documentation
 
@@ -219,6 +229,7 @@ canonical URL and its license.
 | [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring VLANs, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_vlans.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
 | [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring VLAN Trunks, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_vlan_trunks.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
 | [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring Private VLANs, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_private_vlans.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
+| [JSON Schema Specification](https://json-schema.org/) | 2020-12 | 2020-12 | 2026-11-20 | `stable` | BSD-style |
 
 ## Notes
 
@@ -232,4 +243,4 @@ canonical URL and its license.
 - CIS Benchmarks are product- and date-specific. No benchmark version number is asserted
   anywhere in this repository unless it was verified on the CIS site at authoring time.
 
-*164 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
+*170 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*

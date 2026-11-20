@@ -204,11 +204,15 @@ token verifiers (API gateways, backend services, microservices) that parse and v
 - **Requirement:** Standard JWTs (JWS) provide cryptographic integrity and authenticity, but no confidentiality; sensitive personal
   data (PII), confidential business attributes, or credentials MUST NOT be stored in unencrypted JWT payloads. Where confidentiality
   is required by the threat model or applicable token profile, payloads MUST be protected using JSON Web Encryption (JWE, RFC 7516)
-  alongside digital signatures (nested JWT). In deployments where password-based encryption (PBES2) is actively utilized, implementations
-  MUST enforce a high iteration count (at least 600,000 iterations for PBKDF2) to protect against offline password dictionary attacks.
-- **Security Objective:** Protect sensitive data from disclosure to unauthorized parties inspecting base64url-encoded token payloads.
+  alongside digital signatures (nested JWT). In architectures utilizing password-based encryption (PBES2, RFC 7518), implementations
+  MUST enforce a context-dependent iteration count policy for the `p2c` (PBES2 count) parameter that balances offline brute-force
+  resistance with real-time API latency (exceeding the minimum 1,000 iterations mandated by RFC 7518 Section 4.8.1.2, typically
+  targeting 10,000 to 100,000 based on hardware benchmarks). Furthermore, verifiers MUST enforce a strict upper bound on accepted
+  `p2c` values (e.g., maximum 100,000) to prevent algorithmic denial-of-service (CPU exhaustion) attacks via maliciously crafted tokens.
+- **Security Objective:** Protect sensitive data from disclosure to unauthorized parties inspecting base64url-encoded token payloads,
+  and defend token decryptors against algorithmic CPU exhaustion attacks.
 - **Risk:** Because standard JWS tokens are merely base64url-encoded, any client, proxy, or log aggregator that observes the token
-  can inspect the claims in plaintext, exposing sensitive user data or credentials.
+  can inspect the claims in plaintext, exposing sensitive user data or credentials. Unbounded PBES2 iterations allow attackers to cause DoS.
 - **Applicability:** All token architectures handling confidential data or implementing JSON Web Encryption.
 - **Priority:** Recommended
 - **Verification Type:** Manual
@@ -216,13 +220,17 @@ token verifiers (API gateways, backend services, microservices) that parse and v
   1. Decode and inspect sample production and staging JWT payloads across all token types.
   2. Verify that no passwords, API keys, unencrypted national identifiers, or sensitive health data appear in plaintext claims.
   3. Where tokens carry sensitive business attributes, verify that JWE encryption (RFC 7516) is implemented.
-  4. If PBES2 algorithms are used, verify that PBKDF2 iteration counts meet or exceed 600,000 iterations.
-- **Expected Result:** Plaintext JWTs contain only non-confidential claims, and sensitive claims are encrypted using JWE.
+  4. If PBES2 algorithms are used, verify that PBKDF2 iteration counts (`p2c`) meet or exceed RFC 7518 Section 4.8.1.2 requirements
+     (minimum 1,000) and satisfy documented operational latency and brute-force resistance policies.
+  5. Verify that token parsing middleware enforces an upper bound on accepted `p2c` values (e.g., <= 100,000) to prevent CPU exhaustion.
+- **Expected Result:** Plaintext JWTs contain only non-confidential claims, sensitive claims are encrypted using JWE, PBES2 iterations
+  are bounded within safe operational limits, and excessive `p2c` values are rejected.
 - **Evidence:** Decoded token analysis reports and encryption algorithm configuration settings.
 - **Remediation:** Remove sensitive data from token claims (replacing with opaque reference IDs), or encrypt the token using JWE
-  with approved asymmetric or authenticated symmetric encryption algorithms.
+  with approved asymmetric or authenticated symmetric encryption algorithms. Bounded iteration policies must be enforced in PBES2.
 - **References:** IETF RFC 8725, Section 3.4 & 3.12 — <https://www.rfc-editor.org/info/rfc8725>; IETF RFC 7516 —
-  <https://www.rfc-editor.org/info/rfc7516>; OWASP ASVS v5.0.0, V14.2.1 — <https://asvs.owasp.org/>
+  <https://www.rfc-editor.org/info/rfc7516>; IETF RFC 7518, Section 4.8.1.2 — <https://www.rfc-editor.org/info/rfc7518>;
+  OWASP ASVS v5.0.0, V14.2.1 — <https://asvs.owasp.org/>
 
 ### API-JWT-007 Secure Signing Key Lifecycle and JWKS Management
 

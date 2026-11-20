@@ -250,6 +250,8 @@ issuing ID Tokens and publishing OIDC metadata) across production and staging en
 - **Remediation:** Implement standardized OpenID Connect RP-Initiated or Back-Channel Logout, ensuring logout tokens are cryptographically
   verified before session destruction.
 - **References:** OpenID Connect RP-Initiated Logout 1.0 — <https://openid.net/specs/openid-connect-rpinitiated-1_0.html>;
+  OpenID Connect Front-Channel Logout 1.0 — <https://openid.net/specs/openid-connect-frontchannel-1_0.html>;
+  OpenID Connect Back-Channel Logout 1.0 — <https://openid.net/specs/openid-connect-backchannel-1_0.html>;
   OWASP ASVS v5.0.0, V10.5.5, V10.6.2 — <https://asvs.owasp.org/>
 
 ## 6. Assessment Summary

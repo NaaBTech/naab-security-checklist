@@ -199,8 +199,8 @@ authentication, programmatic integrations, or rate-limiting quota enforcement ac
 - **Requirement:** The API platform MUST provide self-service and administrative capabilities to immediately revoke compromised,
   superseded, or obsolete API keys. Upon triggering revocation, the invalidation status MUST propagate across all edge API gateways,
   distributed authentication caches, and backend services within a defined, context-dependent target window (with a project-specific
-  operational baseline of 60 seconds or less). All revocation actions MUST be logged with the initiating actor identity, timestamp,
-  source IP, and revocation reason.
+  operational baseline, e.g., 60 seconds or less; this target represents an operational objective rather than a universal RFC or NIST
+  mandate). All revocation actions MUST be logged with the initiating actor identity, timestamp, source IP, and revocation reason.
 - **Security Objective:** Provide rapid incident response capabilities to immediately terminate compromised API key access before
   attackers can extract sensitive data or exploit API functionality.
 - **Risk:** If revoked keys remain cached in distributed edge proxies or local service memories for hours or days, an attacker with a

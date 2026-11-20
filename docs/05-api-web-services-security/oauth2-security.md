@@ -89,12 +89,14 @@ and resource servers (protected APIs) participating in OAuth 2.0 delegation flow
 
 ### API-OAUTH2-002 Deprecation of Implicit and Insecure Grant Types
 
-- **Requirement:** Authorization servers and client applications SHOULD NOT use the OAuth 2.0 Implicit Grant flow (`response_type=token`)
-  unless strictly constrained by specific legacy requirements satisfying RFC 9700 conditions. Clients and authorization servers SHOULD NOT
-  use the Resource Owner Password Credentials (ROPC) grant type. Public and browser-based clients MUST use the Authorization Code grant
-  with PKCE, and machine-to-machine integrations MUST use the Client Credentials grant.
-- **Security Objective:** Eliminate token exposure in browser histories, URLs, and referer headers, and prevent client access to raw
-  user credentials.
+- **Requirement:** In accordance with RFC 9700 (OAuth 2.0 Security BCP), the Resource Owner Password Credentials (ROPC) grant type
+  MUST NOT be used. The Implicit Grant flow (`response_type=token`) and other response types issuing access tokens in the authorization
+  response SHOULD NOT be used, unless strictly constrained by the specific architectural mitigations described in RFC 9700 Section 2.1.2.
+  All user-delegated authorization flows (for web applications, single-page applications, and native mobile clients) MUST use the
+  Authorization Code grant with PKCE. Machine-to-machine (autonomous service-to-service) integrations MUST use the Client Credentials
+  grant, maintaining strict architectural separation between user-delegated authorization and client authentication.
+- **Security Objective:** Eliminate token exposure in browser histories, URLs, and referer headers, prevent client handling of raw
+  user credentials, and enforce separation between user delegation and machine authentication.
 - **Risk:** The Implicit Grant returns access tokens in the URL fragment, where they are vulnerable to leakage via browser history,
   scripts, and access logs. ROPC exposes plaintext user passwords directly to client applications, violating credential separation.
 - **Applicability:** All OAuth authorization server grant configurations and client applications.
@@ -106,13 +108,13 @@ and resource servers (protected APIs) participating in OAuth 2.0 delegation flow
   3. Verify that the authorization server rejects the request with `unsupported_response_type` or `unauthorized_client`.
   4. Send a token request to the token endpoint with `grant_type=password`.
   5. Verify that the authorization server rejects the request with `unsupported_grant_type`.
-- **Expected Result:** Implicit and ROPC grant types are disabled; clients are restricted to Authorization Code with PKCE
-  or Client Credentials.
+- **Expected Result:** Implicit and ROPC grant types are disabled; user-delegated flows are restricted to Authorization Code with PKCE,
+  and machine-to-machine flows are restricted to Client Credentials.
 - **Evidence:** Server supported grants configuration and HTTP response transcripts confirming rejection of disabled grant types.
-- **Remediation:** Disable `response_type=token` and `grant_type=password` on the authorization server, migrating browser clients to
-  the Authorization Code flow with PKCE.
-- **References:** IETF RFC 9700, Section 2.1.2 & 2.1.4 — <https://www.rfc-editor.org/info/rfc9700>; OWASP ASVS v5.0.0,
-  V10.4.4, V10.4.12 — <https://asvs.owasp.org/>
+- **Remediation:** Disable `response_type=token` and `grant_type=password` on the authorization server. Migrate user-delegated clients
+  to Authorization Code with PKCE (`S256`), and configure autonomous service workloads to authenticate using Client Credentials.
+- **References:** IETF RFC 9700, Section 2.1.2 & 2.1.4 — <https://www.rfc-editor.org/info/rfc9700>; IETF RFC 6749,
+  Section 4.3 & 4.4 — <https://www.rfc-editor.org/info/rfc6749>; OWASP ASVS v5.0.0, V10.2.2, V10.3.1 — <https://asvs.owasp.org/>
 
 ### API-OAUTH2-003 Exact Redirect URI Matching and Validation
 

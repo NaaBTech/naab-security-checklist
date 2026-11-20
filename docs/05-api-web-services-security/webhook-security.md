@@ -67,11 +67,13 @@ or consume (receive) inbound webhook event payloads across production and stagin
 
 - **Requirement:** Inbound webhook receiving endpoints MUST verify the cryptographic signature of every incoming event notification
   using a pre-shared secret unique to each subscriber or webhook publisher. Signatures MUST be computed using an approved message
-  authentication code (e.g., HMAC-SHA256 per RFC 2104) over the raw, unparsed request payload body. Verifiers MUST employ constant-time
-  comparison algorithms (e.g., `crypto.timingSafeEqual` or `hmac.compare_digest`) to prevent timing side-channel attacks. The platform
-  MUST support zero-downtime secret rotation by allowing dual active verification secrets during a designated transition window.
-- **Security Objective:** Guarantee the authenticity and integrity of incoming event notifications, ensuring malicious actors cannot
-  forge arbitrary webhook events.
+  authentication code (e.g., HMAC-SHA256 per RFC 2104) over a structured signature base string that cryptographically binds both the
+  dispatch timestamp and the raw, unparsed request payload body (e.g., `${timestamp}.${raw_body}`, and optionally the delivery identifier
+  `Webhook-Id`). Verifiers MUST employ constant-time comparison algorithms (e.g., `crypto.timingSafeEqual` or `hmac.compare_digest`)
+  to prevent timing side-channel attacks. The platform MUST support zero-downtime secret rotation by allowing dual active verification
+  secrets during a designated transition window.
+- **Security Objective:** Guarantee the authenticity and integrity of incoming event notifications and bound metadata, ensuring
+  malicious actors cannot forge arbitrary webhook events or tamper with dispatch timestamps.
 - **Risk:** Without signature verification, an attacker can send forged HTTP requests directly to the webhook receiver, triggering
   unauthorized business actions (such as fulfilling orders, creating users, or modifying records) without payment or authorization.
 - **Applicability:** All endpoints receiving inbound webhook notifications.
@@ -86,22 +88,23 @@ or consume (receive) inbound webhook event payloads across production and stagin
   6. Inspect verification logic to confirm constant-time comparison is used to evaluate the HMAC digest.
 - **Expected Result:** Unsigned, tampered, or incorrectly signed webhook requests are rejected using constant-time comparison.
 - **Evidence:** Automated test transcripts verifying rejection of forged signatures and source code snippets of HMAC verification.
-- **Remediation:** Implement HMAC-SHA256 signature verification over the raw HTTP request byte buffer using constant-time equality
-  comparison before executing application business logic.
+- **Remediation:** Implement HMAC-SHA256 signature verification over a structured signature base (binding timestamp and raw body bytes)
+  using constant-time equality comparison before executing application business logic.
 - **References:** IETF RFC 2104 — <https://www.rfc-editor.org/info/rfc2104>; OWASP ASVS v5.0.0,
   V11.2.4, V11.4.3 — <https://asvs.owasp.org/>
 
 ### API-WEBHOOK-002 Timestamp Header Validation and Replay Attack Mitigation
 
 - **Requirement:** Webhook event deliveries MUST include an explicit dispatch timestamp header (e.g., `Webhook-Timestamp` or a combined
-  signature header containing a timestamp attribute, such as `t=...,v1=...`). Inbound webhook receivers MUST validate that the timestamp
-  falls within a bounded tolerance window (recommended <= 5 minutes) relative to the receiver's current UTC clock time. Requests with
-  timestamps older than the tolerance window, or future-dated beyond reasonable clock skew, MUST be rejected immediately to defend
-  against replay attacks.
+  signature header attribute, such as `t=...,v1=...`) that is cryptographically authenticated within the signature base string.
+  Inbound webhook receivers MUST validate that the authenticated timestamp falls within a bounded tolerance window (recommended
+  <= 5 minutes) relative to the receiver's current UTC clock time. Timestamps transmitted in unauthenticated headers MUST NOT be trusted
+  for freshness or replay verification. Requests with timestamps older than the tolerance window, or future-dated beyond reasonable
+  clock skew, MUST be rejected immediately to defend against replay attacks.
 - **Security Objective:** Prevent attackers from capturing valid signed webhook requests from network traffic or logs and replaying them
   at a later time to re-trigger business actions.
-- **Risk:** Without timestamp validation, an attacker who intercepts a single legitimate signed request can replay it repeatedly,
-  causing duplicated transactions, state desynchronization, or unauthorized resource consumption.
+- **Risk:** Without timestamp validation bound to the cryptographic signature, an attacker who intercepts a single legitimate signed
+  request can replay it repeatedly, causing duplicated transactions, state desynchronization, or unauthorized resource consumption.
 - **Applicability:** All webhook dispatchers and receiving endpoints.
 - **Priority:** Required
 - **Verification Type:** Automated
@@ -110,11 +113,13 @@ or consume (receive) inbound webhook event payloads across production and stagin
   2. Send a validly signed webhook request where the timestamp is set 10 minutes in the past (exceeding tolerance).
   3. Verify that the receiving endpoint rejects the request with HTTP `400 Bad Request` or `401 Unauthorized`.
   4. Send a validly signed request where the timestamp is set 10 minutes in the future and verify rejection.
-  5. Send a validly signed request with a current timestamp and verify successful processing.
-- **Expected Result:** Webhook requests with timestamps outside the allowable tolerance window (<= 5 minutes) are rejected.
+  5. Verify that modifying the timestamp header while keeping the original body signature causes immediate signature failure.
+  6. Send a validly signed request with a current timestamp and verify successful processing.
+- **Expected Result:** Webhook requests with timestamps outside the allowable tolerance window (<= 5 minutes) or with unauthenticated
+  timestamp modifications are rejected.
 - **Evidence:** Automated test logs demonstrating rejection of expired and future-dated webhook timestamps.
-- **Remediation:** Include the dispatch timestamp in the signed HMAC payload string and configure receivers to enforce a 5-minute
-  maximum timestamp variance against the receiver's clock.
+- **Remediation:** Bind the dispatch timestamp directly into the signed HMAC signature base string and configure receivers to enforce
+  a 5-minute maximum timestamp variance against the receiver's clock.
 - **References:** OWASP ASVS v5.0.0, V7.4.1 — <https://asvs.owasp.org/>; IETF RFC 9110 —
   <https://www.rfc-editor.org/info/rfc9110>
 
