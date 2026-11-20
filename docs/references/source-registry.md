@@ -130,6 +130,12 @@ canonical URL and its license.
 | [AWS Security Documentation](https://docs.aws.amazon.com/security/) | — | — | 2026-11-12 | `stable` | PROPRIETARY |
 | [Microsoft Azure Security Documentation](https://learn.microsoft.com/en-us/azure/security/) | — | — | 2026-11-12 | `stable` | MICROSOFT-PROPRIETARY |
 | [Google Cloud Security Documentation](https://cloud.google.com/security/docs) | — | — | 2026-11-12 | `stable` | PROPRIETARY |
+| [PostgreSQL Documentation](https://www.postgresql.org/docs/) | 16 / 17 | 2024 | 2026-11-20 | `stable` | PostgreSQL License |
+| [MySQL Reference Manual](https://dev.mysql.com/doc/refman/8.4/en/) | 8.4 LTS | 2024 | 2026-11-20 | `stable` | GPLv2 / Commercial |
+| [MariaDB Documentation](https://mariadb.com/kb/en/documentation/) | 11.4 LTS | 2024 | 2026-11-20 | `stable` | GPLv2 / CC BY-SA 3.0 |
+| [Microsoft SQL Server Security Documentation](https://learn.microsoft.com/en-us/sql/relational-databases/security/) | 2022 | 2022 | 2026-11-20 | `stable` | Microsoft Documentation License |
+| [Oracle Database Security Guide](https://docs.oracle.com/en/database/oracle/oracle-database/23/dbseg/) | 23ai | 2024 | 2026-11-20 | `stable` | Oracle License |
+| [MongoDB Security Documentation](https://www.mongodb.com/docs/manual/security/) | 8.0 | 2024 | 2026-11-20 | `stable` | SSPL / CC BY-NC-SA 3.0 |
 
 ## Other registered sources
 
@@ -243,4 +249,4 @@ canonical URL and its license.
 - CIS Benchmarks are product- and date-specific. No benchmark version number is asserted
   anywhere in this repository unless it was verified on the CIS site at authoring time.
 
-*170 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
+*176 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*

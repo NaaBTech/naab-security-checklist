@@ -126,6 +126,12 @@ PUBLISHER_GROUPS = (
             "AWS Security Documentation",
             "Microsoft Azure Security Documentation",
             "Google Cloud Security Documentation",
+            "PostgreSQL Documentation",
+            "MySQL Reference Manual",
+            "MariaDB Documentation",
+            "Microsoft SQL Server Security Documentation",
+            "Oracle Database Security Guide",
+            "MongoDB Security Documentation",
         ),
     ),
 )
