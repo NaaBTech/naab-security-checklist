@@ -112,11 +112,11 @@ python3 scripts/check-workflows.py
 
 ## Current State
 
-- **Current commit:** `e32e918`
+- **Current commit:** `f798c7b`
 - **Branch:** `main`
-- **Domains complete:** 02, 03, 04, 05 (all at Draft/Authoring Complete)
-- **Domain in progress:** 06 — Database Security
-- **Total checklists:** 105
-- **Total controls:** 846
-- **Reserved identifiers:** 12
-- **Next task:** Domain 06 — Database Security (6 technology profiles + general controls)
+- **Domains complete:** 02, 03, 04, 05, 06 (all at Draft/Authoring Complete)
+- **Domain in progress:** 07 — Cloud Security
+- **Total checklists:** 126
+- **Total controls:** 993
+- **Reserved identifiers:** 5
+- **Next task:** Phase 3 — Domain 07: Cloud Security (AWS, Azure, GCP architecture and hardening)

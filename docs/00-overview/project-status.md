@@ -3,7 +3,7 @@
 ## Current State
 
 - **Branch:** `main`
-- **Commit:** `e32e918`
+- **Commit:** `f798c7b`
 - **Date:** 2026-11-20
 - **Working tree:** clean
 
@@ -15,17 +15,18 @@
 | 03 — Server & OS Security | Draft / Authoring Complete | 30 | 231 |
 | 04 — Web Application Security | Draft / Authoring Complete | 38 | 312 |
 | 05 — API & Web Services Security | Draft / Authoring Complete | 20 | 140 |
-| Other domains (01, 06–20) | Planned | 0 | 0 |
-| **Total** | | **105** | **846** |
+| 06 — Database Security | Draft / Authoring Complete | 21 | 147 |
+| Other domains (01, 07–20) | Planned | 0 | 0 |
+| **Total** | | **126** | **993** |
 
 All completed domains are at Draft/Authoring Complete. None are Published. Independent
 technical review is required before publication.
 
 ## Registry
 
-- Defined controls: 846
-- Reserved identifiers: 12
-- Total registered: 858
+- Defined controls: 993
+- Reserved identifiers: 5
+- Total registered: 998
 - Duplicate IDs: 0
 - Retired IDs: 0
 
@@ -35,25 +36,24 @@ technical review is required before publication.
 |---|---|
 | `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings) |
 | `pytest` | 87 passed |
-| Markdown lint | 0 issues (161 files) |
-| Internal links | 833 resolve |
-| Registry consistency | 846 defined / 858 registered, consistent |
-| Navigation | 146 documents consistent |
+| Markdown lint | 0 issues (182 files) |
+| Internal links | 882 resolve |
+| Registry consistency | 993 defined / 998 registered, consistent |
+| Navigation | 167 documents consistent |
 | Workflows | valid |
 | `mkdocs build --strict` | built successfully |
 
 ## Known Limitations
 
-- 12 reserved identifiers remain for future domains (DB, CLD, CTR, IAM).
-- No technology profiles exist yet (only `cisco-catalyst-switching.md`).
+- 5 reserved identifiers remain for future domains (CLD: 3, CTR: 1, IAM: 1).
+- 7 technology profiles exist (6 database profiles + `cisco-catalyst-switching.md`).
 - ASVS mapping CSV currently covers Domain 02 controls.
 - No remote configured; all work is local.
 - Git author email uses `.invalid` suffix (GitHub attribution limitation).
 
 ## Recommended Next Task
 
-Domain 06 — Database Security (general database controls and technology profiles for MySQL,
-MariaDB, PostgreSQL, MSSQL, Oracle, and MongoDB).
+Phase 3: Domain 07 — Cloud Security (AWS, Azure, and GCP architecture, IAM, networking, storage, logging, and key management controls).
 
 ## Key Files
 

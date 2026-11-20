@@ -15,8 +15,10 @@ auditors, developers, and AI agents.
 | 02 — Network Security | Draft / Authoring Complete | 17 | 163 |
 | 03 — Server & OS Security | Draft / Authoring Complete | 30 | 231 |
 | 04 — Web Application Security | Draft / Authoring Complete | 38 | 312 |
-| Other domains (01, 05–20) | Planned | 0 | 0 |
-| **Total** | | **85** | **706** |
+| 05 — API & Web Services Security | Draft / Authoring Complete | 20 | 140 |
+| 06 — Database Security | Draft / Authoring Complete | 21 | 147 |
+| Other domains (01, 07–20) | Planned | 0 | 0 |
+| **Total** | | **126** | **993** |
 
 No domain is Published. All require independent technical review.
 
@@ -49,31 +51,31 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 
 ## E. Current Statistics
 
-- Checklists: 85
-- Controls: 706
-- Reserved identifiers: 13
+- Checklists: 126
+- Controls: 993
+- Reserved identifiers: 5
 - Retired identifiers: 0
-- References: 151
+- References: 176
 - Mapping rows: 7 (ASVS, Domain 02 only)
-- Automated tests: 86
-- Control registry: 719 rows (706 defined + 13 reserved)
+- Automated tests: 87
+- Control registry: 998 rows (993 defined + 5 reserved)
 
 ## F. Known Limitations
 
-1. 13 reserved identifiers remain for future domains.
-2. No technology profiles except `cisco-catalyst-switching.md`.
-3. ASVS mapping CSV has only 7 rows (Domain 02). Domain 04 mappings not populated.
+1. 5 reserved identifiers remain for future domains (CLD: 3, CTR: 1, IAM: 1).
+2. 7 technology profiles exist (6 database profiles + `cisco-catalyst-switching.md`).
+3. ASVS mapping CSV has only 7 rows (Domain 02). Domain 04–06 mappings not populated.
 4. No remote configured; all work is local.
 5. Git author email uses `.invalid` suffix.
-6. Domains 01, 05–20 are planned but not authored.
+6. Domains 01, 07–20 are planned but not authored.
 
 ## G. Next Development Steps
 
-1. Complete registry reconciliation (done — see `registry-reconciliation.md`).
-2. Independent technical review of Domains 02–04.
-3. Domain 05 — API & Web Services Security.
-4. Populate ASVS mapping CSV for Domains 03–04.
-5. Create technology profiles for major platforms.
+1. Complete Phase 2 sign-off.
+2. Independent technical review of Domains 02–06.
+3. Phase 3: Domain 07 — Cloud Security.
+4. Populate ASVS mapping CSV for Domains 03–06.
+5. Create cloud technology profiles for AWS, Azure, and GCP.
 
 ## H. How to Start With a New Agent
 

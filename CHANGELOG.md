@@ -12,6 +12,29 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **Domain 06 — Database Security (Complete).** Twenty-one checklists, **147** controls authored
+  to the standard 11-field model across 15 universal checklists and 6 technology profiles:
+  - `DB-ACCESS` Database Access Control Security — 7 controls (including promotion of reserved `DB-ACCESS-001`)
+  - `DB-AUTH` Database Authentication Security — 7 controls
+  - `DB-PRIV` Database Privilege Management Security — 7 controls
+  - `DB-NETWORK` Database Network Exposure Security — 7 controls
+  - `DB-ENCREST` Database Encryption at Rest Security — 7 controls
+  - `DB-ENCTRANSIT` Database Encryption in Transit Security — 7 controls
+  - `DB-HARDENING` Database Configuration Hardening Security — 7 controls
+  - `DB-SQLI` Database SQL Injection Protection — 7 controls
+  - `DB-AUDIT` Database Auditing Security — 7 controls
+  - `DB-BACKUP` Database Backup Security — 7 controls
+  - `DB-REPLICATION` Database Replication Security — 7 controls
+  - `DB-MONITOR` Database Monitoring Security — 7 controls
+  - `DB-DATA` Sensitive Data Protection — 7 controls
+  - `DB-PATCH` Database Patch Management Security — 7 controls
+  - `DB-AVAIL` Database Availability and Resilience Security — 7 controls
+  - `DB-MYSQL` MySQL Database Security Hardening Profile — 7 controls (including promotion of reserved `DB-MYSQL-001`)
+  - `DB-MARIADB` MariaDB Database Security Hardening Profile — 7 controls (including promotion of reserved `DB-MARIADB-001`)
+  - `DB-PGSQL` PostgreSQL Database Security Hardening Profile — 7 controls (including promotion of reserved `DB-PGSQL-001`)
+  - `DB-MSSQL` Microsoft SQL Server Database Security Hardening Profile — 7 controls (including promotion of reserved `DB-MSSQL-001`)
+  - `DB-ORACLE` Oracle Database Security Hardening Profile — 7 controls (including promotion of reserved `DB-ORACLE-001`)
+  - `DB-MONGODB` MongoDB Database Security Hardening Profile — 7 controls (including promotion of reserved `DB-MONGODB-001`)
 - **Domain 05 — API & Web Services Security (Complete).** Twenty checklists, **140** controls
   authored to the standard 11-field model:
   - `API-REST` REST API Security — 8 controls

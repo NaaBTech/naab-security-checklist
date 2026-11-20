@@ -108,7 +108,7 @@ reviewed.
 | 03 | [Server & OS Security](docs/03-server-os-security/index.md) | Draft / Authoring Complete — 30 checklists, 231 controls |
 | 04 | [Web Application Security](docs/04-web-application-security/index.md) | Draft / Authoring Complete — 38 checklists, 312 controls |
 | 05 | [API & Web Services Security](docs/05-api-web-services-security/index.md) | Draft / Authoring Complete — 20 checklists, 140 controls |
-| 06 | [Database Security](docs/06-database-security/index.md) | Planned |
+| 06 | [Database Security](docs/06-database-security/index.md) | Draft / Authoring Complete — 21 checklists, 147 controls |
 | 07 | [Cloud Security](docs/07-cloud-security/index.md) | Planned |
 | 08 | [Container & Orchestration Security](docs/08-container-orchestration-security/index.md) | Planned |
 | 09 | [DevSecOps & Software Development Security](docs/09-devsecops-security/index.md) | Planned |
@@ -405,20 +405,22 @@ normal vulnerability disclosure process.
 
 ## Project status
 
-**Version 0.5.0 — Phase 2, Domains 02–05 Complete (105 checklists, 846 controls).**
+**Version 0.6.0 — Phase 2, Domains 02–06 Complete (126 checklists, 993 controls).**
 
 The foundation is complete and validated: the architecture, the twenty domain indexes, the
 templates, the reference registry, the licensing, the tooling and the CI.
 
 Domains 02 (Network Security — 17 checklists, 163 controls), 03 (Server & OS Security — 30
-checklists, 231 controls), 04 (Web Application Security — 38 checklists, 312 controls), and
-05 (API & Web Services Security — 20 checklists, 140 controls) are authored at full depth.
+checklists, 231 controls), 04 (Web Application Security — 38 checklists, 312 controls),
+05 (API & Web Services Security — 20 checklists, 140 controls), and 06 (Database Security —
+21 checklists, 147 controls, including 6 vendor technology profiles: MySQL, MariaDB,
+PostgreSQL, MSSQL, Oracle, and MongoDB) are authored at full depth.
 Every authored control carries all eleven required fields, an exact verification procedure,
 expected result, evidence requirement, remediation guidance, and authoritative reference.
 All checklists are at `Draft / Authoring Complete`: they pass every automated gate and await
 independent technical review before publication.
 
-The remaining Phase 2 domain (06 · Database Security) follows next.
+Phase 3 (starting with 07 · Cloud Security) follows next.
 
 ## Roadmap
 
