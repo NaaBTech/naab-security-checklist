@@ -148,21 +148,31 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 1
 
-    command = [
-        npx,
-        "--yes",
-        "markdownlint-cli2",
-        *[path.as_posix() for path in applicable],
+    # Run in batches of at most 50 files to stay within OS command-line limits (e.g. Windows 8191-char limit).
+    batch_size = 50
+    batches = [
+        applicable[i : i + batch_size]
+        for i in range(0, len(applicable), batch_size)
     ]
-    print(f"Running: markdownlint-cli2 over {len(applicable)} file(s)")
+    print(
+        f"Running: markdownlint-cli2 over {len(applicable)} file(s) in {len(batches)} batch(es)"
+    )
 
-    result = subprocess.run(command, cwd=root, check=False)
-    if result.returncode != 0:
-        print(
-            f"Markdown lint failed with exit code {result.returncode}.",
-            file=sys.stderr,
-        )
-        return result.returncode
+    failed = False
+    for batch in batches:
+        command = [
+            npx,
+            "--yes",
+            "markdownlint-cli2",
+            *[path.as_posix() for path in batch],
+        ]
+        result = subprocess.run(command, cwd=root, check=False)
+        if result.returncode != 0:
+            failed = True
+
+    if failed:
+        print("Markdown lint failed.", file=sys.stderr)
+        return 1
 
     print("Markdown lint passed.")
     return 0

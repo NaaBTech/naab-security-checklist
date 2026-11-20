@@ -29,29 +29,29 @@ where a parameter differs between major versions.
 
 ## Planned Checklists
 
-| Checklist | Checklist ID | Status |
-|---|---|---|
-| Database Access Control | `DB-ACCESS` | Planned |
-| Database Authentication | `DB-AUTH` | Planned |
-| Database Privilege Management | `DB-PRIV` | Planned |
-| Database Network Exposure | `DB-NETWORK` | Planned |
-| Encryption at Rest | `DB-ENC-REST` | Planned |
-| Encryption in Transit | `DB-ENC-TRANSIT` | Planned |
-| Database Configuration Hardening | `DB-HARDENING` | Planned |
-| SQL Injection Protection | `DB-SQLI` | Planned |
-| Database Auditing | `DB-AUDIT` | Planned |
-| Database Backup Security | `DB-BACKUP` | Planned |
-| Database Replication Security | `DB-REPLICATION` | Planned |
-| Database Monitoring | `DB-MONITOR` | Planned |
-| Sensitive Data Protection | `DB-DATA` | Planned |
-| Database Patch Management | `DB-PATCH` | Planned |
-| Database Availability and Resilience | `DB-AVAIL` | Planned |
-| MySQL Profile | `DB-MYSQL` | Planned |
-| MariaDB Profile | `DB-MARIADB` | Planned |
-| PostgreSQL Profile | `DB-PGSQL` | Planned |
-| Microsoft SQL Server Profile | `DB-MSSQL` | Planned |
-| Oracle Database Profile | `DB-ORACLE` | Planned |
-| MongoDB Profile | `DB-MONGODB` | Planned |
+| Checklist | Checklist ID | Status | Review state | Controls | Document |
+|---|---|---|---|---|---|
+| Database Access Control | `DB-ACCESS` | Draft | Authoring Complete | 7 | [database-access-control.md](database-access-control.md) |
+| Database Authentication | `DB-AUTH` | Draft | Authoring Complete | 7 | [database-authentication.md](database-authentication.md) |
+| Database Privilege Management | `DB-PRIV` | Draft | Authoring Complete | 7 | [database-privilege-management.md](database-privilege-management.md) |
+| Database Network Exposure | `DB-NETWORK` | Draft | Authoring Complete | 7 | [database-network-exposure.md](database-network-exposure.md) |
+| Encryption at Rest | `DB-ENC-REST` | Planned | — | 0 | Planned |
+| Encryption in Transit | `DB-ENC-TRANSIT` | Planned | — | 0 | Planned |
+| Database Configuration Hardening | `DB-HARDENING` | Planned | — | 0 | Planned |
+| SQL Injection Protection | `DB-SQLI` | Planned | — | 0 | Planned |
+| Database Auditing | `DB-AUDIT` | Planned | — | 0 | Planned |
+| Database Backup Security | `DB-BACKUP` | Planned | — | 0 | Planned |
+| Database Replication Security | `DB-REPLICATION` | Planned | — | 0 | Planned |
+| Database Monitoring | `DB-MONITOR` | Planned | — | 0 | Planned |
+| Sensitive Data Protection | `DB-DATA` | Planned | — | 0 | Planned |
+| Database Patch Management | `DB-PATCH` | Planned | — | 0 | Planned |
+| Database Availability and Resilience | `DB-AVAIL` | Planned | — | 0 | Planned |
+| MySQL Profile | `DB-MYSQL` | Planned | — | 0 | Planned |
+| MariaDB Profile | `DB-MARIADB` | Planned | — | 0 | Planned |
+| PostgreSQL Profile | `DB-PGSQL` | Planned | — | 0 | Planned |
+| Microsoft SQL Server Profile | `DB-MSSQL` | Planned | — | 0 | Planned |
+| Oracle Database Profile | `DB-ORACLE` | Planned | — | 0 | Planned |
+| MongoDB Profile | `DB-MONGODB` | Planned | — | 0 | Planned |
 
 ## Relevant Standards
 
