@@ -14,18 +14,18 @@
 | 02 — Network Security | Draft / Authoring Complete | 17 | 163 |
 | 03 — Server & OS Security | Draft / Authoring Complete | 30 | 231 |
 | 04 — Web Application Security | Draft / Authoring Complete | 38 | 312 |
-| 05 — API & Web Services Security | In Progress (Batches 1–3 Complete) | 14 | 101 |
+| 05 — API & Web Services Security | Draft / Authoring Complete | 20 | 140 |
 | Other domains (01, 06–20) | Planned | 0 | 0 |
-| **Total** | | **94** | **807** |
+| **Total** | | **105** | **846** |
 
 All completed domains are at Draft/Authoring Complete. None are Published. Independent
 technical review is required before publication.
 
 ## Registry
 
-- Defined controls: 807
+- Defined controls: 846
 - Reserved identifiers: 12
-- Total registered: 819
+- Total registered: 858
 - Duplicate IDs: 0
 - Retired IDs: 0
 
@@ -35,10 +35,10 @@ technical review is required before publication.
 |---|---|
 | `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings) |
 | `pytest` | 87 passed |
-| Markdown lint | 0 issues (155 files) |
-| Internal links | 820 resolve |
-| Registry consistency | 807 defined / 819 registered, consistent |
-| Navigation | 140 documents consistent |
+| Markdown lint | 0 issues (161 files) |
+| Internal links | 833 resolve |
+| Registry consistency | 846 defined / 858 registered, consistent |
+| Navigation | 146 documents consistent |
 | Workflows | valid |
 | `mkdocs build --strict` | built successfully |
 
@@ -47,14 +47,13 @@ technical review is required before publication.
 - 12 reserved identifiers remain for future domains (DB, CLD, CTR, IAM).
 - No technology profiles exist yet (only `cisco-catalyst-switching.md`).
 - ASVS mapping CSV currently covers Domain 02 controls.
-- Domain 05 Batch 4 (final 6 checklists) is pending authoring.
 - No remote configured; all work is local.
 - Git author email uses `.invalid` suffix (GitHub attribution limitation).
 
 ## Recommended Next Task
 
-Domain 05 Batch 4 — Traffic, Data & Lifecycle Security (`API-RATELIMIT`, `API-INPUT`,
-`API-OUTPUT`, `API-VERSION`, `API-INVENTORY`, `API-THIRDPARTY`).
+Domain 06 — Database Security (general database controls and technology profiles for MySQL,
+MariaDB, PostgreSQL, MSSQL, Oracle, and MongoDB).
 
 ## Key Files
 

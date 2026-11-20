@@ -227,16 +227,22 @@ nav:
       - API Authentication: 05-api-web-services-security/api-authentication.md
       - API Authorization: 05-api-web-services-security/api-authorization.md
       - API Gateway Security: 05-api-web-services-security/api-gateway-security.md
+      - API Inventory and Exposure Management: 05-api-web-services-security/api-inventory-exposure.md
       - API Key Management: 05-api-web-services-security/api-key-management.md
+      - API Versioning and Deprecation: 05-api-web-services-security/api-versioning-deprecation.md
       - Broken Function Level Authorization (BFLA): 05-api-web-services-security/broken-function-level-authorization.md
       - Broken Object Level Authorization (BOLA): 05-api-web-services-security/broken-object-level-authorization.md
       - GraphQL Security: 05-api-web-services-security/graphql-security.md
       - gRPC Security: 05-api-web-services-security/grpc-security.md
+      - API Input Validation: 05-api-web-services-security/input-validation.md
       - JSON Web Token Security: 05-api-web-services-security/jwt-security.md
       - OAuth 2.0 Security: 05-api-web-services-security/oauth2-security.md
       - OpenID Connect Security: 05-api-web-services-security/openid-connect-security.md
+      - API Output Filtering and BOPLA: 05-api-web-services-security/output-filtering.md
+      - Rate Limiting and Throttling: 05-api-web-services-security/rate-limiting-throttling.md
       - REST API Security: 05-api-web-services-security/rest-api-security.md
       - SOAP Web Services Security: 05-api-web-services-security/soap-web-services-security.md
+      - Third-Party API Integration Security: 05-api-web-services-security/third-party-api-integration.md
       - Webhook Security: 05-api-web-services-security/webhook-security.md
   - 06 · Database Security:
       - Overview: 06-database-security/index.md

@@ -12,7 +12,7 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
-- **Domain 05 — API & Web Services Security (Batches 1–3).** Fourteen checklists, **101** controls
+- **Domain 05 — API & Web Services Security (Complete).** Twenty checklists, **140** controls
   authored to the standard 11-field model:
   - `API-REST` REST API Security — 8 controls
   - `API-SOAP` SOAP Web Services Security — 7 controls
@@ -28,6 +28,12 @@ Version numbering applies to the **content release** of the knowledge base. The 
   - `API-OIDC` OpenID Connect Security — 7 controls
   - `API-JWT` JSON Web Token Security — 7 controls
   - `API-WEBHOOK` Webhook Security — 6 controls
+  - `API-RATELIMIT` Rate Limiting and Throttling — 7 controls
+  - `API-INPUT` API Input Validation — 7 controls
+  - `API-OUTPUT` API Output Filtering and BOPLA — 7 controls
+  - `API-VERSION` API Versioning and Deprecation — 6 controls
+  - `API-INVENTORY` API Inventory and Exposure Management — 6 controls
+  - `API-THIRDPARTY` Third-Party API Integration Security — 6 controls
 - **Domain 04 — Web Application Security.** Thirty-eight checklists, **312** controls.
 - **Domain 03 — Server & OS Security.** Thirty checklists, **231** controls (Linux and Windows).
 - **Domain 02 — Network Security.** Seventeen checklists, **163** controls, all authored to

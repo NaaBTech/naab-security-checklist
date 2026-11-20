@@ -1,6 +1,6 @@
 # 05 · API & Web Services Security
 
-**Status:** In Progress
+**Status:** Draft
 
 ## Scope
 
@@ -37,18 +37,18 @@ see [04 · Web Application Security](../04-web-application-security/index.md).
 | API Authorization | `API-AUTHZ` | Draft | Authoring Complete | 8 | [api-authorization.md](api-authorization.md) |
 | Broken Object Level Authorization (BOLA) | `API-BOLA` | Draft | Authoring Complete | 7 | [broken-object-level-authorization.md](broken-object-level-authorization.md) |
 | Broken Function Level Authorization (BFLA) | `API-BFLA` | Draft | Authoring Complete | 7 | [broken-function-level-authorization.md](broken-function-level-authorization.md) |
-| Rate Limiting and Throttling | `API-RATELIMIT` | Planned | — | 0 | Planned |
+| Rate Limiting and Throttling | `API-RATELIMIT` | Draft | Authoring Complete | 7 | [rate-limiting-throttling.md](rate-limiting-throttling.md) |
 | API Gateway Security | `API-GATEWAY` | Draft | Authoring Complete | 7 | [api-gateway-security.md](api-gateway-security.md) |
 | API Key Management | `API-KEYS` | Draft | Authoring Complete | 7 | [api-key-management.md](api-key-management.md) |
 | OAuth 2.0 Security | `API-OAUTH2` | Draft | Authoring Complete | 8 | [oauth2-security.md](oauth2-security.md) |
 | OpenID Connect Security | `API-OIDC` | Draft | Authoring Complete | 7 | [openid-connect-security.md](openid-connect-security.md) |
 | JWT Security | `API-JWT` | Draft | Authoring Complete | 7 | [jwt-security.md](jwt-security.md) |
 | Webhook Security | `API-WEBHOOK` | Draft | Authoring Complete | 6 | [webhook-security.md](webhook-security.md) |
-| Input Validation | `API-INPUT` | Planned | — | 0 | Planned |
-| Output Filtering | `API-OUTPUT` | Planned | — | 0 | Planned |
-| API Versioning and Deprecation | `API-VERSION` | Planned | — | 0 | Planned |
-| API Inventory and Exposure Management | `API-INVENTORY` | Planned | — | 0 | Planned |
-| Third-Party API Integration Security | `API-THIRDPARTY` | Planned | — | 0 | Planned |
+| API Input Validation | `API-INPUT` | Draft | Authoring Complete | 7 | [input-validation.md](input-validation.md) |
+| API Output Filtering and BOPLA | `API-OUTPUT` | Draft | Authoring Complete | 7 | [output-filtering.md](output-filtering.md) |
+| API Versioning and Deprecation | `API-VERSION` | Draft | Authoring Complete | 6 | [api-versioning-deprecation.md](api-versioning-deprecation.md) |
+| API Inventory and Exposure Management | `API-INVENTORY` | Draft | Authoring Complete | 6 | [api-inventory-exposure.md](api-inventory-exposure.md) |
+| Third-Party API Integration Security | `API-THIRDPARTY` | Draft | Authoring Complete | 6 | [third-party-api-integration.md](third-party-api-integration.md) |
 
 ## Relevant Standards
 
