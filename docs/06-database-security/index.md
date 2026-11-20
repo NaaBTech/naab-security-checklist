@@ -35,10 +35,10 @@ where a parameter differs between major versions.
 | Database Authentication | `DB-AUTH` | Draft | Authoring Complete | 7 | [database-authentication.md](database-authentication.md) |
 | Database Privilege Management | `DB-PRIV` | Draft | Authoring Complete | 7 | [database-privilege-management.md](database-privilege-management.md) |
 | Database Network Exposure | `DB-NETWORK` | Draft | Authoring Complete | 7 | [database-network-exposure.md](database-network-exposure.md) |
-| Encryption at Rest | `DB-ENC-REST` | Planned | — | 0 | Planned |
-| Encryption in Transit | `DB-ENC-TRANSIT` | Planned | — | 0 | Planned |
-| Database Configuration Hardening | `DB-HARDENING` | Planned | — | 0 | Planned |
-| SQL Injection Protection | `DB-SQLI` | Planned | — | 0 | Planned |
+| Encryption at Rest | `DB-ENCREST` | Draft | Authoring Complete | 7 | [encryption-at-rest.md](encryption-at-rest.md) |
+| Encryption in Transit | `DB-ENCTRANSIT` | Draft | Authoring Complete | 7 | [encryption-in-transit.md](encryption-in-transit.md) |
+| Database Configuration Hardening | `DB-HARDENING` | Draft | Authoring Complete | 7 | [database-configuration-hardening.md](database-configuration-hardening.md) |
+| SQL Injection Protection | `DB-SQLI` | Draft | Authoring Complete | 7 | [sql-injection-protection.md](sql-injection-protection.md) |
 | Database Auditing | `DB-AUDIT` | Planned | — | 0 | Planned |
 | Database Backup Security | `DB-BACKUP` | Planned | — | 0 | Planned |
 | Database Replication Security | `DB-REPLICATION` | Planned | — | 0 | Planned |

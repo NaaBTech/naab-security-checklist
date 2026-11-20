@@ -43,7 +43,7 @@ The scope of this checklist encompasses:
 - Restricting outbound egress traffic and blocking access to cloud instance metadata services.
 
 *Out of Scope:* Database encryption in transit (TLS cipher suites and certificates) is detailed in
-encryption in transit controls (planned, DB-ENC-TRANSIT). Network-layer firewall baseline rules are governed in Domain 02
+encryption in transit controls (planned, DB-ENCTRANSIT). Network-layer firewall baseline rules are governed in Domain 02
 (`NET-FW`).
 
 ## 3. Key Concepts and Architecture

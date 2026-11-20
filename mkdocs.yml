@@ -246,10 +246,14 @@ nav:
       - Webhook Security: 05-api-web-services-security/webhook-security.md
   - 06 · Database Security:
       - Overview: 06-database-security/index.md
-      - Database Access Control: 06-database-security/database-access-control.md
-      - Database Authentication: 06-database-security/database-authentication.md
-      - Database Network Exposure: 06-database-security/database-network-exposure.md
-      - Database Privilege Management: 06-database-security/database-privilege-management.md
+      - Database Access Control Security Checklist: 06-database-security/database-access-control.md
+      - Database Authentication Security Checklist: 06-database-security/database-authentication.md
+      - Database Configuration Hardening Security Checklist: 06-database-security/database-configuration-hardening.md
+      - Database Network Exposure Security Checklist: 06-database-security/database-network-exposure.md
+      - Database Privilege Management Security Checklist: 06-database-security/database-privilege-management.md
+      - Database Encryption at Rest Security Checklist: 06-database-security/encryption-at-rest.md
+      - Database Encryption in Transit Security Checklist: 06-database-security/encryption-in-transit.md
+      - Database SQL Injection Protection Checklist: 06-database-security/sql-injection-protection.md
   - 07 · Cloud Security:
       - Overview: 07-cloud-security/index.md
   - 08 · Container & Orchestration Security:
