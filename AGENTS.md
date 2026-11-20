@@ -112,11 +112,11 @@ python3 scripts/check-workflows.py
 
 ## Current State
 
-- **Current commit:** `f798c7b`
+- **Current commit:** `a1256b7`
 - **Branch:** `main`
 - **Domains complete:** 02, 03, 04, 05, 06 (all at Draft/Authoring Complete)
 - **Domain in progress:** 07 — Cloud Security
-- **Total checklists:** 126
-- **Total controls:** 993
+- **Total security documents:** 126 (120 checklists + 6 technology profiles)
+- **Total controls:** 993 defined (998 registered in append-only registry)
 - **Reserved identifiers:** 5
 - **Next task:** Phase 3 — Domain 07: Cloud Security (AWS, Azure, GCP architecture and hardening)

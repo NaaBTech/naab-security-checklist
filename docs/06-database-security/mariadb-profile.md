@@ -12,20 +12,21 @@
 
 ## 1. Introduction and Purpose
 
-This profile provides concrete, verifiable technical security requirements and implementation procedures for MariaDB 11.4 LTS and
-MariaDB 10.11 LTS server instances. While originating as a MySQL fork, modern MariaDB diverged significantly in its cryptographic
-subsystems, authentication plugin architecture (favoring `ed25519` and native PAM over `caching_sha2_password`), tablespace encryption
-frameworks (supporting multiple key IDs and encryption types across InnoDB and Aria), audit logging architecture (`server_audit` plugin),
-and synchronous multi-master replication (Galera Cluster).
+This profile provides concrete, verifiable technical security requirements and implementation procedures for MariaDB database
+server instances across active Long-Term Support releases (MariaDB 12.3 LTS, 11.8 LTS, 11.4 LTS, and 10.11 LTS). While originating
+as a MySQL fork, modern MariaDB diverged significantly in its cryptographic subsystems, authentication plugin architecture
+(favoring `ed25519` and native PAM over `caching_sha2_password`), tablespace encryption frameworks (supporting multiple key IDs and
+encryption types across InnoDB and Aria), audit logging architecture (`server_audit` plugin), and synchronous multi-master
+replication (Galera Cluster).
 This profile establishes baseline configurations for securing MariaDB server daemons (`mariadbd`), covering modern authentication,
 mandatory TLS, data-at-rest encryption plugins, the MariaDB Audit plugin, file system boundary hardening, encrypted binary logging,
 and Galera Cluster State Snapshot Transfer (SST) encryption.
 
 ## 2. Scope and Applicability
 
-The scope of this checklist encompasses:
+The scope of this profile encompasses:
 
-- MariaDB 11.4 LTS and MariaDB 10.11 LTS deployments across Linux and Windows systems.
+- MariaDB 12.3 LTS, 11.8 LTS, 11.4 LTS, and 10.11 LTS deployments across Linux and Windows systems.
 - Password hashing and authentication plugin hardening via `ed25519`, `sha256_password`, and `unix_socket`.
 - Mandatory network encryption via `require_secure_transport = ON` and TLS 1.3 / 1.2 cipher suites.
 - Data-at-rest encryption using file key management or AWS KMS key management plugins across InnoDB and Aria storage engines.
@@ -34,23 +35,36 @@ The scope of this checklist encompasses:
 - Binary logging encryption, GTID consistency, and Point-in-Time Recovery (PITR) configuration.
 - Galera Cluster synchronous multi-master transport encryption and SST transfer security.
 
+### Supported Version Classification (Source Verified: 2026-11-20)
+
+| Release Track | Version | Status | Lifecycle Notes |
+|---|---|---|---|
+| Current (LTS) | MariaDB 12.3 LTS | Active | GA May 2026; Community support to June 2029. Modern 3-year LTS cadence. |
+| Current (LTS) | MariaDB 11.8 LTS | Active | GA June 2025; Community support to June 2028. Shift to 3-year window. |
+| Current (LTS) | MariaDB 11.4 LTS | Active | GA May 2024; Community support to May 2029. Recommended 5-year LTS. |
+| Current (LTS) | MariaDB 10.11 LTS | Active | GA February 2023; Community support to February 2028. 5-year legacy LTS. |
+| Previous (Rolling) | MariaDB 11.5–11.7 | Superseded | Short-term 1-year rolling releases; production requires tracking LTS. |
+| Legacy / EOL | MariaDB 10.6 LTS | End-of-Life | EOL July 2026. Migration to 10.11 LTS or 11.4/12.3 LTS required. |
+| Legacy / EOL | MariaDB 10.4–10.5 | End-of-Life | Obsolete. Lacks modern TLS 1.3 and advanced Aria/InnoDB key schemes. |
+
 *Out of Scope:* MySQL-specific components (e.g., MySQL Enterprise Audit) are detailed in [`mysql-profile.md`](mysql-profile.md).
 Universal database privilege governance is covered in `database-privilege-management.md`.
 
 ## 3. Key Concepts and Architecture
 
-Securing MariaDB requires addressing its distinct security primitives and configuration parameters:
+Securing MariaDB requires addressing its distinct security primitives, configuration parameters, and version lifecycles:
 
 1. **Ed25519 and Modern Authentication:** Unlike MySQL 8's SHA-2 caching approach, MariaDB developed the `ed25519` authentication
    plugin using elliptic curve digital signatures (EdDSA), providing exceptional resistance to brute-force attacks and eliminating
-   password transmission risks.
+   password transmission risks. MariaDB 12.3 LTS further hardens PAM and external directory authentication.
 2. **Modular Key Management & Data-at-Rest Encryption:** MariaDB features a modular encryption architecture where the core engine interacts
    with encryption key management plugins (e.g., `file_key_management`, `aws_key_management`). MariaDB allows individual tables,
    system tablespaces, temporary tables, and binary logs to use distinct 32-bit Key IDs with independent key versioning.
 3. **MariaDB Server Audit Plugin:** The `server_audit` plugin provides comprehensive activity tracking across connections, queries,
    and administrative tables, with native syslog forwarding and JSON output formatting.
 4. **Galera Cluster SST Encryption:** Galera multi-master synchronization relies on State Snapshot Transfers (SST) using tools such
-   as `socat`, `mariabackup`, or `rsync`. SST network endpoints must be encrypted with TLS to prevent unencrypted cluster data transfer.
+   as `socat` or `mariabackup`. MariaDB 11.4+ and 12.3 LTS enforce SSL certificates for SST automatically when Galera provider
+   options specify TLS parameters (`socket.ssl_cert`, `socket.ssl_key`).
 
 ## 4. Assessment Prerequisites and Methodology
 

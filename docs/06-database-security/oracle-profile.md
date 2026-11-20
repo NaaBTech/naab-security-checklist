@@ -12,21 +12,22 @@
 
 ## 1. Introduction and Purpose
 
-This profile provides concrete, verifiable technical security requirements and implementation procedures for Oracle Database 23ai
-and Oracle Database 19c enterprise installations. Oracle Database powers many of the world's most critical financial, governmental,
-and healthcare record management systems. Its architecture features an exceptionally rich security framework—including Oracle Unified
-Auditing, Transparent Data Encryption (TDE) via Oracle Key Vault, Oracle Database Vault (privilege containment), Data Redaction, and
-Real Application Security (RAS). However, default Oracle deployments often retain sample schemas, permissive default password profiles,
-legacy network parameters, and broad `PUBLIC` package grants.
+This profile provides concrete, verifiable technical security requirements and implementation procedures for Oracle Database enterprise
+installations, covering current Long-Term Support releases (Oracle AI Database 26ai / Oracle Database 23ai and Oracle Database 19c).
+Oracle Database powers many of the world's most critical financial, governmental, and healthcare record management systems. Its
+architecture features an exceptionally rich security framework—including Oracle Unified Auditing, Transparent Data Encryption (TDE)
+via Oracle Key Vault, Oracle Database Vault (privilege containment), Data Redaction, and Real Application Security (RAS). However,
+default Oracle deployments often retain sample schemas, permissive default password profiles, legacy network parameters, and broad
+`PUBLIC` package grants.
 This profile establishes baseline configurations for securing Oracle database instances, covering default account lockdown, mandatory
 TCPS transport encryption, TDE tablespace encryption, Unified Auditing enforcement, revocation of dangerous `PUBLIC` packages,
 Database Vault privilege separation, and Data Guard redo transport security.
 
 ## 2. Scope and Applicability
 
-The scope of this checklist encompasses:
+The scope of this profile encompasses:
 
-- Oracle Database 23ai and 19c Enterprise Edition installations on Linux and Oracle Solaris platforms.
+- Oracle AI Database 26ai, 23ai, and 19c Enterprise Edition installations on Linux and Oracle Solaris platforms.
 - Default database account locking, password profile parameters, and strong verifier enforcement.
 - Oracle Net Services listener hardening, Native Network Encryption (NNE), and TCPS (TLS) configuration.
 - Transparent Data Encryption (TDE) for tablespaces, redo logs, and temporary storage with Oracle Key Vault.
@@ -35,20 +36,33 @@ The scope of this checklist encompasses:
 - Oracle Database Vault realms protecting application schemas from privileged DBAs.
 - Oracle Data Guard redo transport encryption, broker authentication, and RMAN backup encryption.
 
+### Supported Version Classification (Source Verified: 2026-11-20)
+
+| Release Track | Version | Status | Lifecycle Notes |
+|---|---|---|---|
+| Current (LTS) | Oracle AI DB 26ai / 23ai | Active | GA late 2025 baseline; Premier to Dec 2031. Pure unified auditing standard. |
+| Current (LTS) | Oracle Database 19c | Active | GA Apr 2019; Premier to Dec 2029; Extended to Dec 2032. Enterprise workhorse. |
+| Previous (Innovation) | Oracle Database 21c | Innovation | GA Aug 2021; Premier ends July 2027; no Extended. Direct upgrade to 26ai. |
+| Legacy / EOL | Oracle DB 12c & 18c | End-of-Life | EOL. Traditional auditing deprecated; lacks modern TLS 1.3 protocol support. |
+| Legacy / EOL | Oracle DB 11g & older | End-of-Life | Obsolete. Critical vulnerabilities; missing modern TDE keystores and vaults. |
+
 *Out of Scope:* Oracle Cloud Infrastructure (OCI) tenancy and IAM management are governed in Domain 07 (`CLD`).
 General database access control and least-privilege principles are covered in `database-access-control.md`.
 
 ## 3. Key Concepts and Architecture
 
-Hardening Oracle Database requires configuring its multi-layered enterprise security subsystems:
+Hardening Oracle Database requires configuring its multi-layered enterprise security subsystems and managing version transitions:
 
 1. **Oracle Net TCPS vs. Native Network Encryption (NNE):** While Oracle Net supports proprietary Native Network Encryption via
    `sqlnet.ora`, industry standards (NIST SP 800-52, PCI-DSS) mandate standard TLS (TCPS) using X.509 certificates and secure port 2484.
-2. **Oracle Unified Auditing:** In Oracle 19c and 23ai, Unified Auditing replaces legacy `AUDIT_TRAIL` parameters, writing audit
-   records to a secure, read-only internal table (`AUDSYS.AUD$UNIFIED`) with cryptographic hash verification and granular policy syntax.
-3. **Oracle Database Vault:** Standard DBAs with `SELECT ANY TABLE` or `DBA` role can inspect all customer data. Database Vault
-   implements Realms around sensitive application schemas, preventing even `SYSDBA` or `SYSTEM` from reading application data without
-   explicit Realm authorization.
+2. **Oracle Unified Auditing Architecture:**
+   - In Oracle 19c, Unified Auditing operates in mixed mode by default, requiring administrators to explicitly relink the binary
+     (`make -f ins_rdbms.mk uniaud_on`) or set initialization parameters to enforce pure unified auditing mode.
+   - In Oracle 23ai and 26ai, Unified Auditing is purely unified by default; legacy `AUDIT_TRAIL` parameters are completely desupported.
+     Audit records are written to a secure, append-only internal table (`AUDSYS.AUD$UNIFIED`) with cryptographic hash verification.
+3. **Oracle Database Vault Privilege Containment:** Standard DBAs with `SELECT ANY TABLE` or `DBA` role can inspect all customer data.
+   Database Vault implements Realms around sensitive application schemas, preventing even `SYSDBA` or `SYSTEM` from reading application
+   data without explicit Realm authorization. Oracle 23ai / 26ai adds mandatory realm simulation and automated privilege path analysis.
 4. **Transparent Data Encryption (TDE) & Keystores:** Oracle TDE encrypts tablespaces and redo logs using hardware or software keystores
    (Oracle Wallet). The keystore must be backed by Oracle Key Vault or external PKCS#11 HSMs to decouple key custody from DBAs.
 

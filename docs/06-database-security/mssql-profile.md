@@ -13,46 +13,61 @@
 ## 1. Introduction and Purpose
 
 This profile provides concrete, verifiable technical security requirements and implementation procedures for Microsoft SQL Server
-2022 and 2019 enterprise instances. SQL Server is widely deployed across enterprise Windows and Linux environments, providing advanced
-security capabilities including Windows Integrated Authentication, Extensible Key Management (EKM), Always Encrypted with Secure
-Enclaves, Dynamic Data Masking (DDM), and SQL Server Audit. However, default installations frequently operate with legacy mixed-mode
-authentication, enabled surface-area features (e.g., `xp_cmdshell`, CLR), unencrypted database endpoints, and permissive sa accounts.
+enterprise instances, covering current mainstream releases (SQL Server 2025 and 2022) and extended support releases (SQL Server 2019).
+SQL Server is widely deployed across enterprise Windows and Linux environments, providing advanced security capabilities including
+Windows Integrated Authentication, Extensible Key Management (EKM), Always Encrypted with Secure Enclaves, Dynamic Data Masking (DDM),
+and SQL Server Audit. However, default installations frequently operate with legacy mixed-mode authentication, enabled surface-area
+features (e.g., `xp_cmdshell`, CLR), unencrypted database endpoints, and permissive sa accounts.
 This profile establishes the baseline configuration for securing SQL Server database engines (`sqlservr`), covering Windows
 Authentication enforcement, mandatory TLS encryption, TDE with EKM integration, Always Encrypted field protection, SQL Server Audit
 specifications, surface area reduction, and Always On Availability Group endpoint security.
 
 ## 2. Scope and Applicability
 
-The scope of this checklist encompasses:
+The scope of this profile encompasses:
 
-- Microsoft SQL Server 2022 and 2019 deployments across Windows Server and Linux hosts.
+- Microsoft SQL Server 2025, 2022, and 2019 deployments across Windows Server and Linux hosts.
 - Authentication mode hardening, Windows Integrated Authentication, and disabled `sa` account governance.
-- Mandatory network transport encryption via `ForceEncryption = Yes` and TLS 1.3 / 1.2 protocol hardening.
+- Mandatory network transport encryption via TDS 8.0 `Strict` mode / `ForceEncryption` and TLS 1.3 / 1.2.
 - Transparent Data Encryption (TDE) for database files, write-ahead logs, and tempdb with external EKM/Azure Key Vault.
 - Always Encrypted with VBS Enclaves for cryptographic protection of sensitive card, tax, and personal data.
 - SQL Server Audit specifications covering server-level and database-level security events.
 - Surface area reduction: disabling `xp_cmdshell`, OLE Automation, CLR integration, and `cross db ownership chaining`.
 - Always On Availability Groups, database mirroring endpoints, and encrypted HADR replication streams.
 
+### Supported Version Classification (Source Verified: 2026-11-20)
+
+| Release Track | Version | Status | Lifecycle Notes |
+|---|---|---|---|
+| Current (Mainstream) | SQL Server 2025 | Active | GA late 2025; Mainstream to Jan 2031; Extended to Jan 2036. TLS 1.3 defaults. |
+| Current (Mainstream) | SQL Server 2022 | Active | GA Jan 2023; Mainstream to Jan 2028; Extended to Jan 2033. Strict TDS 8.0 mode. |
+| Previous (Extended) | SQL Server 2019 | Security Only | Mainstream ended Feb 2025; Extended to Jan 2030. Critical security fixes only. |
+| Previous (Extended) | SQL Server 2017 | Security Only | Mainstream ended Oct 2022; Extended to Oct 2027. Legacy baseline. |
+| Legacy / EOL | SQL Server 2016 | End-of-Life | Extended Support EOL July 2026. Unsupported without paid commercial ESU. |
+| Legacy / EOL | SQL Server 2014 & older | End-of-Life | Obsolete. Missing modern Always Encrypted VBS enclaves and strict TLS. |
+
 *Out of Scope:* Windows operating system host-level security and Active Directory controls are governed in Domain 03 (`WIN-AD`, `WIN-SEC`).
 Universal database auditing architecture is detailed in `database-auditing.md`.
 
 ## 3. Key Concepts and Architecture
 
-Securing Microsoft SQL Server requires configuring its distinct security features and management interfaces:
+Securing Microsoft SQL Server requires configuring its distinct security features and managing version differences:
 
 1. **Authentication Architecture:** SQL Server supports Windows Authentication (Kerberos/NTLM) and Mixed Mode (SQL Server and Windows
    Authentication). Windows Authentication delegates identity verification to Active Directory, leveraging Kerberos ticket-granting,
    enterprise MFA, and centralized account lockout, eliminating SQL Server password management risks.
-2. **Surface Area Reduction:** SQL Server contains legacy extended stored procedures (`xp_cmdshell`, `sp_OACreate`) that interact
+2. **Network Protocol Evolution (TDS 8.0 vs. TDS 7.x):**
+   - SQL Server 2022 and 2025 support Tabular Data Stream (TDS) 8.0 with `Strict` encryption mode. In TDS 8.0, the TLS handshake
+     precedes any TDS negotiation, protecting all packets (including pre-login) from interception or downgrade attacks.
+   - SQL Server 2019 operates on TDS 7.x, where encryption is established using `ForceEncryption = Yes`, requiring verification of
+     client-side trust settings to prevent MITM interception during initial pre-login exchanges.
+3. **Always Encrypted with Enclaves:** Always Encrypted protects data at rest and in use.
+   - SQL Server 2019 required specialized Intel SGX CPU hardware for secure enclaves.
+   - SQL Server 2022 and 2025 support Virtualization-based Security (VBS) Enclaves, providing hardware-agnostic memory isolation
+     governed by the Windows hypervisor, enabling secure cryptographic computations without hardware CPU vendor lock-in.
+4. **Surface Area Reduction:** SQL Server contains legacy extended stored procedures (`xp_cmdshell`, `sp_OACreate`) that interact
    directly with the underlying Windows OS and file system. Restricting these features via `sp_configure` prevents SQL injection flaws
    from escalating into host command execution.
-3. **Always Encrypted with Enclaves:** Always Encrypted protects data at rest and in use. Column data is encrypted on the client side
-   before being transmitted to SQL Server. With Secure Enclaves (VBS or Intel SGX), SQL Server can perform computations (e.g., range
-   queries, indexing) on encrypted data within a hardware-isolated memory enclave without exposing plaintext to DBAs or host memory.
-4. **SQL Server Audit Subsystem:** Built-in SQL Server Audit writes structured audit events to files, the Windows Application Log, or
-   the Windows Security Log. Server Audit Specifications track instance-level events (logins, role changes), while Database Audit
-   Specifications track schema and object-level queries.
 
 ## 4. Assessment Prerequisites and Methodology
 

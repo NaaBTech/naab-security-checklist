@@ -12,8 +12,9 @@
 
 ## 1. Introduction and Purpose
 
-This profile provides concrete, verifiable technical security requirements and implementation procedures for MySQL 8.4 LTS and MySQL
-8.0 database instances. While universal database security controls establish high-level requirements across database engines, MySQL
+This profile provides concrete, verifiable technical security requirements and implementation procedures for Oracle MySQL database
+instances, covering current Long-Term Support releases (MySQL 9.7 LTS, MySQL 8.4 LTS) alongside hardening requirements for legacy
+deployments (MySQL 8.0). While universal database security controls establish high-level requirements across database engines, MySQL
 features specific authentication verifiers, configuration variables, storage engine internals, and audit plugins that require
 specialized hardening.
 This profile establishes the baseline configuration for securing MySQL server daemons (`mysqld`), covering `caching_sha2_password`
@@ -22,30 +23,46 @@ attack surface reduction, binary log security, and Group Replication transport p
 
 ## 2. Scope and Applicability
 
-The scope of this checklist encompasses:
+The scope of this profile encompasses:
 
-- MySQL 8.4 LTS and MySQL 8.0 server deployments across Linux and Windows operating systems.
-- Native password hashing algorithm configuration and migration from legacy `mysql_native_password`.
+- MySQL 9.7 LTS and 8.4 LTS enterprise and community server deployments across Linux and Windows operating systems.
+- Supported version classification and lifecycle migration guidance for legacy MySQL 8.0 deployments.
+- Native password hashing algorithm configuration and migration from deprecated/removed `mysql_native_password`.
 - Mandatory network encryption via `require_secure_transport` and TLS 1.3 / 1.2 cipher enforcement.
-- At-rest encryption for InnoDB system, file-per-table, redo log, and undo log tablespaces.
-- Native MySQL Enterprise Audit plugin configuration and event filtering.
+- At-rest encryption for InnoDB system, file-per-table, redo log, and undo log tablespaces via component keyrings.
+- Native MySQL Enterprise Audit plugin configuration and security event filtering.
 - Disabling dangerous client-side file reading (`local_infile`) and unprivileged user file operations.
 - Encrypted binary logging (binlog) and automated point-in-time recovery (PITR) configuration.
 - Group Replication and asynchronous primary-standby replication wire encryption.
+
+### Supported Version Classification (Source Verified: 2026-11-20)
+
+| Release Track | Version | Status | Lifecycle Notes |
+|---|---|---|---|
+| Current (LTS) | MySQL 9.7 LTS | Active | Premier to April 2031; Extended to April 2034. Legacy plugins removed. |
+| Current (LTS) | MySQL 8.4 LTS | Active | Premier to April 2029; Extended to April 2032. Native password disabled. |
+| Previous (Innovation) | MySQL 9.0–9.2 | Superseded | Rapid innovation releases; quarterly lifecycle. Continuous upgrade required. |
+| Legacy / EOL | MySQL 8.0 | End-of-Life | Premier ended April 30, 2026 (Sustaining only). Migration to LTS required. |
+| Legacy / EOL | MySQL 5.7 | End-of-Life | EOL October 2023. Vulnerable to known CVEs; legacy double SHA-1 prohibited. |
 
 *Out of Scope:* MariaDB-specific plugins and storage engines are governed in [`mariadb-profile.md`](mariadb-profile.md).
 General database access control principles are detailed in `database-access-control.md`.
 
 ## 3. Key Concepts and Architecture
 
-Hardening MySQL requires understanding the security architecture of the MySQL server:
+Hardening MySQL requires understanding the security architecture of the MySQL server and version-specific transitions:
 
-1. **Authentication Evolution:** MySQL 8.0 introduced `caching_sha2_password` as the default authentication plugin, replacing
-   `mysql_native_password` (which uses double SHA-1 hashing vulnerable to offline cracking). MySQL 8.4 deprecates and disables
-   `mysql_native_password` by default.
-2. **InnoDB Encryption Subsystem:** MySQL provides Transparent Data Encryption (TDE) for the InnoDB storage engine using a two-tier
-   key architecture. The Master Key is stored in an external keyring (e.g., `keyring_file`, `keyring_vault`, or component
-   `component_keyring_file`), which encrypts individual tablespace keys.
+1. **Authentication Evolution and Deprecation:**
+   - In MySQL 8.0, `caching_sha2_password` became the default authentication plugin, but legacy `mysql_native_password` (double SHA-1)
+     remained loaded by default.
+   - In MySQL 8.4 LTS, `mysql_native_password` is disabled by default (`--mysql-native-password=OFF`) and requires explicit manual
+     activation if legacy connectors connect.
+   - In MySQL 9.7 LTS, `mysql_native_password` is completely removed from the server engine; all client accounts MUST use
+     `caching_sha2_password` or modern external authentication components (e.g., LDAP, Kerberos, WebAuthn/FIDO2).
+2. **Keyring Component Subsystem:**
+   - MySQL 8.0 used monolithic plugin keyrings (e.g., `keyring_file.so`, `keyring_vault.so`) loaded via `early-plugin-load`.
+   - MySQL 8.4 LTS and 9.7 LTS transition to manifest-based keyring components (`component_keyring_file`, `component_keyring_kms`),
+     configured in `mysqld.my` manifests, providing atomic key rotation, multi-tenant isolation, and improved FIPS 140 compliance.
 3. **Network Transport Security:** Setting `require_secure_transport = ON` forces all client connections to use TLS, rejecting
    unencrypted TCP connections unconditionally regardless of individual user `REQUIRE SSL` grants.
 4. **File System Boundaries:** Setting `local_infile = OFF` prevents attackers who discover SQL injection flaws from leveraging
@@ -73,7 +90,7 @@ Hardening MySQL requires understanding the security architecture of the MySQL se
   preventing offline credential recovery and dictionary attacks.
 - **Risk:** `mysql_native_password` relies on un-salted double SHA-1 hashing, which is highly vulnerable to rapid offline cracking
   via modern GPU-accelerated hash recovery tools if hashes are leaked from `mysql.user`.
-- **Applicability:** All MySQL 8.0 and 8.4 database user accounts.
+- **Applicability:** All MySQL 9.7, 8.4, and 8.0 database user accounts.
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
@@ -81,7 +98,7 @@ Hardening MySQL requires understanding the security architecture of the MySQL se
      `SELECT user, host, plugin FROM mysql.user WHERE plugin != 'caching_sha2_password' AND account_locked = 'N';`.
   2. Verify that zero active accounts use `mysql_native_password` or other legacy plugins.
   3. Query active server configuration: `SHOW VARIABLES LIKE 'default_authentication_plugin';` and confirm `caching_sha2_password`.
-  4. In MySQL 8.4, check `SHOW VARIABLES LIKE 'mysql_native_password';` and confirm `OFF`.
+  4. In MySQL 8.4, check `SHOW VARIABLES LIKE 'mysql_native_password';` and confirm `OFF`. In MySQL 9.7, verify the plugin is absent.
 - **Expected Result:** All active user accounts authenticate via `caching_sha2_password`; legacy plugins are absent or disabled.
 - **Evidence:** Query output from `mysql.user` and server variable status listings.
 - **Remediation:** Alter existing user accounts to use the modern plugin:
@@ -134,7 +151,8 @@ Hardening MySQL requires understanding the security architecture of the MySQL se
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. Inspect active keyring components: `SELECT * FROM performance_schema.keyring_component_status;` to confirm keyring is active.
+  1. Inspect active keyring status: in MySQL 8.4 and 9.7 LTS, query `SELECT * FROM performance_schema.keyring_component_status;`;
+     in legacy MySQL 8.0, query `SELECT * FROM performance_schema.keyring_status;` to confirm active status.
   2. Query user tablespaces for encryption:
      `SELECT name, encryption FROM information_schema.innodb_tablespaces WHERE encryption != 'Y';`.
   3. Verify that zero user tablespaces return `encryption != 'Y'`.

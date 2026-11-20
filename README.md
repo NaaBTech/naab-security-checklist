@@ -107,8 +107,8 @@ reviewed.
 | 02 | [Network Security](docs/02-network-security/index.md) | Draft / Authoring Complete — 17 checklists, 163 controls |
 | 03 | [Server & OS Security](docs/03-server-os-security/index.md) | Draft / Authoring Complete — 30 checklists, 231 controls |
 | 04 | [Web Application Security](docs/04-web-application-security/index.md) | Draft / Authoring Complete — 38 checklists, 312 controls |
-| 05 | [API & Web Services Security](docs/05-api-web-services-security/index.md) | Draft / Authoring Complete — 20 checklists, 140 controls |
-| 06 | [Database Security](docs/06-database-security/index.md) | Draft / Authoring Complete — 21 checklists, 147 controls |
+| 05 | [API & Web Services](docs/05-api-web-services-security/index.md) | Draft / Authoring Complete — 20 checklists, 140 controls |
+| 06 | [Database Security](docs/06-database-security/index.md) | Draft / Authoring Complete — 15 checklists, 6 profiles, 147 controls |
 | 07 | [Cloud Security](docs/07-cloud-security/index.md) | Planned |
 | 08 | [Container & Orchestration Security](docs/08-container-orchestration-security/index.md) | Planned |
 | 09 | [DevSecOps & Software Development Security](docs/09-devsecops-security/index.md) | Planned |
@@ -405,7 +405,8 @@ normal vulnerability disclosure process.
 
 ## Project status
 
-**Version 0.6.0 — Phase 2, Domains 02–06 Complete (126 checklists, 993 controls).**
+**Version 0.6.0 — Phase 2, Domains 02–06 Complete**
+*(120 security checklist documents, 6 technology profiles, 126 total security documents, 993 defined controls).*
 
 The foundation is complete and validated: the architecture, the twenty domain indexes, the
 templates, the reference registry, the licensing, the tooling and the CI.
@@ -413,12 +414,14 @@ templates, the reference registry, the licensing, the tooling and the CI.
 Domains 02 (Network Security — 17 checklists, 163 controls), 03 (Server & OS Security — 30
 checklists, 231 controls), 04 (Web Application Security — 38 checklists, 312 controls),
 05 (API & Web Services Security — 20 checklists, 140 controls), and 06 (Database Security —
-21 checklists, 147 controls, including 6 vendor technology profiles: MySQL, MariaDB,
-PostgreSQL, MSSQL, Oracle, and MongoDB) are authored at full depth.
+15 universal checklists, 105 controls, plus 6 technology profiles, 42 controls: MySQL,
+MariaDB, PostgreSQL, MSSQL, Oracle, and MongoDB) are authored at full depth.
+The control registry contains 998 registered identifiers (993 defined controls and 5 remaining
+reserved identifiers).
 Every authored control carries all eleven required fields, an exact verification procedure,
 expected result, evidence requirement, remediation guidance, and authoritative reference.
-All checklists are at `Draft / Authoring Complete`: they pass every automated gate and await
-independent technical review before publication.
+All checklists and profiles are at `Draft / Authoring Complete`: they pass every automated gate
+and await independent technical review before publication.
 
 Phase 3 (starting with 07 · Cloud Security) follows next.
 

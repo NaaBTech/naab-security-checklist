@@ -12,8 +12,10 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
-- **Domain 06 — Database Security (Complete).** Twenty-one checklists, **147** controls authored
-  to the standard 11-field model across 15 universal checklists and 6 technology profiles:
+- **Domain 06 — Database Security (Complete).** Twenty-one security documents (15 universal checklists,
+  105 controls; 6 technology profiles, 42 controls), bringing repository totals to 120 security checklist
+  documents, 6 technology profiles, 126 total security documents, 993 defined controls, and 998 registered
+  identifiers (with 5 remaining reserved identifiers):
   - `DB-ACCESS` Database Access Control Security — 7 controls (including promotion of reserved `DB-ACCESS-001`)
   - `DB-AUTH` Database Authentication Security — 7 controls
   - `DB-PRIV` Database Privilege Management Security — 7 controls

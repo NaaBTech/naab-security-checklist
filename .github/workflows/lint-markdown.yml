@@ -41,7 +41,7 @@ jobs:
           python scripts/check-markdown.py --report
 
       - name: Lint Markdown files
-        uses: DavidAnson/markdownlint-cli2@c01a1853c19b175aee6a09f24e2ad9b748c485ad # v0.24.1
+        uses: DavidAnson/markdownlint-cli2-action@21c1be1b93ad9ed58fa840aacc3f279cde2a72ff # v24.2.0
         with:
           globs: |
             "**/*.md"

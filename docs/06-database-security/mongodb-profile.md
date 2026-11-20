@@ -12,38 +12,53 @@
 
 ## 1. Introduction and Purpose
 
-This profile provides concrete, verifiable technical security requirements and implementation procedures for MongoDB 8.0, 7.0, and 6.0
-database deployments. Document-oriented NoSQL databases present unique security considerations regarding schema-free JSON/BSON document
-models, server-side JavaScript execution, internal replica set clustering, and client-side encryption.
+This profile provides concrete, verifiable technical security requirements and implementation procedures for MongoDB Community and
+Enterprise database deployments across supported major versions (MongoDB 9.0, 8.0, and 7.0) alongside lifecycle migration guidance
+for legacy installations (MongoDB 6.0). Document-oriented NoSQL databases present unique security considerations regarding schema-free
+JSON/BSON document models, server-side JavaScript execution, internal replica set clustering, and client-side encryption.
 This profile establishes the baseline configuration for hardening `mongod` and `mongos` daemons, covering SCRAM-SHA-256 and X.509
 authentication, mandatory transport TLS, WiredTiger storage encryption at rest, native enterprise audit logging, Client-Side Field
-Level Encryption (CSFLE), network binding, and replica set cluster authorization.
+Level Encryption (CSFLE), Queryable Encryption (QE), network binding, and replica set cluster authorization.
 
 ## 2. Scope and Applicability
 
-The scope of this checklist encompasses:
+The scope of this profile encompasses:
 
-- MongoDB Community and Enterprise server editions (versions 6.0, 7.0, and 8.0) across Linux and container environments.
-- Authentication mechanisms (`SCRAM-SHA-256`, `MONGODB-X509`) and deprecation of legacy algorithms.
+- MongoDB Community and Enterprise server editions (versions 9.0, 8.0, and 7.0) across Linux and container environments.
+- Supported version classification and sequential upgrade path requirements for legacy MongoDB 6.0 deployments.
+- Authentication mechanisms (`SCRAM-SHA-256`, `MONGODB-X509`) and complete deprecation of legacy verifiers.
 - Wire encryption via mandatory TLS 1.3 / 1.2 on all client and intra-cluster communication endpoints.
 - At-rest encryption for the WiredTiger storage engine using KMIP or enterprise cloud KMS providers.
 - Enterprise audit logging subsystem configuration and structured JSON audit event filtering.
-- Client-Side Field Level Encryption (CSFLE) and Queryable Encryption implementation standards.
+- Client-Side Field Level Encryption (CSFLE) and Queryable Encryption (QE) implementation standards.
 - Surface area reduction: network interface binding, disabling server-side JavaScript execution, and removing sample databases.
 - High-availability cluster security: keyfile/X.509 cluster authentication and arbiter avoidance.
+
+### Supported Version Classification (Source Verified: 2026-11-20)
+
+| Release Track | Version | Status | Lifecycle Notes |
+|---|---|---|---|
+| Current Supported | MongoDB 9.0 | Active | GA September 2026; Supported to October 2031. Modern 5-year support lifecycle. |
+| Current Supported | MongoDB 8.0 | Active | GA October 2024; Supported to October 2029. Standard 5-year enterprise baseline. |
+| Current Supported | MongoDB 7.0 | Active | GA August 2023; Supported to August 2027. Introduced Queryable Encryption equality. |
+| Legacy / EOL | MongoDB 6.0 | End-of-Life | EOL July 31, 2025. Unsupported without commercial ELS; sequential upgrade required. |
+| Legacy / EOL | MongoDB 4.4–5.0 | End-of-Life | Obsolete. Missing Queryable Encryption, strict TLS defaults, and driver support. |
 
 *Out of Scope:* Relational SQL engine profiles (MySQL, PostgreSQL, MSSQL, Oracle) are governed in their dedicated technology profiles.
 General database access control principles are detailed in `database-access-control.md`.
 
 ## 3. Key Concepts and Architecture
 
-Securing MongoDB requires understanding the operational architecture of document databases:
+Securing MongoDB requires understanding document database architectures and version-specific cryptographic advancements:
 
-1. **Authentication Databases:** In MongoDB, user accounts are defined within specific authentication databases. Administrative
-   identities are typically anchored in the `admin` database, external identities in `$external` (for X.509 or LDAP), and application
-   users in specific logical databases.
-2. **SCRAM Authentication:** Salted Challenge Response Authentication Mechanism (SCRAM) protects passwords in transit and at rest.
-   `SCRAM-SHA-256` uses HMAC-SHA-256 with 15,000 iterations by default, significantly stronger than legacy `SCRAM-SHA-1` and `MONGODB-CR`.
+1. **Authentication Databases and Verifiers:**
+   - User accounts are anchored within specific authentication databases (`admin` for DBAs, `$external` for X.509/LDAP/Kerberos).
+   - `SCRAM-SHA-256` uses HMAC-SHA-256 with 15,000 iterations by default, significantly stronger than legacy `SCRAM-SHA-1`.
+   - In MongoDB 8.0 and 9.0, legacy `MONGODB-CR` is completely removed from server binaries.
+2. **Client-Side Field Level Encryption (CSFLE) & Queryable Encryption (QE):**
+   - MongoDB 6.0 standardized CSFLE, where client applications encrypt BSON fields before transmission using AEAD encryption.
+   - MongoDB 7.0, 8.0, and 9.0 provide Queryable Encryption (QE), enabling cryptographic equality, range, and prefix indexing on
+     encrypted ciphertext fields without exposing plaintext values, decryption keys, or query filters to the database server or DBAs.
 3. **Storage Engine Encryption:** MongoDB Enterprise features native WiredTiger encryption at rest using AES-256-CBC or AES-256-GCM,
    integrated with KMIP servers or AWS KMS / Azure Key Vault / GCP Cloud KMS for centralized master key management.
 4. **Intra-Cluster Authorization:** Replica set members and sharded cluster components (`mongod`, `mongos`, config servers) must

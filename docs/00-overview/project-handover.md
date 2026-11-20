@@ -10,15 +10,15 @@ auditors, developers, and AI agents.
 
 ## B. Current Project State
 
-| Domain | Status | Checklists | Controls |
-|---|---|---:|---:|
-| 02 — Network Security | Draft / Authoring Complete | 17 | 163 |
-| 03 — Server & OS Security | Draft / Authoring Complete | 30 | 231 |
-| 04 — Web Application Security | Draft / Authoring Complete | 38 | 312 |
-| 05 — API & Web Services Security | Draft / Authoring Complete | 20 | 140 |
-| 06 — Database Security | Draft / Authoring Complete | 21 | 147 |
-| Other domains (01, 07–20) | Planned | 0 | 0 |
-| **Total** | | **126** | **993** |
+| Domain | Status | Checklists | Profiles | Total Docs | Controls |
+|---|---|---:|---:|---:|---:|
+| 02 — Network Security | Draft / Authoring Complete | 17 | 0 | 17 | 163 |
+| 03 — Server & OS Security | Draft / Authoring Complete | 30 | 0 | 30 | 231 |
+| 04 — Web Application Security | Draft / Authoring Complete | 38 | 0 | 38 | 312 |
+| 05 — API & Web Services Security | Draft / Authoring Complete | 20 | 0 | 20 | 140 |
+| 06 — Database Security | Draft / Authoring Complete | 15 | 6 | 21 | 147 |
+| Other domains (01, 07–20) | Planned | 0 | 0 | 0 | 0 |
+| **Total** | | **120** | **6** | **126** | **993** |
 
 No domain is Published. All require independent technical review.
 
@@ -32,6 +32,8 @@ No domain is Published. All require independent technical review.
 | `46b5969` | Correct Domain 02 lifecycle + add Layer 2 switching coverage |
 | `bcea9c3` | Publish Domain 03 — Server & OS Security |
 | `784a5b4` | Publish Domain 04 — Web Application Security |
+| `e32e918` | Publish Domain 05 — API & Web Services Security |
+| `552beee` | Publish Domain 06 — Database Security |
 
 ## D. Architecture and Key Decisions
 
@@ -51,9 +53,12 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 
 ## E. Current Statistics
 
-- Checklists: 126
-- Controls: 993
+- Security checklist documents: 120
+- Technology profiles: 6
+- Total security documents: 126
+- Defined controls: 993
 - Reserved identifiers: 5
+- Total registered identifiers: 998
 - Retired identifiers: 0
 - References: 176
 - Mapping rows: 7 (ASVS, Domain 02 only)

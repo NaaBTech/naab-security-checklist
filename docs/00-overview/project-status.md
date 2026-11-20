@@ -3,21 +3,21 @@
 ## Current State
 
 - **Branch:** `main`
-- **Commit:** `f798c7b`
+- **Commit:** `a1256b7`
 - **Date:** 2026-11-20
 - **Working tree:** clean
 
 ## Domain Completion
 
-| Domain | Status | Checklists | Controls |
-|---|---|---:|---:|
-| 02 — Network Security | Draft / Authoring Complete | 17 | 163 |
-| 03 — Server & OS Security | Draft / Authoring Complete | 30 | 231 |
-| 04 — Web Application Security | Draft / Authoring Complete | 38 | 312 |
-| 05 — API & Web Services Security | Draft / Authoring Complete | 20 | 140 |
-| 06 — Database Security | Draft / Authoring Complete | 21 | 147 |
-| Other domains (01, 07–20) | Planned | 0 | 0 |
-| **Total** | | **126** | **993** |
+| Domain | Status | Checklists | Profiles | Total Docs | Controls |
+|---|---|---:|---:|---:|---:|
+| 02 — Network Security | Draft / Authoring Complete | 17 | 0 | 17 | 163 |
+| 03 — Server & OS Security | Draft / Authoring Complete | 30 | 0 | 30 | 231 |
+| 04 — Web Application Security | Draft / Authoring Complete | 38 | 0 | 38 | 312 |
+| 05 — API & Web Services Security | Draft / Authoring Complete | 20 | 0 | 20 | 140 |
+| 06 — Database Security | Draft / Authoring Complete | 15 | 6 | 21 | 147 |
+| Other domains (01, 07–20) | Planned | 0 | 0 | 0 | 0 |
+| **Total** | | **120** | **6** | **126** | **993** |
 
 All completed domains are at Draft/Authoring Complete. None are Published. Independent
 technical review is required before publication.

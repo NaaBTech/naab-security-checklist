@@ -29,6 +29,11 @@ where a parameter differs between major versions.
 
 ## Planned Checklists
 
+This domain consists of 15 universal database security checklists (105 controls) and 6 technology profiles (42 controls),
+totaling 21 security documents and 147 controls:
+
+### Universal Database Security Checklists
+
 | Checklist | Checklist ID | Status | Review state | Controls | Document |
 |---|---|---|---|---|---|
 | Database Access Control | `DB-ACCESS` | Draft | Authoring Complete | 7 | [database-access-control.md](database-access-control.md) |
@@ -46,6 +51,11 @@ where a parameter differs between major versions.
 | Sensitive Data Protection | `DB-DATA` | Draft | Authoring Complete | 7 | [sensitive-data-protection.md](sensitive-data-protection.md) |
 | Database Patch Management | `DB-PATCH` | Draft | Authoring Complete | 7 | [database-patch-management.md](database-patch-management.md) |
 | Database Availability and Resilience | `DB-AVAIL` | Draft | Authoring Complete | 7 | [database-availability-resilience.md](database-availability-resilience.md) |
+
+### Vendor Technology Profiles
+
+| Technology Profile | Checklist ID | Status | Review state | Controls | Document |
+|---|---|---|---|---|---|
 | MySQL Profile | `DB-MYSQL` | Draft | Authoring Complete | 7 | [mysql-profile.md](mysql-profile.md) |
 | MariaDB Profile | `DB-MARIADB` | Draft | Authoring Complete | 7 | [mariadb-profile.md](mariadb-profile.md) |
 | PostgreSQL Profile | `DB-PGSQL` | Draft | Authoring Complete | 7 | [postgresql-profile.md](postgresql-profile.md) |

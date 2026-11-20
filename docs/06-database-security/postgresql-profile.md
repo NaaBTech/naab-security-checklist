@@ -12,9 +12,10 @@
 
 ## 1. Introduction and Purpose
 
-This profile provides concrete, verifiable technical security requirements and implementation procedures for PostgreSQL 17 and
-PostgreSQL 16 server clusters. PostgreSQL is renowned for its advanced extensibility, SQL standards compliance, and robust security
-features; however, default installations often permit permissive schema grants, unencrypted client negotiations, legacy password
+This profile provides concrete, verifiable technical security requirements and implementation procedures for PostgreSQL database
+server clusters across all supported versions under the PostgreSQL Global Development Group (PGDG) 5-year lifecycle policy
+(PostgreSQL 19, 18, 17, 16, and 15). PostgreSQL is renowned for its advanced extensibility, SQL standards compliance, and robust
+security features; however, default installations often permit permissive schema grants, unencrypted client negotiations, legacy password
 verifiers, and untrusted procedural languages.
 This profile establishes the baseline configuration for securing PostgreSQL database clusters (`postgres`), covering `scram-sha-256`
 authentication enforcement, `pg_hba.conf` host-based access control, mandatory TLS with client certificate verification, comprehensive
@@ -23,9 +24,9 @@ encryption.
 
 ## 2. Scope and Applicability
 
-The scope of this checklist encompasses:
+The scope of this profile encompasses:
 
-- PostgreSQL 17 and PostgreSQL 16 server deployments across Linux and containerized environments.
+- PostgreSQL 19, 18, 17, 16, and 15 server deployments across Linux and containerized environments.
 - Password hashing verifier configuration and migration from legacy `md5` to `scram-sha-256`.
 - Host-based authentication rules in `pg_hba.conf` and TCP socket listener binding in `postgresql.conf`.
 - Mandatory TLS transport configuration and client certificate validation (`clientcert=verify-full`).
@@ -34,22 +35,34 @@ The scope of this checklist encompasses:
 - Extension governance and elimination of untrusted procedural languages (`plpythonu`, `plperlu`).
 - Physical streaming replication and logical replication slot transport security.
 
+### Supported Version Classification (Source Verified: 2026-11-20)
+
+| Release Track | Version | Status | Lifecycle Notes |
+|---|---|---|---|
+| Current Supported | PostgreSQL 19 | Active | GA late 2026; Supported to November 2031. Modern connection & security defaults. |
+| Current Supported | PostgreSQL 18 | Active | GA September 2025; Supported to November 2030. Enhanced OAuth/SASL integration. |
+| Current Supported | PostgreSQL 17 | Active | GA September 2024; Supported to November 2029. Query optimization & TLS logging. |
+| Current Supported | PostgreSQL 16 | Active | GA September 2023; Supported to November 2028. Logical replication origin control. |
+| Current Supported | PostgreSQL 15 | Active | GA October 2022; Supported to November 2027. Removed default public schema CREATE. |
+| Previous / Retiring | PostgreSQL 14 | Retiring | EOL November 2026. Final maintenance release; migration to 15+ mandatory. |
+| Legacy / EOL | PostgreSQL 10–13 | End-of-Life | Obsolete (PG13 EOL Nov 2025). Lacks modern SCRAM defaults and schema protections. |
+
 *Out of Scope:* General database configuration hardening is detailed in `database-configuration-hardening.md`.
 SQL injection prevention in stored routines is covered in `sql-injection-protection.md`.
 
 ## 3. Key Concepts and Architecture
 
-Hardening PostgreSQL requires addressing its distinct authentication, authorization, and extension subsystems:
+Hardening PostgreSQL requires addressing its distinct authentication, authorization, and version-specific transitions:
 
-1. **SCRAM-SHA-256 Authentication:** PostgreSQL 10 introduced RFC 5802 SCRAM-SHA-256 authentication, which uses PBKDF2 with SHA-256
+1. **SCRAM-SHA-256 Authentication:** PostgreSQL introduced RFC 5802 SCRAM-SHA-256 authentication, which uses PBKDF2 with SHA-256
    and cryptographically binds client and server nonces. Legacy `md5` authentication uses a weak algorithm susceptible to offline
-   hash cracking and pass-the-hash attacks.
+   hash cracking and pass-the-hash attacks, and is completely deprecated in modern releases.
 2. **The pg_hba.conf Firewall:** PostgreSQL relies on `pg_hba.conf` as a declarative, top-down host-based access control firewall.
    Rules must use `hostssl` records exclusively for TCP connections, mandate `scram-sha-256` or `cert` authentication methods, and
    restrict client CIDR ranges.
-3. **Public Schema Permissions:** Prior to PostgreSQL 15, the `public` schema permitted all database users (`PUBLIC`) to create objects,
-   leading to trojan table creation and search-path hijacking attacks. Explicitly revoking `CREATE ON SCHEMA public FROM PUBLIC` is
-   vital for defense-in-depth.
+3. **Public Schema Isolation:** Prior to PostgreSQL 15, the `public` schema permitted all database users (`PUBLIC`) to create objects,
+   leading to trojan table creation and search-path hijacking attacks. While PostgreSQL 15+ removes this default privilege, databases
+   migrated from older versions or legacy templates require explicit `REVOKE CREATE ON SCHEMA public FROM PUBLIC;`.
 4. **The pgaudit Extension:** Core PostgreSQL lacks granular audit logging. The official `pgaudit` extension provides structured session
    and object audit records, logging DDL, role modifications, and read/write operations with full session context.
 
