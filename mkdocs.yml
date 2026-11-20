@@ -247,12 +247,19 @@ nav:
   - 06 · Database Security:
       - Overview: 06-database-security/index.md
       - Database Access Control Security Checklist: 06-database-security/database-access-control.md
+      - Database Auditing Security Checklist: 06-database-security/database-auditing.md
       - Database Authentication Security Checklist: 06-database-security/database-authentication.md
+      - Database Availability and Resilience Security Checklist: 06-database-security/database-availability-resilience.md
+      - Database Backup Security Checklist: 06-database-security/database-backup-security.md
       - Database Configuration Hardening Security Checklist: 06-database-security/database-configuration-hardening.md
+      - Database Monitoring Security Checklist: 06-database-security/database-monitoring.md
       - Database Network Exposure Security Checklist: 06-database-security/database-network-exposure.md
+      - Database Patch Management Security Checklist: 06-database-security/database-patch-management.md
       - Database Privilege Management Security Checklist: 06-database-security/database-privilege-management.md
+      - Database Replication Security Checklist: 06-database-security/database-replication-security.md
       - Database Encryption at Rest Security Checklist: 06-database-security/encryption-at-rest.md
       - Database Encryption in Transit Security Checklist: 06-database-security/encryption-in-transit.md
+      - Database Sensitive Data Protection Checklist: 06-database-security/sensitive-data-protection.md
       - Database SQL Injection Protection Checklist: 06-database-security/sql-injection-protection.md
   - 07 · Cloud Security:
       - Overview: 07-cloud-security/index.md

@@ -39,13 +39,13 @@ where a parameter differs between major versions.
 | Encryption in Transit | `DB-ENCTRANSIT` | Draft | Authoring Complete | 7 | [encryption-in-transit.md](encryption-in-transit.md) |
 | Database Configuration Hardening | `DB-HARDENING` | Draft | Authoring Complete | 7 | [database-configuration-hardening.md](database-configuration-hardening.md) |
 | SQL Injection Protection | `DB-SQLI` | Draft | Authoring Complete | 7 | [sql-injection-protection.md](sql-injection-protection.md) |
-| Database Auditing | `DB-AUDIT` | Planned | — | 0 | Planned |
-| Database Backup Security | `DB-BACKUP` | Planned | — | 0 | Planned |
-| Database Replication Security | `DB-REPLICATION` | Planned | — | 0 | Planned |
-| Database Monitoring | `DB-MONITOR` | Planned | — | 0 | Planned |
-| Sensitive Data Protection | `DB-DATA` | Planned | — | 0 | Planned |
-| Database Patch Management | `DB-PATCH` | Planned | — | 0 | Planned |
-| Database Availability and Resilience | `DB-AVAIL` | Planned | — | 0 | Planned |
+| Database Auditing | `DB-AUDIT` | Draft | Authoring Complete | 7 | [database-auditing.md](database-auditing.md) |
+| Database Backup Security | `DB-BACKUP` | Draft | Authoring Complete | 7 | [database-backup-security.md](database-backup-security.md) |
+| Database Replication Security | `DB-REPLICATION` | Draft | Authoring Complete | 7 | [database-replication-security.md](database-replication-security.md) |
+| Database Monitoring | `DB-MONITOR` | Draft | Authoring Complete | 7 | [database-monitoring.md](database-monitoring.md) |
+| Sensitive Data Protection | `DB-DATA` | Draft | Authoring Complete | 7 | [sensitive-data-protection.md](sensitive-data-protection.md) |
+| Database Patch Management | `DB-PATCH` | Draft | Authoring Complete | 7 | [database-patch-management.md](database-patch-management.md) |
+| Database Availability and Resilience | `DB-AVAIL` | Draft | Authoring Complete | 7 | [database-availability-resilience.md](database-availability-resilience.md) |
 | MySQL Profile | `DB-MYSQL` | Planned | — | 0 | Planned |
 | MariaDB Profile | `DB-MARIADB` | Planned | — | 0 | Planned |
 | PostgreSQL Profile | `DB-PGSQL` | Planned | — | 0 | Planned |
