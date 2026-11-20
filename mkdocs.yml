@@ -259,6 +259,12 @@ nav:
       - Database Replication Security Checklist: 06-database-security/database-replication-security.md
       - Database Encryption at Rest Security Checklist: 06-database-security/encryption-at-rest.md
       - Database Encryption in Transit Security Checklist: 06-database-security/encryption-in-transit.md
+      - MariaDB Database Security Hardening Profile: 06-database-security/mariadb-profile.md
+      - MongoDB Database Security Hardening Profile: 06-database-security/mongodb-profile.md
+      - Microsoft SQL Server Database Security Hardening Profile: 06-database-security/mssql-profile.md
+      - MySQL Database Security Hardening Profile: 06-database-security/mysql-profile.md
+      - Oracle Database Security Hardening Profile: 06-database-security/oracle-profile.md
+      - PostgreSQL Database Security Hardening Profile: 06-database-security/postgresql-profile.md
       - Database Sensitive Data Protection Checklist: 06-database-security/sensitive-data-protection.md
       - Database SQL Injection Protection Checklist: 06-database-security/sql-injection-protection.md
   - 07 · Cloud Security:

@@ -1,6 +1,6 @@
 # 06 · Database Security
 
-**Status:** In Progress
+**Status:** Draft
 
 ## Scope
 
@@ -46,12 +46,12 @@ where a parameter differs between major versions.
 | Sensitive Data Protection | `DB-DATA` | Draft | Authoring Complete | 7 | [sensitive-data-protection.md](sensitive-data-protection.md) |
 | Database Patch Management | `DB-PATCH` | Draft | Authoring Complete | 7 | [database-patch-management.md](database-patch-management.md) |
 | Database Availability and Resilience | `DB-AVAIL` | Draft | Authoring Complete | 7 | [database-availability-resilience.md](database-availability-resilience.md) |
-| MySQL Profile | `DB-MYSQL` | Planned | — | 0 | Planned |
-| MariaDB Profile | `DB-MARIADB` | Planned | — | 0 | Planned |
-| PostgreSQL Profile | `DB-PGSQL` | Planned | — | 0 | Planned |
-| Microsoft SQL Server Profile | `DB-MSSQL` | Planned | — | 0 | Planned |
-| Oracle Database Profile | `DB-ORACLE` | Planned | — | 0 | Planned |
-| MongoDB Profile | `DB-MONGODB` | Planned | — | 0 | Planned |
+| MySQL Profile | `DB-MYSQL` | Draft | Authoring Complete | 7 | [mysql-profile.md](mysql-profile.md) |
+| MariaDB Profile | `DB-MARIADB` | Draft | Authoring Complete | 7 | [mariadb-profile.md](mariadb-profile.md) |
+| PostgreSQL Profile | `DB-PGSQL` | Draft | Authoring Complete | 7 | [postgresql-profile.md](postgresql-profile.md) |
+| Microsoft SQL Server Profile | `DB-MSSQL` | Draft | Authoring Complete | 7 | [mssql-profile.md](mssql-profile.md) |
+| Oracle Database Profile | `DB-ORACLE` | Draft | Authoring Complete | 7 | [oracle-profile.md](oracle-profile.md) |
+| MongoDB Profile | `DB-MONGODB` | Draft | Authoring Complete | 7 | [mongodb-profile.md](mongodb-profile.md) |
 
 ## Relevant Standards
 
