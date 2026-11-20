@@ -858,7 +858,12 @@ def check_mappings(
     ]
     standard_names = {source.name for source in _load_sources(root)}
 
-    for path in sorted((root / "mappings").glob("*.csv")):
+    mapping_dir = (
+        root / "docs" / "mappings"
+        if (root / "docs" / "mappings").exists()
+        else (root / "mappings")
+    )
+    for path in sorted(mapping_dir.glob("*.csv")):
         relative = _rel(root, path)
         try:
             rows = read_csv_rows(path)
@@ -949,11 +954,11 @@ def check_mappings(
                         line_number,
                     )
 
-            key = (internal, standard)
+            key = (internal, standard, external_id)
             if key in seen:
                 report.error(
                     "MAPPING-DUPLICATE-ROW",
-                    f"duplicate mapping row for '{internal}' to '{standard}'",
+                    f"duplicate mapping row for '{internal}' to '{standard}' '{external_id}'",
                     relative,
                     line_number,
                 )

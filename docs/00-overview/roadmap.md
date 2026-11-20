@@ -59,10 +59,10 @@ Technical depth is not reduced to increase the number of published controls.
 
 | Priority | Domain | Index | State |
 |---|---|---|---|
-| 1 | Network Security | [`../02-network-security/index.md`](../02-network-security/index.md) | 17 checklists, 153 controls — authored, validation-clean, awaiting review |
-| 2 | Server & OS Security (Linux and Windows) | [`../03-server-os-security/index.md`](../03-server-os-security/index.md) | Not started |
-| 3 | Web Application Security | [`../04-web-application-security/index.md`](../04-web-application-security/index.md) | Not started |
-| 4 | API & Web Services Security | [`../05-api-web-services-security/index.md`](../05-api-web-services-security/index.md) | Not started |
+| 1 | Network Security | [`../02-network-security/index.md`](../02-network-security/index.md) | 17 checklists, 163 controls — authored, validation-clean, awaiting review |
+| 2 | Server & OS Security (Linux and Windows) | [`../03-server-os-security/index.md`](../03-server-os-security/index.md) | 30 checklists, 231 controls — authored, validation-clean, awaiting review |
+| 3 | Web Application Security | [`../04-web-application-security/index.md`](../04-web-application-security/index.md) | 38 checklists, 312 controls — authored, validation-clean, awaiting review |
+| 4 | API & Web Services Security | [`../05-api-web-services-security/index.md`](../05-api-web-services-security/index.md) | 14 checklists, 101 controls authored — in progress |
 | 5 | Database Security | [`../06-database-security/index.md`](../06-database-security/index.md) | Not started |
 
 Within each domain, the index lists the complete set of planned checklists and their

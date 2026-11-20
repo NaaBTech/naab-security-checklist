@@ -597,6 +597,14 @@ class TestMappingChecks:
         )
         assert "MAPPING-UNKNOWN-ASVS-REQUIREMENT" in codes(report)
 
+    def test_docs_mappings_directory_supported(self, tmp_path: Path) -> None:
+        docs_mappings = tmp_path / "docs" / "mappings"
+        docs_mappings.mkdir(parents=True, exist_ok=True)
+        (docs_mappings / "bad.csv").write_text("a,b,c\n", encoding="utf-8")
+        report = Report()
+        check_mappings(tmp_path, {}, {}, {}, report)
+        assert "MAPPING-BAD-HEADER" in codes(report)
+
 
 # --------------------------------------------------------------------------- #
 # The repository itself

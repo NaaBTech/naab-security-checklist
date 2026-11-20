@@ -112,10 +112,11 @@ python3 scripts/check-workflows.py
 
 ## Current State
 
-- **Current commit:** `784a5b4`
+- **Current commit:** `e32e918`
 - **Branch:** `main`
 - **Domains complete:** 02, 03, 04 (all at Draft/Authoring Complete)
-- **Total checklists:** 85
-- **Total controls:** 706
-- **Reserved identifiers:** 13
-- **Next task:** Domain 05 — API & Web Services Security (after review)
+- **Domain in progress:** 05 — API & Web Services Security (Batches 1–3 Complete: 14 checklists, 101 controls)
+- **Total checklists:** 94
+- **Total controls:** 807
+- **Reserved identifiers:** 12
+- **Next task:** Domain 05 Batch 4 — Traffic, Data & Lifecycle Security

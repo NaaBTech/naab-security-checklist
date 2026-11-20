@@ -12,7 +12,25 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
-- **Domain 02 — Network Security.** Seventeen checklists, **153** controls, all authored to
+- **Domain 05 — API & Web Services Security (Batches 1–3).** Fourteen checklists, **101** controls
+  authored to the standard 11-field model:
+  - `API-REST` REST API Security — 8 controls
+  - `API-SOAP` SOAP Web Services Security — 7 controls
+  - `API-GRAPHQL` GraphQL Security — 7 controls
+  - `API-GRPC` gRPC Security — 7 controls
+  - `API-GATEWAY` API Gateway Security — 7 controls
+  - `API-AUTH` API Authentication — 8 controls
+  - `API-AUTHZ` API Authorization — 8 controls
+  - `API-BOLA` Broken Object Level Authorization — 7 controls (including promotion of reserved `API-BOLA-001`)
+  - `API-BFLA` Broken Function Level Authorization — 7 controls
+  - `API-KEYS` API Key Management — 7 controls
+  - `API-OAUTH2` OAuth 2.0 Security — 8 controls
+  - `API-OIDC` OpenID Connect Security — 7 controls
+  - `API-JWT` JSON Web Token Security — 7 controls
+  - `API-WEBHOOK` Webhook Security — 6 controls
+- **Domain 04 — Web Application Security.** Thirty-eight checklists, **312** controls.
+- **Domain 03 — Server & OS Security.** Thirty checklists, **231** controls (Linux and Windows).
+- **Domain 02 — Network Security.** Seventeen checklists, **163** controls, all authored to
   the Phase 1 standard: every control carries all eleven required fields, one independently
   verifiable requirement, a verification procedure with the exact command or configuration
   path, the platform and version it applies to, the privilege level required, an
@@ -65,6 +83,12 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Fixed
 
+- **Standards mapping validator path resolution and relationship uniqueness.** `check_mappings`
+  looked in `root / "mappings"` rather than `root / "docs" / "mappings"`, skipping validation
+  of actual repository mapping files. Furthermore, mapping uniqueness was checked on
+  `(internal_control_id, external_standard)` rather than the triplet including `external_control_id`,
+  falsely flagging legitimate one-to-many mappings. The validator now inspects `docs/mappings/`
+  with fallback to `mappings/` and enforces triplet uniqueness.
 - **Control identifiers with a long topic code were silently rejected.** The identifier
   scheme limited the topic code to five characters, but the Phase 1 domain indexes had
   already published `NET-REMOTE`, `NET-WIRELESS`, `NET-IDSIPS` and `NET-EXPOSE`. The

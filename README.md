@@ -104,10 +104,10 @@ reviewed.
 | # | Domain | Status |
 |---|---|---|
 | 01 | [Governance, Risk & Compliance](docs/01-governance-risk/index.md) | Planned |
-| 02 | [Network Security](docs/02-network-security/index.md) | In Progress — 17 checklists, 153 controls |
-| 03 | [Server & OS Security](docs/03-server-os-security/index.md) | Planned |
-| 04 | [Web Application Security](docs/04-web-application-security/index.md) | Planned |
-| 05 | [API & Web Services Security](docs/05-api-web-services-security/index.md) | Planned |
+| 02 | [Network Security](docs/02-network-security/index.md) | Draft / Authoring Complete — 17 checklists, 163 controls |
+| 03 | [Server & OS Security](docs/03-server-os-security/index.md) | Draft / Authoring Complete — 30 checklists, 231 controls |
+| 04 | [Web Application Security](docs/04-web-application-security/index.md) | Draft / Authoring Complete — 38 checklists, 312 controls |
+| 05 | [API & Web Services Security](docs/05-api-web-services-security/index.md) | In Progress — 14 checklists, 101 controls |
 | 06 | [Database Security](docs/06-database-security/index.md) | Planned |
 | 07 | [Cloud Security](docs/07-cloud-security/index.md) | Planned |
 | 08 | [Container & Orchestration Security](docs/08-container-orchestration-security/index.md) | Planned |
@@ -405,21 +405,20 @@ normal vulnerability disclosure process.
 
 ## Project status
 
-**Version 0.1.0 — Phase 2, domain 1 of 5.**
+**Version 0.4.0 — Phase 2, Domains 02–05 in development.**
 
 The foundation is complete and validated: the architecture, the twenty domain indexes, the
 templates, the reference registry, the licensing, the tooling and the CI.
 
-**Network Security** is the first domain to be developed at full depth. It carries
-**seventeen checklists and 153 controls**, every one of them with all eleven required
-fields, a verification procedure with the exact command or configuration path, the
-privilege level it needs and the output it is expected to produce, and a reference to a
-source verified against its canonical URL. The checklists are at `Draft`: they pass every
-automated gate and await the independent technical review that publication requires.
-Every other domain states its honest development status; none is presented as complete.
+Domains 02 (Network Security — 17 checklists, 163 controls), 03 (Server & OS Security — 30
+checklists, 231 controls), and 04 (Web Application Security — 38 checklists, 312 controls) are
+authored at full depth. Domain 05 (API & Web Services Security) is in active development with
+14 checklists (101 controls) completed. Every authored control carries all eleven required
+fields, an exact verification procedure, expected result, evidence requirement, remediation
+guidance, and authoritative reference. All checklists are at `Draft / Authoring Complete`:
+they pass every automated gate and await independent technical review before publication.
 
-The remaining four Phase 2 domains — Server & OS Security, Web Application Security, API &
-Web Services Security and Database Security — follow in turn.
+The remaining Phase 2 domain (Database Security) follows in turn.
 
 ## Roadmap
 

@@ -3,8 +3,8 @@
 ## Current State
 
 - **Branch:** `main`
-- **Commit:** `784a5b4`
-- **Date:** 2026-11-19
+- **Commit:** `e32e918`
+- **Date:** 2026-11-20
 - **Working tree:** clean
 
 ## Domain Completion
@@ -14,46 +14,47 @@
 | 02 — Network Security | Draft / Authoring Complete | 17 | 163 |
 | 03 — Server & OS Security | Draft / Authoring Complete | 30 | 231 |
 | 04 — Web Application Security | Draft / Authoring Complete | 38 | 312 |
-| Other domains (01, 05–20) | Planned | 0 | 0 |
-| **Total** | | **85** | **706** |
+| 05 — API & Web Services Security | In Progress (Batches 1–3 Complete) | 14 | 101 |
+| Other domains (01, 06–20) | Planned | 0 | 0 |
+| **Total** | | **94** | **807** |
 
-All domains are at Draft/Authoring Complete. None are Published. Independent
+All completed domains are at Draft/Authoring Complete. None are Published. Independent
 technical review is required before publication.
 
 ## Registry
 
-- Defined controls: 706
-- Reserved identifiers: 13
-- Total registered: 719
+- Defined controls: 807
+- Reserved identifiers: 12
+- Total registered: 819
 - Duplicate IDs: 0
 - Retired IDs: 0
 
-## Validation Status (last run: 2026-11-19)
+## Validation Status (last run: 2026-11-20)
 
 | Check | Result |
 |---|---|
 | `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings) |
-| `pytest` | 86 passed |
-| Markdown lint | 0 issues (116 files) |
-| Internal links | 759 resolve |
-| Registry consistency | 706 defined / 719 registered, consistent |
-| Navigation | 116 documents consistent |
+| `pytest` | 87 passed |
+| Markdown lint | 0 issues (155 files) |
+| Internal links | 820 resolve |
+| Registry consistency | 807 defined / 819 registered, consistent |
+| Navigation | 140 documents consistent |
 | Workflows | valid |
 | `mkdocs build --strict` | built successfully |
 
 ## Known Limitations
 
-- 13 reserved identifiers remain for future domains.
+- 12 reserved identifiers remain for future domains (DB, CLD, CTR, IAM).
 - No technology profiles exist yet (only `cisco-catalyst-switching.md`).
-- ASVS mapping CSV has only 7 rows (Domain 02). Domain 04 mappings not yet
-  populated.
+- ASVS mapping CSV currently covers Domain 02 controls.
+- Domain 05 Batch 4 (final 6 checklists) is pending authoring.
 - No remote configured; all work is local.
 - Git author email uses `.invalid` suffix (GitHub attribution limitation).
 
 ## Recommended Next Task
 
-Domain 05 — API & Web Services Security (after independent review of
-Domains 02–04).
+Domain 05 Batch 4 — Traffic, Data & Lifecycle Security (`API-RATELIMIT`, `API-INPUT`,
+`API-OUTPUT`, `API-VERSION`, `API-INVENTORY`, `API-THIRDPARTY`).
 
 ## Key Files
 
