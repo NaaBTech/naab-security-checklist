@@ -40,10 +40,10 @@ see [04 · Web Application Security](../04-web-application-security/index.md).
 | Rate Limiting and Throttling | `API-RATELIMIT` | Planned | — | 0 | Planned |
 | API Gateway Security | `API-GATEWAY` | Draft | Authoring Complete | 7 | [api-gateway-security.md](api-gateway-security.md) |
 | API Key Management | `API-KEYS` | Draft | Authoring Complete | 7 | [api-key-management.md](api-key-management.md) |
-| OAuth 2.0 Security | `API-OAUTH2` | Planned | — | 0 | Planned |
-| OpenID Connect Security | `API-OIDC` | Planned | — | 0 | Planned |
-| JWT Security | `API-JWT` | Planned | — | 0 | Planned |
-| Webhook Security | `API-WEBHOOK` | Planned | — | 0 | Planned |
+| OAuth 2.0 Security | `API-OAUTH2` | Draft | Authoring Complete | 8 | [oauth2-security.md](oauth2-security.md) |
+| OpenID Connect Security | `API-OIDC` | Draft | Authoring Complete | 7 | [openid-connect-security.md](openid-connect-security.md) |
+| JWT Security | `API-JWT` | Draft | Authoring Complete | 7 | [jwt-security.md](jwt-security.md) |
+| Webhook Security | `API-WEBHOOK` | Draft | Authoring Complete | 6 | [webhook-security.md](webhook-security.md) |
 | Input Validation | `API-INPUT` | Planned | — | 0 | Planned |
 | Output Filtering | `API-OUTPUT` | Planned | — | 0 | Planned |
 | API Versioning and Deprecation | `API-VERSION` | Planned | — | 0 | Planned |

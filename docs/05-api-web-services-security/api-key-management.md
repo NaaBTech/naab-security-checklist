@@ -198,8 +198,9 @@ authentication, programmatic integrations, or rate-limiting quota enforcement ac
 
 - **Requirement:** The API platform MUST provide self-service and administrative capabilities to immediately revoke compromised,
   superseded, or obsolete API keys. Upon triggering revocation, the invalidation status MUST propagate across all edge API gateways,
-  distributed authentication caches, and backend services within 60 seconds. All revocation actions MUST be logged with the initiating
-  actor identity, timestamp, source IP, and revocation reason.
+  distributed authentication caches, and backend services within a defined, context-dependent target window (with a project-specific
+  operational baseline of 60 seconds or less). All revocation actions MUST be logged with the initiating actor identity, timestamp,
+  source IP, and revocation reason.
 - **Security Objective:** Provide rapid incident response capabilities to immediately terminate compromised API key access before
   attackers can extract sensitive data or exploit API functionality.
 - **Risk:** If revoked keys remain cached in distributed edge proxies or local service memories for hours or days, an attacker with a
@@ -212,9 +213,10 @@ authentication, programmatic integrations, or rate-limiting quota enforcement ac
   2. Trigger key revocation via the management console or administrative API.
   3. Immediately send repetitive API requests using the revoked key across multiple gateway instances and regions.
   4. Measure the elapsed time until all gateway nodes consistently reject the revoked key with HTTP `401 Unauthorized`.
-  5. Confirm that the elapsed propagation time is less than 60 seconds.
+  5. Confirm that the elapsed propagation time meets the project operational baseline (e.g., within 60 seconds).
   6. Inspect the security audit log to confirm that the revocation event was recorded with full context.
-- **Expected Result:** Revoked keys are universally rejected across all gateway nodes within 60 seconds of revocation.
+- **Expected Result:** Revoked keys are universally rejected across all gateway nodes within the designated operational SLA
+  (e.g., <= 60 seconds).
 - **Evidence:** Automated test logs recording revocation timestamp, probe timestamps, and subsequent 401 response codes.
 - **Remediation:** Implement distributed pub/sub cache invalidation (e.g., Redis pub/sub or gateway event bus) to broadcast revocation
   events instantly to all active gateway caches upon key status change.

@@ -91,6 +91,19 @@ PUBLISHER_GROUPS = (
             "IETF URI Generic Syntax (RFC 3986)",
             "IETF Key words for use in RFCs (RFC 2119)",
             "IETF TLS 1.3 (RFC 8446)",
+            "IETF OAuth 2.0 Token Revocation (RFC 7009)",
+            "IETF JSON Web Signature (RFC 7515)",
+            "IETF JSON Web Encryption (RFC 7516)",
+            "IETF JSON Web Key (RFC 7517)",
+            "IETF RFC 2104 HMAC: Keyed-Hashing for Message Authentication",
+        ),
+    ),
+    (
+        "OpenID Foundation",
+        (
+            "OpenID Connect Core 1.0",
+            "OpenID Connect Discovery 1.0",
+            "OpenID Connect RP-Initiated Logout 1.0",
         ),
     ),
     (

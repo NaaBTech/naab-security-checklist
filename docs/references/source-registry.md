@@ -95,6 +95,19 @@ canonical URL and its license.
 | [IETF URI Generic Syntax (RFC 3986)](https://www.rfc-editor.org/info/rfc3986) | — | 2005-01 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF Key words for use in RFCs (RFC 2119)](https://www.rfc-editor.org/info/rfc2119) | — | 1997-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF TLS 1.3 (RFC 8446)](https://www.rfc-editor.org/info/rfc8446) | — | 2018-08 | 2026-11-12 | `obsolete` | IETF-TRUST-LEGAL |
+| [IETF OAuth 2.0 Token Revocation (RFC 7009)](https://www.rfc-editor.org/info/rfc7009) | RFC 7009 | 2013-08 | 2026-11-19 | `stable` | IETF Trust Legal Provisions |
+| [IETF JSON Web Signature (RFC 7515)](https://www.rfc-editor.org/info/rfc7515) | RFC 7515 | 2015-05 | 2026-11-19 | `stable` | IETF Trust Legal Provisions |
+| [IETF JSON Web Encryption (RFC 7516)](https://www.rfc-editor.org/info/rfc7516) | RFC 7516 | 2015-05 | 2026-11-19 | `stable` | IETF Trust Legal Provisions |
+| [IETF JSON Web Key (RFC 7517)](https://www.rfc-editor.org/info/rfc7517) | RFC 7517 | 2015-05 | 2026-11-19 | `stable` | IETF Trust Legal Provisions |
+| [IETF RFC 2104 HMAC: Keyed-Hashing for Message Authentication](https://www.rfc-editor.org/info/rfc2104) | RFC 2104 | 1997-02 | 2026-11-19 | `stable` | IETF Trust Legal Provisions |
+
+## OpenID Foundation
+
+| Source | Version | Published | Verified | Status | Licence |
+|---|---|---|---|---|---|
+| [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) | 1.0 | 2014-11-08 | 2026-11-19 | `stable` | OpenID Foundation IPR Policy |
+| [OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html) | 1.0 | 2014-11-08 | 2026-11-19 | `stable` | OpenID Foundation IPR Policy |
+| [OpenID Connect RP-Initiated Logout 1.0](https://openid.net/specs/openid-connect-rpinitiated-1_0.html) | 1.0 | 2022-09-12 | 2026-11-19 | `stable` | OpenID Foundation IPR Policy |
 
 ## Vendor documentation
 
@@ -219,4 +232,4 @@ canonical URL and its license.
 - CIS Benchmarks are product- and date-specific. No benchmark version number is asserted
   anywhere in this repository unless it was verified on the CIS site at authoring time.
 
-*156 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
+*164 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*

@@ -232,8 +232,12 @@ nav:
       - Broken Object Level Authorization (BOLA): 05-api-web-services-security/broken-object-level-authorization.md
       - GraphQL Security: 05-api-web-services-security/graphql-security.md
       - gRPC Security: 05-api-web-services-security/grpc-security.md
+      - JSON Web Token Security: 05-api-web-services-security/jwt-security.md
+      - OAuth 2.0 Security: 05-api-web-services-security/oauth2-security.md
+      - OpenID Connect Security: 05-api-web-services-security/openid-connect-security.md
       - REST API Security: 05-api-web-services-security/rest-api-security.md
       - SOAP Web Services Security: 05-api-web-services-security/soap-web-services-security.md
+      - Webhook Security: 05-api-web-services-security/webhook-security.md
   - 06 · Database Security:
       - Overview: 06-database-security/index.md
   - 07 · Cloud Security:
