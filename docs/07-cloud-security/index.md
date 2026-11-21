@@ -25,19 +25,19 @@ their containerised form is [08 · Container & Orchestration Security](../08-con
 | Checklist | Checklist ID | Status | Review state | Controls | Document |
 |---|---|---|---|---|---|
 | Cloud Architecture Security | `CLD-ARCH` | Draft | Authoring Complete | 7 | [View](cloud-architecture-security.md) |
+| Cloud Backup and Recovery | `CLD-BACKUP` | Draft | Authoring Complete | 7 | [View](cloud-backup-recovery.md) |
 | Cloud Compute Security | `CLD-COMPUTE` | Draft | Authoring Complete | 7 | [View](cloud-compute-security.md) |
 | Cloud Configuration Management | `CLD-CONFIG` | Draft | Authoring Complete | 7 | [View](cloud-configuration-management.md) |
+| Cloud Encryption | `CLD-ENCRYPTION` | Draft | Authoring Complete | 7 | [View](cloud-encryption.md) |
 | Cloud Identity and Access Management | `CLD-IAM` | Draft | Authoring Complete | 7 | [View](cloud-iam.md) |
+| Cloud Logging and Monitoring | `CLD-LOGGING` | Draft | Authoring Complete | 7 | [View](cloud-logging-monitoring.md) |
 | Cloud Network Security | `CLD-NETWORK` | Draft | Authoring Complete | 7 | [View](cloud-network-security.md) |
+| Cloud Resource Exposure | `CLD-EXPOSURE` | Draft | Authoring Complete | 7 | [View](cloud-resource-exposure.md) |
 | Cloud Shared Responsibility Model | `CLD-SHARED` | Draft | Authoring Complete | 7 | [View](cloud-shared-responsibility-model.md) |
 | Cloud Storage Security | `CLD-STORAGE` | Draft | Authoring Complete | 7 | [View](cloud-storage-security.md) |
 | Cloud Workload Protection | `CLD-WORKLOAD` | Draft | Authoring Complete | 7 | [View](cloud-workload-protection.md) |
-| Cloud Logging and Monitoring | `CLD-LOGGING` | Planned | — | — | Planned |
-| Cloud Encryption | `CLD-ENCRYPTION` | Planned | — | — | Planned |
-| Cloud Backup and Recovery | `CLD-BACKUP` | Planned | — | — | Planned |
-| Cloud Resource Exposure | `CLD-EXPOSURE` | Planned | — | — | Planned |
-| SaaS Security | `CLD-SAAS` | Planned | — | — | Planned |
-| Multi-Tenant Cloud Security | `CLD-MULTITENANT` | Planned | — | — | Planned |
+| Multi-Tenant Cloud Security | `CLD-MULTITENANT` | Draft | Authoring Complete | 7 | [View](multi-tenant-cloud-security.md) |
+| SaaS Security | `CLD-SAAS` | Draft | Authoring Complete | 7 | [View](saas-security.md) |
 | Amazon Web Services Profile | `CLD-AWS` | Planned | — | — | Planned |
 | Microsoft Azure Profile | `CLD-AZURE` | Planned | — | — | Planned |
 | Google Cloud Platform Profile | `CLD-GCP` | Planned | — | — | Planned |

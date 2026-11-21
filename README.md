@@ -406,7 +406,7 @@ normal vulnerability disclosure process.
 ## Project status
 
 **Version 0.6.0 — Phase 2 Complete; Phase 3 In Progress**
-*(128 security checklist documents, 6 technology profiles, 134 total security documents, 1049 defined controls).*
+*(134 security checklist documents, 6 technology profiles, 140 total security documents, 1091 defined controls).*
 
 The foundation is complete and validated: the architecture, the twenty domain indexes, the
 templates, the reference registry, the licensing, the tooling and the CI.
@@ -416,16 +416,16 @@ checklists, 231 controls), 04 (Web Application Security — 38 checklists, 312 c
 05 (API & Web Services Security — 20 checklists, 140 controls), and 06 (Database Security —
 15 universal checklists, 105 controls, plus 6 technology profiles, 42 controls: MySQL,
 MariaDB, PostgreSQL, MSSQL, Oracle, and MongoDB) are authored at full depth.
-Domain 07 (Cloud Security) is in progress: Batches 1–2 (Architecture, Identity, Governance,
-Network, Compute, Storage, and Workloads — 8 checklists, 56 controls) are authored at full depth.
-The control registry contains 1054 registered identifiers (1049 defined controls and 5 remaining
+Domain 07 (Cloud Security) is in progress: Batches 1–3 (14 universal checklists, 98 controls)
+are authored at full depth.
+The control registry contains 1096 registered identifiers (1091 defined controls and 5 remaining
 reserved identifiers).
 Every authored control carries all eleven required fields, an exact verification procedure,
 expected result, evidence requirement, remediation guidance, and authoritative reference.
 All checklists and profiles are at `Draft / Authoring Complete`: they pass every automated gate
 and await independent technical review before publication.
 
-Phase 3 (07 · Cloud Security Batches 3–4) continues next.
+Phase 3 (07 · Cloud Security Batch 4: Provider Profiles) continues next.
 
 ## Roadmap
 
