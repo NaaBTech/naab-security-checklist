@@ -112,7 +112,7 @@ python3 scripts/check-workflows.py
 
 ## Current State
 
-- **Current commit:** `9a4f42e`
+- **Current commit:** `7875136`
 - **Branch:** `main`
 - **Domains complete:** 02, 03, 04, 05, 06, 07 (all at Draft/Authoring Complete)
 - **Domain in progress:** 08 — Container & Orchestration Security
