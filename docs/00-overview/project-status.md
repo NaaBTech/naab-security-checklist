@@ -16,30 +16,31 @@
 | 04 — Web Application Security | Draft / Authoring Complete | 38 | 0 | 38 | 312 |
 | 05 — API & Web Services Security | Draft / Authoring Complete | 20 | 0 | 20 | 140 |
 | 06 — Database Security | Draft / Authoring Complete | 15 | 6 | 21 | 147 |
-| Other domains (01, 07–20) | Planned | 0 | 0 | 0 | 0 |
-| **Total** | | **120** | **6** | **126** | **993** |
+| 07 — Cloud Security (Batch 1) | In Progress | 4 | 0 | 4 | 28 |
+| Other domains (01, 08–20) | Planned | 0 | 0 | 0 | 0 |
+| **Total** | | **124** | **6** | **130** | **1021** |
 
 All completed domains are at Draft/Authoring Complete. None are Published. Independent
 technical review is required before publication.
 
 ## Registry
 
-- Defined controls: 993
+- Defined controls: 1021
 - Reserved identifiers: 5
-- Total registered: 998
+- Total registered: 1026
 - Duplicate IDs: 0
 - Retired IDs: 0
 
-## Validation Status (last run: 2026-11-20)
+## Validation Status (last run: 2026-11-21)
 
 | Check | Result |
 |---|---|
 | `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings) |
 | `pytest` | 87 passed |
-| Markdown lint | 0 issues (182 files) |
-| Internal links | 882 resolve |
-| Registry consistency | 993 defined / 998 registered, consistent |
-| Navigation | 167 documents consistent |
+| Markdown lint | 0 issues (186 files) |
+| Internal links | 886 resolve |
+| Registry consistency | 1021 defined / 1026 registered, consistent |
+| Navigation | 171 documents consistent |
 | Workflows | valid |
 | `mkdocs build --strict` | built successfully |
 

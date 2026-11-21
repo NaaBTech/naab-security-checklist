@@ -269,6 +269,10 @@ nav:
       - Database SQL Injection Protection Checklist: 06-database-security/sql-injection-protection.md
   - 07 · Cloud Security:
       - Overview: 07-cloud-security/index.md
+      - Cloud Architecture Security Checklist: 07-cloud-security/cloud-architecture-security.md
+      - Cloud Configuration Management and Posture Governance Checklist: 07-cloud-security/cloud-configuration-management.md
+      - Cloud Identity and Access Management Security Checklist: 07-cloud-security/cloud-iam.md
+      - Cloud Shared Responsibility Model Security Checklist: 07-cloud-security/cloud-shared-responsibility-model.md
   - 08 · Container & Orchestration Security:
       - Overview: 08-container-orchestration-security/index.md
   - 09 · DevSecOps & Software Development Security:

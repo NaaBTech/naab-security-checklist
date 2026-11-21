@@ -1,6 +1,6 @@
 # 07 · Cloud Security
 
-**Status:** Planned
+**Status:** Draft
 
 ## Scope
 
@@ -22,25 +22,25 @@ their containerised form is [08 · Container & Orchestration Security](../08-con
 
 ## Planned Checklists
 
-| Checklist | Checklist ID | Status |
-|---|---|---|
-| Cloud Architecture Security | `CLD-ARCH` | Planned |
-| Cloud IAM | `CLD-IAM` | Planned |
-| Cloud Network Security | `CLD-NETWORK` | Planned |
-| Cloud Storage Security | `CLD-STORAGE` | Planned |
-| Cloud Compute Security | `CLD-COMPUTE` | Planned |
-| Cloud Configuration Management | `CLD-CONFIG` | Planned |
-| Cloud Logging and Monitoring | `CLD-LOGGING` | Planned |
-| Cloud Encryption | `CLD-ENCRYPTION` | Planned |
-| Cloud Backup and Recovery | `CLD-BACKUP` | Planned |
-| Cloud Resource Exposure | `CLD-EXPOSURE` | Planned |
-| SaaS Security | `CLD-SAAS` | Planned |
-| Multi-Tenant Cloud Security | `CLD-MULTITENANT` | Planned |
-| Cloud Workload Protection | `CLD-WORKLOAD` | Planned |
-| Cloud Shared Responsibility Model | `CLD-SHARED` | Planned |
-| Amazon Web Services Profile | `CLD-AWS` | Planned |
-| Microsoft Azure Profile | `CLD-AZURE` | Planned |
-| Google Cloud Platform Profile | `CLD-GCP` | Planned |
+| Checklist | Checklist ID | Status | Review state | Controls | Document |
+|---|---|---|---|---|---|
+| Cloud Architecture Security | `CLD-ARCH` | Draft | Authoring Complete | 7 | [View](cloud-architecture-security.md) |
+| Cloud Configuration Management | `CLD-CONFIG` | Draft | Authoring Complete | 7 | [View](cloud-configuration-management.md) |
+| Cloud Identity and Access Management | `CLD-IAM` | Draft | Authoring Complete | 7 | [View](cloud-iam.md) |
+| Cloud Shared Responsibility Model | `CLD-SHARED` | Draft | Authoring Complete | 7 | [View](cloud-shared-responsibility-model.md) |
+| Cloud Network Security | `CLD-NETWORK` | Planned | — | — | Planned |
+| Cloud Storage Security | `CLD-STORAGE` | Planned | — | — | Planned |
+| Cloud Compute Security | `CLD-COMPUTE` | Planned | — | — | Planned |
+| Cloud Logging and Monitoring | `CLD-LOGGING` | Planned | — | — | Planned |
+| Cloud Encryption | `CLD-ENCRYPTION` | Planned | — | — | Planned |
+| Cloud Backup and Recovery | `CLD-BACKUP` | Planned | — | — | Planned |
+| Cloud Resource Exposure | `CLD-EXPOSURE` | Planned | — | — | Planned |
+| SaaS Security | `CLD-SAAS` | Planned | — | — | Planned |
+| Multi-Tenant Cloud Security | `CLD-MULTITENANT` | Planned | — | — | Planned |
+| Cloud Workload Protection | `CLD-WORKLOAD` | Planned | — | — | Planned |
+| Amazon Web Services Profile | `CLD-AWS` | Planned | — | — | Planned |
+| Microsoft Azure Profile | `CLD-AZURE` | Planned | — | — | Planned |
+| Google Cloud Platform Profile | `CLD-GCP` | Planned | — | — | Planned |
 
 ## Relevant Standards
 
@@ -53,7 +53,7 @@ their containerised form is [08 · Container & Orchestration Security](../08-con
 | NIST CSF 2.0 | — | Organising framework, with the CSF 2.0 Informative References providing provider mappings. |
 | CIS Controls | v8.1 | Cloud and data centre protection safeguards. |
 | CIS Benchmarks | per provider | Cloud provider configuration baselines — referenced as **alignment** only. |
-| Provider documentation | current | AWS, Microsoft Azure and Google Cloud official security, IAM and logging documentation, cited per page. |
+| Provider documentation | current | AWS, Azure and Google Cloud official security, IAM and logging documentation, cited per page. |
 
 ## Development Notes
 

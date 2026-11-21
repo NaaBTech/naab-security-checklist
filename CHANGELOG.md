@@ -12,6 +12,15 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **Domain 07 — Cloud Security (Batch 1: Architecture, Identity, and Governance).** Four checklists,
+  28 controls, bringing repository totals to 124 security checklist documents, 6 technology profiles,
+  130 total security documents, 1021 defined controls, and 1026 registered identifiers (with 5 remaining
+  reserved identifiers):
+  - `CLD-ARCH` Cloud Architecture Security — 7 controls
+  - `CLD-CONFIG` Cloud Configuration Management and Posture Governance — 7 controls
+  - `CLD-IAM` Cloud Identity and Access Management Security — 7 controls
+  - `CLD-SHARED` Cloud Shared Responsibility Model Security — 7 controls
+
 - **Domain 06 — Database Security (Complete).** Twenty-one security documents (15 universal checklists,
   105 controls; 6 technology profiles, 42 controls), bringing repository totals to 120 security checklist
   documents, 6 technology profiles, 126 total security documents, 993 defined controls, and 998 registered
