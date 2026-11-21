@@ -22,6 +22,11 @@ their containerised form is [08 · Container & Orchestration Security](../08-con
 
 ## Planned Checklists
 
+This domain consists of 14 universal cloud security checklists (98 controls) and 3 provider technology profiles (21 controls),
+totaling 17 security documents and 119 controls:
+
+### Universal Cloud Security Checklists
+
 | Checklist | Checklist ID | Status | Review state | Controls | Document |
 |---|---|---|---|---|---|
 | Cloud Architecture Security | `CLD-ARCH` | Draft | Authoring Complete | 7 | [View](cloud-architecture-security.md) |
@@ -38,9 +43,14 @@ their containerised form is [08 · Container & Orchestration Security](../08-con
 | Cloud Workload Protection | `CLD-WORKLOAD` | Draft | Authoring Complete | 7 | [View](cloud-workload-protection.md) |
 | Multi-Tenant Cloud Security | `CLD-MULTITENANT` | Draft | Authoring Complete | 7 | [View](multi-tenant-cloud-security.md) |
 | SaaS Security | `CLD-SAAS` | Draft | Authoring Complete | 7 | [View](saas-security.md) |
-| Amazon Web Services Profile | `CLD-AWS` | Planned | — | — | Planned |
-| Microsoft Azure Profile | `CLD-AZURE` | Planned | — | — | Planned |
-| Google Cloud Platform Profile | `CLD-GCP` | Planned | — | — | Planned |
+
+### Cloud Provider Technology Profiles
+
+| Technology Profile | Checklist ID | Status | Review state | Controls | Document |
+|---|---|---|---|---|---|
+| Amazon Web Services Profile | `CLD-AWS` | Draft | Authoring Complete | 7 | [View](aws-profile.md) |
+| Microsoft Azure Profile | `CLD-AZURE` | Draft | Authoring Complete | 7 | [View](azure-profile.md) |
+| Google Cloud Platform Profile | `CLD-GCP` | Draft | Authoring Complete | 7 | [View](gcp-profile.md) |
 
 ## Relevant Standards
 

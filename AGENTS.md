@@ -112,11 +112,11 @@ python3 scripts/check-workflows.py
 
 ## Current State
 
-- **Current commit:** `a1256b7`
+- **Current commit:** `9a4f42e`
 - **Branch:** `main`
-- **Domains complete:** 02, 03, 04, 05, 06 (all at Draft/Authoring Complete)
-- **Domain in progress:** 07 — Cloud Security
-- **Total security documents:** 140 (134 checklists + 6 technology profiles)
-- **Total controls:** 1091 defined (1096 registered in append-only registry)
-- **Reserved identifiers:** 5
-- **Next task:** Phase 3 — Domain 07: Cloud Security Batch 4 (AWS, Azure, and GCP Provider Profiles)
+- **Domains complete:** 02, 03, 04, 05, 06, 07 (all at Draft/Authoring Complete)
+- **Domain in progress:** 08 — Container & Orchestration Security
+- **Total security documents:** 143 (134 checklists + 9 technology profiles)
+- **Total controls:** 1112 defined (1114 registered in append-only registry)
+- **Reserved identifiers:** 2 (`CTR-IMAGE-001`, `IAM-MFA-001`)
+- **Next task:** Phase 4 — Domain 08: Container & Orchestration Security (Docker, Kubernetes, container images, runtime security)

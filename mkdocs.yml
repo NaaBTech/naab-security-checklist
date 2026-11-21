@@ -269,6 +269,8 @@ nav:
       - Database SQL Injection Protection Checklist: 06-database-security/sql-injection-protection.md
   - 07 · Cloud Security:
       - Overview: 07-cloud-security/index.md
+      - Amazon Web Services Cloud Security Hardening Profile: 07-cloud-security/aws-profile.md
+      - Microsoft Azure Cloud Security Hardening Profile: 07-cloud-security/azure-profile.md
       - Cloud Architecture Security Checklist: 07-cloud-security/cloud-architecture-security.md
       - Cloud Backup and Disaster Recovery Security Checklist: 07-cloud-security/cloud-backup-recovery.md
       - Cloud Compute Security Checklist: 07-cloud-security/cloud-compute-security.md
@@ -281,6 +283,7 @@ nav:
       - Cloud Shared Responsibility Model Security Checklist: 07-cloud-security/cloud-shared-responsibility-model.md
       - Cloud Storage Security Checklist: 07-cloud-security/cloud-storage-security.md
       - Cloud Workload Protection Checklist: 07-cloud-security/cloud-workload-protection.md
+      - Google Cloud Platform Security Hardening Profile: 07-cloud-security/gcp-profile.md
       - Multi-Tenant Cloud Architecture Security Checklist: 07-cloud-security/multi-tenant-cloud-security.md
       - SaaS Security and Third-Party Cloud Integration Checklist: 07-cloud-security/saas-security.md
   - 08 · Container & Orchestration Security:

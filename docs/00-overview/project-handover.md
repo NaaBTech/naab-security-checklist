@@ -17,9 +17,9 @@ auditors, developers, and AI agents.
 | 04 — Web Application Security | Draft / Authoring Complete | 38 | 0 | 38 | 312 |
 | 05 — API & Web Services Security | Draft / Authoring Complete | 20 | 0 | 20 | 140 |
 | 06 — Database Security | Draft / Authoring Complete | 15 | 6 | 21 | 147 |
-| 07 — Cloud Security (Batches 1–3) | In Progress | 14 | 0 | 14 | 98 |
+| 07 — Cloud Security | Draft / Authoring Complete | 14 | 3 | 17 | 119 |
 | Other domains (01, 08–20) | Planned | 0 | 0 | 0 | 0 |
-| **Total** | | **134** | **6** | **140** | **1091** |
+| **Total** | | **134** | **9** | **143** | **1112** |
 
 No domain is Published. All require independent technical review.
 
@@ -35,6 +35,9 @@ No domain is Published. All require independent technical review.
 | `784a5b4` | Publish Domain 04 — Web Application Security |
 | `e32e918` | Publish Domain 05 — API & Web Services Security |
 | `552beee` | Publish Domain 06 — Database Security |
+| `1aaa723` | Author Domain 07 Batch 1 (Architecture, Identity & Governance) |
+| `b9598e2` | Author Domain 07 Batch 2 (Infrastructure, Network & Workloads) |
+| `f7f3303` | Author Domain 07 Batch 3 (Data Protection, Operations & Exposure) |
 
 ## D. Architecture and Key Decisions
 
@@ -55,33 +58,31 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 ## E. Current Statistics
 
 - Security checklist documents: 134
-- Technology profiles: 6
-- Total security documents: 140
-- Defined controls: 1091
-- Reserved identifiers: 5
-- Total registered identifiers: 1096
+- Technology profiles: 9
+- Total security documents: 143
+- Defined controls: 1112
+- Reserved identifiers: 2
+- Total registered identifiers: 1114
 - Retired identifiers: 0
 - References: 177
 - Mapping rows: 7 (ASVS, Domain 02 only)
 - Automated tests: 87
-- Control registry: 1096 rows (1091 defined + 5 reserved)
+- Control registry: 1114 rows (1112 defined + 2 reserved)
 
 ## F. Known Limitations
 
-1. 5 reserved identifiers remain for future domains (CLD: 3, CTR: 1, IAM: 1).
-2. 7 technology profiles exist (6 database profiles + `cisco-catalyst-switching.md`).
-3. ASVS mapping CSV has only 7 rows (Domain 02). Domain 04–06 mappings not populated.
+1. 2 reserved identifiers remain for future domains (CTR: 1, IAM: 1).
+2. 10 technology profiles exist (6 database profiles + 3 cloud profiles + `cisco-catalyst-switching.md`).
+3. ASVS mapping CSV has only 7 rows (Domain 02). Domain 04–07 mappings not populated.
 4. No remote configured; all work is local.
 5. Git author email uses `.invalid` suffix.
-6. Domains 01, 07–20 are planned but not authored.
+6. Domains 01, 08–20 are planned but not authored.
 
 ## G. Next Development Steps
 
-1. Complete Phase 2 sign-off.
-2. Independent technical review of Domains 02–06.
-3. Phase 3: Domain 07 — Cloud Security.
-4. Populate ASVS mapping CSV for Domains 03–06.
-5. Create cloud technology profiles for AWS, Azure, and GCP.
+1. Independent technical review of Domains 02–07.
+2. Phase 4: Domain 08 — Container & Orchestration Security.
+3. Populate ASVS mapping CSV for Domains 03–07.
 
 ## H. How to Start With a New Agent
 

@@ -3,8 +3,8 @@
 ## Current State
 
 - **Branch:** `main`
-- **Commit:** `a1256b7`
-- **Date:** 2026-11-20
+- **Commit:** `9a4f42e`
+- **Date:** 2026-11-21
 - **Working tree:** clean
 
 ## Domain Completion
@@ -16,18 +16,18 @@
 | 04 — Web Application Security | Draft / Authoring Complete | 38 | 0 | 38 | 312 |
 | 05 — API & Web Services Security | Draft / Authoring Complete | 20 | 0 | 20 | 140 |
 | 06 — Database Security | Draft / Authoring Complete | 15 | 6 | 21 | 147 |
-| 07 — Cloud Security (Batches 1–3) | In Progress | 14 | 0 | 14 | 98 |
+| 07 — Cloud Security | Draft / Authoring Complete | 14 | 3 | 17 | 119 |
 | Other domains (01, 08–20) | Planned | 0 | 0 | 0 | 0 |
-| **Total** | | **134** | **6** | **140** | **1091** |
+| **Total** | | **134** | **9** | **143** | **1112** |
 
 All completed domains are at Draft/Authoring Complete. None are Published. Independent
 technical review is required before publication.
 
 ## Registry
 
-- Defined controls: 1091
-- Reserved identifiers: 5
-- Total registered: 1096
+- Defined controls: 1112
+- Reserved identifiers: 2
+- Total registered: 1114
 - Duplicate IDs: 0
 - Retired IDs: 0
 
@@ -37,24 +37,24 @@ technical review is required before publication.
 |---|---|
 | `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings) |
 | `pytest` | 87 passed |
-| Markdown lint | 0 issues (196 files) |
-| Internal links | 896 resolve |
-| Registry consistency | 1091 defined / 1096 registered, consistent |
-| Navigation | 181 documents consistent |
+| Markdown lint | 0 issues (199 files) |
+| Internal links | 899 resolve |
+| Registry consistency | 1112 defined / 1114 registered, consistent |
+| Navigation | 184 documents consistent |
 | Workflows | valid |
 | `mkdocs build --strict` | built successfully |
 
 ## Known Limitations
 
-- 5 reserved identifiers remain for future domains (CLD: 3, CTR: 1, IAM: 1).
-- 7 technology profiles exist (6 database profiles + `cisco-catalyst-switching.md`).
+- 2 reserved identifiers remain for future domains (CTR: 1, IAM: 1).
+- 10 technology profiles exist (6 database profiles + 3 cloud profiles + `cisco-catalyst-switching.md`).
 - ASVS mapping CSV currently covers Domain 02 controls.
 - No remote configured; all work is local.
 - Git author email uses `.invalid` suffix (GitHub attribution limitation).
 
 ## Recommended Next Task
 
-Phase 3: Domain 07 — Cloud Security (AWS, Azure, and GCP architecture, IAM, networking, storage, logging, and key management controls).
+Phase 4: Domain 08 — Container & Orchestration Security (Docker, Kubernetes, container images, runtime security, service mesh).
 
 ## Key Files
 

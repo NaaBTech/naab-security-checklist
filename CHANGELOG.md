@@ -12,6 +12,16 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **Domain 07 — Cloud Security (Complete; Batch 4: Provider Hardening Profiles).** Three technology profiles,
+  21 controls, promoting the 3 reserved cloud identifiers (`CLD-AWS-001`, `CLD-AZURE-001`, `CLD-GCP-001`),
+  bringing Domain 07 to 17 security documents (14 universal checklists, 98 controls; 3 provider profiles,
+  21 controls; 119 total controls) and repository totals to 134 security checklist documents, 9 technology profiles,
+  143 total security documents, 1112 defined controls, and 1114 registered identifiers (with 2 remaining
+  reserved identifiers: `CTR-IMAGE-001` and `IAM-MFA-001`):
+  - `CLD-AWS` Amazon Web Services Cloud Security Hardening Profile — 7 controls (promoted `CLD-AWS-001`)
+  - `CLD-AZURE` Microsoft Azure Cloud Security Hardening Profile — 7 controls (promoted `CLD-AZURE-001`)
+  - `CLD-GCP` Google Cloud Platform Security Hardening Profile — 7 controls (promoted `CLD-GCP-001`)
+
 - **Domain 07 — Cloud Security (Batch 3: Data Protection, Operations, and Exposure).** Six checklists,
   42 controls, bringing repository totals to 134 security checklist documents, 6 technology profiles,
   140 total security documents, 1091 defined controls, and 1096 registered identifiers (with 5 remaining

@@ -109,7 +109,7 @@ reviewed.
 | 04 | [Web Application Security](docs/04-web-application-security/index.md) | Draft / Authoring Complete — 38 checklists, 312 controls |
 | 05 | [API & Web Services](docs/05-api-web-services-security/index.md) | Draft / Authoring Complete — 20 checklists, 140 controls |
 | 06 | [Database Security](docs/06-database-security/index.md) | Draft / Authoring Complete — 15 checklists, 6 profiles, 147 controls |
-| 07 | [Cloud Security](docs/07-cloud-security/index.md) | Planned |
+| 07 | [Cloud Security](docs/07-cloud-security/index.md) | Draft / Authoring Complete — 14 checklists, 3 profiles, 119 controls |
 | 08 | [Container & Orchestration Security](docs/08-container-orchestration-security/index.md) | Planned |
 | 09 | [DevSecOps & Software Development Security](docs/09-devsecops-security/index.md) | Planned |
 | 10 | [Identity & Access Management](docs/10-identity-access-security/index.md) | Planned |
@@ -405,27 +405,27 @@ normal vulnerability disclosure process.
 
 ## Project status
 
-**Version 0.6.0 — Phase 2 Complete; Phase 3 In Progress**
-*(134 security checklist documents, 6 technology profiles, 140 total security documents, 1091 defined controls).*
+**Version 0.7.0 — Phase 3 Complete; Phase 4 In Progress**
+*(134 security checklist documents, 9 technology profiles, 143 total security documents, 1112 defined controls).*
 
 The foundation is complete and validated: the architecture, the twenty domain indexes, the
 templates, the reference registry, the licensing, the tooling and the CI.
 
 Domains 02 (Network Security — 17 checklists, 163 controls), 03 (Server & OS Security — 30
 checklists, 231 controls), 04 (Web Application Security — 38 checklists, 312 controls),
-05 (API & Web Services Security — 20 checklists, 140 controls), and 06 (Database Security —
+05 (API & Web Services Security — 20 checklists, 140 controls), 06 (Database Security —
 15 universal checklists, 105 controls, plus 6 technology profiles, 42 controls: MySQL,
-MariaDB, PostgreSQL, MSSQL, Oracle, and MongoDB) are authored at full depth.
-Domain 07 (Cloud Security) is in progress: Batches 1–3 (14 universal checklists, 98 controls)
-are authored at full depth.
-The control registry contains 1096 registered identifiers (1091 defined controls and 5 remaining
+MariaDB, PostgreSQL, MSSQL, Oracle, and MongoDB), and 07 (Cloud Security — 14 universal
+checklists, 98 controls, plus 3 provider profiles, 21 controls: AWS, Azure, and GCP) are
+authored at full depth.
+The control registry contains 1114 registered identifiers (1112 defined controls and 2 remaining
 reserved identifiers).
 Every authored control carries all eleven required fields, an exact verification procedure,
 expected result, evidence requirement, remediation guidance, and authoritative reference.
 All checklists and profiles are at `Draft / Authoring Complete`: they pass every automated gate
 and await independent technical review before publication.
 
-Phase 3 (07 · Cloud Security Batch 4: Provider Profiles) continues next.
+Phase 4 (08 · Container & Orchestration Security) continues next.
 
 ## Roadmap
 
