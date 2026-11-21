@@ -12,6 +12,15 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **Domain 07 — Cloud Security (Batch 2: Infrastructure, Network, and Workloads).** Four checklists,
+  28 controls, bringing repository totals to 128 security checklist documents, 6 technology profiles,
+  134 total security documents, 1049 defined controls, and 1054 registered identifiers (with 5 remaining
+  reserved identifiers):
+  - `CLD-NETWORK` Cloud Network Security — 7 controls
+  - `CLD-COMPUTE` Cloud Compute Security — 7 controls
+  - `CLD-STORAGE` Cloud Storage Security — 7 controls
+  - `CLD-WORKLOAD` Cloud Workload Protection — 7 controls
+
 - **Domain 07 — Cloud Security (Batch 1: Architecture, Identity, and Governance).** Four checklists,
   28 controls, bringing repository totals to 124 security checklist documents, 6 technology profiles,
   130 total security documents, 1021 defined controls, and 1026 registered identifiers (with 5 remaining

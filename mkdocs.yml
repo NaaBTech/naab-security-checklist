@@ -270,9 +270,13 @@ nav:
   - 07 · Cloud Security:
       - Overview: 07-cloud-security/index.md
       - Cloud Architecture Security Checklist: 07-cloud-security/cloud-architecture-security.md
+      - Cloud Compute Security Checklist: 07-cloud-security/cloud-compute-security.md
       - Cloud Configuration Management and Posture Governance Checklist: 07-cloud-security/cloud-configuration-management.md
       - Cloud Identity and Access Management Security Checklist: 07-cloud-security/cloud-iam.md
+      - Cloud Network Security Checklist: 07-cloud-security/cloud-network-security.md
       - Cloud Shared Responsibility Model Security Checklist: 07-cloud-security/cloud-shared-responsibility-model.md
+      - Cloud Storage Security Checklist: 07-cloud-security/cloud-storage-security.md
+      - Cloud Workload Protection Checklist: 07-cloud-security/cloud-workload-protection.md
   - 08 · Container & Orchestration Security:
       - Overview: 08-container-orchestration-security/index.md
   - 09 · DevSecOps & Software Development Security:
