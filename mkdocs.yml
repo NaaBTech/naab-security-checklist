@@ -288,6 +288,7 @@ nav:
       - SaaS Security and Third-Party Cloud Integration Checklist: 07-cloud-security/saas-security.md
   - 08 · Container & Orchestration Security:
       - Overview: 08-container-orchestration-security/index.md
+      - Admission Control Checklist: 08-container-orchestration-security/admission-control.md
       - Container Image Security Checklist: 08-container-orchestration-security/container-image-security.md
       - Container Isolation Security Checklist: 08-container-orchestration-security/container-isolation.md
       - Container Network Security Checklist: 08-container-orchestration-security/container-network-security.md
@@ -297,6 +298,9 @@ nav:
       - Container Vulnerability Management Checklist: 08-container-orchestration-security/container-vulnerability-management.md
       - Docker Security Hardening Checklist: 08-container-orchestration-security/docker-security.md
       - Image Signing and Verification Checklist: 08-container-orchestration-security/image-signing-verification.md
+      - Kubernetes Pod Security Standards Checklist: 08-container-orchestration-security/kubernetes-pod-security-standards.md
+      - Kubernetes RBAC Checklist: 08-container-orchestration-security/kubernetes-rbac.md
+      - Kubernetes Security Checklist: 08-container-orchestration-security/kubernetes-security.md
   - 09 · DevSecOps & Software Development Security:
       - Overview: 09-devsecops-security/index.md
   - 10 · Identity & Access Management:

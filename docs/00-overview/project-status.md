@@ -17,18 +17,18 @@
 | 05 — API & Web Services Security | Draft / Authoring Complete | 20 | 0 | 20 | 140 |
 | 06 — Database Security | Draft / Authoring Complete | 15 | 6 | 21 | 147 |
 | 07 — Cloud Security | Draft / Authoring Complete | 14 | 3 | 17 | 119 |
-| 08 — Container & Orchestration Security | In Progress (Batch 1 & 2 Complete) | 9 | 0 | 9 | 63 |
+| 08 — Container & Orchestration Security | In Progress (Batch 1–3 Complete) | 13 | 0 | 13 | 91 |
 | Other domains (01, 09–20) | Planned | 0 | 0 | 0 | 0 |
-| **Total** | | **143** | **9** | **152** | **1175** |
+| **Total** | | **147** | **9** | **156** | **1203** |
 
 All completed domains are at Draft/Authoring Complete. None are Published. Independent
 technical review is required before publication.
 
 ## Registry
 
-- Defined controls: 1175
+- Defined controls: 1203
 - Reserved identifiers: 1
-- Total registered: 1176
+- Total registered: 1204
 - Duplicate IDs: 0
 - Retired IDs: 0
 
@@ -40,7 +40,7 @@ technical review is required before publication.
 | `pytest` | 87 passed |
 | Markdown lint | 0 issues (199 files) |
 | Internal links | 899 resolve |
-| Registry consistency | 1175 defined / 1176 registered, consistent |
+| Registry consistency | 1203 defined / 1204 registered, consistent |
 | Navigation | 184 documents consistent |
 | Workflows | valid |
 | `mkdocs build --strict` | built successfully |

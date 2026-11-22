@@ -12,6 +12,15 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **Domain 08 — Container & Orchestration Security (Batch 3: Kubernetes Architecture, RBAC, and Workload Governance).**
+  Four checklists, 28 controls, bringing Domain 08 to 13 security documents (91 controls) and repository totals to
+  147 security checklist documents, 10 technology profiles, 157 total security documents, 1203 defined controls,
+  and 1204 registered identifiers (with 1 remaining reserved identifier: IAM-MFA-001):
+  - CTR-K8S Kubernetes Architecture and Control Plane Security — 7 controls
+  - CTR-RBAC Kubernetes Role-Based Access Control — 7 controls
+  - CTR-PSS Kubernetes Pod Security Standards — 7 controls
+  - CTR-ADMISSION Dynamic Admission Control and Policy-as-Code — 7 controls
+
 - **Domain 08 — Container & Orchestration Security (Batch 2: Network, Registry, Signing, Vulnerability, and Supply Chain).**
   Five checklists, 35 controls, bringing Domain 08 to 9 security documents (63 controls) and repository totals to
   143 security checklist documents, 10 technology profiles, 153 total security documents, 1175 defined controls,

@@ -34,12 +34,12 @@ process that produces the images, which is
 | Image Signing and Verification | CTR-SIGNING | Draft | Authoring Complete | 7 | [View](image-signing-verification.md) |
 | Container Vulnerability Management | CTR-VULN | Draft | Authoring Complete | 7 | [View](container-vulnerability-management.md) |
 | Container Supply Chain Security | CTR-SUPPLY | Draft | Authoring Complete | 7 | [View](container-supply-chain-security.md) |
-| Kubernetes Security | CTR-K8S | Planned | — | — | Planned |
-| Kubernetes RBAC | CTR-RBAC | Planned | — | — | Planned |
+| Kubernetes Security | CTR-K8S | Draft | Authoring Complete | 7 | [View](kubernetes-security.md) |
+| Kubernetes RBAC | CTR-RBAC | Draft | Authoring Complete | 7 | [View](kubernetes-rbac.md) |
 | Kubernetes Network Policies | CTR-NETPOL | Planned | — | — | Planned |
-| Kubernetes Pod Security Standards | CTR-PSS | Planned | — | — | Planned |
+| Kubernetes Pod Security Standards | CTR-PSS | Draft | Authoring Complete | 7 | [View](kubernetes-pod-security-standards.md) |
 | Kubernetes Secrets | CTR-SECRETS | Planned | — | — | Planned |
-| Admission Control | CTR-ADMISSION | Planned | — | — | Planned |
+| Admission Control | CTR-ADMISSION | Draft | Authoring Complete | 7 | [View](admission-control.md) |
 | Kubernetes Audit Logging | CTR-AUDIT | Planned | — | — | Planned |
 | Runtime Threat Detection | CTR-THREAT | Planned | — | — | Planned |
 
