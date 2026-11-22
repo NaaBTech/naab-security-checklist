@@ -3,8 +3,8 @@
 ## Current State
 
 - **Branch:** `main`
-- **Commit:** `cc6199f`
-- **Date:** 2026-11-21
+- **Commit:** `c04509d`
+- **Date:** 2026-11-22
 - **Working tree:** clean
 
 ## Domain Completion
@@ -18,30 +18,31 @@
 | 06 — Database Security | Draft / Authoring Complete | 15 | 6 | 21 | 147 |
 | 07 — Cloud Security | Draft / Authoring Complete | 14 | 3 | 17 | 119 |
 | 08 — Container & Orchestration Security | Draft / Authoring Complete | 17 | 0 | 17 | 119 |
-| Other domains (01, 09–20) | Planned | 0 | 0 | 0 | 0 |
-| **Total** | | **151** | **10** | **161** | **1231** |
+| 09 — DevSecOps & Software Development Security | Draft / Authoring Complete | 17 | 0 | 17 | 119 |
+| Other domains (01, 10–20) | Planned | 0 | 0 | 0 | 0 |
+| **Total** | | **168** | **10** | **178** | **1350** |
 
 All completed domains are at Draft/Authoring Complete. None are Published. Independent
 technical review is required before publication.
 
 ## Registry
 
-- Defined controls: 1231
+- Defined controls: 1350
 - Reserved identifiers: 1
-- Total registered: 1232
+- Total registered: 1351
 - Duplicate IDs: 0
 - Retired IDs: 0
 
-## Validation Status (last run: 2026-11-21)
+## Validation Status (last run: 2026-11-22)
 
 | Check | Result |
 |---|---|
 | `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings) |
 | `pytest` | 87 passed |
-| Markdown lint | 0 issues (203 files) |
-| Internal links | 916 resolve |
-| Registry consistency | 1231 defined / 1232 registered, consistent |
-| Navigation | 201 documents consistent |
+| Markdown lint | 0 issues (233 files) |
+| Internal links | 933 resolve |
+| Registry consistency | 1350 defined / 1351 registered, consistent |
+| Navigation | 218 documents consistent |
 | Workflows | valid |
 | `mkdocs build --strict` | built successfully |
 
@@ -55,8 +56,9 @@ technical review is required before publication.
 
 ## Recommended Next Task
 
-Phase 5: Domain 09 — DevSecOps & Software Development Security (CI/CD pipelines,
-SAST, DAST, dependency scanning, secret detection, artifact registries, GitOps security).
+Phase 5: Domain 10 — Identity & Access Management (IAM core architecture, MFA, SSO,
+password policy, PAM, RBAC, ABAC, user lifecycle, service accounts, machine identities,
+access reviews, account recovery).
 
 ## Key Files
 

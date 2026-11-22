@@ -112,11 +112,11 @@ python3 scripts/check-workflows.py
 
 ## Current State
 
-- **Current commit:** `cc6199f`
+- **Current commit:** `c04509d`
 - **Branch:** `main`
-- **Domains complete:** 02, 03, 04, 05, 06, 07, 08 (all at Draft/Authoring Complete)
-- **Domain in progress:** None (Domain 08 complete)
-- **Total security documents:** 161 (151 checklists + 10 technology profiles)
-- **Total controls:** 1231 defined (1232 registered in append-only registry)
+- **Domains complete:** 02, 03, 04, 05, 06, 07, 08, 09 (all at Draft/Authoring Complete)
+- **Domain in progress:** None (Domain 09 complete)
+- **Total security documents:** 178 (168 checklists + 10 technology profiles)
+- **Total controls:** 1350 defined (1351 registered in append-only registry)
 - **Reserved identifiers:** 1 (`IAM-MFA-001`)
-- **Next task:** Phase 5 — Domain 09: DevSecOps & Software Development Security
+- **Next task:** Phase 5 — Domain 10: Identity & Access Management

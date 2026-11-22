@@ -19,8 +19,9 @@ auditors, developers, and AI agents.
 | 06 — Database Security | Draft / Authoring Complete | 15 | 6 | 21 | 147 |
 | 07 — Cloud Security | Draft / Authoring Complete | 14 | 3 | 17 | 119 |
 | 08 — Container & Orchestration Security | Draft / Authoring Complete | 17 | 0 | 17 | 119 |
-| Other domains (01, 09–20) | Planned | 0 | 0 | 0 | 0 |
-| **Total** | | **151** | **10** | **161** | **1231** |
+| 09 — DevSecOps & Software Development Security | Draft / Authoring Complete | 17 | 0 | 17 | 119 |
+| Other domains (01, 10–20) | Planned | 0 | 0 | 0 | 0 |
+| **Total** | | **168** | **10** | **178** | **1350** |
 
 No domain is Published. All require independent technical review.
 
@@ -46,6 +47,10 @@ No domain is Published. All require independent technical review.
 | `0fad924` | Author Domain 08 Batch 3 (Kubernetes security, RBAC, PSS, admission control) |
 | `6ff656d` | Author Domain 08 Batch 4 (Network policies, secrets, audit logging, runtime threat detection) |
 | `17252e4` | Refine Domain 08 admission, PSS, SLSA, and runtime prerequisites |
+| `95f35e1` | Author Domain 09 Batch 1 (SSDLC, secure coding, source code, git repository) |
+| `748fd55` | Author Domain 09 Batch 2 (Code review, secrets scanning, CI/CD, build environment) |
+| `682494e` | Author Domain 09 Batch 3 (IaC, SAST, DAST, SCA security) |
+| `c04509d` | Author Domain 09 Batch 4 (Dependency, SBOM, artifact, release, supply chain) |
 
 ## D. Architecture and Key Decisions
 
@@ -65,32 +70,32 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 
 ## E. Current Statistics
 
-- Security checklist documents: 151
-- Technology profiles: 9
-- Total security documents: 160
-- Defined controls: 1231
+- Security checklist documents: 168
+- Technology profiles: 10
+- Total security documents: 178
+- Defined controls: 1350
 - Reserved identifiers: 1
-- Total registered identifiers: 1232
+- Total registered identifiers: 1351
 - Retired identifiers: 0
-- References: 181
+- References: 190
 - Mapping rows: 7 (ASVS, Domain 02 only)
 - Automated tests: 87
-- Control registry: 1232 rows (1231 defined + 1 reserved)
+- Control registry: 1351 rows (1350 defined + 1 reserved)
 
 ## F. Known Limitations
 
 1. 1 reserved identifier remains for future domains (`IAM-MFA-001`).
 2. 10 technology profiles exist (6 database profiles + 3 cloud profiles + `cisco-catalyst-switching.md`).
-3. ASVS mapping CSV has only 7 rows (Domain 02). Domain 04–08 mappings not populated.
+3. ASVS mapping CSV has only 7 rows (Domain 02). Domain 04–09 mappings not populated.
 4. No remote configured; all work is local.
 5. Git author email uses `.invalid` suffix.
-6. Domains 01, 09–20 are planned but not authored.
+6. Domains 01, 10–20 are planned but not authored.
 
 ## G. Next Development Steps
 
-1. Independent technical review of Domains 02–08.
-2. Phase 5: Domain 09 — DevSecOps & Software Development Security.
-3. Populate ASVS mapping CSV for Domains 03–08.
+1. Independent technical review of Domains 02–09.
+2. Phase 5: Domain 10 — Identity & Access Management (IAM).
+3. Populate ASVS mapping CSV for Domains 03–09.
 
 ## H. How to Start With a New Agent
 
