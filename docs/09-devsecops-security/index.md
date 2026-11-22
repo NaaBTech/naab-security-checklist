@@ -33,15 +33,15 @@ requirements of the resulting artefact are specified in
 | [Secrets Scanning](secrets-scanning.md) | `DEV-SECRETS` | Draft / Authoring Complete |
 | [CI/CD Pipeline Security](ci-cd-pipeline-security.md) | `DEV-CICD` | Draft / Authoring Complete |
 | [Build Environment Security](build-environment-security.md) | `DEV-BUILD` | Draft / Authoring Complete |
-| Static Application Security Testing (SAST) | `DEV-SAST` | Planned |
-| Dynamic Application Security Testing (DAST) | `DEV-DAST` | Planned |
-| Software Composition Analysis (SCA) | `DEV-SCA` | Planned |
+| [Infrastructure as Code Security](infrastructure-as-code-security.md) | `DEV-IAC` | Draft / Authoring Complete |
+| [Static Application Security Testing (SAST)](static-application-security-testing.md) | `DEV-SAST` | Draft / Authoring Complete |
+| [Dynamic Application Security Testing (DAST)](dynamic-application-security-testing.md) | `DEV-DAST` | Draft / Authoring Complete |
+| [Software Composition Analysis (SCA)](software-composition-analysis.md) | `DEV-SCA` | Draft / Authoring Complete |
 | Dependency Security | `DEV-DEPS` | Planned |
 | Software Bill of Materials (SBOM) | `DEV-SBOM` | Planned |
 | Artifact Integrity | `DEV-ARTIFACT` | Planned |
 | Release and Deployment Security | `DEV-RELEASE` | Planned |
 | Software Supply Chain Security | `DEV-SUPPLY` | Planned |
-| Infrastructure as Code Security | `DEV-IAC` | Planned |
 
 ## Relevant Standards
 

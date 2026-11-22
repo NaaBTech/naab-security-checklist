@@ -315,6 +315,10 @@ nav:
       - Secrets Scanning Checklist: 09-devsecops-security/secrets-scanning.md
       - CI/CD Pipeline Security Checklist: 09-devsecops-security/ci-cd-pipeline-security.md
       - Build Environment Security Checklist: 09-devsecops-security/build-environment-security.md
+      - Infrastructure as Code Security Checklist: 09-devsecops-security/infrastructure-as-code-security.md
+      - Static Application Security Testing Checklist: 09-devsecops-security/static-application-security-testing.md
+      - Dynamic Application Security Testing Checklist: 09-devsecops-security/dynamic-application-security-testing.md
+      - Software Composition Analysis Checklist: 09-devsecops-security/software-composition-analysis.md
   - 10 · Identity & Access Management:
       - Overview: 10-identity-access-security/index.md
   - 11 · Data Protection & Privacy:
