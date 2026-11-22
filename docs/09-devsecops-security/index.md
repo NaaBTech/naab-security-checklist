@@ -37,11 +37,11 @@ requirements of the resulting artefact are specified in
 | [Static Application Security Testing (SAST)](static-application-security-testing.md) | `DEV-SAST` | Draft / Authoring Complete |
 | [Dynamic Application Security Testing (DAST)](dynamic-application-security-testing.md) | `DEV-DAST` | Draft / Authoring Complete |
 | [Software Composition Analysis (SCA)](software-composition-analysis.md) | `DEV-SCA` | Draft / Authoring Complete |
-| Dependency Security | `DEV-DEPS` | Planned |
-| Software Bill of Materials (SBOM) | `DEV-SBOM` | Planned |
-| Artifact Integrity | `DEV-ARTIFACT` | Planned |
-| Release and Deployment Security | `DEV-RELEASE` | Planned |
-| Software Supply Chain Security | `DEV-SUPPLY` | Planned |
+| [Dependency Security](dependency-security.md) | `DEV-DEPS` | Draft / Authoring Complete |
+| [Software Bill of Materials (SBOM)](software-bill-of-materials.md) | `DEV-SBOM` | Draft / Authoring Complete |
+| [Artifact Integrity](artifact-integrity.md) | `DEV-ARTIFACT` | Draft / Authoring Complete |
+| [Release and Deployment Security](release-deployment-security.md) | `DEV-RELEASE` | Draft / Authoring Complete |
+| [Software Supply Chain Security](software-supply-chain-security.md) | `DEV-SUPPLY` | Draft / Authoring Complete |
 
 ## Relevant Standards
 

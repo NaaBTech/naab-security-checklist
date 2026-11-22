@@ -319,6 +319,11 @@ nav:
       - Static Application Security Testing Checklist: 09-devsecops-security/static-application-security-testing.md
       - Dynamic Application Security Testing Checklist: 09-devsecops-security/dynamic-application-security-testing.md
       - Software Composition Analysis Checklist: 09-devsecops-security/software-composition-analysis.md
+      - Dependency Security Checklist: 09-devsecops-security/dependency-security.md
+      - Software Bill of Materials Checklist: 09-devsecops-security/software-bill-of-materials.md
+      - Artifact Integrity Checklist: 09-devsecops-security/artifact-integrity.md
+      - Release and Deployment Security Checklist: 09-devsecops-security/release-deployment-security.md
+      - Software Supply Chain Security Checklist: 09-devsecops-security/software-supply-chain-security.md
   - 10 · Identity & Access Management:
       - Overview: 10-identity-access-security/index.md
   - 11 · Data Protection & Privacy:
