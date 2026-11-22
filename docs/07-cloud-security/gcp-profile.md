@@ -41,7 +41,7 @@ The scope of this profile encompasses:
 | Hierarchy | Resource Manager | Organization, Folder & Project structure | Mandatory folder environment segregation |
 | Identity | Cloud IAM & Workload Identity | Short-lived tokens & federation | Disable service account JSON keys |
 | Policy | Organization Policy Service | Centralized constraint enforcement | Enforce key, public IP & location guardrails |
-| Threat Detection | Security Command Center (SCC) | Enterprise CSPM, CWPP & threat detection | Organization-tier SCC with Event Threat |
+| Threat Detection | Security Command Center (SCC) | Premium CSPM, CWPP & threat detection | Org-tier SCC Premium (Enterprise EOL 2027) |
 | Administration | Identity-Aware Proxy (IAP) | Context-aware proxy without public IPs | Block public SSH/RDP; enforce IAP |
 | Cryptography | Cloud KMS & CMEK | Customer-managed envelope encryption | Enforce CMEK on storage, disks & BigQuery |
 | Perimeter | VPC Service Controls & Cloud NGFW | API security perimeters & firewalls | Enforce VPC-SC on sensitive Google APIs |
@@ -175,24 +175,29 @@ Assessments must be conducted by an authorized security auditor with Organizatio
   NIST SP 800-53 Rev. 5, AC-3, CM-7, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST Cybersecurity Framework (CSF) 2.0 — <https://www.nist.gov/cyberframework>
 
-### CLD-GCP-004 Google Cloud Security Command Center (SCC) Enterprise and Event Threat Detection
+### CLD-GCP-004 Google Cloud Security Command Center (SCC) Premium and Event Threat Detection
 
-- **Requirement:** Google Cloud Security Command Center (SCC) Enterprise (or Premium tier) MUST be enabled organization-wide across all
-  folders and projects. Core threat detection services (including Event Threat Detection, Container Threat Detection, Virtual Machine Threat
-  Detection, and Web Security Scanner) MUST be activated. SCC findings and compliance posture evaluations against the CIS Google Cloud
-  Computing Platform Benchmark MUST be monitored continuously. High and critical findings MUST export in real time via Cloud Pub/Sub
-  sinks to enterprise SIEM platforms (such as Google Chronicle or Splunk).
+- **Requirement:** Google Cloud estates MUST enable Google Cloud Security Command Center (SCC) Premium tier organization-wide across all
+  folders and projects as the primary forward-looking baseline for centralized threat detection. Note: The legacy SCC Enterprise tier is
+  deprecated by Google and scheduled for shutdown on May 21, 2027; existing Enterprise deployments MUST plan migration to SCC Premium or
+  native integrations before this deadline. Core threat detection services (including Event Threat Detection, Container Threat Detection,
+  Virtual Machine Threat Detection, and Web Security Scanner) MUST be activated. SCC findings and compliance posture evaluations against
+  the CIS Google Cloud Computing Platform Benchmark MUST be monitored continuously. High and critical findings MUST export in real time
+  via Cloud Pub/Sub sinks to enterprise SIEM platforms (such as Google Chronicle or Splunk).
 - **Security Objective:** Provide centralized cloud posture management, automated vulnerability assessment, and real-time behavioral
-  anomaly detection across all Google Cloud assets.
-- **Risk:** Operating without centralized threat detection leaves compromised service accounts, container escapes, cryptomining malware,
-  and storage permissions drift completely undetected.
-- **Applicability:** All Google Cloud projects, assets, and workloads.
+  anomaly detection across all Google Cloud assets using supported, forward-looking security service tiers.
+- **Risk:** Operating without active SCC Premium threat detection leaves compromised service accounts, container escapes, cryptomining
+  malware, and storage permissions drift undetected. Unplanned reliance on the deprecated Enterprise tier risks service disruption upon
+  its May 21, 2027 shutdown.
+- **Applicability:** All Google Cloud projects and assets; requires Security Command Center Premium tier licensing (note: legacy
+  Enterprise tier is deprecated with shutdown on May 21, 2027).
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
   1. Inspect Security Command Center settings at the organization level:
      `gcloud scc settings describe --organization=<org-id>`
-  2. Verify that SCC tier is `ENTERPRISE` or `PREMIUM`.
+  2. Verify that active tier is `PREMIUM`. If `ENTERPRISE` is reported, verify a documented migration roadmap to Premium prior to
+     May 21, 2027.
   3. Verify that Event Threat Detection and VM Threat Detection services are enabled:
      `gcloud scc services describe --service=event-threat-detection --organization=<org-id>`
      `gcloud scc services describe --service=virtual-machine-threat-detection --organization=<org-id>`
@@ -200,10 +205,12 @@ Assessments must be conducted by an authorized security auditor with Organizatio
      `gcloud scc findings list --organization=<org-id> --filter="state="ACTIVE" AND severity="CRITICAL""`
   5. Verify export notification sinks:
      `gcloud scc notification-configs list --organization=<org-id>`
-- **Expected Result:** SCC Enterprise/Premium is enabled; all threat detection modules are active; real-time export notifications exist.
+- **Expected Result:** SCC Premium is enabled organization-wide (or migration plan documented for legacy Enterprise); all core threat
+  detection modules are active; Pub/Sub export is configured.
 - **Evidence:** Settings outputs from `gcloud scc settings describe` and active notification config listings.
-- **Remediation:** Enable SCC Enterprise or Premium at the organization root, activate all threat detection modules, and configure a
-  Pub/Sub notification sink for real-time SIEM alerting.
+- **Remediation:** Activate Security Command Center Premium at the organization root, enable all core threat detection services, and
+  configure a Cloud Pub/Sub notification sink for real-time SIEM alerting. If currently on Enterprise, execute migration to Premium
+  ahead of May 21, 2027.
 - **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/docs>;
   CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-53 Rev. 5, AU-6, CA-7, IR-4, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
@@ -291,7 +298,8 @@ Assessments must be conducted by an authorized security auditor with Organizatio
   enforce cryptographic network perimeters around multi-tenant Google APIs.
 - **Risk:** Compromised credentials or malicious insiders can copy sensitive database tables or storage objects directly to unauthorized
   external GCP projects if multi-tenant Google APIs are not restricted by VPC Service Controls.
-- **Applicability:** All Google Cloud projects storing confidential data, VPC networks, and Google API services.
+- **Applicability:** All Google Cloud projects storing confidential data, VPC networks, and Google APIs; requires Cloud NGFW Enterprise
+  tier for IPS inspection and Access Context Manager for VPC-SC.
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
@@ -323,7 +331,7 @@ Assessments must be conducted by an authorized security auditor with Organizatio
 | `CLD-GCP-001` | Google Cloud Resource Manager Organization, Folders, and Project Hierarchy | Required | Draft | Automated |
 | `CLD-GCP-002` | Google Cloud IAM Workload Identity Federation and Service Account Hardening | Required | Draft | Automated |
 | `CLD-GCP-003` | Google Cloud Organization Policy Constraints and Preventative Guardrails | Required | Draft | Automated |
-| `CLD-GCP-004` | Google Cloud Security Command Center (SCC) Enterprise and Event Threat Detection | Required | Draft | Automated |
+| `CLD-GCP-004` | Google Cloud Security Command Center (SCC) Premium and Event Threat Detection | Required | Draft | Automated |
 | `CLD-GCP-005` | Google Cloud Identity-Aware Proxy (IAP) and Private Service Connect Integration | Required | Draft | Automated |
 | `CLD-GCP-006` | Google Cloud KMS Customer Managed Encryption Keys (CMEK) and Key Rings | Required | Draft | Automated |
 | `CLD-GCP-007` | Google Cloud NGFW and VPC Service Controls (VPC-SC) Perimeter Security | Required | Draft | Automated |

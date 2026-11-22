@@ -117,7 +117,8 @@ Group:
 - **Security Objective:** Prevent credential compromise and privilege abuse by enforcing zero standing privileges and context-aware,
   phishing-resistant authentication.
 - **Risk:** Compromise of user accounts with permanent administrative roles results in immediate, undetectable tenant-wide takeover.
-- **Applicability:** All administrative users, Entra ID directory roles, and Azure RBAC assignments.
+- **Applicability:** All administrative users, Entra ID directory roles, and Azure RBAC assignments; requires Microsoft Entra ID P2 or
+  Microsoft 365 E5 licensing.
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
@@ -184,7 +185,8 @@ Group:
   and SIEM analytics across all Azure workloads.
 - **Risk:** Failing to enable advanced threat protection leaves cloud workloads vulnerable to undetected cryptomining, container escapes,
   data exfiltration, and storage tampering.
-- **Applicability:** All Azure subscriptions, workloads, and managed services.
+- **Applicability:** All Azure subscriptions and workloads; requires Microsoft Defender for Cloud enhanced plans (CSPM and CWPP per
+  resource tier) and Microsoft Sentinel workspace.
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
@@ -288,7 +290,8 @@ Group:
   malicious activity, and prevent data exfiltration across all virtual networks.
 - **Risk:** Unrestricted outbound egress from spoke VNets allows compromised workloads to download malware, communicate with external
   command-and-control servers, and exfiltrate proprietary data without inspection.
-- **Applicability:** All Azure Virtual Networks, Route Tables, and Firewall instances.
+- **Applicability:** All Azure Virtual Networks, Route Tables, and Firewall instances; requires Azure Firewall Premium SKU for TLS
+  inspection and IDPS capability.
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**

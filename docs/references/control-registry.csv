@@ -1109,7 +1109,7 @@ CLD-AZURE-006,Azure Key Vault Customer-Managed Keys (BYOK) and Disk Encryption S
 CLD-AZURE-007,Azure Virtual WAN Hub and Azure Firewall Premium Egress Inspection,,CLD,Draft,2026-11-12,2026-11-12,
 CLD-GCP-002,Google Cloud IAM Workload Identity Federation and Service Account Hardening,,CLD,Draft,2026-11-12,2026-11-12,
 CLD-GCP-003,Google Cloud Organization Policy Constraints and Preventative Guardrails,,CLD,Draft,2026-11-12,2026-11-12,
-CLD-GCP-004,Google Cloud Security Command Center (SCC) Enterprise and Event Threat Detection,,CLD,Draft,2026-11-12,2026-11-12,
+CLD-GCP-004,Google Cloud Security Command Center (SCC) Premium and Event Threat Detection,,CLD,Draft,2026-11-12,2026-11-12,
 CLD-GCP-005,Google Cloud Identity-Aware Proxy (IAP) and Private Service Connect Integration,,CLD,Draft,2026-11-12,2026-11-12,
 CLD-GCP-006,Google Cloud KMS Customer Managed Encryption Keys (CMEK) and Key Rings,,CLD,Draft,2026-11-12,2026-11-12,
 CLD-GCP-007,Google Cloud NGFW and VPC Service Controls (VPC-SC) Perimeter Security,,CLD,Draft,2026-11-12,2026-11-12,

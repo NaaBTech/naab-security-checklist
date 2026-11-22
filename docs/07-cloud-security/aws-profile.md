@@ -185,7 +185,8 @@ Organization or the delegated administrator security account:
   alerting across the entire multi-account cloud estate.
 - **Risk:** Operating without centralized threat detection leaves malicious API activities, compromised credentials, crypto-mining malware,
   and data exfiltration undetected across decentralized accounts.
-- **Applicability:** All AWS accounts, active regions, and cloud workloads.
+- **Applicability:** All AWS accounts and workloads; requires enabling GuardDuty and Security Hub across each active AWS region (or
+  multi-region aggregator) with appropriate service plan licensing.
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
@@ -287,7 +288,8 @@ Organization or the delegated administrator security account:
   channels, and prevent unauthorized data exfiltration across VPC workloads.
 - **Risk:** Decentralized Internet Gateways in individual workload VPCs permit unmonitored outbound traffic, exposing instances to
   data exfiltration, reverse shells, and malicious C2 communications.
-- **Applicability:** All AWS Virtual Private Clouds (VPCs), subnets, and routing topologies.
+- **Applicability:** All AWS Virtual Private Clouds (VPCs), subnets, and routing topologies; requires multi-AZ AWS Network Firewall
+  endpoints and Transit Gateway attachments.
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
