@@ -290,8 +290,13 @@ nav:
       - Overview: 08-container-orchestration-security/index.md
       - Container Image Security Checklist: 08-container-orchestration-security/container-image-security.md
       - Container Isolation Security Checklist: 08-container-orchestration-security/container-isolation.md
+      - Container Network Security Checklist: 08-container-orchestration-security/container-network-security.md
+      - Container Registry Security Checklist: 08-container-orchestration-security/container-registry-security.md
       - Container Runtime Security Checklist: 08-container-orchestration-security/container-runtime-security.md
+      - Container Supply Chain Security Checklist: 08-container-orchestration-security/container-supply-chain-security.md
+      - Container Vulnerability Management Checklist: 08-container-orchestration-security/container-vulnerability-management.md
       - Docker Security Hardening Checklist: 08-container-orchestration-security/docker-security.md
+      - Image Signing and Verification Checklist: 08-container-orchestration-security/image-signing-verification.md
   - 09 · DevSecOps & Software Development Security:
       - Overview: 09-devsecops-security/index.md
   - 10 · Identity & Access Management:

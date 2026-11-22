@@ -29,11 +29,11 @@ process that produces the images, which is
 | Container Image Security | CTR-IMAGE | Draft | Authoring Complete | 7 | [View](container-image-security.md) |
 | Container Runtime Security | CTR-RUNTIME | Draft | Authoring Complete | 7 | [View](container-runtime-security.md) |
 | Container Isolation | CTR-ISOLATION | Draft | Authoring Complete | 7 | [View](container-isolation.md) |
-| Container Network Security | CTR-NETWORK | Planned | — | — | Planned |
-| Container Registry Security | CTR-REGISTRY | Planned | — | — | Planned |
-| Image Signing and Verification | CTR-SIGNING | Planned | — | — | Planned |
-| Container Vulnerability Management | CTR-VULN | Planned | — | — | Planned |
-| Container Supply Chain Security | CTR-SUPPLY | Planned | — | — | Planned |
+| Container Network Security | CTR-NETWORK | Draft | Authoring Complete | 7 | [View](container-network-security.md) |
+| Container Registry Security | CTR-REGISTRY | Draft | Authoring Complete | 7 | [View](container-registry-security.md) |
+| Image Signing and Verification | CTR-SIGNING | Draft | Authoring Complete | 7 | [View](image-signing-verification.md) |
+| Container Vulnerability Management | CTR-VULN | Draft | Authoring Complete | 7 | [View](container-vulnerability-management.md) |
+| Container Supply Chain Security | CTR-SUPPLY | Draft | Authoring Complete | 7 | [View](container-supply-chain-security.md) |
 | Kubernetes Security | CTR-K8S | Planned | — | — | Planned |
 | Kubernetes RBAC | CTR-RBAC | Planned | — | — | Planned |
 | Kubernetes Network Policies | CTR-NETPOL | Planned | — | — | Planned |

@@ -12,6 +12,16 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **Domain 08 — Container & Orchestration Security (Batch 2: Network, Registry, Signing, Vulnerability, and Supply Chain).**
+  Five checklists, 35 controls, bringing Domain 08 to 9 security documents (63 controls) and repository totals to
+  143 security checklist documents, 10 technology profiles, 153 total security documents, 1175 defined controls,
+  and 1176 registered identifiers (with 1 remaining reserved identifier: IAM-MFA-001):
+  - CTR-NETWORK Container Network Security — 7 controls
+  - CTR-REGISTRY Container Registry Security — 7 controls
+  - CTR-SIGNING Image Signing and Verification — 7 controls
+  - CTR-VULN Container Vulnerability Management — 7 controls
+  - CTR-SUPPLY Container Supply Chain Security — 7 controls
+
 - **Domain 08 — Container & Orchestration Security (Batch 1: Engine, Images, Runtime, and Isolation).** Four checklists,
   28 controls, promoting the reserved container image identifier (CTR-IMAGE-001), bringing Domain 08
   to 4 security documents (28 controls) and repository totals to 138 security checklist documents, 10 technology profiles,
