@@ -45,6 +45,7 @@ No domain is Published. All require independent technical review.
 | `8ac7512` | Author Domain 08 Batch 2 (Network, registry, signing, vulnerability, supply chain) |
 | `0fad924` | Author Domain 08 Batch 3 (Kubernetes security, RBAC, PSS, admission control) |
 | `6ff656d` | Author Domain 08 Batch 4 (Network policies, secrets, audit logging, runtime threat detection) |
+| `17252e4` | Refine Domain 08 admission, PSS, SLSA, and runtime prerequisites |
 
 ## D. Architecture and Key Decisions
 
