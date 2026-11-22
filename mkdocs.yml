@@ -311,6 +311,10 @@ nav:
       - Secure Coding Checklist: 09-devsecops-security/secure-coding.md
       - Source Code Security Checklist: 09-devsecops-security/source-code-security.md
       - Git Repository Security Checklist: 09-devsecops-security/git-repository-security.md
+      - Code Review Security Checklist: 09-devsecops-security/code-review-security.md
+      - Secrets Scanning Checklist: 09-devsecops-security/secrets-scanning.md
+      - CI/CD Pipeline Security Checklist: 09-devsecops-security/ci-cd-pipeline-security.md
+      - Build Environment Security Checklist: 09-devsecops-security/build-environment-security.md
   - 10 · Identity & Access Management:
       - Overview: 10-identity-access-security/index.md
   - 11 · Data Protection & Privacy:

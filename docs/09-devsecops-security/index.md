@@ -29,18 +29,18 @@ requirements of the resulting artefact are specified in
 | [Secure Coding](secure-coding.md) | `DEV-CODING` | Draft / Authoring Complete |
 | [Source Code Security](source-code-security.md) | `DEV-SOURCE` | Draft / Authoring Complete |
 | [Git Repository Security](git-repository-security.md) | `DEV-GIT` | Draft / Authoring Complete |
-| CI/CD Pipeline Security | `DEV-CICD` | Planned |
+| [Code Review Security](code-review-security.md) | `DEV-REVIEW` | Draft / Authoring Complete |
+| [Secrets Scanning](secrets-scanning.md) | `DEV-SECRETS` | Draft / Authoring Complete |
+| [CI/CD Pipeline Security](ci-cd-pipeline-security.md) | `DEV-CICD` | Draft / Authoring Complete |
+| [Build Environment Security](build-environment-security.md) | `DEV-BUILD` | Draft / Authoring Complete |
 | Static Application Security Testing (SAST) | `DEV-SAST` | Planned |
 | Dynamic Application Security Testing (DAST) | `DEV-DAST` | Planned |
 | Software Composition Analysis (SCA) | `DEV-SCA` | Planned |
 | Dependency Security | `DEV-DEPS` | Planned |
-| Secrets Scanning | `DEV-SECRETS` | Planned |
 | Software Bill of Materials (SBOM) | `DEV-SBOM` | Planned |
 | Artifact Integrity | `DEV-ARTIFACT` | Planned |
-| Build Environment Security | `DEV-BUILD` | Planned |
 | Release and Deployment Security | `DEV-RELEASE` | Planned |
 | Software Supply Chain Security | `DEV-SUPPLY` | Planned |
-| Code Review Security | `DEV-REVIEW` | Planned |
 | Infrastructure as Code Security | `DEV-IAC` | Planned |
 
 ## Relevant Standards
