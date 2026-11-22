@@ -56,6 +56,7 @@ on push, audit logs capture distribution activities, and underlying storage is e
 - **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+
 ### CTR-REGISTRY-002 Immutable Image Tags and Digest Preservation
 
 - **Requirement:** Production container image repositories MUST enforce image tag immutability policies preventing existing image
@@ -84,6 +85,7 @@ on push, audit logs capture distribution activities, and underlying storage is e
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, CM-2, CM-3, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+
 ### CTR-REGISTRY-003 Registry Private Network Isolation and Ingress Restriction
 
 - **Requirement:** Enterprise container image registries MUST be isolated within private internal networks or accessed exclusively
@@ -112,6 +114,7 @@ on push, audit logs capture distribution activities, and underlying storage is e
 - **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+
 ### CTR-REGISTRY-004 Automated Vulnerability and Malware Scanning on Push
 
 - **Requirement:** Container registries MUST automatically initiate static vulnerability scanning and malware detection for all
@@ -140,6 +143,7 @@ on push, audit logs capture distribution activities, and underlying storage is e
 - **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, RA-5, SI-2, SI-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V15.2.1 — <https://asvs.owasp.org/>
+
 ### CTR-REGISTRY-005 Image Lifecycle Retention and Automated Garbage Collection
 
 - **Requirement:** Container registries MUST enforce automated lifecycle retention rules to systematically prune untagged image
@@ -167,6 +171,7 @@ on push, audit logs capture distribution activities, and underlying storage is e
 - **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, CM-8, SI-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V15.2.3 — <https://asvs.owasp.org/>
+
 ### CTR-REGISTRY-006 Comprehensive Registry Audit Logging and Monitoring
 
 - **Requirement:** Container registries MUST generate comprehensive audit log records capturing all user and service account
@@ -194,6 +199,7 @@ on push, audit logs capture distribution activities, and underlying storage is e
 - **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AU-2, AU-3, AU-6, AU-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+
 ### CTR-REGISTRY-007 Storage Encryption at Rest with Customer-Managed Keys
 
 - **Requirement:** Storage backends hosting container image manifests, layers, and configuration blobs MUST enforce cryptographic

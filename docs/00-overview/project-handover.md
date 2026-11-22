@@ -18,9 +18,9 @@ auditors, developers, and AI agents.
 | 05 — API & Web Services Security | Draft / Authoring Complete | 20 | 0 | 20 | 140 |
 | 06 — Database Security | Draft / Authoring Complete | 15 | 6 | 21 | 147 |
 | 07 — Cloud Security | Draft / Authoring Complete | 14 | 3 | 17 | 119 |
-| 08 — Container & Orchestration Security | In Progress (Batch 1–3 Complete) | 13 | 0 | 13 | 91 |
+| 08 — Container & Orchestration Security | Draft / Authoring Complete | 17 | 0 | 17 | 119 |
 | Other domains (01, 09–20) | Planned | 0 | 0 | 0 | 0 |
-| **Total** | | **147** | **9** | **156** | **1203** |
+| **Total** | | **151** | **9** | **160** | **1231** |
 
 No domain is Published. All require independent technical review.
 
@@ -58,32 +58,32 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 
 ## E. Current Statistics
 
-- Security checklist documents: 147
+- Security checklist documents: 151
 - Technology profiles: 9
-- Total security documents: 156
-- Defined controls: 1203
+- Total security documents: 160
+- Defined controls: 1231
 - Reserved identifiers: 1
-- Total registered identifiers: 1204
+- Total registered identifiers: 1232
 - Retired identifiers: 0
 - References: 181
 - Mapping rows: 7 (ASVS, Domain 02 only)
 - Automated tests: 87
-- Control registry: 1204 rows (1203 defined + 1 reserved)
+- Control registry: 1232 rows (1231 defined + 1 reserved)
 
 ## F. Known Limitations
 
-1. 2 reserved identifiers remain for future domains (CTR: 1, IAM: 1).
+1. 1 reserved identifier remains for future domains (`IAM-MFA-001`).
 2. 10 technology profiles exist (6 database profiles + 3 cloud profiles + `cisco-catalyst-switching.md`).
-3. ASVS mapping CSV has only 7 rows (Domain 02). Domain 04–07 mappings not populated.
+3. ASVS mapping CSV has only 7 rows (Domain 02). Domain 04–08 mappings not populated.
 4. No remote configured; all work is local.
 5. Git author email uses `.invalid` suffix.
-6. Domains 01, 08–20 are planned but not authored.
+6. Domains 01, 09–20 are planned but not authored.
 
 ## G. Next Development Steps
 
-1. Independent technical review of Domains 02–07.
-2. Phase 4: Domain 08 — Container & Orchestration Security.
-3. Populate ASVS mapping CSV for Domains 03–07.
+1. Independent technical review of Domains 02–08.
+2. Phase 5: Domain 09 — DevSecOps & Software Development Security.
+3. Populate ASVS mapping CSV for Domains 03–08.
 
 ## H. How to Start With a New Agent
 

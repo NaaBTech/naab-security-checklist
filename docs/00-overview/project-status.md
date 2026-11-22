@@ -17,18 +17,18 @@
 | 05 — API & Web Services Security | Draft / Authoring Complete | 20 | 0 | 20 | 140 |
 | 06 — Database Security | Draft / Authoring Complete | 15 | 6 | 21 | 147 |
 | 07 — Cloud Security | Draft / Authoring Complete | 14 | 3 | 17 | 119 |
-| 08 — Container & Orchestration Security | In Progress (Batch 1–3 Complete) | 13 | 0 | 13 | 91 |
+| 08 — Container & Orchestration Security | Draft / Authoring Complete | 17 | 0 | 17 | 119 |
 | Other domains (01, 09–20) | Planned | 0 | 0 | 0 | 0 |
-| **Total** | | **147** | **9** | **156** | **1203** |
+| **Total** | | **151** | **9** | **160** | **1231** |
 
 All completed domains are at Draft/Authoring Complete. None are Published. Independent
 technical review is required before publication.
 
 ## Registry
 
-- Defined controls: 1203
+- Defined controls: 1231
 - Reserved identifiers: 1
-- Total registered: 1204
+- Total registered: 1232
 - Duplicate IDs: 0
 - Retired IDs: 0
 
@@ -38,16 +38,16 @@ technical review is required before publication.
 |---|---|
 | `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings) |
 | `pytest` | 87 passed |
-| Markdown lint | 0 issues (199 files) |
-| Internal links | 899 resolve |
-| Registry consistency | 1203 defined / 1204 registered, consistent |
-| Navigation | 184 documents consistent |
+| Markdown lint | 0 issues (203 files) |
+| Internal links | 916 resolve |
+| Registry consistency | 1231 defined / 1232 registered, consistent |
+| Navigation | 201 documents consistent |
 | Workflows | valid |
 | `mkdocs build --strict` | built successfully |
 
 ## Known Limitations
 
-- 2 reserved identifiers remain for future domains (CTR: 1, IAM: 1).
+- 1 reserved identifier remains for future domains (`IAM-MFA-001`).
 - 10 technology profiles exist (6 database profiles + 3 cloud profiles + `cisco-catalyst-switching.md`).
 - ASVS mapping CSV currently covers Domain 02 controls.
 - No remote configured; all work is local.
@@ -55,7 +55,8 @@ technical review is required before publication.
 
 ## Recommended Next Task
 
-Phase 4: Domain 08 — Container & Orchestration Security (Docker, Kubernetes, container images, runtime security, service mesh).
+Phase 5: Domain 09 — DevSecOps & Software Development Security (CI/CD pipelines,
+SAST, DAST, dependency scanning, secret detection, artifact registries, GitOps security).
 
 ## Key Files
 

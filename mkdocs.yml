@@ -298,9 +298,13 @@ nav:
       - Container Vulnerability Management Checklist: 08-container-orchestration-security/container-vulnerability-management.md
       - Docker Security Hardening Checklist: 08-container-orchestration-security/docker-security.md
       - Image Signing and Verification Checklist: 08-container-orchestration-security/image-signing-verification.md
+      - Kubernetes Audit Logging Checklist: 08-container-orchestration-security/kubernetes-audit-logging.md
+      - Kubernetes Network Policies Checklist: 08-container-orchestration-security/kubernetes-network-policies.md
       - Kubernetes Pod Security Standards Checklist: 08-container-orchestration-security/kubernetes-pod-security-standards.md
       - Kubernetes RBAC Checklist: 08-container-orchestration-security/kubernetes-rbac.md
+      - Kubernetes Secrets Checklist: 08-container-orchestration-security/kubernetes-secrets.md
       - Kubernetes Security Checklist: 08-container-orchestration-security/kubernetes-security.md
+      - Runtime Threat Detection Checklist: 08-container-orchestration-security/runtime-threat-detection.md
   - 09 · DevSecOps & Software Development Security:
       - Overview: 09-devsecops-security/index.md
   - 10 · Identity & Access Management:

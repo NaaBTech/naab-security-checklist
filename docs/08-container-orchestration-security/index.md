@@ -1,6 +1,6 @@
 # 08 · Container & Orchestration Security
 
-**Status:** Planned
+**Status:** Draft
 
 ## Scope
 
@@ -36,12 +36,12 @@ process that produces the images, which is
 | Container Supply Chain Security | CTR-SUPPLY | Draft | Authoring Complete | 7 | [View](container-supply-chain-security.md) |
 | Kubernetes Security | CTR-K8S | Draft | Authoring Complete | 7 | [View](kubernetes-security.md) |
 | Kubernetes RBAC | CTR-RBAC | Draft | Authoring Complete | 7 | [View](kubernetes-rbac.md) |
-| Kubernetes Network Policies | CTR-NETPOL | Planned | — | — | Planned |
+| Kubernetes Network Policies | CTR-NETPOL | Draft | Authoring Complete | 7 | [View](kubernetes-network-policies.md) |
 | Kubernetes Pod Security Standards | CTR-PSS | Draft | Authoring Complete | 7 | [View](kubernetes-pod-security-standards.md) |
-| Kubernetes Secrets | CTR-SECRETS | Planned | — | — | Planned |
+| Kubernetes Secrets | CTR-SECRETS | Draft | Authoring Complete | 7 | [View](kubernetes-secrets.md) |
 | Admission Control | CTR-ADMISSION | Draft | Authoring Complete | 7 | [View](admission-control.md) |
-| Kubernetes Audit Logging | CTR-AUDIT | Planned | — | — | Planned |
-| Runtime Threat Detection | CTR-THREAT | Planned | — | — | Planned |
+| Kubernetes Audit Logging | CTR-AUDIT | Draft | Authoring Complete | 7 | [View](kubernetes-audit-logging.md) |
+| Runtime Threat Detection | CTR-THREAT | Draft | Authoring Complete | 7 | [View](runtime-threat-detection.md) |
 
 ## Relevant Standards
 

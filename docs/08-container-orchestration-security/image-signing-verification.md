@@ -56,6 +56,7 @@ and governing signing key lifecycles.
   NIST SP 800-53 Rev. 5, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+
 ### CTR-SIGNING-002 Automated Signature Verification at Cluster Admission
 
 - **Requirement:** Kubernetes admission controllers (such as Kyverno, Open Policy Agent Gatekeeper, or Sigstore Policy Controller)
@@ -87,6 +88,7 @@ and governing signing key lifecycles.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+
 ### CTR-SIGNING-003 Transparency Log Verification and Inclusion Proof Checking
 
 - **Requirement:** Container image signing and verification workflows MUST record all signature events into an append-only,
@@ -115,6 +117,7 @@ and governing signing key lifecycles.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AU-2, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+
 ### CTR-SIGNING-004 Keyless Identity-Based Signing with Ephemeral OIDC Workload Identity
 
 - **Requirement:** Image signing pipelines SHOULD implement keyless signing architectures utilizing short-lived cryptographic
@@ -146,6 +149,7 @@ and governing signing key lifecycles.
   NIST SP 800-53 Rev. 5, IA-2, SC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+
 ### CTR-SIGNING-005 OCI Signature and Attestation Digest Immutability
 
 - **Requirement:** Digital signatures, cryptographic certificates, and attestations pushed to container registries as OCI
@@ -159,7 +163,7 @@ and governing signing key lifecycles.
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. Inspect repository tag immutability policies to verify that companion signature tags (*.sig, *.att) are covered under
+  1. Inspect repository tag immutability policies to verify that companion signature tags (`*.sig`, `*.att`) are covered under
      immutability protections:
      `aws ecr describe-repositories --repository-names <repo-name> --query 'repositories[*].imageTagMutability'`
   2. Attempt to delete or overwrite an existing signature artifact in the repository:
@@ -167,12 +171,13 @@ and governing signing key lifecycles.
   3. Verify that the registry enforces write-once protections on signature artifacts.
 - **Expected Result:** Signature artifacts inherit repository tag immutability and cannot be modified or deleted post-publication.
 - **Evidence:** Repository immutability configuration settings and rejected artifact deletion logs.
-- **Remediation:** Ensure repository tag immutability rules apply across all tags, including companion artifact suffixes (*.sig
-  and *.att).
+- **Remediation:** Ensure repository tag immutability rules apply across all tags, including companion artifact suffixes (`*.sig`
+  and `*.att`).
 - **References:** Sigstore Documentation — <https://docs.sigstore.dev/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+
 ### CTR-SIGNING-006 Segregation of Signing Credentials from Developer and General CI Environments
 
 - **Requirement:** Where persistent cryptographic signing keys or cloud KMS keys are utilized, the keys MUST be isolated within
@@ -200,6 +205,7 @@ and governing signing key lifecycles.
   NIST SP 800-53 Rev. 5, AC-6, SC-12, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+
 ### CTR-SIGNING-007 Cryptographic Signing Key Lifecycle, Rotation, and Revocation Governance
 
 - **Requirement:** Organizations utilizing persistent signing keys MUST maintain a documented key lifecycle policy including

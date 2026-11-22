@@ -110,7 +110,7 @@ reviewed.
 | 05 | [API & Web Services](docs/05-api-web-services-security/index.md) | Draft / Authoring Complete — 20 checklists, 140 controls |
 | 06 | [Database Security](docs/06-database-security/index.md) | Draft / Authoring Complete — 15 checklists, 6 profiles, 147 controls |
 | 07 | [Cloud Security](docs/07-cloud-security/index.md) | Draft / Authoring Complete — 14 checklists, 3 profiles, 119 controls |
-| 08 | [Container & Orchestration Security](docs/08-container-orchestration-security/index.md) | In Progress — 13 checklists, 91 controls |
+| 08 | [Container Security](docs/08-container-orchestration-security/index.md) | Draft / Authoring Complete — 17 checklists, 119 controls |
 | 09 | [DevSecOps & Software Development Security](docs/09-devsecops-security/index.md) | Planned |
 | 10 | [Identity & Access Management](docs/10-identity-access-security/index.md) | Planned |
 | 11 | [Data Protection & Privacy](docs/11-data-privacy-security/index.md) | Planned |
@@ -405,8 +405,8 @@ normal vulnerability disclosure process.
 
 ## Project status
 
-**Version 0.7.0 — Phase 3 Complete; Phase 4 In Progress**
-*(147 security checklist documents, 9 technology profiles, 156 total security documents, 1203 defined controls).*
+**Version 0.8.0 — Phase 4 Complete; Phase 5 In Progress**
+*(151 security checklist documents, 9 technology profiles, 160 total security documents, 1231 defined controls).*
 
 The foundation is complete and validated: the architecture, the twenty domain indexes, the
 templates, the reference registry, the licensing, the tooling and the CI.
@@ -415,17 +415,17 @@ Domains 02 (Network Security — 17 checklists, 163 controls), 03 (Server & OS S
 checklists, 231 controls), 04 (Web Application Security — 38 checklists, 312 controls),
 05 (API & Web Services Security — 20 checklists, 140 controls), 06 (Database Security —
 15 universal checklists, 105 controls, plus 6 technology profiles, 42 controls: MySQL,
-MariaDB, PostgreSQL, MSSQL, Oracle, and MongoDB), and 07 (Cloud Security — 14 universal
-checklists, 98 controls, plus 3 provider profiles, 21 controls: AWS, Azure, and GCP) are
-authored at full depth.
-The control registry contains 1204 registered identifiers (1203 defined controls and 1 remaining
-reserved identifier: IAM-MFA-001).
+MariaDB, PostgreSQL, MSSQL, Oracle, and MongoDB), 07 (Cloud Security — 14 universal
+checklists, 98 controls, plus 3 provider profiles, 21 controls: AWS, Azure, and GCP), and
+08 (Container & Orchestration Security — 17 checklists, 119 controls) are authored at full depth.
+The control registry contains 1232 registered identifiers (1231 defined controls and 1 remaining
+reserved identifier: `IAM-MFA-001`).
 Every authored control carries all eleven required fields, an exact verification procedure,
 expected result, evidence requirement, remediation guidance, and authoritative reference.
 All checklists and profiles are at `Draft / Authoring Complete`: they pass every automated gate
 and await independent technical review before publication.
 
-Phase 4 (08 · Container & Orchestration Security) continues next.
+Phase 5 (09 · DevSecOps & Software Development Security) continues next.
 
 ## Roadmap
 

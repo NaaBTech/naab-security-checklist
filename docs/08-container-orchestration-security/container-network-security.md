@@ -56,6 +56,7 @@ egress filtering enforces least privilege, and container interfaces resist spoof
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.2.1 — <https://asvs.owasp.org/>
+
 ### CTR-NETWORK-002 Explicit Host Interface Binding for Published Container Ports
 
 - **Requirement:** Container port mappings published to the host system MUST explicitly bind to a designated internal IP address
@@ -86,6 +87,7 @@ egress filtering enforces least privilege, and container interfaces resist spoof
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-4, CM-7, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
+
 ### CTR-NETWORK-003 Elimination of Host Network Namespace Sharing
 
 - **Requirement:** Application container workloads MUST NOT share the host network namespace ('--net=host' or 'hostNetwork:
@@ -116,6 +118,7 @@ egress filtering enforces least privilege, and container interfaces resist spoof
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, SC-7, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+
 ### CTR-NETWORK-004 Container Workload Segmentation via User-Defined Networks
 
 - **Requirement:** Container workloads belonging to distinct security zones or application tiers (such as public web tiers,
@@ -145,6 +148,7 @@ egress filtering enforces least privilege, and container interfaces resist spoof
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.2.2 — <https://asvs.owasp.org/>
+
 ### CTR-NETWORK-005 Cryptographic In-Transit Encryption for Overlay Network Traffic
 
 - **Requirement:** Multi-host container overlay networks spanning physical or virtual host nodes MUST enforce cryptographic
@@ -174,6 +178,7 @@ egress filtering enforces least privilege, and container interfaces resist spoof
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, SC-8, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.2.1 — <https://asvs.owasp.org/>
+
 ### CTR-NETWORK-006 Container Egress Traffic Filtering and External Access Restriction
 
 - **Requirement:** Container runtimes and host packet filters MUST restrict outbound egress traffic from container networks.
@@ -202,6 +207,7 @@ egress filtering enforces least privilege, and container interfaces resist spoof
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.2.2 — <https://asvs.owasp.org/>
+
 ### CTR-NETWORK-007 Container Network Interface Spoofing and ARP Poisoning Protection
 
 - **Requirement:** Container networking configurations MUST enforce MAC, IP, and ARP spoofing mitigations across all virtual

@@ -12,6 +12,15 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **Domain 08 — Container & Orchestration Security (Batch 4: Network Policies, Secrets, Auditing, and Threat Detection — Domain Complete).**
+  Four checklists, 28 controls, completing Domain 08 at 17 security documents (119 controls) and bringing repository totals to
+  151 security checklist documents, 10 technology profiles, 161 total security documents, 1231 defined controls,
+  and 1232 registered identifiers (with 1 remaining reserved identifier: `IAM-MFA-001`):
+  - `CTR-NETPOL` Kubernetes Network Policies — 7 controls
+  - `CTR-SECRETS` Kubernetes Secrets and Vault Integration — 7 controls
+  - `CTR-AUDIT` Kubernetes Control Plane Audit Logging — 7 controls
+  - `CTR-THREAT` Container Runtime Threat Detection — 7 controls
+
 - **Domain 08 — Container & Orchestration Security (Batch 3: Kubernetes Architecture, RBAC, and Workload Governance).**
   Four checklists, 28 controls, bringing Domain 08 to 13 security documents (91 controls) and repository totals to
   147 security checklist documents, 10 technology profiles, 157 total security documents, 1203 defined controls,

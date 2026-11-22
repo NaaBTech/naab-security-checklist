@@ -55,6 +55,7 @@ version pinning maintains stability across Kubernetes upgrades.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, CM-6, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+
 ### CTR-PSS-002 Baseline Pod Security Standard Enforcement for Permitted Infrastructure Namespaces
 
 - **Requirement:** Infrastructure and cluster management namespaces requiring low-level node access (such as ingress controllers,
@@ -84,6 +85,7 @@ version pinning maintains stability across Kubernetes upgrades.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
+
 ### CTR-PSS-003 Rootless Container Workload Execution Enforcement via PSA
 
 - **Requirement:** Workload pod specifications MUST enforce non-root execution by setting 'runAsNonRoot: true' in the pod or
@@ -112,6 +114,7 @@ version pinning maintains stability across Kubernetes upgrades.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-6, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+
 ### CTR-PSS-004 Linux Capability Dropping and Privilege Escalation Disabling
 
 - **Requirement:** Container securityContext definitions MUST systematically drop all default Linux capabilities by specifying
@@ -143,6 +146,7 @@ version pinning maintains stability across Kubernetes upgrades.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-6, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+
 ### CTR-PSS-005 Host Namespace Isolation (HostPID, HostIPC, HostNetwork)
 
 - **Requirement:** Application pod specifications MUST NOT share host namespaces. Pods MUST NOT enable 'hostPID: true', 'hostIPC:
@@ -173,6 +177,7 @@ version pinning maintains stability across Kubernetes upgrades.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, SC-7, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+
 ### CTR-PSS-006 Read-Only Root Filesystem Enforcement for Workload Containers
 
 - **Requirement:** Application container securityContext definitions MUST configure the container root filesystem as immutable by
@@ -202,6 +207,7 @@ version pinning maintains stability across Kubernetes upgrades.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, CM-6, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+
 ### CTR-PSS-007 Pod Security Admission Version Pinning, Audit, and Warn Modes
 
 - **Requirement:** Namespaces enforcing Pod Security Standards MUST explicitly pin the PSA policy version (for example, 'pod-

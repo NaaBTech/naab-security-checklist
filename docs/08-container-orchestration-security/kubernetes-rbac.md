@@ -55,6 +55,7 @@ permissions periodically for drift.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+
 ### CTR-RBAC-002 Restriction and Auditing of cluster-admin Role Bindings
 
 - **Requirement:** The built-in 'cluster-admin' superuser ClusterRole MUST be restricted exclusively to emergency break-glass
@@ -84,6 +85,7 @@ permissions periodically for drift.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-2, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+
 ### CTR-RBAC-003 Prevention of Dangerous RBAC Permissions and Privilege Escalation Verbs
 
 - **Requirement:** Non-administrative RBAC Roles and ClusterRoles MUST NOT be granted dangerous verbs that facilitate privilege
@@ -114,6 +116,7 @@ permissions periodically for drift.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+
 ### CTR-RBAC-004 Default Service Account Token Auto-Mount Disabling
 
 - **Requirement:** Kubernetes workloads and namespace ServiceAccount configurations MUST disable automatic mounting of API
@@ -144,6 +147,7 @@ permissions periodically for drift.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-6, IA-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+
 ### CTR-RBAC-005 Namespace-Scoped Role Bindings Over Cluster-Wide Bindings
 
 - **Requirement:** User permissions, application deployments, and service account authorizations MUST be bound using namespace-
@@ -172,6 +176,7 @@ permissions periodically for drift.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+
 ### CTR-RBAC-006 Workload Secret Access Restriction Across Namespaces
 
 - **Requirement:** Workload service accounts MUST NOT be granted broad 'get', 'list', or 'watch' permissions on 'secrets'
@@ -202,6 +207,7 @@ permissions periodically for drift.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, AC-6, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+
 ### CTR-RBAC-007 Automated Periodic RBAC Permission Auditing and Stale Binding Removal
 
 - **Requirement:** Organizations MUST execute automated periodic audits of all RBAC permissions and bindings using automated

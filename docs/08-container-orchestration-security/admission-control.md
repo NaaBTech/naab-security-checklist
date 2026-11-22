@@ -55,6 +55,7 @@ and webhook deployments maintain high availability through PodDisruptionBudgets.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+
 ### CTR-ADMISSION-002 Fail-Closed Admission Webhook Policy for Production Security Gates
 
 - **Requirement:** Validating webhook configurations enforcing mandatory security constraints (such as image signature
@@ -84,6 +85,7 @@ and webhook deployments maintain high availability through PodDisruptionBudgets.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+
 ### CTR-ADMISSION-003 Mutual TLS Authentication and CA Bundle Verification for Webhook Endpoints
 
 - **Requirement:** All admission webhook endpoints MUST communicate over HTTPS enforcing TLS 1.3 or TLS 1.2. Webhook
@@ -113,6 +115,7 @@ and webhook deployments maintain high availability through PodDisruptionBudgets.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, SC-8, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.2.1 — <https://asvs.owasp.org/>
+
 ### CTR-ADMISSION-004 Webhook Request Timeout and Resource Limitation Tuning
 
 - **Requirement:** Admission webhook configurations MUST configure strict request timeouts ('timeoutSeconds' <= 5). Policy engine
@@ -143,6 +146,7 @@ and webhook deployments maintain high availability through PodDisruptionBudgets.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, SC-5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
+
 ### CTR-ADMISSION-005 System Namespace Exemption Governance and Webhook Bypass Protection
 
 - **Requirement:** Admission webhook configurations MUST strictly govern namespace selector exemptions ('namespaceSelector'),
@@ -171,6 +175,7 @@ and webhook deployments maintain high availability through PodDisruptionBudgets.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+
 ### CTR-ADMISSION-006 Auditing and Monitoring of Admission Controller Decisions
 
 - **Requirement:** Admission controllers MUST generate structured audit log events for all admission evaluation decisions
@@ -200,6 +205,7 @@ and webhook deployments maintain high availability through PodDisruptionBudgets.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AU-2, AU-6, AU-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+
 ### CTR-ADMISSION-007 Admission Webhook High Availability and Disruption Budget Protection
 
 - **Requirement:** Admission webhook deployments MUST run with a minimum of 3 replicas distributed across distinct availability

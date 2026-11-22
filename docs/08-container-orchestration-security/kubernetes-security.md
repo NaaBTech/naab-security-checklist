@@ -58,6 +58,7 @@ responsibilities are audited.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
+
 ### CTR-K8S-002 Kubelet API Authentication and Authorization Hardening
 
 - **Requirement:** Kubelet daemon endpoints (port 10250) on all worker nodes MUST enforce authentication by setting '--anonymous-
@@ -87,6 +88,7 @@ responsibilities are audited.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, IA-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+
 ### CTR-K8S-003 etcd Datastore Cryptographic Protection and Mutual TLS Authentication
 
 - **Requirement:** The etcd cluster datastore MUST enforce mutual TLS (mTLS) for all client-to-server and peer-to-peer
@@ -117,6 +119,7 @@ responsibilities are audited.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, SC-8, SC-13, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V14.2.4 — <https://asvs.owasp.org/>
+
 ### CTR-K8S-004 Kubernetes Node Operating System Hardening and Kernel Parameter Configuration
 
 - **Requirement:** Kubernetes worker node operating systems MUST be hardened according to the CIS Linux Benchmark. Nodes MUST
@@ -148,6 +151,7 @@ responsibilities are audited.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, CM-6, CM-7, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
+
 ### CTR-K8S-005 Node Authorization and NodeRestriction Admission Plugin Enforcement
 
 - **Requirement:** Kubernetes API servers MUST enable the 'NodeRestriction' admission plugin and enforce 'Node' authorization
@@ -177,6 +181,7 @@ responsibilities are audited.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+
 ### CTR-K8S-006 Managed Kubernetes Shared Responsibility Boundary Definition (EKS, AKS, GKE)
 
 - **Requirement:** Organizations deploying managed Kubernetes services (AWS EKS, Azure AKS, Google GKE) MUST formally document and
@@ -207,6 +212,7 @@ responsibilities are audited.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, CM-2, SA-9 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+
 ### CTR-K8S-007 Control Plane Component Communication Encryption and Token Isolation
 
 - **Requirement:** All inter-component control plane communications (between API server, kube-controller-manager, kube-scheduler,

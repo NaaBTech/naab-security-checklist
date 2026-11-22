@@ -62,6 +62,7 @@ supply chain build records.
   NIST SP 800-53 Rev. 5, CM-8, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   OWASP ASVS v5.0.0, V15.1.2 — <https://asvs.owasp.org/>
+
 ### CTR-SUPPLY-002 SLSA Build Provenance Generation and Integrity Verification
 
 - **Requirement:** Container build pipelines MUST generate authenticated build provenance in accordance with the SLSA v1.0
@@ -94,6 +95,7 @@ supply chain build records.
   NIST SP 800-53 Rev. 5, SA-10, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+
 ### CTR-SUPPLY-003 Isolated and Ephemeral Container Build Environments
 
 - **Requirement:** Container build runners MUST execute within isolated, single-use ephemeral environments (such as ephemeral
@@ -124,6 +126,7 @@ supply chain build records.
   NIST SP 800-53 Rev. 5, SA-11, SC-7, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+
 ### CTR-SUPPLY-004 Upstream Dependency and Base Image Provenance Verification
 
 - **Requirement:** Container build pipelines MUST verify the cryptographic signatures, package hashes, and upstream provenance of
@@ -156,6 +159,7 @@ supply chain build records.
   NIST SP 800-53 Rev. 5, SA-12, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+
 ### CTR-SUPPLY-005 Cluster Admission Enforcement of Cryptographic Supply Chain Attestations
 
 - **Requirement:** Kubernetes admission controllers (such as Kyverno, Gatekeeper, or Sigstore Policy Controller) MUST enforce
@@ -188,6 +192,7 @@ supply chain build records.
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+
 ### CTR-SUPPLY-006 Pipeline Secret Isolation and Ephemeral Build Credentials
 
 - **Requirement:** CI/CD build pipelines and container build stages MUST utilize short-lived, dynamically generated credentials
@@ -220,6 +225,7 @@ supply chain build records.
   NIST SP 800-53 Rev. 5, IA-2, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+
 ### CTR-SUPPLY-007 Continuous Supply Chain Drift Detection and Workload Attestation Monitoring
 
 - **Requirement:** Continuous cluster security monitoring tools MUST actively monitor running container workloads in production
