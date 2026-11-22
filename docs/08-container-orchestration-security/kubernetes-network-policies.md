@@ -31,8 +31,10 @@ auditing.
 ### CTR-NETPOL-001 CNI NetworkPolicy Enforcement Engine Deployment
 
 - **Requirement:** Kubernetes clusters MUST deploy a Container Network Interface (CNI) plugin that actively supports and enforces
-  NetworkPolicy specifications (such as Cilium, Calico, or cloud provider policy controllers). Clusters MUST NOT utilize non-
-  enforcing networking plugins (such as unaugmented Flannel) for production or multi-tenant workloads.
+  NetworkPolicy specifications (such as Cilium v1.12+, Calico v3.20+, or cloud-managed policy controllers). Clusters MUST NOT utilize
+  non-enforcing networking plugins (such as unaugmented Flannel or basic AWS VPC CNI prior to v1.14 without policy controllers enabled).
+  Cloud-managed clusters MUST satisfy provider CNI prerequisites (AWS VPC CNI v1.14+ with ENABLE_NETWORK_POLICY=true, Azure CNI Powered
+  by Cilium or Azure NPM, or GKE Dataplane V2).
 - **Security Objective:** Ensure that configured NetworkPolicy resources are actively enforced at the packet filtering layer
   across all cluster nodes.
 - **Risk:** If a cluster runs a CNI that does not support NetworkPolicy enforcement, NetworkPolicy manifests are accepted by the
@@ -43,15 +45,15 @@ auditing.
 - **Verification Procedure:**
   1. Identify the active CNI daemonset deployed in the kube-system namespace:
      `kubectl get daemonsets -n kube-system -o custom-columns=NAME:.metadata.name`
-  2. In cloud-managed clusters, verify that the network policy add-on is active (e.g. AWS VPC CNI with network policy controller,
-     Azure NPM/Cilium, or Calico):
+  2. In cloud-managed clusters, verify that the network policy controller is active (e.g. AWS VPC CNI network policy add-on,
+     Azure NPM/Cilium, or GKE Dataplane V2):
      `aws eks describe-addon --cluster-name <cluster-name> --addon-name vpc-cni`
   3. Verify that the CNI daemonset pods report healthy running status on all worker nodes.
-- **Expected Result:** An enforcing CNI plugin (e.g. Cilium, Calico, or AWS network policy controller) is active and running
-  across all nodes.
+- **Expected Result:** An enforcing CNI plugin satisfying provider version prerequisites (Cilium, Calico, or AWS VPC CNI v1.14+ with
+  policy controller) is active and running across all nodes.
 - **Evidence:** Kubectl daemonset listings and cloud provider CNI add-on configuration manifests.
 - **Remediation:** Deploy a policy-enforcing CNI plugin (such as Cilium via Helm or Calico operator). In managed cloud clusters,
-  enable the native network policy add-on in cluster settings.
+  enable the native network policy add-on (e.g. update AWS VPC CNI to v1.14+ with ENABLE_NETWORK_POLICY=true or enable GKE Dataplane V2).
 - **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
   CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;

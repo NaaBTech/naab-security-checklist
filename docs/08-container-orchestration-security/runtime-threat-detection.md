@@ -31,8 +31,10 @@ automated response mechanisms isolate compromised pods, and rules undergo attack
 ### CTR-THREAT-001 Kernel-Level Runtime Threat Detection Engine Deployment (Falco or Tetragon)
 
 - **Requirement:** All Kubernetes worker nodes and standalone container hosts MUST deploy a kernel-level runtime threat detection
-  engine (such as CNCF Falco or Tetragon) leveraging eBPF or kernel tracepoints to monitor system calls and container activity in
-  real time. The runtime security daemon MUST be deployed as a DaemonSet across all nodes.
+  engine (such as CNCF Falco 0.35+ or Tetragon 0.10+) leveraging modern eBPF probe drivers to monitor system calls and container
+  activity in real time. Host nodes MUST satisfy eBPF prerequisites (Linux kernel 5.8+ recommended for CO-RE ring buffers, or kernel
+  5.2+ with CONFIG_DEBUG_INFO_BTF=y; CONFIG_BPF=y, CONFIG_BPF_SYSCALL=y, and CONFIG_BPF_JIT=y enabled in kernel configuration).
+  The runtime security daemon MUST be deployed as a DaemonSet across all nodes.
 - **Security Objective:** Achieve real-time visibility into process execution, network connections, and filesystem modifications
   across all running containers.
 - **Risk:** Without kernel-level runtime monitoring, in-memory exploits, zero-day container escapes, and post-exploitation command
@@ -45,14 +47,15 @@ automated response mechanisms isolate compromised pods, and rules undergo attack
      `kubectl get daemonsets -A -l 'app.kubernetes.io/name in (falco, tetragon)' -o custom-
      columns=NAME:.metadata.name,DESIRED:.status.desiredNumberScheduled,READY:.status.numberReady`
   2. Verify that the number of ready runtime agent pods equals the total number of worker nodes in the cluster.
-  3. Inspect runtime agent pod logs to verify successful eBPF driver initialization without kernel attachment errors:
+  3. Verify kernel version (>= 5.8) and BTF support on worker nodes:
+     `uname -r; ls -l /sys/kernel/btf/vmlinux 2>/dev/null`
+  4. Inspect runtime agent pod logs to verify successful eBPF driver initialization without kernel attachment errors:
      `kubectl logs -n falco -l app.kubernetes.io/name=falco --tail=50 | grep -i 'driver'`
-- **Expected Result:** Runtime security DaemonSet is active; ready pod count matches worker node count; eBPF probe or kernel
-  driver is successfully loaded.
-- **Evidence:** Kubectl get daemonset output and runtime agent startup log transcripts demonstrating successful kernel probe
-  attachment.
+- **Expected Result:** Runtime security DaemonSet is active; ready pod count matches worker node count; eBPF BTF and ring buffer
+  prerequisites are satisfied; eBPF probe driver is successfully loaded.
+- **Evidence:** Kubectl get daemonset output, BTF verification transcripts, and runtime agent startup log records.
 - **Remediation:** Deploy Falco or Tetragon via official Helm charts configured with modern eBPF driver mode across all cluster
-  nodes.
+  nodes. Ensure kernel BTF support is enabled (`CONFIG_DEBUG_INFO_BTF=y`) on host worker node images.
 - **References:** Falco Documentation — <https://falco.org/docs/>;
   CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;

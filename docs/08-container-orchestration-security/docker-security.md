@@ -92,8 +92,9 @@ Assessments require authorized administrative or audit access to the Docker host
 
 - **Requirement:** Where technically supported by application workloads, the Docker daemon and containers MUST run in rootless mode
   (`dockerd-rootless.sh`). In rootless mode, the daemon and container runtime execute inside a dedicated unprivileged user namespace,
-  ensuring that the daemon operates as an unprivileged host UID. If rootless mode is not technically feasible due to host kernel or storage
-  driver constraints, user namespace remapping (`userns-remap`) MUST be configured in `daemon.json`.
+  ensuring that the daemon operates as an unprivileged host UID. Host systems MUST satisfy rootless prerequisites (Docker Engine 20.10+,
+  Linux kernel 5.11+, shadow-utils with subordinate UID/GID allocations in `/etc/subuid` and `/etc/subgid`, and systemd user session).
+  If rootless mode is not technically feasible due to host kernel constraints, user namespace remapping (`userns-remap`) MUST be enforced.
 - **Security Objective:** Mitigate the risk of complete host takeover resulting from container breakout vulnerabilities or daemon exploits.
 - **Risk:** Standard Docker daemons execute as host `root`. Any container escape vulnerability allows the attacker to execute arbitrary
   code with full root privileges on the underlying host operating system.
@@ -104,13 +105,14 @@ Assessments require authorized administrative or audit access to the Docker host
   1. Inspect the active Docker execution mode:
      `docker info --format "{{.SecurityOptions}}"`
   2. Confirm that `rootless` appears in the reported security options.
-  3. Inspect the running daemon process identity:
+  3. Verify host kernel version (>= 5.11) and subordinate user mapping files:
+     `uname -r; cat /etc/subuid /etc/subgid`
+  4. Inspect the running daemon process identity to confirm execution under an unprivileged UID:
      `ps -ef | grep dockerd`
-  4. Verify that the `dockerd` process runs under a non-root UID (such as UID 1000).
-- **Expected Result:** Docker runs in rootless mode or enforces active `userns-remap` isolation.
-- **Evidence:** Command output from `docker info` showing rootless security options and process listings.
+- **Expected Result:** Docker runs in rootless mode or enforces active `userns-remap` isolation; daemon runs under a non-root UID.
+- **Evidence:** Command output from `docker info` showing rootless security options, `/etc/subuid` extracts, and process listings.
 - **Remediation:** Install and configure Docker rootless mode using the official `dockerd-rootless-setuptool.sh` script, disabling the
-  system-wide root `dockerd` service.
+  system-wide root `dockerd` service. Ensure subordinate UIDs/GIDs are allocated in `/etc/subuid` and `/etc/subgid`.
 - **References:** Docker Documentation — <https://docs.docker.com/>;
   CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;

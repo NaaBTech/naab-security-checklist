@@ -66,9 +66,10 @@ supply chain build records.
 ### CTR-SUPPLY-002 SLSA Build Provenance Generation and Integrity Verification
 
 - **Requirement:** Container build pipelines MUST generate authenticated build provenance in accordance with the SLSA v1.0
-  specification (targeting SLSA Build Level 3). Provenance attestations MUST cryptographically record the source repository commit
-  SHA, build entrypoint, build configuration parameters, and builder identity, and MUST be signed by a trusted build service
-  before publishing to the registry.
+  specification. All production container images MUST meet baseline SLSA Build Level 1 or Level 2 (automated build generating
+  verifiable provenance from a hosted build service). Workloads assessed as high-risk or mission-critical MUST enforce SLSA Build
+  Level 3 (isolated, ephemeral build runners preventing runner tampering). Provenance attestations MUST cryptographically record
+  source repository commit SHA, build entrypoint, and builder identity.
 - **Security Objective:** Guarantee that container images were produced by an authorized, untampered build pipeline from an
   identified source repository commit.
 - **Risk:** Without verifiable provenance, attackers compromising build credentials can build malicious images on untrusted
@@ -77,18 +78,17 @@ supply chain build records.
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. Inspect CI/CD pipeline definitions for SLSA provenance generation generators (such as slsa-github-generator):
+  1. Inspect CI/CD pipeline definitions for SLSA provenance generators (such as slsa-github-generator):
      `grep -rn 'slsa-framework/slsa-github-generator' .github/workflows/`
   2. Query the registry to verify the presence and cryptographic signature of the SLSA provenance attestation:
      `cosign verify-attestation --type slsaprovenance <registry-domain>/<repo-name>@sha256:<digest>`
-  3. Inspect the verified provenance predicate to confirm that the source URI and commit SHA match the expected git repository
-     release tag.
-- **Expected Result:** SLSA provenance attestation is present, cryptographically verified, and accurately records the builder
-  identity, repository commit SHA, and build parameters.
+  3. Inspect the verified provenance predicate to confirm source repository, commit SHA, and builder identity match expected metadata.
+- **Expected Result:** SLSA provenance attestation is present, cryptographically verified, and meets the required SLSA level (L1/L2
+  for baseline workloads, L3 for high-risk workloads).
 - **Evidence:** CI/CD workflow definitions utilizing SLSA generators and verification command output demonstrating valid
   provenance predicates.
 - **Remediation:** Adopt an automated SLSA generator (such as slsa-github-generator or Google Cloud Build SLSA provenance) in the
-  container release workflow. Attest and sign build provenance predicates.
+  container release workflow. Configure SLSA Level 3 runners for high-risk and sensitive workloads.
 - **References:** Supply-chain Levels for Software Artifacts (SLSA) — <https://slsa.dev/spec/v1.0/>;
   Sigstore Documentation — <https://docs.sigstore.dev/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
@@ -163,8 +163,10 @@ supply chain build records.
 ### CTR-SUPPLY-005 Cluster Admission Enforcement of Cryptographic Supply Chain Attestations
 
 - **Requirement:** Kubernetes admission controllers (such as Kyverno, Gatekeeper, or Sigstore Policy Controller) MUST enforce
-  admission policies requiring valid cryptographic attestations (including verified SBOM and SLSA provenance) before permitting
-  container pods to be scheduled in production clusters. Pods lacking required attestations MUST be rejected.
+  admission policies requiring valid cryptographic attestations before permitting container pods to be scheduled in production
+  clusters. Baseline production workloads MUST require verified digital signatures and build provenance (SLSA Level 1/2), while
+  high-risk production workloads MUST mandate SLSA Level 3 provenance and verified SBOM attestations. Pods lacking required
+  attestations according to their risk tier MUST be rejected at admission.
 - **Security Objective:** Ensure that only workloads with complete, verified supply chain attestations can be deployed into
   runtime environments.
 - **Risk:** If admission controllers do not verify supply chain attestations, attacker-modified images or unverified development
@@ -175,18 +177,18 @@ supply chain build records.
 - **Verification Procedure:**
   1. Query the cluster for active attestation verification admission policies:
      `kubectl get clusterpolicies -o yaml | grep -i -E '(attestation|slsaprovenance|spdx)'`
-  2. Inspect the admission policy configuration to confirm that both SBOM and SLSA provenance attestations are mandatory for
-     production namespaces:
+  2. Inspect admission policy configurations to confirm tiered enforcement (baseline signatures and provenance across all
+     production namespaces; mandatory SLSA L3 provenance and SBOM for high-risk namespaces):
      `kubectl get clusterpolicy check-supply-chain-attestations -o yaml`
-  3. Attempt to deploy a pod referencing an image with valid signatures but lacking an attached SLSA provenance attestation:
+  3. Attempt to deploy a pod into a high-risk namespace referencing an image lacking the required SLSA L3 attestation:
      `kubectl run test-unattested --image=<valid-signed-no-attestation-image> --namespace=production 2>&1`
   4. Verify that the admission controller blocks the pod deployment with an attestation requirement failure.
-- **Expected Result:** Admission policy enforces mandatory SBOM and SLSA provenance attestations; workloads lacking required
-  attestations are rejected at admission.
+- **Expected Result:** Admission policies enforce risk-tiered supply chain attestations; workloads lacking required attestations
+  are rejected at admission.
 - **Evidence:** ClusterPolicy YAML manifests and command execution transcripts demonstrating rejected pod deployments due to
   missing attestations.
 - **Remediation:** Deploy admission policies in Kyverno or Sigstore Policy Controller requiring valid attestations of type 'spdx'
-  and 'slsaprovenance' matching the approved build repository identity.
+  and 'slsaprovenance' matching the approved build repository identity and workload risk tier.
 - **References:** Supply-chain Levels for Software Artifacts (SLSA) — <https://slsa.dev/spec/v1.0/>;
   Sigstore Documentation — <https://docs.sigstore.dev/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;

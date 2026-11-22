@@ -64,8 +64,10 @@ Assessments require authorized root or sudo access to the container host or Kube
 
 - **Requirement:** High-risk, untrusted, or multi-tenant container workloads MUST NOT utilize standard un-sandboxed runtimes (`runc`).
   Host nodes running untrusted code or tenant-submitted containers MUST configure and enforce sandboxed container runtimes, specifically
-  gVisor (`runsc`) or Kata Containers (`kata-runtime`). The container runtime daemon (`containerd` or `CRI-O`) MUST register these runtimes
-  under dedicated runtime classes, and workloads MUST specify the appropriate `runtimeClassName` in their deployment specifications.
+  gVisor (`runsc`) or Kata Containers (`kata-runtime`). Nodes MUST satisfy runtime prerequisites: gVisor requires Linux kernel 4.14+
+  (x86_64 or arm64) with ptrace or KVM; Kata Containers requires hardware virtualization (Intel VT-x, AMD-V, or nested virtualization on
+  cloud VMs) and Linux kernel 5.4+ with accessible `/dev/kvm`. The container runtime daemon (`containerd` 1.4+ or `CRI-O` 1.20+) MUST
+  register these runtimes under dedicated runtime classes, and workloads MUST specify `runtimeClassName` in pod specifications.
 - **Security Objective:** Provide strong virtualization or user-space syscall interception boundaries that prevent kernel exploits from
   compromising the host node.
 - **Risk:** Standard runc containers share the host kernel. An unpatched kernel vulnerability allows untrusted container code to break out
@@ -77,14 +79,18 @@ Assessments require authorized root or sudo access to the container host or Kube
   1. Inspect registered runtimes in `/etc/containerd/config.toml`:
      `grep -A 10 "plugins."io.containerd.grpc.v1.cri".containerd.runtimes" /etc/containerd/config.toml`
   2. Verify that `runsc` (gVisor) or `kata` is registered alongside `runc`.
-  3. In Kubernetes, verify registered RuntimeClass resources:
+  3. Verify hardware virtualization and `/dev/kvm` presence on Kata worker nodes:
+     `ls -l /dev/kvm; egrep -c '(vmx|svm)' /proc/cpuinfo`
+  4. In Kubernetes, verify registered RuntimeClass resources:
      `kubectl get runtimeclass`
-  4. Inspect untrusted workload pods to confirm that `spec.runtimeClassName` specifies `gvisor` or `kata`:
+  5. Inspect untrusted workload pods to confirm that `spec.runtimeClassName` specifies `gvisor` or `kata`:
      `kubectl get pods -A -o custom-columns=NAME:.metadata.name,CLASS:.spec.runtimeClassName`
-- **Expected Result:** Sandboxed runtimes are registered in runtime configs; high-risk workloads specify sandboxed RuntimeClasses.
-- **Evidence:** Runtime configuration excerpts from `/etc/containerd/config.toml` and `kubectl get runtimeclass` outputs.
-- **Remediation:** Install gVisor (`runsc`) or Kata Containers on worker nodes. Register the runtime handler in `config.toml` and create
-  a `RuntimeClass` resource in Kubernetes for workload assignment.
+- **Expected Result:** Sandboxed runtimes are registered in runtime configs; hardware virtualization prerequisites are satisfied;
+  high-risk workloads specify sandboxed RuntimeClasses.
+- **Evidence:** Runtime configuration excerpts from `/etc/containerd/config.toml`, `/dev/kvm` status, and
+  `kubectl get runtimeclass` outputs.
+- **Remediation:** Install gVisor (`runsc`) or Kata Containers on worker nodes. Ensure hardware virtualization or cloud nested
+  virtualization is active. Register the runtime handler in `config.toml` and create a `RuntimeClass` resource for workload assignment.
 - **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
   CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;

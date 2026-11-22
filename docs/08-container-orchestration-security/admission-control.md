@@ -27,59 +27,60 @@ and webhook deployments maintain high availability through PodDisruptionBudgets.
 
 ## Controls
 
-### CTR-ADMISSION-001 Policy-as-Code Engine Deployment (Kyverno or OPA Gatekeeper)
+### CTR-ADMISSION-001 Policy Engine and ValidatingAdmissionPolicy Binding Deployment
 
-- **Requirement:** Kubernetes clusters MUST deploy an enterprise Policy-as-Code admission engine (such as Kyverno or OPA
-  Gatekeeper) configured as an active ValidatingWebhookConfiguration to enforce organizational security baselines, compliance
-  rules, and workload constraints across all API resource creation and update requests.
+- **Requirement:** Kubernetes clusters MUST deploy declarative admission control governance using either native in-tree Common
+  Expression Language (CEL) ValidatingAdmissionPolicies or out-of-tree Policy-as-Code engines (such as Kyverno or OPA Gatekeeper).
+  Every defined ValidatingAdmissionPolicy MUST have an active ValidatingAdmissionPolicyBinding explicitly specifying
+  validationActions including 'Deny' for security enforcement, alongside 'Warn' or 'Audit' during staged rollout.
 - **Security Objective:** Enforce automated, declarative security governance across all incoming cluster resource manifests before
   persistence in etcd.
-- **Risk:** Without a policy engine, the cluster relies solely on basic schema validation and built-in controls, unable to enforce
-  custom security rules such as image registry allowlists, required label schemas, or custom network constraints.
-- **Applicability:** All production and multi-tenant Kubernetes clusters.
+- **Risk:** Unbound ValidatingAdmissionPolicies remain completely inactive, failing to intercept resources. Missing policy engines
+  leave clusters reliant solely on basic schema validation and unable to enforce custom security rules.
+- **Applicability:** All production and multi-tenant Kubernetes clusters (Kubernetes 1.28+ for ValidatingAdmissionPolicy).
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. Query the cluster for active validating admission webhook configurations:
-     `kubectl get validatingwebhookconfigurations -o custom-columns=NAME:.metadata.name,WEBHOOKS:.webhooks[*].name`
-  2. Query for policy engine controller pods (Kyverno or Gatekeeper):
-     `kubectl get pods -A -l 'app.kubernetes.io/name in (kyverno, gatekeeper)'`
-  3. Verify that the policy engine pods are running and report healthy status across multiple replicas.
-- **Expected Result:** Policy-as-code admission engine is deployed and healthy; validating webhook configurations actively
-  intercept API requests.
-- **Evidence:** Kubectl get outputs demonstrating running policy engine pods and active validatingwebhookconfigurations manifests.
-- **Remediation:** Deploy Kyverno or OPA Gatekeeper via official Helm charts into a dedicated system namespace with high
-  availability enabled.
+  1. Query the cluster for active in-tree ValidatingAdmissionPolicies and their associated bindings:
+     `kubectl get validatingadmissionpolicies,validatingadmissionpolicybindings -o wide`
+  2. For every ValidatingAdmissionPolicy, verify a corresponding ValidatingAdmissionPolicyBinding exists with Deny in validationActions:
+     `kubectl get validatingadmissionpolicybindings -o custom-columns=NAME:.metadata.name,ACTIONS:.spec.validationActions`
+  3. Where out-of-tree webhook engines (Kyverno or Gatekeeper) are used, verify active webhooks and healthy controller pods:
+     `kubectl get validatingwebhookconfigurations; kubectl get pods -A -l 'app.kubernetes.io/name in (kyverno, gatekeeper)'`
+- **Expected Result:** Validating admission policies are actively deployed; every ValidatingAdmissionPolicy has a corresponding
+  ValidatingAdmissionPolicyBinding with validationActions including Deny; webhook engines maintain running, healthy replicas.
+- **Evidence:** Command transcripts demonstrating active ValidatingAdmissionPolicyBindings and running policy controller pods.
+- **Remediation:** Create missing ValidatingAdmissionPolicyBinding resources referencing policies with validationActions: Deny.
+  Deploy Kyverno or Gatekeeper with redundant controller replicas.
 - **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
   CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
 
-### CTR-ADMISSION-002 Fail-Closed Admission Webhook Policy for Production Security Gates
+### CTR-ADMISSION-002 Fail-Closed Admission Policy and Webhook Enforcement
 
-- **Requirement:** Validating webhook configurations enforcing mandatory security constraints (such as image signature
-  verification, privilege escalation prevention, and namespace isolation) MUST specify 'failurePolicy: Fail' (fail-closed).
-  Webhooks MUST reject deployment requests if the admission webhook service is unreachable or encounters an unhandled evaluation
-  error.
+- **Requirement:** Security-critical admission controls—including ValidatingWebhookConfigurations and native
+  ValidatingAdmissionPolicies—MUST specify 'failurePolicy: Fail' (fail-closed). The API server MUST reject resource admission
+  requests if the admission webhook service is unreachable or encounters an unhandled CEL expression evaluation error.
 - **Security Objective:** Ensure security boundaries cannot be bypassed if the admission controller experiences downtime, network
-  partitions, or service failure.
-- **Risk:** If 'failurePolicy: Ignore' (fail-open) is configured on security webhooks, an attacker who intentionally exhausts
-  admission controller resources or deploys during a webhook outage can successfully deploy malicious, unsigned, or privileged
-  workloads undetected.
-- **Applicability:** All admission webhooks enforcing security policies in production environments.
+  partitions, or unhandled evaluation errors.
+- **Risk:** If 'failurePolicy: Ignore' (fail-open) is configured on security admission controls, an attacker can intentionally exhaust
+  admission controller resources or trigger runtime errors to deploy malicious, unsigned, or privileged workloads undetected.
+- **Applicability:** All admission webhooks and ValidatingAdmissionPolicies enforcing security policies in production environments.
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
   1. Query all validating webhook configurations across the cluster for their failurePolicy setting:
      `kubectl get validatingwebhookconfigurations -o json | jq -r '.items[].webhooks[] | "\(.name): \(.failurePolicy)"'`
-  2. Identify any security-critical webhook that specifies 'failurePolicy: Ignore'.
-  3. Verify that all webhooks governing workload security, image verification, and pod contexts enforce 'failurePolicy: Fail'.
-- **Expected Result:** Security-critical validating webhooks explicitly specify failurePolicy: Fail; zero security gates fail
-  open.
-- **Evidence:** JSON query output inspecting failurePolicy values across all cluster validatingwebhookconfigurations.
-- **Remediation:** Update validatingwebhookconfiguration manifests to set 'failurePolicy: Fail' on all security validation
-  webhooks. Ensure webhook controllers run with multiple replicas to handle API traffic reliably.
+  2. Query all native ValidatingAdmissionPolicies for their failurePolicy setting:
+     `kubectl get validatingadmissionpolicies -o json | jq -r '.items[] | "\(.metadata.name): \(.spec.failurePolicy)"'`
+  3. Verify that all admission gates governing workload security, image signing, and pod isolation enforce 'failurePolicy: Fail'.
+- **Expected Result:** Security-critical validating webhooks and ValidatingAdmissionPolicies explicitly specify failurePolicy: Fail;
+  zero security admission gates fail open.
+- **Evidence:** JSON query output inspecting failurePolicy values across validatingwebhookconfigurations and validatingadmissionpolicies.
+- **Remediation:** Update validatingwebhookconfiguration and validatingadmissionpolicy manifests to set 'failurePolicy: Fail' on all
+  security-critical gates. Ensure webhook controllers run with multiple replicas to handle API traffic reliably.
 - **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
   CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;

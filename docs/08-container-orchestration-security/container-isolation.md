@@ -61,9 +61,10 @@ Assessments require authorized administrative access to the container host or Ku
 
 ### CTR-ISOLATION-001 Linux Kernel Control Groups (cgroups v2) Memory and CPU Limits
 
-- **Requirement:** All containers MUST be configured with explicit, bounded resource constraints enforced via Linux control groups
-  (cgroups v2). Containers MUST define explicit memory limits (`--memory` or `resources.limits.memory`) and CPU quotas (`--cpus` or
-  `resources.limits.cpu`). Memory swap MUST be disabled (`--memory-swap` equal to `--memory`) to prevent paging sensitive data to disk.
+- **Requirement:** All container hosts MUST satisfy cgroups v2 prerequisites (Linux kernel 5.8+ with unified cgroup hierarchy enabled,
+  containerd 1.4+ or CRI-O 1.20+, and Kubernetes 1.25+). All containers MUST be configured with explicit, bounded resource constraints
+  enforced via cgroups v2. Containers MUST define explicit memory limits (`--memory` or `resources.limits.memory`) and CPU quotas (`--cpus`
+  or `resources.limits.cpu`). Memory swap MUST be disabled (`--memory-swap` equal to `--memory`) to prevent paging sensitive data to disk.
   Containers running without resource limits MUST be prohibited by policy and admission control.
 - **Security Objective:** Prevent noisy neighbor effects, starvation of host daemons, and denial of service from runaway
   container processes.
@@ -73,18 +74,19 @@ Assessments require authorized administrative access to the container host or Ku
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. Inspect running containers for memory and CPU resource limits:
+  1. Confirm that the host kernel and filesystem enforce cgroups v2:
+     `stat -fc %T /sys/fs/cgroup/` (must return 'cgroup2fs')
+  2. Inspect running containers for memory and CPU resource limits:
      `docker ps -q | xargs -r docker inspect --format "{{.Name}}: Memory={{.HostConfig.Memory}}, NanoCpus={{.HostConfig.NanoCpus}}"`
-  2. Verify that `Memory` is non-zero and properly configured.
-  3. In Kubernetes, inspect resource limits across all pods:
+  3. Verify that `Memory` is non-zero and properly configured.
+  4. In Kubernetes, inspect resource limits across all pods:
      `kubectl get pods -A -o custom-columns=NAME:.metadata.name,LIMITS:.spec.containers..resources.limits`
-  4. Verify that zero production containers report empty limits.
-  5. Confirm that the host uses cgroups v2:
-     `stat -fc %T /sys/fs/cgroup/`
-- **Expected Result:** Explicit memory and CPU limits are defined for all containers; cgroups v2 is active; memory is non-zero.
-- **Evidence:** JSON query outputs from `docker inspect` and `kubectl` confirming active resource limits.
-- **Remediation:** Configure `resources: {limits: {memory: "512Mi", cpu: "500m"}, requests: {memory: "256Mi", cpu: "250m"}}` in pod specs
-  or specify `--memory="512m" --cpus="1.0"` in docker run commands.
+  5. Verify that zero production containers report empty limits.
+- **Expected Result:** Explicit memory and CPU limits are defined for all containers; cgroups v2 is active ('cgroup2fs'); memory limits
+  are non-zero across all production workloads.
+- **Evidence:** Filesystem type output from `stat` and JSON query outputs from `docker inspect` and `kubectl` confirming active limits.
+- **Remediation:** Enable cgroups v2 at boot (`systemd.unified_cgroup_hierarchy=1`). Configure `resources: {limits: {memory: "512Mi",
+  cpu: "500m"}, requests: {memory: "256Mi", cpu: "250m"}}` in pod specs or specify `--memory="512m" --cpus="1.0"` in docker run.
 - **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
   CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;

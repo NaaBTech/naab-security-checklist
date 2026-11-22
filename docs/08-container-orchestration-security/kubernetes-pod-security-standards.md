@@ -14,17 +14,23 @@ natively through the built-in Pod Security Admission (PSA) controller introduced
 PodSecurityPolicies (PSP), Pod Security Standards prevent workloads from escaping container isolation
 boundaries, accessing host namespaces, or modifying node kernel parameters.
 
-The 'Restricted' standard represents the target hardened posture for application workloads, requiring
-rootless execution, dropping all Linux capabilities, enforcing read-only root filesystems, and forbidding
-privilege escalation. The 'Baseline' standard provides an intermediate gate for system workloads that
-require minor host interactions while blocking known privilege escalation paths. The 'Privileged' level
-is unconstrained and must be restricted exclusively to core cluster system daemons.
+The three PSS profiles provide clear separation of privilege boundaries:
+
+- **Privileged:** Completely unconstrained; permits full host-level access, raw devices, and arbitrary capabilities.
+  Restricted strictly to core cluster system daemons (such as CNI plugins and storage provisioners).
+- **Baseline:** Blocks known privilege escalations with minimal friction for infrastructure workloads. Disallows
+  privileged containers, host namespaces (hostPID, hostIPC, hostNetwork), hostPath volume mounts, and dangerous
+  capabilities, but allows execution as root (UID 0), writable root filesystems, and default seccomp profiles.
+- **Restricted:** Enforces defense-in-depth hardening for all application workloads. Mandates rootless execution
+  (runAsNonRoot: true, runAsUser > 0), drops ALL Linux capabilities (permitting only NET_BIND_SERVICE), enforces
+  read-only root filesystems, disallows privilege escalation, mandates RuntimeDefault or Localhost seccomp profiles,
+  and restricts volume types strictly to emptyDir, configMap, secret, downwardAPI, PVC, projected, and CSI.
 
 This checklist establishes mandatory controls for implementing Pod Security Standards across Kubernetes
 namespaces. Assessment procedures verify that application namespaces enforce the Restricted profile,
 system namespaces enforce at least Baseline, rootless container execution is required, Linux capabilities
-are systematically dropped, host namespaces are isolated, root filesystems operate read-only, and PSA
-version pinning maintains stability across Kubernetes upgrades.
+are systematically dropped, host namespaces are isolated, root filesystems operate read-only, exemptions
+are strictly scoped within PodSecurityConfiguration, and PSA version pinning maintains stability across upgrades.
 
 ## Controls
 
@@ -56,30 +62,36 @@ version pinning maintains stability across Kubernetes upgrades.
   NIST SP 800-53 Rev. 5, AC-3, CM-6, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
 
-### CTR-PSS-002 Baseline Pod Security Standard Enforcement for Permitted Infrastructure Namespaces
+### CTR-PSS-002 Baseline Standard Enforcement and Scoped Admission Exemptions
 
 - **Requirement:** Infrastructure and cluster management namespaces requiring low-level node access (such as ingress controllers,
   monitoring agents, or logging daemons) MUST enforce at minimum the 'Baseline' Pod Security Standard ('pod-
   security.kubernetes.io/enforce: baseline'). The 'Privileged' level MUST NOT be granted to any namespace without formal
-  architectural exception approval.
+  architectural exception approval. Cluster-level PodSecurityConfiguration exemptions (exemptions.usernames, exemptions.namespaces,
+  exemptions.runtimeClasses) MUST be explicitly scoped, documented with justification, and subject to periodic re-certification.
 - **Security Objective:** Prevent known privilege escalation paths for infrastructure components that cannot meet the full
-  Restricted standard.
+  Restricted standard, while ensuring admission exemptions cannot be exploited as persistent cluster backdoors.
 - **Risk:** Granting unconstrained 'privileged' access allows any pod deployed into the namespace to run with host-level root
-  privileges, bypass cgroups, and access raw host storage devices.
+  privileges, bypass cgroups, and access raw host storage devices. Unscoped cluster-level exemptions allow rogue users to deploy
+  privileged containers bypassing PSA entirely.
 - **Applicability:** All infrastructure, system, and monitoring namespaces.
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
   1. Inspect labels on infrastructure and monitoring namespaces (such as ingress-nginx, monitoring, logging):
      `kubectl get ns -l kubernetes.io/metadata.name=ingress-nginx -o yaml | grep 'pod-security.kubernetes.io'`
-  2. Identify any namespace labeled with 'pod-security.kubernetes.io/enforce: privileged'.
-  3. Verify that any namespace using 'privileged' possesses documented architectural approval and compensating monitoring
+  2. Inspect the cluster-wide PodSecurityConfiguration file on control plane nodes for admission exemptions:
+     `grep -A 10 'exemptions:' /etc/kubernetes/admission/pod-security-config.yaml 2>/dev/null`
+  3. Verify that exemptions do not use broad wildcards and that all listed usernames and namespaces are formally documented.
+  4. Verify that any namespace using 'privileged' possesses documented architectural approval and compensating monitoring
      controls.
-- **Expected Result:** Infrastructure namespaces enforce at least 'baseline'; zero unapproved namespaces operate with 'privileged'
-  enforcement.
-- **Evidence:** Namespace manifest exports and architecture exception records for privileged system workloads.
+- **Expected Result:** Infrastructure namespaces enforce at least 'baseline'; cluster PodSecurityConfiguration exemptions are strictly
+  scoped and documented; zero unapproved namespaces operate with 'privileged' enforcement.
+- **Evidence:** Namespace manifest exports, admission configuration manifests, and architecture exception records for privileged system
+  workloads.
 - **Remediation:** Label infrastructure namespaces with the Baseline standard: 'kubectl label namespace <name> pod-
-  security.kubernetes.io/enforce=baseline'. Restructure workloads to eliminate full privileged access requirements.
+  security.kubernetes.io/enforce=baseline'. Restrict cluster-wide PodSecurityConfiguration exemptions strictly to essential system
+  components. Restructure workloads to eliminate full privileged access requirements.
 - **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
   CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
@@ -210,13 +222,14 @@ version pinning maintains stability across Kubernetes upgrades.
 
 ### CTR-PSS-007 Pod Security Admission Version Pinning, Audit, and Warn Modes
 
-- **Requirement:** Namespaces enforcing Pod Security Standards MUST explicitly pin the PSA policy version (for example, 'pod-
-  security.kubernetes.io/enforce-version: "v1.30"') and MUST configure 'warn' and 'audit' mode labels alongside enforce mode.
-  Version pinning MUST prevent unexpected workload rejections during Kubernetes minor version upgrades.
-- **Security Objective:** Maintain predictable admission behavior across cluster upgrades and detect emerging policy violations in
-  logs without breaking deployments.
-- **Risk:** If version labels are omitted, PSA defaults to the latest version, which can cause routine Kubernetes control plane
-  minor upgrades to suddenly block previously valid application deployments due to updated standard definitions.
+- **Requirement:** Namespaces enforcing Pod Security Standards MUST explicitly pin the PSA policy version to a specific major.minor
+  Kubernetes release (e.g., 'pod-security.kubernetes.io/enforce-version: "v1.30"') and MUST NOT leave enforce-version unset or
+  configured to 'latest'. Namespaces MUST configure 'warn' and 'audit' mode labels alongside enforce mode, optionally evaluating a
+  future release version to detect upcoming breaking changes.
+- **Security Objective:** Maintain deterministic admission behavior across cluster upgrades and detect emerging policy violations in
+  audit logs without breaking operational workloads.
+- **Risk:** If version labels are omitted or set to 'latest', PSA defaults to the floating cluster version, causing routine Kubernetes
+  control plane minor upgrades to suddenly block previously compliant workloads when upstream standard definitions tighten.
 - **Applicability:** All Kubernetes namespaces enforcing Pod Security Standards.
 - **Priority:** Recommended
 - **Verification Type:** Automated
@@ -224,10 +237,11 @@ version pinning maintains stability across Kubernetes upgrades.
   1. Inspect namespace labels across the cluster for PSA version pinning and multi-mode labels:
      `kubectl get namespaces -o custom-columns=NAME:.metadata.name,VER:.metadata.labels.pod-security\.kubernetes\.io/enforce-
      version,WARN:.metadata.labels.pod-security\.kubernetes\.io/warn,AUDIT:.metadata.labels.pod-security\.kubernetes\.io/audit`
-  2. Verify that enforce-version explicitly designates the active cluster minor version (e.g. 'v1.30' or 'latest').
-  3. Confirm that warn and audit labels are configured to alert developers to emerging policy drift.
-- **Expected Result:** Namespaces pin PSA policy versions explicitly; warn and audit labels are active and alert on policy
-  discrepancies.
+  2. Verify that enforce-version explicitly designates a pinned minor release (such as 'v1.30') and is never set to 'latest'
+     or left empty.
+  3. Confirm that warn and audit labels are configured to alert developers to emerging policy drift prior to version advancement.
+- **Expected Result:** Namespaces pin PSA enforce versions to explicit minor releases; warn and audit labels are active; zero
+  namespaces use unpinned floating versions for enforcement.
 - **Evidence:** Namespace resource YAML manifests displaying enforce-version, warn, and audit label definitions.
 - **Remediation:** Label namespaces with version pinning: 'kubectl label namespace <name> pod-security.kubernetes.io/enforce-
   version=v1.30 pod-security.kubernetes.io/warn=restricted pod-security.kubernetes.io/audit=restricted'.
