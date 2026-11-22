@@ -112,7 +112,7 @@ python3 scripts/check-workflows.py
 
 ## Current State
 
-- **Current commit:** `0fad924`
+- **Current commit:** `718bf58`
 - **Branch:** `main`
 - **Domains complete:** 02, 03, 04, 05, 06, 07, 08 (all at Draft/Authoring Complete)
 - **Domain in progress:** None (Domain 08 complete)

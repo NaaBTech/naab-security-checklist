@@ -12,7 +12,7 @@ auditors, developers, and AI agents.
 
 | Domain | Status | Checklists | Profiles | Total Docs | Controls |
 |---|---|---:|---:|---:|---:|
-| 02 — Network Security | Draft / Authoring Complete | 17 | 0 | 17 | 163 |
+| 02 — Network Security | Draft / Authoring Complete | 17 | 1 | 18 | 163 |
 | 03 — Server & OS Security | Draft / Authoring Complete | 30 | 0 | 30 | 231 |
 | 04 — Web Application Security | Draft / Authoring Complete | 38 | 0 | 38 | 312 |
 | 05 — API & Web Services Security | Draft / Authoring Complete | 20 | 0 | 20 | 140 |
@@ -20,7 +20,7 @@ auditors, developers, and AI agents.
 | 07 — Cloud Security | Draft / Authoring Complete | 14 | 3 | 17 | 119 |
 | 08 — Container & Orchestration Security | Draft / Authoring Complete | 17 | 0 | 17 | 119 |
 | Other domains (01, 09–20) | Planned | 0 | 0 | 0 | 0 |
-| **Total** | | **151** | **9** | **160** | **1231** |
+| **Total** | | **151** | **10** | **161** | **1231** |
 
 No domain is Published. All require independent technical review.
 
@@ -39,6 +39,12 @@ No domain is Published. All require independent technical review.
 | `1aaa723` | Author Domain 07 Batch 1 (Architecture, Identity & Governance) |
 | `b9598e2` | Author Domain 07 Batch 2 (Infrastructure, Network & Workloads) |
 | `f7f3303` | Author Domain 07 Batch 3 (Data Protection, Operations & Exposure) |
+| `3e68dfc` | Author Domain 07 Batch 4 (Cloud Profiles & Governance) |
+| `1dcd361` | Align SCC baseline with Premium tier and clarify provider prerequisites |
+| `7521140` | Author Domain 08 Batch 1 (Docker, image, runtime, and isolation) |
+| `8ac7512` | Author Domain 08 Batch 2 (Network, registry, signing, vulnerability, supply chain) |
+| `0fad924` | Author Domain 08 Batch 3 (Kubernetes security, RBAC, PSS, admission control) |
+| `6ff656d` | Author Domain 08 Batch 4 (Network policies, secrets, audit logging, runtime threat detection) |
 
 ## D. Architecture and Key Decisions
 
