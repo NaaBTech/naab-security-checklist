@@ -23,23 +23,25 @@ process that produces the images, which is
 
 ## Planned Checklists
 
-| Checklist | Checklist ID | Status |
-|---|---|---|
-| Docker Security | `CTR-DOCKER` | Planned |
-| Docker Image Security | `CTR-IMAGE` | Planned |
-| Container Runtime Security | `CTR-RUNTIME` | Planned |
-| Container Network Security | `CTR-NETWORK` | Planned |
-| Container Isolation | `CTR-ISOLATION` | Planned |
-| Kubernetes Security | `CTR-K8S` | Planned |
-| Kubernetes RBAC | `CTR-RBAC` | Planned |
-| Kubernetes Network Policies | `CTR-NETPOL` | Planned |
-| Kubernetes Secrets | `CTR-SECRETS` | Planned |
-| Kubernetes Admission Control | `CTR-ADMISSION` | Planned |
-| Container Registry Security | `CTR-REGISTRY` | Planned |
-| Image Signing and Verification | `CTR-SIGNING` | Planned |
-| Container Vulnerability Scanning | `CTR-SCAN` | Planned |
-| Container Resource Isolation | `CTR-RESOURCE` | Planned |
-| Container Supply Chain Security | `CTR-SUPPLY` | Planned |
+| Checklist | Checklist ID | Status | Review state | Controls | Document |
+|---|---|---|---|---|---|
+| Docker Security | CTR-DOCKER | Draft | Authoring Complete | 7 | [View](docker-security.md) |
+| Container Image Security | CTR-IMAGE | Draft | Authoring Complete | 7 | [View](container-image-security.md) |
+| Container Runtime Security | CTR-RUNTIME | Draft | Authoring Complete | 7 | [View](container-runtime-security.md) |
+| Container Isolation | CTR-ISOLATION | Draft | Authoring Complete | 7 | [View](container-isolation.md) |
+| Container Network Security | CTR-NETWORK | Planned | — | — | Planned |
+| Container Registry Security | CTR-REGISTRY | Planned | — | — | Planned |
+| Image Signing and Verification | CTR-SIGNING | Planned | — | — | Planned |
+| Container Vulnerability Management | CTR-VULN | Planned | — | — | Planned |
+| Container Supply Chain Security | CTR-SUPPLY | Planned | — | — | Planned |
+| Kubernetes Security | CTR-K8S | Planned | — | — | Planned |
+| Kubernetes RBAC | CTR-RBAC | Planned | — | — | Planned |
+| Kubernetes Network Policies | CTR-NETPOL | Planned | — | — | Planned |
+| Kubernetes Pod Security Standards | CTR-PSS | Planned | — | — | Planned |
+| Kubernetes Secrets | CTR-SECRETS | Planned | — | — | Planned |
+| Admission Control | CTR-ADMISSION | Planned | — | — | Planned |
+| Kubernetes Audit Logging | CTR-AUDIT | Planned | — | — | Planned |
+| Runtime Threat Detection | CTR-THREAT | Planned | — | — | Planned |
 
 ## Relevant Standards
 

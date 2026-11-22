@@ -1,0 +1,295 @@
+# Docker Security Hardening Checklist
+
+**Status:** Draft / Authoring Complete
+**Version:** 1.0.0
+**Domain:** 08 — Container & Orchestration Security
+**Review State:** Technical Review
+**Owner:** Security Engineering
+**Checklist ID:** CTR-DOCKER
+**Last Reviewed:** 2026-11-22
+
+---
+
+## 1. Introduction and Purpose
+
+This checklist provides verifiable technical security requirements and assessment procedures for Docker Engine installations and host daemon
+configurations. Docker provides lightweight application containerization through Linux namespaces and control groups. However, default
+Docker daemon installations expose root-equivalent administrative interfaces via unauthenticated Unix sockets or plaintext TCP listeners,
+enable permissive inter-container network bridging, and grant containers extensive default kernel capabilities.
+
+This checklist establishes baseline security controls for securing the Docker daemon (`dockerd`), enforcing mutual TLS for remote daemon
+sockets, deploying Docker in rootless mode, restricting default bridge networking, configuring audit log forwarding, and hardening file
+permissions across host daemon configuration paths.
+
+## 2. Scope and Applicability
+
+The scope of this checklist encompasses:
+
+- Docker Community Edition (CE) and Docker Enterprise / Mirantis Container Runtime daemons running on Linux hosts.
+- Docker daemon configuration files (`/etc/docker/daemon.json`) and systemd service unit files.
+- Remote Docker API daemon listeners, TCP sockets, and mutual TLS (mTLS) certificate verification.
+- Rootless Docker daemon architecture and unprivileged namespace mapping.
+- Inter-container network communication (ICC) and iptables integration on default bridge networks.
+- File system permissions across `/etc/docker`, `/var/run/docker.sock`, and TLS certificates.
+
+*Out of Scope:* Container image authoring best practices are covered in `container-image-security.md`.
+Kubernetes worker node container runtime configuration is covered in `container-runtime-security.md`.
+
+## 3. Key Concepts and Architecture
+
+Securing the Docker engine requires establishing rigid host-level boundaries around the container daemon:
+
+1. **Root-Equivalent Socket:** Access to `/var/run/docker.sock` provides effective root access to the underlying host. Any process or
+   user with permission to communicate with the Docker socket can mount the host root filesystem (`-v /:/host`) and achieve immediate
+   privilege escalation.
+2. **Mutual TLS (mTLS) for Remote APIs:** When the Docker daemon listens on a TCP socket (such as port 2376), it must mandate TLS mutual
+   authentication with client and server certificates signed by a trusted certificate authority, prohibiting unencrypted port 2375.
+3. **Rootless Daemon Execution:** Rootless Docker executes the `dockerd` daemon and containers entirely inside a user namespace without
+   requiring host `root` privileges, mitigating host compromise risks from daemon or runtime breakout vulnerabilities.
+
+## 4. Assessment Prerequisites and Methodology
+
+Assessments require authorized administrative or audit access to the Docker host:
+
+1. **CLI Verification:** Verify administrative access to the Docker CLI:
+   `docker info`
+2. **Daemon Configuration:** Inspect the active daemon configuration file `/etc/docker/daemon.json`.
+3. **Execution Safety:** All verification commands are non-destructive diagnostic queries (`docker info`, `docker version`, file stats).
+
+## 5. Security Controls
+
+### CTR-DOCKER-001 Docker Daemon TLS Mutual Authentication and TCP Socket Lockdown
+
+- **Requirement:** The Docker daemon MUST NOT expose an unencrypted, unauthenticated TCP socket listener (such as port 2375). Remote
+  access to the Docker daemon API MUST be secured using mutual TLS (mTLS) authentication on port 2376 with `tlsverify` enabled. The daemon
+  MUST be configured with `tlscacert`, `tlscert`, and `tlskey` parameters pointing to valid, trusted certificates. Client access MUST
+  require valid client certificates signed by the dedicated internal container certificate authority.
+- **Security Objective:** Prevent unauthorized remote network access, remote code execution, and host takeover via the Docker daemon API.
+- **Risk:** Exposing an unauthenticated Docker daemon over TCP allows remote network attackers to execute arbitrary container commands,
+  mount the host root filesystem, and achieve full remote root access to the host.
+- **Applicability:** All Docker engine deployments exposing remote management endpoints.
+- **Priority:** Required
+- **Verification Type:** Automated
+- **Verification Procedure:**
+  1. Inspect the Docker daemon configuration `/etc/docker/daemon.json` for `hosts` and TLS parameters:
+     `cat /etc/docker/daemon.json`
+  2. Verify that zero entries specify `tcp://0.0.0.0:2375` or unencrypted TCP listeners.
+  3. If TCP listeners are configured (port 2376), verify that `tlsverify` is set to `true`:
+     `docker info --format "{{.SecurityOptions}}"`
+  4. Inspect active listening ports using network diagnostics:
+     `ss -tulpn | grep dockerd`
+  5. Attempt an unauthenticated connection to port 2376; verify immediate TLS handshake rejection.
+- **Expected Result:** Unencrypted port 2375 is closed; TCP listeners mandate `tlsverify: true` with valid certificates.
+- **Evidence:** File content of `/etc/docker/daemon.json`, socket listings from `ss`, and TLS handshake rejection logs.
+- **Remediation:** Remove `tcp://0.0.0.0:2375` from `daemon.json` and systemd unit files. Configure `tlsverify: true`, `tlscacert`,
+  `tlscert`, and `tlskey` in `/etc/docker/daemon.json` for secure remote access.
+- **References:** Docker Documentation — <https://docs.docker.com/>;
+  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
+  NIST SP 800-53 Rev. 5, AC-3, SC-8, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### CTR-DOCKER-002 Docker Daemon Rootless Mode Execution and Daemon Privilege Minimization
+
+- **Requirement:** Where technically supported by application workloads, the Docker daemon and containers MUST run in rootless mode
+  (`dockerd-rootless.sh`). In rootless mode, the daemon and container runtime execute inside a dedicated unprivileged user namespace,
+  ensuring that the daemon operates as an unprivileged host UID. If rootless mode is not technically feasible due to host kernel or storage
+  driver constraints, user namespace remapping (`userns-remap`) MUST be configured in `daemon.json`.
+- **Security Objective:** Mitigate the risk of complete host takeover resulting from container breakout vulnerabilities or daemon exploits.
+- **Risk:** Standard Docker daemons execute as host `root`. Any container escape vulnerability allows the attacker to execute arbitrary
+  code with full root privileges on the underlying host operating system.
+- **Applicability:** All standalone Docker host deployments and development environments.
+- **Priority:** Recommended
+- **Verification Type:** Automated
+- **Verification Procedure:**
+  1. Inspect the active Docker execution mode:
+     `docker info --format "{{.SecurityOptions}}"`
+  2. Confirm that `rootless` appears in the reported security options.
+  3. Inspect the running daemon process identity:
+     `ps -ef | grep dockerd`
+  4. Verify that the `dockerd` process runs under a non-root UID (such as UID 1000).
+- **Expected Result:** Docker runs in rootless mode or enforces active `userns-remap` isolation.
+- **Evidence:** Command output from `docker info` showing rootless security options and process listings.
+- **Remediation:** Install and configure Docker rootless mode using the official `dockerd-rootless-setuptool.sh` script, disabling the
+  system-wide root `dockerd` service.
+- **References:** Docker Documentation — <https://docs.docker.com/>;
+  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
+  NIST SP 800-53 Rev. 5, AC-6, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### CTR-DOCKER-003 Docker Content Trust (DCT) Image Enforcement and Verification
+
+- **Requirement:** Docker hosts MUST enforce Docker Content Trust (DCT) by configuring the environment variable `DOCKER_CONTENT_TRUST=1`
+  globally across all administrative shells, automated deployment pipelines, and host environment profiles. When Content Trust is enabled,
+  the Docker CLI MUST cryptographically verify digital signatures and image publisher keys before running or pulling container images,
+  rejecting unsigned, unverified, or tampered images.
+- **Security Objective:** Prevent the execution of malicious, tampered, or untrusted container images on production Docker hosts.
+- **Risk:** Without image signature verification, developers and automated scripts can inadvertently pull spoofed, backdoored, or outdated
+  container images from public registries.
+- **Applicability:** All Docker CLI clients, CI/CD runners, and production Docker deployment hosts.
+- **Priority:** Required
+- **Verification Type:** Automated
+- **Verification Procedure:**
+  1. Check the active environment setting for Docker Content Trust:
+     `echo $DOCKER_CONTENT_TRUST`
+  2. Verify that `DOCKER_CONTENT_TRUST` is set to `1` in `/etc/environment` or profile startup scripts.
+  3. Attempt to pull or run an unsigned test image from an external repository:
+     `docker pull hello-world:latest`
+  4. Verify that the operation fails with a signature verification failure message when an unsigned tag is requested.
+- **Expected Result:** `DOCKER_CONTENT_TRUST=1` is enforced globally; pulling unsigned images is actively blocked.
+- **Evidence:** Environment variable inspection output and command transcript showing blocked unsigned image pull.
+- **Remediation:** Add `export DOCKER_CONTENT_TRUST=1` to `/etc/profile.d/docker-content-trust.sh` and `/etc/environment` to enforce
+  signature verification for all users.
+- **References:** Docker Documentation — <https://docs.docker.com/>;
+  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
+  NIST SP 800-53 Rev. 5, SI-7, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### CTR-DOCKER-004 Docker Daemon Logging Driver Configuration and Audit Log Forwarding
+
+- **Requirement:** The Docker daemon MUST NOT utilize unbounded or non-forwarded default logging configurations. The daemon MUST be
+  configured with an enterprise logging driver (such as `journald`, `syslog`, `fluentd`, or `json-file` with strict log rotation limits).
+  When `json-file` or `local` is used, `max-size` MUST NOT exceed 50m and `max-file` MUST NOT exceed 5. Docker daemon audit logs, container
+  lifecycle events (create, start, die, destroy), and administrative API operations MUST forward continuously to the centralized SIEM.
+- **Security Objective:** Ensure non-repudiable audit trails of container lifecycle events and prevent host disk exhaustion from unbounded
+  container stdout/stderr logs.
+- **Risk:** Unbounded container logs can consume 100% of host disk space, causing denial of service; local-only logs prevent forensic
+  investigation if a container or host is destroyed.
+- **Applicability:** All Docker daemon hosts and production container workloads.
+- **Priority:** Required
+- **Verification Type:** Automated
+- **Verification Procedure:**
+  1. Inspect the default logging driver in `/etc/docker/daemon.json`:
+     `docker info --format "{{.LoggingDriver}}"`
+  2. Inspect logging options configured in `/etc/docker/daemon.json`:
+     `cat /etc/docker/daemon.json`
+  3. Verify that `log-driver` is set to an approved driver (e.g. `journald` or `json-file`).
+  4. If `json-file` is configured, verify that `max-size` and `max-file` parameters are explicitly defined.
+  5. Verify that host system log forwarders (e.g. Fluent Bit, Promtail) actively monitor `/var/lib/docker/containers` or journald.
+- **Expected Result:** Approved logging driver is configured; rotation bounds (`max-size`, `max-file`) are defined; logs stream to SIEM.
+- **Evidence:** JSON excerpt from `/etc/docker/daemon.json` and active log collector configuration files.
+- **Remediation:** Configure `log-driver`, `log-opts: {"max-size": "50m", "max-file": "5"}` in `/etc/docker/daemon.json` and reload the
+  Docker daemon service (`systemctl reload docker`).
+- **References:** Docker Documentation — <https://docs.docker.com/>;
+  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
+  NIST SP 800-53 Rev. 5, AU-2, AU-3, AU-6, AU-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### CTR-DOCKER-005 Docker Default Bridge Network Restriction and Inter-Container Communication (ICC)
+
+- **Requirement:** The Docker daemon default bridge network (`bridge`) MUST disable unauthenticated inter-container communication by
+  configuring `"icc": false` in `/etc/docker/daemon.json`. Production containers MUST NOT attach to the default bridge network; containers
+  MUST be attached exclusively to user-defined bridge networks or custom overlay networks with explicit network segmentation. The daemon
+  MUST maintain `iptables: true` to prevent unauthorized packet forwarding between container interfaces.
+- **Security Objective:** Restrict unauthorized lateral network communication between co-located containers on the same Docker host.
+- **Risk:** With default inter-container communication enabled (`icc: true`), a compromised container can scan, intercept, and exploit
+  all other containers residing on the default bridge network.
+- **Applicability:** All Docker host network bridge configurations.
+- **Priority:** Required
+- **Verification Type:** Automated
+- **Verification Procedure:**
+  1. Inspect the ICC setting in `/etc/docker/daemon.json`:
+     `docker network inspect bridge --format "{{.Options}}"`
+  2. Verify that `com.docker.network.bridge.enable_icc` is set to `false`.
+  3. Inspect running containers to verify that production workloads do not attach to the default `bridge` network:
+     `docker ps -q | xargs -r docker inspect --format "{{.Name}}: {{range .NetworkSettings.Networks}}{{.NetworkID}}{{end}}"`
+  4. Confirm that production containers attach exclusively to user-defined custom networks.
+- **Expected Result:** `icc` is disabled on the default bridge; production containers utilize custom isolated networks.
+- **Evidence:** Output from `docker network inspect bridge` and container network mapping reports.
+- **Remediation:** Set `"icc": false` in `/etc/docker/daemon.json`. Migrate existing containers to dedicated custom user-defined networks
+  using `docker network create`.
+- **References:** Docker Documentation — <https://docs.docker.com/>;
+  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
+  NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### CTR-DOCKER-006 Docker Host File and Directory Permission Hardening
+
+- **Requirement:** Host directories and configuration files governing Docker daemon operation MUST be protected with restrictive file
+  permissions. Specifically: (1) `/etc/docker/daemon.json` MUST be owned by `root:root` with permissions `0644` or more restrictive;
+  (2) `/var/run/docker.sock` MUST be owned by `root:docker` (or rootless user) with permissions `0660`; (3) `/etc/docker` directory MUST
+  be owned by `root:root` with permissions `0755`; and (4) TLS private key files (`tlskey`) MUST have permissions `0400` owned by `root`.
+- **Security Objective:** Prevent unauthorized local users from modifying Docker daemon configuration or accessing the root-equivalent
+  Unix socket.
+- **Risk:** Permissive permissions on `daemon.json` or `docker.sock` permit unprivileged local attackers to reconfigure the daemon,
+  inject malicious flags, or take over the host operating system.
+- **Applicability:** All Docker host file systems and daemon configurations.
+- **Priority:** Required
+- **Verification Type:** Automated
+- **Verification Procedure:**
+  1. Inspect permissions and ownership of critical Docker files:
+     `stat -c "%a %U:%G %n" /etc/docker/daemon.json`
+     `stat -c "%a %U:%G %n" /var/run/docker.sock`
+     `stat -c "%a %U:%G %n" /etc/docker`
+  2. Verify that `/etc/docker/daemon.json` permissions are `644` or `600`, owned by `root:root`.
+  3. Verify that `/var/run/docker.sock` permissions are `660`, owned by `root:docker`.
+  4. Verify that TLS certificates and private keys under `/etc/docker/certs.d` or daemon paths are restricted (`400` or `600`).
+- **Expected Result:** All critical Docker files and sockets conform to least-privilege ownership and permission standards.
+- **Evidence:** File stat outputs showing permissions and ownership for `/etc/docker/daemon.json` and `/var/run/docker.sock`.
+- **Remediation:** Execute `chown root:root /etc/docker/daemon.json && chmod 0644 /etc/docker/daemon.json`.
+  Set `chmod 0660 /var/run/docker.sock` and `chown root:docker /var/run/docker.sock`.
+- **References:** Docker Documentation — <https://docs.docker.com/>;
+  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
+  NIST SP 800-53 Rev. 5, AC-3, MP-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+### CTR-DOCKER-007 Docker User Namespace Mapping (userns-remap) and Host UID Isolation
+
+- **Requirement:** When running Docker in standard system mode (non-rootless), the Docker daemon MUST configure user namespace remapping
+  (`userns-remap`) in `/etc/docker/daemon.json`. User namespace remapping MUST map the container root user (UID 0 inside the container) to
+  an unprivileged, subordinate host UID range (such as `dockremap` defined in `/etc/subuid` and `/etc/subgid`). Container processes MUST
+  NOT share host UID 0 under any circumstance.
+- **Security Objective:** Neutralize the impact of container breakout vulnerabilities by ensuring the container root user has zero
+  privileges on the host system.
+- **Risk:** Without user namespace mapping, a container process executing as root (UID 0) that accesses the host filesystem or breaks out
+  of container containment executes with full root permissions on the host.
+- **Applicability:** All standard (non-rootless) Docker daemon deployments.
+- **Priority:** Required
+- **Verification Type:** Automated
+- **Verification Procedure:**
+  1. Inspect `daemon.json` for the `userns-remap` setting:
+     `cat /etc/docker/daemon.json | grep userns-remap`
+  2. Verify that `docker info` confirms user namespace security option:
+     `docker info --format "{{.SecurityOptions}}"`
+  3. Check active subordinate UID allocations:
+     `cat /etc/subuid | grep dockremap`
+     `cat /etc/subgid | grep dockremap`
+  4. Launch a test container and inspect the host UID of the running process:
+     `docker run -d --name test-userns alpine sleep 30`
+     `ps -eo uid,gid,args | grep "sleep 30"`
+  5. Verify that the host UID is mapped to the subordinate range (e.g. UID 165536+) rather than host UID 0.
+- **Expected Result:** `userns-remap` is enabled; container processes execute under subordinate unprivileged host UIDs.
+- **Evidence:** JSON excerpt from `daemon.json`, `docker info` security options, and host process UID table.
+- **Remediation:** Configure `"userns-remap": "default"` in `/etc/docker/daemon.json`, provision `/etc/subuid` and `/etc/subgid` entries
+  for `dockremap`, and restart the Docker daemon.
+- **References:** Docker Documentation — <https://docs.docker.com/>;
+  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
+  NIST SP 800-53 Rev. 5, AC-3, AC-6, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+---
+
+## 6. Assessment Summary
+
+| Control ID | Title | Priority | Status | Verification Type |
+|---|---|---|---|---|
+| `CTR-DOCKER-001` | Docker Daemon TLS Mutual Authentication and TCP Socket Lockdown | Required | Draft | Automated |
+| `CTR-DOCKER-002` | Docker Daemon Rootless Mode Execution and Daemon Privilege Minimization | Recommended | Draft | Automated |
+| `CTR-DOCKER-003` | Docker Content Trust (DCT) Image Enforcement and Verification | Required | Draft | Automated |
+| `CTR-DOCKER-004` | Docker Daemon Logging Driver Configuration and Audit Log Forwarding | Required | Draft | Automated |
+| `CTR-DOCKER-005` | Docker Default Bridge Network Restriction and Inter-Container Communication (ICC) | Required | Draft | Automated |
+| `CTR-DOCKER-006` | Docker Host File and Directory Permission Hardening | Required | Draft | Automated |
+| `CTR-DOCKER-007` | Docker User Namespace Mapping (userns-remap) and Host UID Isolation | Required | Draft | Automated |
+
+---
+
+## 7. Related Checklists and Standards
+
+- `docs/08-container-orchestration-security/container-image-security.md` (`CTR-IMAGE`)
+- `docs/08-container-orchestration-security/container-runtime-security.md` (`CTR-RUNTIME`)
+- `docs/08-container-orchestration-security/container-isolation.md` (`CTR-ISOLATION`)
+- `docs/08-container-orchestration-security/container-network-security.md` (`CTR-NETWORK`)
+- Docker Documentation: Security Best Practices — <https://docs.docker.com/>
+- CIS Docker Benchmark v1.6.0 — <https://www.cisecurity.org/cis-benchmarks/>
+- NIST SP 800-190: Application Container Security Guide — <https://csrc.nist.gov/pubs/sp/800/190/final>
+- NIST SP 800-53 Rev. 5: AC-3, AC-6, AU-2, AU-12, CM-7, MP-2, SA-10, SC-7, SC-8, SC-13, SI-7
+- OWASP ASVS v5.0.0: Chapters V13, V15

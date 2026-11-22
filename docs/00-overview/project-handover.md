@@ -18,8 +18,9 @@ auditors, developers, and AI agents.
 | 05 — API & Web Services Security | Draft / Authoring Complete | 20 | 0 | 20 | 140 |
 | 06 — Database Security | Draft / Authoring Complete | 15 | 6 | 21 | 147 |
 | 07 — Cloud Security | Draft / Authoring Complete | 14 | 3 | 17 | 119 |
-| Other domains (01, 08–20) | Planned | 0 | 0 | 0 | 0 |
-| **Total** | | **134** | **9** | **143** | **1112** |
+| 08 — Container & Orchestration Security | In Progress (Batch 1 Complete) | 4 | 0 | 4 | 28 |
+| Other domains (01, 09–20) | Planned | 0 | 0 | 0 | 0 |
+| **Total** | | **138** | **9** | **147** | **1140** |
 
 No domain is Published. All require independent technical review.
 
@@ -57,17 +58,17 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 
 ## E. Current Statistics
 
-- Security checklist documents: 134
+- Security checklist documents: 138
 - Technology profiles: 9
-- Total security documents: 143
-- Defined controls: 1112
-- Reserved identifiers: 2
-- Total registered identifiers: 1114
+- Total security documents: 147
+- Defined controls: 1140
+- Reserved identifiers: 1
+- Total registered identifiers: 1141
 - Retired identifiers: 0
-- References: 177
+- References: 181
 - Mapping rows: 7 (ASVS, Domain 02 only)
 - Automated tests: 87
-- Control registry: 1114 rows (1112 defined + 2 reserved)
+- Control registry: 1141 rows (1140 defined + 1 reserved)
 
 ## F. Known Limitations
 

@@ -288,6 +288,10 @@ nav:
       - SaaS Security and Third-Party Cloud Integration Checklist: 07-cloud-security/saas-security.md
   - 08 · Container & Orchestration Security:
       - Overview: 08-container-orchestration-security/index.md
+      - Container Image Security Checklist: 08-container-orchestration-security/container-image-security.md
+      - Container Isolation Security Checklist: 08-container-orchestration-security/container-isolation.md
+      - Container Runtime Security Checklist: 08-container-orchestration-security/container-runtime-security.md
+      - Docker Security Hardening Checklist: 08-container-orchestration-security/docker-security.md
   - 09 · DevSecOps & Software Development Security:
       - Overview: 09-devsecops-security/index.md
   - 10 · Identity & Access Management:

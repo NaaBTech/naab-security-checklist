@@ -110,7 +110,7 @@ reviewed.
 | 05 | [API & Web Services](docs/05-api-web-services-security/index.md) | Draft / Authoring Complete — 20 checklists, 140 controls |
 | 06 | [Database Security](docs/06-database-security/index.md) | Draft / Authoring Complete — 15 checklists, 6 profiles, 147 controls |
 | 07 | [Cloud Security](docs/07-cloud-security/index.md) | Draft / Authoring Complete — 14 checklists, 3 profiles, 119 controls |
-| 08 | [Container & Orchestration Security](docs/08-container-orchestration-security/index.md) | Planned |
+| 08 | [Container & Orchestration Security](docs/08-container-orchestration-security/index.md) | In Progress — 4 checklists, 28 controls |
 | 09 | [DevSecOps & Software Development Security](docs/09-devsecops-security/index.md) | Planned |
 | 10 | [Identity & Access Management](docs/10-identity-access-security/index.md) | Planned |
 | 11 | [Data Protection & Privacy](docs/11-data-privacy-security/index.md) | Planned |
@@ -406,7 +406,7 @@ normal vulnerability disclosure process.
 ## Project status
 
 **Version 0.7.0 — Phase 3 Complete; Phase 4 In Progress**
-*(134 security checklist documents, 9 technology profiles, 143 total security documents, 1112 defined controls).*
+*(138 security checklist documents, 9 technology profiles, 147 total security documents, 1140 defined controls).*
 
 The foundation is complete and validated: the architecture, the twenty domain indexes, the
 templates, the reference registry, the licensing, the tooling and the CI.
@@ -418,8 +418,8 @@ checklists, 231 controls), 04 (Web Application Security — 38 checklists, 312 c
 MariaDB, PostgreSQL, MSSQL, Oracle, and MongoDB), and 07 (Cloud Security — 14 universal
 checklists, 98 controls, plus 3 provider profiles, 21 controls: AWS, Azure, and GCP) are
 authored at full depth.
-The control registry contains 1114 registered identifiers (1112 defined controls and 2 remaining
-reserved identifiers).
+The control registry contains 1141 registered identifiers (1140 defined controls and 1 remaining
+reserved identifier: IAM-MFA-001).
 Every authored control carries all eleven required fields, an exact verification procedure,
 expected result, evidence requirement, remediation guidance, and authoritative reference.
 All checklists and profiles are at `Draft / Authoring Complete`: they pass every automated gate

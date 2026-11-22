@@ -12,6 +12,16 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **Domain 08 — Container & Orchestration Security (Batch 1: Engine, Images, Runtime, and Isolation).** Four checklists,
+  28 controls, promoting the reserved container image identifier (CTR-IMAGE-001), bringing Domain 08
+  to 4 security documents (28 controls) and repository totals to 138 security checklist documents, 10 technology profiles,
+  148 total security documents, 1140 defined controls, and 1141 registered identifiers (with 1 remaining
+  reserved identifier: IAM-MFA-001):
+  - CTR-DOCKER Docker Engine Security — 7 controls
+  - CTR-IMAGE Container Image Security — 7 controls (promoted CTR-IMAGE-001)
+  - CTR-RUNTIME Container Runtime Security — 7 controls
+  - CTR-ISOLATION Container Isolation and Sandboxing — 7 controls
+
 - **Domain 07 — Cloud Security (Complete; Batch 4: Provider Hardening Profiles).** Three technology profiles,
   21 controls, promoting the 3 reserved cloud identifiers (`CLD-AWS-001`, `CLD-AZURE-001`, `CLD-GCP-001`),
   bringing Domain 07 to 17 security documents (14 universal checklists, 98 controls; 3 provider profiles,

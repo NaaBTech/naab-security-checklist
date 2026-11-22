@@ -237,6 +237,10 @@ canonical URL and its license.
 | [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring Private VLANs, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_private_vlans.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
 | [JSON Schema Specification](https://json-schema.org/) | 2020-12 | 2020-12 | 2026-11-20 | `stable` | BSD-style |
 | [NIST SP 800-145 The NIST Definition of Cloud Computing](https://csrc.nist.gov/pubs/sp/800/145/final) | Final | 2011 | 2026-11-20 | `stable` | Public Domain |
+| [NIST SP 800-190 Application Container Security Guide](https://csrc.nist.gov/pubs/sp/800/190/final) | 1 | 2017-09 | 2026-11-22 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [Supply-chain Levels for Software Artifacts (SLSA)](https://slsa.dev/spec/v1.0/) | v1.0 | 2023-04 | 2026-11-22 | `stable` | CC-BY-4.0 |
+| [Sigstore Documentation](https://docs.sigstore.dev/) | — | — | 2026-11-22 | `stable` | APACHE-2.0 |
+| [Falco Documentation](https://falco.org/docs/) | — | — | 2026-11-22 | `stable` | APACHE-2.0 |
 
 ## Notes
 
@@ -250,4 +254,4 @@ canonical URL and its license.
 - CIS Benchmarks are product- and date-specific. No benchmark version number is asserted
   anywhere in this repository unless it was verified on the CIS site at authoring time.
 
-*177 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
+*181 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
