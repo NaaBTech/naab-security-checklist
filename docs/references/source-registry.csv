@@ -180,3 +180,8 @@ SRC-NIST-SP800-190,NIST SP 800-190 Application Container Security Guide,1,2017-0
 SRC-SLSA,Supply-chain Levels for Software Artifacts (SLSA),v1.0,2023-04,2026-11-22,stable,https://slsa.dev/spec/v1.0/,CC-BY-4.0,"SLSA specification v1.0 defining build integrity, provenance, and supply chain security."
 SRC-SIGSTORE,Sigstore Documentation,,,2026-11-22,stable,https://docs.sigstore.dev/,APACHE-2.0,"Sigstore automated signing and verification framework (Cosign, Fulcio, Rekor)."
 SRC-FALCO,Falco Documentation,,,2026-11-22,stable,https://falco.org/docs/,APACHE-2.0,"Falco runtime container security and kernel syscall behavioral detection engine."
+SRC-GIT,Git Documentation,,,2026-11-22,stable,https://git-scm.com/doc,GPLv2,Official documentation for the Git distributed version control system.
+SRC-GITHUB-DOCS,GitHub Documentation,,,2026-11-22,stable,https://docs.github.com/,CC-BY-4.0,"Official GitHub product documentation for repository security, Actions, and branch protections."
+SRC-OPENSSF-SCORECARD,OpenSSF Scorecard,v5.0,2024,2026-11-22,stable,https://securityscorecards.dev/,Apache-2.0,OpenSSF automated supply chain security metric and analysis framework.
+SRC-CYCLONEDX,CycloneDX Specification,1.6,2024-04,2026-11-22,stable,https://cyclonedx.org/specification/overview/,Apache-2.0,"OWASP CycloneDX Software Bill of Materials (SBOM) and VEX standard."
+SRC-RFC9116,IETF RFC 9116 A File Format to Aid in Security Vulnerability Disclosure,RFC 9116,2022-04,2026-11-22,stable,https://www.rfc-editor.org/info/rfc9116,IETF Trust Legal Provisions,Standardized security.txt file format for vulnerability disclosure and researcher contact.

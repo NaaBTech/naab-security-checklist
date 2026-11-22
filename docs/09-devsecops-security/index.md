@@ -1,6 +1,6 @@
 # 09 · DevSecOps & Software Development Security
 
-**Status:** Planned
+**Status:** Draft
 
 ## Scope
 
@@ -25,10 +25,10 @@ requirements of the resulting artefact are specified in
 
 | Checklist | Checklist ID | Status |
 |---|---|---|
-| Secure Software Development Lifecycle (SSDLC) | `DEV-SDLC` | Planned |
-| Secure Coding | `DEV-CODING` | Planned |
-| Source Code Security | `DEV-SOURCE` | Planned |
-| Git Repository Security | `DEV-GIT` | Planned |
+| [Secure Software Development Lifecycle (SSDLC)](secure-software-development-lifecycle.md) | `DEV-SDLC` | Draft / Authoring Complete |
+| [Secure Coding](secure-coding.md) | `DEV-CODING` | Draft / Authoring Complete |
+| [Source Code Security](source-code-security.md) | `DEV-SOURCE` | Draft / Authoring Complete |
+| [Git Repository Security](git-repository-security.md) | `DEV-GIT` | Draft / Authoring Complete |
 | CI/CD Pipeline Security | `DEV-CICD` | Planned |
 | Static Application Security Testing (SAST) | `DEV-SAST` | Planned |
 | Dynamic Application Security Testing (DAST) | `DEV-DAST` | Planned |

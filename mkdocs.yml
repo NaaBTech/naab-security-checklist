@@ -307,6 +307,10 @@ nav:
       - Runtime Threat Detection Checklist: 08-container-orchestration-security/runtime-threat-detection.md
   - 09 · DevSecOps & Software Development Security:
       - Overview: 09-devsecops-security/index.md
+      - Secure Software Development Lifecycle Checklist: 09-devsecops-security/secure-software-development-lifecycle.md
+      - Secure Coding Checklist: 09-devsecops-security/secure-coding.md
+      - Source Code Security Checklist: 09-devsecops-security/source-code-security.md
+      - Git Repository Security Checklist: 09-devsecops-security/git-repository-security.md
   - 10 · Identity & Access Management:
       - Overview: 10-identity-access-security/index.md
   - 11 · Data Protection & Privacy:
