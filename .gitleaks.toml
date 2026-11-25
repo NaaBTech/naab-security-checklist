@@ -1,0 +1,12 @@
+title = "NaaB Security Checklist"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "The known false positives of this repository."
+paths = [
+  '''(^|/)\.git(/|$)''',
+  '''(^|/)\.env(\.[^/]*)?\.local$''',
+  '''(^|/)\.env\.local$''',
+]
