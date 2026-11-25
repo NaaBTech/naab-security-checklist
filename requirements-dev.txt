@@ -14,7 +14,7 @@ mkdocs-material==9.8.1
 markdown-it-py==4.3.0
 
 # YAML parsing, used for workflow and configuration validation.
-PyYAML==6.0.3
+PyYAML==6.0.4
 
 # Test runner
 pytest==9.2.0
