@@ -7,7 +7,7 @@
 
 # Documentation site
 mkdocs==1.6.1
-mkdocs-material==9.8.1
+mkdocs-material==9.8.2
 
 # Markdown parsing used opportunistically by the validator. The validator falls
 # back to a dependency-free parser when this is not installed.
