@@ -255,7 +255,7 @@ read-only.
   generated link or redirect.
 - **References:** OWASP ASVS v5.0.0, V14.2.1 — <https://asvs.owasp.org/>;
   SRC-OWASP-CHEATSHEETS, Sensitive Data Exposure —
-  <https://cheatsheetseries.owasp.org/cheatsheets/Sensitive_Data_Exposure_Prevention_Cheat_Sheet.html>
+  <https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html>
 
 ### WEB-SENSDATA-005 Sensitive Data Is Not Written to Logs
 
@@ -515,7 +515,7 @@ applications and accounts actually in scope, and those explicitly excluded.
 - OWASP ASVS v5.0.0, _Application Security Verification Standard_ —
   <https://asvs.owasp.org/> — CC BY-SA 4.0
 - OWASP Cheat Sheet Series, _Sensitive Data Exposure Prevention Cheat Sheet_ —
-  <https://cheatsheetseries.owasp.org/cheatsheets/Sensitive_Data_Exposure_Prevention_Cheat_Sheet.html>
+  <https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html>
 - OWASP Top 10 (2021), A01 Broken Access Control, A04 Insecure Design and
   A05 Security Misconfiguration — <https://top10.owasp.org/>
 

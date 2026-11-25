@@ -172,7 +172,7 @@ that mirrors production.
   ASVS v5.0.0, V2.3.3 — <https://asvs.owasp.org/> NIST SP 800-53 Rev. 5, AC-4,
   Information Flow Enforcement — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
   OWASP Cheat Sheet Series, Race Condition —
-  <https://cheatsheetseries.owasp.org/cheatsheets/Race_Condition_Cheat_Sheet.html>
+  <https://cheatsheetseries.owasp.org/cheatsheets/Business_Logic_Security_Cheat_Sheet.html>
 
 ### WEB-RACE-003 Consumption of Limited Resources Is Atomic
 
@@ -345,7 +345,7 @@ that mirrors production.
   800-53 Rev. 5, SC-5, Denial of Service Protection —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> OWASP Cheat Sheet Series,
   Race Condition —
-  <https://cheatsheetseries.owasp.org/cheatsheets/Race_Condition_Cheat_Sheet.html>
+  <https://cheatsheetseries.owasp.org/cheatsheets/Business_Logic_Security_Cheat_Sheet.html>
 
 ### WEB-RACE-007 Race Conditions Are Tested With Concurrent and Delayed Requests
 
@@ -427,7 +427,7 @@ applications and accounts actually in scope, and those explicitly excluded.
 - OWASP ASVS v5.0.0, _Application Security Verification Standard_ —
   <https://asvs.owasp.org/> — OWASP Foundation
 - OWASP Cheat Sheet Series, _Race Condition Cheat Sheet_ —
-  <https://cheatsheetseries.owasp.org/cheatsheets/Race_Condition_Cheat_Sheet.html>
+  <https://cheatsheetseries.owasp.org/cheatsheets/Business_Logic_Security_Cheat_Sheet.html>
 - OWASP Top 10:2025, _A04 Insecure Design_ — <https://top10.owasp.org/2025/>
 - NIST SP 800-53 Rev. 5, _Security and Privacy Controls for Information Systems and
   Organizations_ (Release 5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>

@@ -24,6 +24,8 @@ concurrency:
 jobs:
   analyze:
     name: Analyze (python)
+    # CodeQL SARIF upload requires GitHub Advanced Security on private repos.
+    if: github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 30
 

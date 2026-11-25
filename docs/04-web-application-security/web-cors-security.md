@@ -131,7 +131,7 @@ the agreed scope.
   consolidate it in one place so that a single change cannot leave the other
   permissive. Verify the change against both a trusted and an untrusted origin.
 - **References:** OWASP ASVS v5.0.0, V3.4.2 — <https://asvs.owasp.org/>;
-  SRC-OWASP-CHEATSHEETS, CORS — <https://cheatsheetseries.owasp.org/cheatsheets/Cross-Origin_Resource_Sharing_Cheat_Sheet.html>
+  SRC-OWASP-CHEATSHEETS, CORS — <https://cheatsheetseries.owasp.org/cheatsheets/CORS_Security_Cheat_Sheet.html>
 
 ### WEB-CORS-002 Allowed Origins Are Validated Against an Explicit Allowlist
 
@@ -174,7 +174,7 @@ the agreed scope.
   Where a subdomain must be permitted, enumerate the specific subdomains rather
   than using a wildcard.
 - **References:** OWASP ASVS v5.0.0, V3.4.2 — <https://asvs.owasp.org/>;
-  SRC-OWASP-CHEATSHEETS — <https://cheatsheetseries.owasp.org/cheatsheets/Cross-Origin_Resource_Sharing_Cheat_Sheet.html>
+  SRC-OWASP-CHEATSHEETS — <https://cheatsheetseries.owasp.org/cheatsheets/CORS_Security_Cheat_Sheet.html>
 
 ### WEB-CORS-003 Credentialed Cross-Origin Requests Are Restricted
 
@@ -267,7 +267,7 @@ the agreed scope.
   preflight response automatically, confirm its defaults and override them if
   necessary.
 - **References:** OWASP ASVS v5.0.0, V3.5.1, V3.5.2 — <https://asvs.owasp.org/>;
-  SRC-OWASP-CHEATSHEETS — <https://cheatsheetseries.owasp.org/cheatsheets/Cross-Origin_Resource_Sharing_Cheat_Sheet.html>
+  SRC-OWASP-CHEATSHEETS — <https://cheatsheetseries.owasp.org/cheatsheets/CORS_Security_Cheat_Sheet.html>
 
 ### WEB-CORS-005 Wildcard Origins Are Not Used on Sensitive Endpoints
 
@@ -346,7 +346,7 @@ the agreed scope.
   results in denial rather than in a default. Add regression tests for each bypass
   variant so that a future change cannot reintroduce the weakness.
 - **References:** OWASP ASVS v5.0.0, V3.4.2 — <https://asvs.owasp.org/>;
-  SRC-OWASP-CHEATSHEETS — <https://cheatsheetseries.owasp.org/cheatsheets/Cross-Origin_Resource_Sharing_Cheat_Sheet.html>
+  SRC-OWASP-CHEATSHEETS — <https://cheatsheetseries.owasp.org/cheatsheets/CORS_Security_Cheat_Sheet.html>
 
 ### WEB-CORS-007 CORS Misconfiguration Is Tested
 
@@ -418,7 +418,7 @@ the agreed scope.
   automatically, override the behaviour. Add a regression test for the `null`
   origin.
 - **References:** OWASP ASVS v5.0.0, V3.4.2 — <https://asvs.owasp.org/>;
-  SRC-OWASP-CHEATSHEETS — <https://cheatsheetseries.owasp.org/cheatsheets/Cross-Origin_Resource_Sharing_Cheat_Sheet.html>
+  SRC-OWASP-CHEATSHEETS — <https://cheatsheetseries.owasp.org/cheatsheets/CORS_Security_Cheat_Sheet.html>
 
 ### WEB-CORS-009 Dynamic Origin Reflection Is Prevented
 
@@ -510,7 +510,7 @@ applications and accounts actually in scope, and those explicitly excluded.
 - OWASP ASVS v5.0.0, _Application Security Verification Standard_ —
   <https://asvs.owasp.org/> — CC BY-SA 4.0
 - OWASP Cheat Sheet Series, _Cross-Origin Resource Sharing Cheat Sheet_ —
-  <https://cheatsheetseries.owasp.org/cheatsheets/Cross-Origin_Resource_Sharing_Cheat_Sheet.html>
+  <https://cheatsheetseries.owasp.org/cheatsheets/CORS_Security_Cheat_Sheet.html>
 - OWASP Top 10 (2021), A01 Broken Access Control and A05 Security Misconfiguration —
   <https://top10.owasp.org/>
 
