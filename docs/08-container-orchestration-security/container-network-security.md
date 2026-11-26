@@ -1,12 +1,19 @@
 # Container Network Security Checklist
 
-**Checklist ID:** CTR-NETWORK
-**Domain:** 08 · Container & Orchestration Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** CTR-NETWORK
+- **Domain:** 08 · Container & Orchestration Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** Container hosts, OCI images, container registries, and Kubernetes clusters
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Container network security encompasses the isolation, routing, filtering, and encryption of traffic
 flowing between containerised workloads, between containers and host services, and across physical
@@ -25,7 +32,55 @@ IPs, host networking namespace sharing is eliminated, multi-tier applications ar
 isolated user-defined networks, overlay communications are cryptographically encrypted in transit,
 egress filtering enforces least privilege, and container interfaces resist spoofing and ARP poisoning.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Inter-Container Communication Disabling on Default Bridge (`CTR-NETWORK-001`)
+- Explicit Host Interface Binding for Published Container Ports (`CTR-NETWORK-002`)
+- Elimination of Host Network Namespace Sharing (`CTR-NETWORK-003`)
+- Container Workload Segmentation via User-Defined Networks (`CTR-NETWORK-004`)
+- Cryptographic In-Transit Encryption for Overlay Network Traffic (`CTR-NETWORK-005`)
+- Container Egress Traffic Filtering and External Access Restriction (`CTR-NETWORK-006`)
+- Container Network Interface Spoofing and ARP Poisoning Protection (`CTR-NETWORK-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 08 · Container & Orchestration Security and cross-cutting
+  host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All Docker engines and standalone container runtimes operating bridge networking.
+- All container deployments publishing listening ports to host network interfaces.
+- All application container workloads across Docker, Podman, and Kubernetes clusters.
+- All multi-container applications and multi-tier containerized environments.
+- All multi-host container clusters utilizing overlay networking across Swarm, Kubernetes, or standalone
+  clusters.
+- All containerized production workloads across standalone engines and orchestrated clusters.
+- All container hosts and virtual bridge networking infrastructures.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to Docker daemon / container runtime configuration, OCI
+  registries, cluster `kubeconfig` (audit RBAC), and IaC/Helm/GitOps manifests.
+- **Permissions:** Cluster read-only RBAC permissions, registry metadata read access, and host runtime
+  inspection (`docker info`, `crictl info`).
+- **Preparation:** Identify target cluster versions, CNI plugins, admission policy engines, and exempt
+  system namespaces prior to assessment.
+- **Authorisation:** Verification must be executed with written authorization of platform engineering;
+  intrusive pod/admission probes must target staging or isolated test namespaces.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CTR-NETWORK-001 Inter-Container Communication Disabling on Default Bridge
 
@@ -51,11 +106,10 @@ egress filtering enforces least privilege, and container interfaces resist spoof
 - **Evidence:** JSON configuration file extract from /etc/docker/daemon.json and output of docker network inspect bridge.
 - **Remediation:** Set '"icc": false' in /etc/docker/daemon.json and restart the Docker service ('systemctl restart docker').
   Migrate multi-container application workloads to dedicated user-defined bridge networks.
-- **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.2.1 — <https://asvs.owasp.org/>
+- **References:** Docker Documentation — <https://docs.docker.com/>; CIS Docker Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-4, SC-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-NETWORK-002 Explicit Host Interface Binding for Published Container Ports
 
@@ -82,11 +136,10 @@ egress filtering enforces least privilege, and container interfaces resist spoof
 - **Evidence:** Command output transcript of docker ps and docker inspect port binding evaluations.
 - **Remediation:** Modify container run arguments and Compose files to prepend the explicit internal binding IP address (for
   example, '127.0.0.1:8080:80' or '10.0.1.5:8080:80'). Recreate affected containers.
-- **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-4, CM-7, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
+- **References:** Docker Documentation — <https://docs.docker.com/>; CIS Docker Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-4, CM-7, SC-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-NETWORK-003 Elimination of Host Network Namespace Sharing
 
@@ -113,11 +166,10 @@ egress filtering enforces least privilege, and container interfaces resist spoof
 - **Evidence:** Inspection output from docker inspect and kubectl pod evaluations demonstrating absent hostNetwork configurations.
 - **Remediation:** Remove '--net=host' from Docker execution flags and set 'hostNetwork: false' in pod specifications. Expose
   required container ports through standard bridge, overlay, or Kubernetes Service abstractions.
-- **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, SC-7, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+- **References:** Docker Documentation — <https://docs.docker.com/>; CIS Docker Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, SC-7, SC-28 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-NETWORK-004 Container Workload Segmentation via User-Defined Networks
 
@@ -143,11 +195,10 @@ egress filtering enforces least privilege, and container interfaces resist spoof
 - **Evidence:** Configuration definitions from compose files and network inspection command output transcripts.
 - **Remediation:** Create dedicated user-defined networks (e.g., 'docker network create --driver bridge frontend-net' and 'docker
   network create --driver bridge backend-net'). Reconfigure container connections to enforce tier separation.
-- **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.2.2 — <https://asvs.owasp.org/>
+- **References:** Docker Documentation — <https://docs.docker.com/>; CIS Docker Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-4, SC-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-NETWORK-005 Cryptographic In-Transit Encryption for Overlay Network Traffic
 
@@ -173,11 +224,10 @@ egress filtering enforces least privilege, and container interfaces resist spoof
 - **Evidence:** Network inspection output demonstrating encryption configuration in overlay network manifests.
 - **Remediation:** Recreate overlay networks with the '--opt encrypted' flag in Docker Swarm ('docker network create --driver
   overlay --opt encrypted <name>'). In Kubernetes, enable transparent encryption in the active CNI plugin configuration.
-- **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SC-8, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.2.1 — <https://asvs.owasp.org/>
+- **References:** Docker Documentation — <https://docs.docker.com/>; CIS Docker Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SC-8, SC-13 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-NETWORK-006 Container Egress Traffic Filtering and External Access Restriction
 
@@ -202,11 +252,10 @@ egress filtering enforces least privilege, and container interfaces resist spoof
 - **Evidence:** Iptables/nftables rule dumps and egress connection test outputs showing dropped packets.
 - **Remediation:** Implement default-deny egress filtering on container bridge interfaces using host firewall rules or container
   network policies. Explicitly permit outbound connections only to required external API endpoints and package repositories.
-- **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.2.2 — <https://asvs.owasp.org/>
+- **References:** Docker Documentation — <https://docs.docker.com/>; CIS Docker Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-4, SC-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-NETWORK-007 Container Network Interface Spoofing and ARP Poisoning Protection
 
@@ -233,8 +282,62 @@ egress filtering enforces least privilege, and container interfaces resist spoof
 - **Remediation:** Configure 'net.ipv4.conf.all.rp_filter = 1' and 'net.ipv4.conf.default.rp_filter = 1' in
   /etc/sysctl.d/99-container-network.conf. Apply sysctl settings with 'sysctl --system'. Ensure bridge interfaces do not operate
   in promiscuous mode.
-- **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+- **References:** Docker Documentation — <https://docs.docker.com/>; CIS Docker Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-4, SC-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CTR-NETWORK-001 | Inter-Container Communication Disabling on Default Bridge | Required | NOT-TESTED | | | | |
+| CTR-NETWORK-002 | Explicit Host Interface Binding for Published Container Ports | Required | NOT-TESTED | | | | |
+| CTR-NETWORK-003 | Elimination of Host Network Namespace Sharing | Required | NOT-TESTED | | | | |
+| CTR-NETWORK-004 | Container Workload Segmentation via User-Defined Networks | Required | NOT-TESTED | | | | |
+| CTR-NETWORK-005 | Cryptographic In-Transit Encryption for Overlay Network Traffic | Required | NOT-TESTED | | | | |
+| CTR-NETWORK-006 | Container Egress Traffic Filtering and External Access Restriction | Required | NOT-TESTED | | | | |
+| CTR-NETWORK-007 | Container Network Interface Spoofing and ARP Poisoning Protection | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Docker Documentation — <https://docs.docker.com/> — APACHE-2.0
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-190 Application Container Security Guide (1) — <https://csrc.nist.gov/pubs/sp/800/190/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

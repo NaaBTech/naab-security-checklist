@@ -1,12 +1,19 @@
 # CI/CD Pipeline Security Checklist
 
-**Checklist ID:** DEV-CICD
-**Domain:** 09 · DevSecOps & Software Development Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** DEV-CICD
+- **Domain:** 09 · DevSecOps & Software Development Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** CI/CD pipelines, source repositories, build environments, and SDLC workflows
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Continuous Integration and Continuous Deployment (CI/CD) pipelines serve as the operational engine of modern software delivery, automating
 testing, building, packaging, and production infrastructure deployments. Because CI/CD orchestrators execute arbitrary code, manage highly
@@ -27,7 +34,53 @@ procedures verify that pipeline tokens operate with minimal permissions, third-p
 scripts avoid direct context interpolation, deployment environments enforce multi-party approval gates, cloud deployments utilize OIDC
 identity federation, workflow definitions are protected against tampering, and execution logs maintain comprehensive audit traceability.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Least Privilege CI/CD Execution Tokens (`DEV-CICD-001`)
+- Pinned Third-Party Action Commit SHAs (`DEV-CICD-002`)
+- Workflow Script Injection Prevention (`DEV-CICD-003`)
+- Protected Pipeline Execution Environments (`DEV-CICD-004`)
+- OIDC Workload Identity Federation (`DEV-CICD-005`)
+- Pipeline Tampering and Modification Controls (`DEV-CICD-006`)
+- CI/CD Audit Logging and Execution Traceability (`DEV-CICD-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 09 · DevSecOps & Software Development Security and
+  cross-cutting host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All automated CI/CD workflows and repository automation jobs.
+- All CI/CD workflows referencing third-party or external actions.
+- All workflow files containing shell execution steps (`run:`).
+- All deployment workflows targeting production, staging, or sensitive cloud infrastructure.
+- All workflows deploying resources to cloud service providers (AWS, Azure, GCP).
+- All repository workflow directories and automated build scripts.
+- All CI/CD build orchestrators, runner environments, and repository automation workflows.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to SCM repository settings, branch protection rules, CI/CD
+  workflow YAML, SAST/SCA/DAST consoles, artifact registries, and SDLC policy artifacts.
+- **Permissions:** Repository/organization security auditor and pipeline configuration read permissions.
+- **Preparation:** Inventory in-scope repositories, CI runners, build pipelines, artifact feeds, and
+  deployment gates before inspection.
+- **Authorisation:** Verification must be performed with written authorization of engineering and
+  DevSecOps leads; active DAST/exploit validation must run exclusively in non-production environments.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DEV-CICD-001 Least Privilege CI/CD Execution Tokens
 
@@ -224,3 +277,62 @@ identity federation, workflow definitions are protected against tampering, and e
   NIST SP 800-53 Rev. 5, AU-2, AU-3, AU-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   GitHub Documentation — <https://docs.github.com/>;
   OWASP Top 10 CI/CD Security Risks — <https://owasp.org/www-project-top-10-ci-cd-security-risks/>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DEV-CICD-001 | Least Privilege CI/CD Execution Tokens | Required | NOT-TESTED | | | | |
+| DEV-CICD-002 | Pinned Third-Party Action Commit SHAs | Required | NOT-TESTED | | | | |
+| DEV-CICD-003 | Workflow Script Injection Prevention | Required | NOT-TESTED | | | | |
+| DEV-CICD-004 | Protected Pipeline Execution Environments | Required | NOT-TESTED | | | | |
+| DEV-CICD-005 | OIDC Workload Identity Federation | Required | NOT-TESTED | | | | |
+| DEV-CICD-006 | Pipeline Tampering and Modification Controls | Required | NOT-TESTED | | | | |
+| DEV-CICD-007 | CI/CD Audit Logging and Execution Traceability | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- GitHub Documentation — <https://docs.github.com/> — CC-BY-4.0
+- OWASP Top 10 CI/CD Security Risks (2022) — <https://owasp.org/www-project-top-10-ci-cd-security-risks/> —
+  CC-BY-SA-4.0
+- OpenSSF Scorecard (v5.0) — <https://securityscorecards.dev/> — Apache-2.0
+- NIST SP 800-63-4 Digital Identity Guidelines (4) — <https://csrc.nist.gov/pubs/sp/800/63/4/final> —
+  US-GOV-PUBLIC-DOMAIN
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

@@ -1,6 +1,6 @@
 # 04 · Web Application Security
 
-**Status:** In Progress
+**Status:** Draft
 
 ## Scope
 

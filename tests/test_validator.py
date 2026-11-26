@@ -320,6 +320,33 @@ class TestStructureChecks:
         check_checklist_structure(REPO_ROOT, {"a.md": doc}, report)
         assert "CONTROL-WEAK-PROCEDURE" in codes(report)
 
+    def test_controls_without_checklist_metadata_are_rejected(self, tmp_path: Path) -> None:
+        doc = parse(tmp_path, "a.md", VALID_CONTROL)
+        report = Report()
+        check_checklist_structure(REPO_ROOT, {"a.md": doc}, report)
+        assert "CHECKLIST-INVALID-FORMAT" in codes(report)
+
+    def test_insecure_http_reference_is_reported(self, tmp_path: Path) -> None:
+        broken = VALID_CONTROL.replace(
+            "https://asvs.owasp.org/",
+            "http://asvs.owasp.org/",
+        )
+        doc = parse(tmp_path, "a.md", broken)
+        report = Report()
+        check_checklist_structure(REPO_ROOT, {"a.md": doc}, report)
+        assert "CONTROL-INSECURE-REFERENCE-URL" in codes(report)
+
+    def test_missing_control_in_assessment_summary_is_reported(self, tmp_path: Path) -> None:
+        valid_fixture = (FIXTURES / "valid-checklist.md").read_text(encoding="utf-8")
+        broken = valid_fixture.replace(
+            "| WEB-SESS-001 | Session Cookies Carry the Secure Attribute | Required | NOT-TESTED | | | | |\n",
+            "| Control | Row | Pending | NOT-TESTED | | | | |\n",
+        )
+        doc = parse(tmp_path, "a.md", broken)
+        report = Report()
+        check_checklist_structure(REPO_ROOT, {"a.md": doc}, report)
+        assert "CHECKLIST-SUMMARY-MISSING-CONTROL" in codes(report)
+
 
 class TestLinkChecks:
     """Tests for internal link resolution."""
@@ -345,6 +372,32 @@ class TestLinkChecks:
 
     def test_link_escaping_the_repository_is_an_error(self, tmp_path: Path) -> None:
         doc = parse(tmp_path, "a.md", "[x](../../outside.md)\n")
+        report = Report()
+        check_internal_links(tmp_path, {"a.md": doc}, report)
+        assert "BROKEN-LINK" in codes(report)
+
+    def test_broken_heading_anchor_triggers_warning(self, tmp_path: Path) -> None:
+        target_doc = parse(tmp_path, "target.md", "# Title\n\n## Known Heading\n")
+        src_doc = parse(
+            tmp_path,
+            "a.md",
+            "See [valid](./target.md#known-heading) and [bad](./target.md#missing-anchor).\n",
+        )
+        report = Report()
+        check_internal_links(
+            tmp_path,
+            {"target.md": target_doc, "a.md": src_doc},
+            report,
+        )
+        assert "BROKEN-ANCHOR" in codes(report)
+        assert len([f for f in report.findings if f.code == "BROKEN-ANCHOR"]) == 1
+
+    def test_reference_style_internal_links_are_checked(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "a.md",
+            "See [missing][ref].\n\n[ref]: ./does-not-exist.md\n",
+        )
         report = Report()
         check_internal_links(tmp_path, {"a.md": doc}, report)
         assert "BROKEN-LINK" in codes(report)
@@ -407,6 +460,30 @@ class TestSourceRegistryChecks:
         )
         assert "UNREGISTERED-SOURCE-URL" in codes(report)
 
+    def test_unregistered_inline_markdown_url_is_reported(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "docs/04-web-application-security/index.md",
+            "See [spec](https://not-registered.example.org/spec) for details.\n",
+        )
+        report = Report()
+        check_source_registry(
+            {"docs/04-web-application-security/index.md": doc},
+            load_source_registry(REPO_ROOT),
+            report,
+        )
+        assert "UNREGISTERED-SOURCE-URL" in codes(report)
+
+    def test_source_markdown_sync_detects_drift(self, tmp_path: Path) -> None:
+        from naabcheck.checks import check_source_markdown_sync
+
+        refs = tmp_path / "docs" / "references"
+        refs.mkdir(parents=True)
+        (refs / "source-registry.md").write_text("# Stale\n", encoding="utf-8")
+        report = Report()
+        check_source_markdown_sync(tmp_path, load_source_registry(REPO_ROOT), report)
+        assert "SOURCE-MARKDOWN-OUT-OF-SYNC" in codes(report)
+
     def test_registered_url_passes(self, tmp_path: Path) -> None:
         doc = parse(
             tmp_path,
@@ -451,6 +528,17 @@ class TestControlReferenceChecks:
         report = Report()
         check_control_references({"a.md": doc}, {}, report)
         assert "UNKNOWN-CONTROL-REFERENCE" not in codes(report)
+
+    def test_unknown_control_reference_in_checklist_is_an_error(self, tmp_path: Path) -> None:
+        doc = parse(
+            tmp_path,
+            "docs/04-web-application-security/sample.md",
+            "## Metadata\n\n- **Checklist ID:** WEB-SESS\n\n"
+            "## 1. Purpose\n\nDepends on WEB-SESS-999.\n",
+        )
+        report = Report()
+        check_control_references({"docs/04-web-application-security/sample.md": doc}, {}, report)
+        assert "UNKNOWN-CONTROL-REFERENCE" in codes(report)
 
     def test_known_control_reference_passes(self, tmp_path: Path) -> None:
         doc = parse(tmp_path, "a.md", "The control WEB-SESS-001 applies here.\n")
@@ -750,18 +838,20 @@ class TestRepositoryState:
             )
 
     def test_workflows_are_pinned_to_commit_shas(self) -> None:
-        import glob
         import re
+        from naabcheck.workflows import ACTION_PIN_RE, TRUSTED_ORG_WORKFLOW_PREFIX
 
-        pattern = re.compile(r"uses:\s*[\w.-]+/[\w.-]+@(?P<ref>\S+)")
-        for path in glob.glob(str(REPO_ROOT / ".github" / "workflows" / "*.yml")):
-            for line in Path(path).read_text(encoding="utf-8").splitlines():
-                match = pattern.search(line)
+        for path in sorted((REPO_ROOT / ".github" / "workflows").glob("*.yml")):
+            for line in path.read_text(encoding="utf-8").splitlines():
+                match = ACTION_PIN_RE.search(line)
                 if not match:
                     continue
+                action = match.group("action")
                 ref = match.group("ref")
+                if action.startswith(TRUSTED_ORG_WORKFLOW_PREFIX) and ref == "main":
+                    continue
                 assert re.fullmatch(r"[0-9a-f]{40}", ref), (
-                    f"{path}: action pinned to '{ref}' rather than a commit SHA"
+                    f"{path}: action '{action}' pinned to '{ref}' rather than a commit SHA"
                 )
 
 
@@ -1182,6 +1272,35 @@ class TestWorkflowChecks:
         )
         problems = check_action_pins(path)
         assert any("commit SHA" in problem for problem in problems)
+
+    def test_unpinned_multi_segment_reusable_workflow_is_rejected(self, tmp_path: Path) -> None:
+        path = tmp_path / "reusable.yml"
+        path.write_text(
+            "name: Reusable\n"
+            "on: [push]\n"
+            "permissions:\n"
+            "  contents: read\n"
+            "jobs:\n"
+            "  lint:\n"
+            "    uses: thirdparty/repo/.github/workflows/ci.yml@v1\n",
+            encoding="utf-8",
+        )
+        problems = check_action_pins(path)
+        assert any("commit SHA" in problem for problem in problems)
+
+    def test_same_org_reusable_workflow_on_main_is_allowed(self, tmp_path: Path) -> None:
+        path = tmp_path / "org.yml"
+        path.write_text(
+            "name: Org\n"
+            "on: [push]\n"
+            "permissions:\n"
+            "  contents: read\n"
+            "jobs:\n"
+            "  secrets:\n"
+            "    uses: NaaBTech/.github/.github/workflows/reusable-gitleaks.yml@main\n",
+            encoding="utf-8",
+        )
+        assert check_action_pins(path) == []
 
 
 class TestNavigationChecks:

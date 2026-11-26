@@ -1,16 +1,19 @@
 # SaaS Security and Third-Party Cloud Integration Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-SAAS
-**Last Reviewed:** 2026-11-21
+## Metadata
 
----
+- **Checklist ID:** CLD-SAAS
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-21
+- **Last Reviewed:** 2026-11-21
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Software as a Service (SaaS) platforms (e.g., Microsoft 365, Google Workspace, Salesforce, GitHub, Slack, ServiceNow) host critical
 business communications, sensitive intellectual property, customer CRM data, and software source code repositories. Unlike IaaS and
@@ -23,9 +26,9 @@ security across cloud providers and identity platforms. It covers SaaS asset dis
 federation, OAuth consent governance, data loss prevention (DLP) for external sharing, account takeover (ATO) detection, centralized
 SaaS audit log streaming, and automated employee offboarding (SCIM).
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Enterprise SaaS application discovery and Shadow IT governance via Cloud Access Security Brokers (CASBs) and identity logs.
 - Centralized identity federation (SAML 2.0 / OpenID Connect) and elimination of unmanaged local SaaS credentials.
@@ -35,7 +38,9 @@ The scope of this checklist encompasses:
 - SaaS audit log ingestion (M365 Unified Audit Log, Google Workspace Reports API, Salesforce Event Monitoring) into enterprise SIEM.
 - Vendor risk assessment attestation (SOC 2 Type II, ISO 27001) and automated user lifecycle de-provisioning via SCIM.
 
-## 3. Key Concepts and Architecture
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Enterprise SaaS security operationalizes governance through five strategic control layers:
 
@@ -50,7 +55,16 @@ Enterprise SaaS security operationalizes governance through five strategic contr
 5. **Centralized Audit Telemetry:** High-fidelity SaaS activity logs stream to enterprise SIEM to enable detection of anomalous
    download spikes, suspicious OAuth token grants, and cross-platform credential abuse.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Auditors and security engineers evaluating SaaS security MUST:
 
@@ -67,9 +81,14 @@ Auditors and security engineers evaluating SaaS security MUST:
 6. **Review Vendor SOC 2 Attestations:** Inspect third-party vendor SOC 2 Type II compliance reports and ISO 27001 certificates for
    all critical SaaS providers.
 
----
+### Verification safety
 
-## 5. Security Controls and Verifiable Requirements
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-SAAS-001 SaaS Application Inventory, Discovery, and Shadow IT Governance
 
@@ -296,24 +315,58 @@ Auditors and security engineers evaluating SaaS security MUST:
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
   Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-SAAS-001` | SaaS Application Inventory, Discovery, and Shadow IT Governance | Required | Draft | Automated |
-| `CLD-SAAS-002` | Enterprise Single Sign-On (SSO) and Centralized Identity Federation | Required | Draft | Automated |
-| `CLD-SAAS-003` | Third-Party SaaS OAuth App Permissions and API Token Scoping | Required | Draft | Automated |
-| `CLD-SAAS-004` | SaaS Data Loss Prevention (DLP) and File Sharing Governance | Required | Draft | Automated |
-| `CLD-SAAS-005` | Cross-SaaS Threat Detection and Account Takeover (ATO) Protection | Required | Draft | Automated |
-| `CLD-SAAS-006` | SaaS Audit Log Ingestion and Centralized SIEM Forwarding | Required | Draft | Automated |
-| `CLD-SAAS-007` | SaaS Vendor Security Assessment and Decommissioning Offboarding | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-SAAS-001 | SaaS Application Inventory, Discovery, and Shadow IT Governance | Required | NOT-TESTED | | | | |
+| CLD-SAAS-002 | Enterprise Single Sign-On (SSO) and Centralized Identity Federation | Required | NOT-TESTED | | | | |
+| CLD-SAAS-003 | Third-Party SaaS OAuth App Permissions and API Token Scoping | Required | NOT-TESTED | | | | |
+| CLD-SAAS-004 | SaaS Data Loss Prevention (DLP) and File Sharing Governance | Required | NOT-TESTED | | | | |
+| CLD-SAAS-005 | Cross-SaaS Threat Detection and Account Takeover (ATO) Protection | Required | NOT-TESTED | | | | |
+| CLD-SAAS-006 | SaaS Audit Log Ingestion and Centralized SIEM Forwarding | Required | NOT-TESTED | | | | |
+| CLD-SAAS-007 | SaaS Vendor Security Assessment and Decommissioning Offboarding | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
+- Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
+  MICROSOFT-PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
 
 ---
 
-## 7. Change History
-
-| Date | Version | Author | Description |
-|---|---|---|---|
-| 2026-11-21 | 1.0.0 | Security Engineering | Initial release of SaaS Security and Third-Party Cloud Integration Checklist. |
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

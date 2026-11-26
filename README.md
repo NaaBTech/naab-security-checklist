@@ -4,7 +4,7 @@
 
 Twenty security domains, technology and environment profiles, cross-standard mappings, and
 automated validation — built for system administrators, network engineers, security
-engineers, DevSecOps and DevSecOps practitioners, developers, application security
+engineers, DevSecOps and security practitioners, developers, application security
 specialists, cloud engineers, security auditors and IT managers.
 
 Every control in this repository states a **testable requirement**, the exact **verification
@@ -111,7 +111,7 @@ reviewed.
 | 06 | [Database Security](docs/06-database-security/index.md) | Draft / Authoring Complete — 15 checklists, 6 profiles, 147 controls |
 | 07 | [Cloud Security](docs/07-cloud-security/index.md) | Draft / Authoring Complete — 14 checklists, 3 profiles, 119 controls |
 | 08 | [Container Security](docs/08-container-orchestration-security/index.md) | Draft / Authoring Complete — 17 checklists, 119 controls |
-| 09 | [DevSecOps & Software Development Security](docs/09-devsecops-security/index.md) | Planned |
+| 09 | [DevSecOps & Software Development Security](docs/09-devsecops-security/index.md) | Draft / Authoring Complete — 17 checklists, 119 controls |
 | 10 | [Identity & Access Management](docs/10-identity-access-security/index.md) | Planned |
 | 11 | [Data Protection & Privacy](docs/11-data-privacy-security/index.md) | Planned |
 | 12 | [Cryptography & Secrets Management](docs/12-cryptography-secrets/index.md) | Planned |
@@ -217,7 +217,7 @@ not a severity, not a risk rating, and not an assessment result.
 | Element | Rule |
 |---|---|
 | `DOMAIN-CODE` | Two to five uppercase letters, mapped to one domain directory. There are **22 domain codes** for the **20 domain directories** — domain 03 is subdivided into `SRV`, `LNX` and `WND`. |
-| `TOPIC-CODE` | Two to five uppercase letters. Vendor-specific content uses the vendor: `DB-MYSQL-001`, `DB-PGSQL-001`, `CLD-AWS-001`. |
+| `TOPIC-CODE` | Two to fifteen uppercase letters or digits. Vendor-specific content uses the vendor: `DB-MYSQL-001`, `CLD-AWS-001`. |
 | `NNN` | Three digits, monotonically increasing, **never reused**. |
 
 Identifiers are **append-only**. A withdrawn control is marked `Retired` in
@@ -405,27 +405,27 @@ normal vulnerability disclosure process.
 
 ## Project status
 
-**Version 0.8.0 — Phase 4 Complete; Phase 5 In Progress**
-*(151 security checklist documents, 9 technology profiles, 160 total security documents, 1231 defined controls).*
+**Version 0.9.0 — Domains 02–09 Authoring Complete (Draft / Authoring Complete)**
+*(168 security checklist documents, 10 technology profiles, 178 total security documents, 1,350 defined controls).*
 
-The foundation is complete and validated: the architecture, the twenty domain indexes, the
-templates, the reference registry, the licensing, the tooling and the CI.
+The foundation and eight core/advanced domains are authored and validated:
 
-Domains 02 (Network Security — 17 checklists, 163 controls), 03 (Server & OS Security — 30
-checklists, 231 controls), 04 (Web Application Security — 38 checklists, 312 controls),
-05 (API & Web Services Security — 20 checklists, 140 controls), 06 (Database Security —
-15 universal checklists, 105 controls, plus 6 technology profiles, 42 controls: MySQL,
-MariaDB, PostgreSQL, MSSQL, Oracle, and MongoDB), 07 (Cloud Security — 14 universal
-checklists, 98 controls, plus 3 provider profiles, 21 controls: AWS, Azure, and GCP), and
-08 (Container & Orchestration Security — 17 checklists, 119 controls) are authored at full depth.
-The control registry contains 1232 registered identifiers (1231 defined controls and 1 remaining
-reserved identifier: `IAM-MFA-001`).
-Every authored control carries all eleven required fields, an exact verification procedure,
-expected result, evidence requirement, remediation guidance, and authoritative reference.
-All checklists and profiles are at `Draft / Authoring Complete`: they pass every automated gate
-and await independent technical review before publication.
+- **Phase 2 (Core Domains 02–06):** Network Security (17 checklists + 1 profile, 163 controls),
+  Server & OS Security (30 checklists, 231 controls), Web Application Security (38 checklists,
+  312 controls), API & Web Services Security (20 checklists, 140 controls), and Database
+  Security (15 universal checklists + 6 vendor profiles, 147 controls).
+- **Phase 3 in progress (Domains 07–09):** Cloud Security (14 universal checklists + 3
+  provider profiles, 119 controls), Container & Orchestration Security (17 checklists, 119
+  controls), and DevSecOps & Software Development Security (17 checklists, 119 controls).
 
-Phase 5 (09 · DevSecOps & Software Development Security) continues next.
+The control registry contains **1,351** registered identifiers (`1,350` Draft controls and `1`
+remaining reserved identifier: `IAM-MFA-001`), backed by **192** verified authoritative
+sources. Every authored control carries all eleven required fields, a verification procedure,
+expected result, evidence requirement, remediation guidance, and traceable reference. All
+checklists and profiles are at `Draft / Authoring Complete`: they pass every automated gate and
+await independent technical review before publication.
+
+Domain 10 (10 · Identity & Access Management) continues next.
 
 ## Roadmap
 

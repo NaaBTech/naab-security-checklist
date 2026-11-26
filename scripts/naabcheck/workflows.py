@@ -52,10 +52,13 @@ REQUIRED_TOP_LEVEL_PERMISSIONS = {"contents": "read"}
 #: Required top-level keys in a workflow file.
 REQUIRED_WORKFLOW_KEYS = ("name", "on", "jobs")
 
-#: Pattern matching an action reference in a ``uses:`` line.
+#: Pattern matching an action or reusable workflow reference in a ``uses:`` line.
 ACTION_PIN_RE = re.compile(
-    r"uses:\s*(?P<action>[\w.-]+/[\w.-]+(?:/[\w.-]+)?)@(?P<ref>\S+)"
+    r"uses:\s*(?P<action>[\w.-]+/[\w.-]+(?:/[\w.-]+)*)@(?P<ref>\S+)"
 )
+
+#: Same-organization reusable workflows permitted to track ``@main``.
+TRUSTED_ORG_WORKFLOW_PREFIX = "NaaBTech/.github/"
 
 _COMMIT_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 
@@ -184,11 +187,14 @@ def check_action_pins(path: Path) -> list[str]:
         match = ACTION_PIN_RE.search(line)
         if not match:
             continue
+        action = match.group("action")
         ref = match.group("ref")
+        if action.startswith(TRUSTED_ORG_WORKFLOW_PREFIX) and ref == "main":
+            continue
         if _COMMIT_SHA_RE.match(ref):
             continue
         problems.append(
-            f"{path.name}:{number}: action '{match.group('action')}' is pinned to "
+            f"{path.name}:{number}: action '{action}' is pinned to "
             f"'{ref}' rather than a commit SHA"
         )
     return problems

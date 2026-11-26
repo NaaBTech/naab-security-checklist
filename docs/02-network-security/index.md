@@ -1,6 +1,6 @@
 # 02 · Network Security
 
-**Status:** In Progress
+**Status:** Draft
 
 ## Scope
 
@@ -34,7 +34,7 @@ required fields, and every control identifier is registered in the append-only
 | Network Architecture Security | `NET-ARCH` | Draft | Authoring Complete | 9 | [network-architecture.md](network-architecture.md) |
 | Network Segmentation and Isolation | `NET-SEG` | Draft | Authoring Complete | 9 | [network-segmentation.md](network-segmentation.md) |
 | Firewall Security | `NET-FW` | Draft | Authoring Complete | 12 | [firewall-security.md](firewall-security.md) |
-| Router and Switch Security | `NET-DEV` | Draft | Authoring Complete | 10 | [network-device-security.md](network-device-security.md) |
+| Router and Switch Security | `NET-DEV` | Draft | Authoring Complete | 20 | [network-device-security.md](network-device-security.md) |
 | VPN Security | `NET-VPN` | Draft | Authoring Complete | 10 | [vpn-security.md](vpn-security.md) |
 | Remote Access Security | `NET-REMOTE` | Draft | Authoring Complete | 8 | [remote-access-security.md](remote-access-security.md) |
 | Wireless Network Security | `NET-WIRELESS` | Draft | Authoring Complete | 9 | [wireless-network-security.md](wireless-network-security.md) |
@@ -67,11 +67,11 @@ review described in [contributing-checklist.md](../00-overview/contributing-chec
 and that review has not happened yet. Passing the automated validation does not promote
 a checklist.
 
-The 153 controls of this domain are registered in the
+The 163 controls of this domain are registered in the
 [control registry](../references/control-registry.csv) with the state `Draft`, which
-records that the control is written but has not been independently reviewed. Sixteen
-identifiers allocated in advance for later domains remain `Reserved`; none of them has
-been reused.
+records that the control is written but has not been independently reviewed. Across the
+repository, 1 identifier allocated in advance for a later domain (`IAM-MFA-001`) remains
+`Reserved`; none has been reused.
 
 ### Amendment to the planned topic list
 

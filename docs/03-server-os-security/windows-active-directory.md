@@ -130,8 +130,8 @@ All controls are read-only. No control modifies the directory or restarts a serv
   authentication. Apply the change with a rollback, because removing a member can
   interrupt an administrative process.
 - **References:** NIST SP 800-53 Rev. 5, AC-6, Least Privilege —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-63 Rev. 3, Digital
-  Identity Guidelines — <https://csrc.nist.gov/pubs/sp/800/63/3/final>;
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-63B-4, Digital
+  Identity Guidelines — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>;
   SRC-VENDOR-WINDOWS, Microsoft Windows Security Documentation —
   <https://learn.microsoft.com/en-us/windows/security/>
 
@@ -203,35 +203,39 @@ All controls are read-only. No control modifies the directory or restarts a serv
 
 ### WND-AD-005 Kerberos Is Hardened
 
-- **Requirement:** Kerberos is configured with secure settings: the ticket lifetime is
-  limited, weak encryption types are disabled, and the Key Distribution Center is
-  protected.
-- **Security Objective:** Kerberos tickets cannot be used for an extended period, and
-  weak cryptography cannot be negotiated.
-- **Risk:** A long ticket lifetime extends the window in which a stolen ticket is
-  usable. Weak encryption types, such as RC4, can be attacked offline to recover the
-  account password.
-- **Applicability:** Applies to every Active Directory domain.
+- **Requirement:** The Active Directory Key Distribution Center (KDC) and Kerberos delegation
+  boundaries are hardened: the `krbtgt` account key is rotated cleanly, unconstrained
+  Kerberos delegation is prohibited, sensitive accounts are excluded from delegation, and
+  SID history filtering is enforced across domain and forest trusts.
+- **Security Objective:** Prevent Golden Ticket persistence, Kerberoasting of privileged
+  service principals, unconstrained delegation credential theft, and privilege escalation
+  across trust boundaries.
+- **Risk:** A stale `krbtgt` secret allows Golden Tickets to remain valid indefinitely.
+  Unconstrained delegation caches caller TGTs in server memory, allowing lateral privilege
+  escalation to any impersonated identity including Domain Admins.
+- **Applicability:** Applies to every Active Directory domain and trust boundary.
 - **Priority:** Required
 - **Verification Type:** Manual
 - **Verification Procedure:**
-  1. Confirm the Kerberos policy. The default domain policy and the Kerberos settings
-     are reviewed and require administrative privilege.
-  2. Confirm that the maximum ticket lifetime and the maximum renewal lifetime are set
-     to the organisation's standard.
-  3. Confirm that weak encryption types are disabled, and that only AES-based
-     encryption types are permitted.
-  4. Confirm that the Key Distribution Center is protected, and that its service account
-     is not used for any other purpose.
-  5. Confirm that the Kerberos settings are applied through Group Policy and are not
-     overridden locally.
-- **Expected Result:** Kerberos is configured with limited ticket lifetimes, weak
-  encryption types are disabled, and the KDC is protected.
-- **Evidence:** The Kerberos policy, the encryption type configuration, and the KDC
-  configuration.
-- **Remediation:** Set the Kerberos policy through Group Policy, disable weak
-  encryption types, and protect the KDC. Apply the change with a rollback, because
-  disabling an encryption type can interrupt legacy clients.
+  1. Inspect `krbtgt` `PasswordLastSet` metadata with Read-Only Domain Controller and
+     domain controller read permissions; confirm the key has been double-rotated on schedule
+     and after any Tier 0 security incident.
+  2. Query computer and service objects for `TrustedForDelegation` (unconstrained
+     delegation) and confirm only Domain Controllers retain that flag.
+  3. Confirm Tier 0 and administrative accounts have `Account is sensitive and cannot be
+     delegated` enabled, and Protected Users group membership is enforced where supported.
+  4. Verify service accounts registering SPNs use Group Managed Service Accounts (gMSA) or
+     AES256 keys to mitigate offline Kerberoasting, and confirm `SIDFiltering` is enabled
+     on external and forest trusts.
+- **Expected Result:** `krbtgt` keys follow controlled rotation, unconstrained delegation is
+  disabled on member hosts, privileged accounts block delegation, and trust SID filtering is
+  active.
+- **Evidence:** PowerShell output of `Get-ADUser krbtgt`, delegation attribute queries,
+  Protected Users membership lists, and `netdom trust` SID filtering settings.
+- **Remediation:** Perform staged double rotation of `krbtgt` separated by more than the
+  maximum TGT lifetime (at least 10 hours), replace unconstrained delegation with
+  constrained or resource-based constrained delegation, migrate SPN accounts to gMSAs, and
+  enforce `SIDFiltering` on trusts.
 - **References:** NIST SP 800-53 Rev. 5, IA-2, Identification and Authentication
   (Organizational Users) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   RFC 4120, The Kerberos Network Authentication Service (V5) —
@@ -410,8 +414,8 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-53 Rev. 5, _Security and Privacy Controls for Information Systems and
   Organizations_ (Release 5.2.0) —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
-- NIST SP 800-63 Rev. 3, _Digital Identity Guidelines_ (2020) —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final> — US Government public domain
+- NIST SP 800-63B-4, _Digital Identity Guidelines: Authentication and Authenticator Management_ (July 2025) —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final> — US Government public domain
 - NIST SP 800-92, _Guide to Computer Security Log Management_ (2006) —
   <https://csrc.nist.gov/pubs/sp/800/92/final> — US Government public domain
 - RFC 4120, _The Kerberos Network Authentication Service (V5)_ (2006) —

@@ -49,6 +49,7 @@ see [04 · Web Application Security](../04-web-application-security/index.md).
 | API Versioning and Deprecation | `API-VERSION` | Draft | Authoring Complete | 6 | [api-versioning-deprecation.md](api-versioning-deprecation.md) |
 | API Inventory and Exposure Management | `API-INVENTORY` | Draft | Authoring Complete | 6 | [api-inventory-exposure.md](api-inventory-exposure.md) |
 | Third-Party API Integration Security | `API-THIRDPARTY` | Draft | Authoring Complete | 6 | [third-party-api-integration.md](third-party-api-integration.md) |
+| **Total** | | | | **140** | |
 
 ## Relevant Standards
 

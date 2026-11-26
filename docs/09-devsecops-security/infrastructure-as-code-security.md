@@ -1,12 +1,19 @@
 # Infrastructure as Code (IaC) Security Checklist
 
-**Checklist ID:** DEV-IAC
-**Domain:** 09 · DevSecOps & Software Development Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** DEV-IAC
+- **Domain:** 09 · DevSecOps & Software Development Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** CI/CD pipelines, source repositories, build environments, and SDLC workflows
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Infrastructure as Code (IaC) has revolutionized infrastructure provisioning, allowing engineering teams to define, version, and deploy
 cloud environments using declarative configuration templates such as Terraform, OpenTofu, AWS CloudFormation, Azure Bicep, and Kubernetes
@@ -16,7 +23,7 @@ environments at scale. Detecting and preventing infrastructure misconfigurations
 security discipline.
 
 Securing IaC pipelines requires comprehensive static analysis, continuous drift monitoring, robust state file protection, and strict
-change governance. IaC templates must undergo automated scanning using policy-as-code frameworks (such as Checkov, tfsec, KICS, or Open
+change governance. IaC templates must undergo automated scanning using policy-as-code frameworks (such as Checkov, Trivy, KICS, or Open
 Policy Agent) integrated into CI/CD quality gates. Furthermore, because Terraform state files frequently contain decrypted passwords,
 cryptographic certificates, and cloud provider access tokens, remote state backends must enforce server-side encryption, transit
 protection, and strict access control. Aligning IaC practices with NIST SP 800-218 (SSDF) and CIS benchmarks ensures consistent cloud
@@ -27,13 +34,60 @@ procedures verify that static analysis blocks insecure configurations in CI pipe
 secrets, configuration drift is continuously reconciled, policy-as-code gates enforce architectural baselines, external provider modules
 are pinned to immutable digests, and infrastructure plans undergo structured multi-party review.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Static IaC Configuration Scanning (`DEV-IAC-001`)
+- Terraform State File Encryption and Access Control (`DEV-IAC-002`)
+- State File Secret Scrubbing and Vault Integration (`DEV-IAC-003`)
+- Automated IaC Drift Detection (`DEV-IAC-004`)
+- Policy as Code Enforcement (`DEV-IAC-005`)
+- Pinned Module and Provider Versions (`DEV-IAC-006`)
+- Blast Radius Reduction and Plan Review (`DEV-IAC-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 09 · DevSecOps & Software Development Security and
+  cross-cutting host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All repositories managing infrastructure code, cloud manifests, or container orchestration templates.
+- All Terraform and OpenTofu projects utilizing remote state backends.
+- All IaC templates provisioning databases, compute instances, API services, or identity accounts.
+- All cloud infrastructure environments managed via Infrastructure as Code.
+- All enterprise cloud provisioning pipelines and automated deployment workflows.
+- All Terraform, OpenTofu, and CloudFormation module configurations.
+- All automated IaC deployment pipelines executing against staging or production environments.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to SCM repository settings, branch protection rules, CI/CD
+  workflow YAML, SAST/SCA/DAST consoles, artifact registries, and SDLC policy artifacts.
+- **Permissions:** Repository/organization security auditor and pipeline configuration read permissions.
+- **Preparation:** Inventory in-scope repositories, CI runners, build pipelines, artifact feeds, and
+  deployment gates before inspection.
+- **Authorisation:** Verification must be performed with written authorization of engineering and
+  DevSecOps leads; active DAST/exploit validation must run exclusively in non-production environments.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DEV-IAC-001 Static IaC Configuration Scanning
 
 - **Requirement:** All Infrastructure as Code templates (including Terraform, OpenTofu, CloudFormation, Bicep, Helm charts, and Kubernetes
   manifests) MUST undergo automated static security scanning in CI/CD pipelines prior to applying changes. Scanners (such as Checkov,
-  tfsec, KICS, or Trivy) MUST enforce security baselines and block pull requests containing critical or high-severity misconfigurations.
+  Trivy IaC — which supersedes legacy tfsec — or KICS) MUST enforce security baselines and block pull requests containing critical or
+  high-severity misconfigurations.
 - **Security Objective:** Intercept cloud infrastructure misconfigurations and compliance violations during code review before resources
   are provisioned in live cloud environments.
 - **Risk:** Unscanned IaC templates frequently codify insecure defaults—such as wide-open ingress firewall rules (`0.0.0.0/0`), public S3
@@ -42,7 +96,7 @@ are pinned to immutable digests, and infrastructure plans undergo structured mul
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. Inspect CI/CD pipeline definitions for automated IaC scanning steps (e.g., `checkov -d .` or `tfsec .`).
+  1. Inspect CI/CD pipeline definitions for automated IaC scanning steps (e.g., `checkov -d .` or `trivy config .`).
   2. Verify that the scanner is configured with a blocking failure threshold (e.g., `--soft-fail=false` or `--exit-code 1`).
   3. Verify that scanning triggers on every pull request modifying infrastructure templates.
   4. Test the pipeline with a simulated misconfiguration (e.g., a security group permitting unrestricted port 22 ingress); verify that the
@@ -50,8 +104,8 @@ are pinned to immutable digests, and infrastructure plans undergo structured mul
 - **Expected Result:** Static IaC scanning executes on all PRs modifying infrastructure code; critical and high-severity findings fail
   the CI pipeline and block merging.
 - **Evidence:** CI/CD pipeline workflow definitions and scanner execution logs demonstrating build failure on high-severity findings.
-- **Remediation:** Integrate Checkov, tfsec, or KICS into repository pull request workflows. Configure the scanner to fail with a non-zero
-  exit code whenever critical or high misconfigurations are identified.
+- **Remediation:** Integrate Checkov, Trivy (`trivy config .`), or KICS into repository pull request workflows. Configure the scanner
+  to fail with a non-zero exit code whenever critical or high misconfigurations are identified.
 - **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   NIST SP 800-53 Rev. 5, CM-2, CM-3, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
@@ -213,3 +267,61 @@ are pinned to immutable digests, and infrastructure plans undergo structured mul
 - **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   NIST SP 800-53 Rev. 5, CM-3, CP-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP Top 10 CI/CD Security Risks — <https://owasp.org/www-project-top-10-ci-cd-security-risks/>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DEV-IAC-001 | Static IaC Configuration Scanning | Required | NOT-TESTED | | | | |
+| DEV-IAC-002 | Terraform State File Encryption and Access Control | Required | NOT-TESTED | | | | |
+| DEV-IAC-003 | State File Secret Scrubbing and Vault Integration | Required | NOT-TESTED | | | | |
+| DEV-IAC-004 | Automated IaC Drift Detection | Recommended | NOT-TESTED | | | | |
+| DEV-IAC-005 | Policy as Code Enforcement | Recommended | NOT-TESTED | | | | |
+| DEV-IAC-006 | Pinned Module and Provider Versions | Required | NOT-TESTED | | | | |
+| DEV-IAC-007 | Blast Radius Reduction and Plan Review | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 5 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- OWASP Top 10 CI/CD Security Risks (2022) — <https://owasp.org/www-project-top-10-ci-cd-security-risks/> —
+  CC-BY-SA-4.0
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- OpenSSF Scorecard (v5.0) — <https://securityscorecards.dev/> — Apache-2.0
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

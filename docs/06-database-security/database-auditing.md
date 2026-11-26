@@ -1,16 +1,20 @@
 # Database Auditing Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-AUDIT
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-AUDIT
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Comprehensive security auditing is essential for establishing accountability, detecting unauthorized schema alterations, tracing
 data breaches, and ensuring compliance across enterprise database systems. Database administrative accounts wield extensive powers to
@@ -19,9 +23,9 @@ This checklist provides concrete, verifiable technical requirements for implemen
 and NoSQL databases. It covers native auditing configuration, DDL and privileged operation tracking, sensitive data access logging,
 audit log immutability, SIEM integration, and the separation of administrative duties from audit trail governance.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Native database audit logging configuration (PostgreSQL `pgaudit`, MySQL Enterprise Audit, SQL Server Audit, Oracle Unified Audit,
   MongoDB Audit).
@@ -33,10 +37,14 @@ The scope of this checklist encompasses:
 - Real-time audit log streaming to centralized SIEM / log management platforms.
 - Separation of duties preventing database administrators from disabling, modifying, or truncating audit logs.
 
-*Out of Scope:* Host operating system event auditing is governed in Domain 03 (`LNX-LOG` and `WIN-LOG`).
-Centralized SIEM collection architectures and SOC correlation rules are covered in Domain 13.
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Host operating system event auditing is governed in Domain 03 (`SRV-AUDIT` and `WND-EVT`).
+- Centralized SIEM collection architectures and SOC correlation rules are covered in Domain 13.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Effective database auditing balances security visibility against performance overhead and storage consumption:
 
@@ -52,7 +60,16 @@ Effective database auditing balances security visibility against performance ove
    alter or delete the audit trail. Audit logs must be directed to append-only files or remote syslog/SIEM servers with read-only
    access for security auditors.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 - Administrative query privileges on target database instances (`SUPERUSER`, `CONTROL SERVER`, `AUDIT_ADMIN`, or cloud DBA).
 - Host operating system access to inspect database audit log directories and file system permissions.
@@ -60,9 +77,14 @@ Effective database auditing balances security visibility against performance ove
 - Query interface access to execute and inspect native audit catalog views (`sys.fn_get_audit_file`, `UNIFIED_AUDIT_TRAIL`).
 - Execution of test DDL and DCL transactions to verify triggered audit events.
 
----
+### Verification safety
 
-## 5. Security Controls
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-AUDIT-001 Native Database Audit Facility Configuration and Activation
 
@@ -240,8 +262,9 @@ Effective database auditing balances security visibility against performance ove
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. Inspect database audit parameters for password redaction settings (e.g., PostgreSQL `log_parameter_max_size_mask`, MySQL audit log
-     password masking filters, SQL Server automatic password parameter suppression in `CREATE/ALTER LOGIN`).
+  1. Inspect database audit parameters for password suppression or redaction settings (e.g., PostgreSQL `pgaudit.log_parameter = off` or
+     `log_parameter_max_length = 0`, MySQL audit log password masking filters, SQL Server automatic password suppression in
+     `CREATE/ALTER LOGIN`, since native PostgreSQL logs do not automatically redact credentials inside arbitrary DML/DDL literals).
   2. Execute a simulated user creation or password update statement (e.g., `ALTER USER test_user WITH PASSWORD 'secret123';`).
   3. Inspect the resulting audit log record; verify that the password literal is replaced with `*****`, `<redacted>`, or suppressed.
   4. Verify that application query parameter auditing does not expose PCI-DSS card data or encryption keys in plaintext log records.
@@ -253,29 +276,63 @@ Effective database auditing balances security visibility against performance ove
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   OWASP ASVS v5.0.0, V16.2.5 — <https://asvs.owasp.org/>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-AUDIT-001` | Native Database Audit Facility Configuration and Activation | Required | Draft | Automated |
-| `DB-AUDIT-002` | Comprehensive Authentication and Session Event Auditing | Required | Draft | Automated |
-| `DB-AUDIT-003` | Auditing of DDL, DCL, and Administrative Operations | Required | Draft | Automated |
-| `DB-AUDIT-004` | Targeted Auditing of Sensitive Data Access (DML) | Recommended | Draft | Automated |
-| `DB-AUDIT-005` | Audit Log Integrity, Immutability, and Separation of Duties | Required | Draft | Automated |
-| `DB-AUDIT-006` | Real-Time Audit Log Forwarding and SIEM Integration | Required | Draft | Automated |
-| `DB-AUDIT-007` | Masking of Sensitive Data in Audit Logs | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-AUDIT-001 | Native Database Audit Facility Configuration and Activation | Required | NOT-TESTED | | | | |
+| DB-AUDIT-002 | Comprehensive Authentication and Session Event Auditing | Required | NOT-TESTED | | | | |
+| DB-AUDIT-003 | Auditing of DDL, DCL, and Administrative Operations | Required | NOT-TESTED | | | | |
+| DB-AUDIT-004 | Targeted Auditing of Sensitive Data Access (DML) | Recommended | NOT-TESTED | | | | |
+| DB-AUDIT-005 | Audit Log Integrity, Immutability, and Separation of Duties | Required | NOT-TESTED | | | | |
+| DB-AUDIT-006 | Real-Time Audit Log Forwarding and SIEM Integration | Required | NOT-TESTED | | | | |
+| DB-AUDIT-007 | Masking of Sensitive Data in Audit Logs | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+
+**Related checklists**
+
+- [database-access-control.md](database-access-control.md) (`DB-ACCESS`)
+- [database-authentication.md](database-authentication.md) (`DB-AUTH`)
+- [database-privilege-management.md](database-privilege-management.md) (`DB-PRIV`)
+- [`database-monitoring.md`](database-monitoring.md) (`DB-MONITOR`)
+- [`sensitive-data-protection.md`](sensitive-data-protection.md) (`DB-DATA`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/06-database-security/database-access-control.md` (`DB-ACCESS`)
-- `docs/06-database-security/database-authentication.md` (`DB-AUTH`)
-- `docs/06-database-security/database-privilege-management.md` (`DB-PRIV`)
-- [`database-monitoring.md`](database-monitoring.md) (`DB-MONITOR`)
-- [`sensitive-data-protection.md`](sensitive-data-protection.md) (`DB-DATA`)
-- NIST SP 800-53 Rev. 5: AU-2, AU-3, AU-6, AU-9, AU-12, AC-6
-- CIS Benchmarks: Database Security Auditing
-- OWASP ASVS v5.0.0: Chapter V16 (Security Logging and Error Handling)
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

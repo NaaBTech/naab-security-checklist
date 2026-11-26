@@ -50,42 +50,31 @@ Deliverable: [`phase-0-architecture.md`](phase-0-architecture.md).
 
 No security checklist content is published in this phase.
 
-## Phase 2 — Core Security Checklists
+## Phase 2 — Core Security Checklists ✅
 
-**Status: in progress.** **Five** domains receive full-depth development. Every published
-control carries all eleven required fields with technically accurate verification procedures,
-expected results, evidence requirements, remediation guidance and authoritative references.
-Technical depth is not reduced to increase the number of published controls.
+**Status: authoring complete (at `Draft / Authoring Complete`, awaiting independent technical review).**
+**Five** core domains received full-depth development across checklists and vendor profiles,
+every control carrying all eleven required fields, verification procedures, expected results,
+evidence requirements, remediation guidance and authoritative references.
 
 | Priority | Domain | Index | State |
 |---|---|---|---|
-| 1 | Network Security | [`../02-network-security/index.md`](../02-network-security/index.md) | 17 checklists, 163 controls — authored, validation-clean, awaiting review |
-| 2 | Server & OS Security (Linux and Windows) | [`../03-server-os-security/index.md`](../03-server-os-security/index.md) | 30 checklists, 231 controls — authored, validation-clean, awaiting review |
-| 3 | Web Application Security | [`../04-web-application-security/index.md`](../04-web-application-security/index.md) | 38 checklists, 312 controls — authored, validation-clean, awaiting review |
-| 4 | API & Web Services Security | [`../05-api-web-services-security/index.md`](../05-api-web-services-security/index.md) | 14 checklists, 101 controls authored — in progress |
-| 5 | Database Security | [`../06-database-security/index.md`](../06-database-security/index.md) | Not started |
+| 1 | Network Security | [`../02-network-security/index.md`](../02-network-security/index.md) | 17 checklists (+ 1 profile), 163 controls — Draft / Authoring Complete |
+| 2 | Server & OS Security (Linux and Windows) | [`../03-server-os-security/index.md`](../03-server-os-security/index.md) | 30 checklists, 231 controls — Draft / Authoring Complete |
+| 3 | Web Application Security | [`../04-web-application-security/index.md`](../04-web-application-security/index.md) | 38 checklists, 312 controls — Draft / Authoring Complete |
+| 4 | API & Web Services Security | [`../05-api-web-services-security/index.md`](../05-api-web-services-security/index.md) | 20 checklists, 140 controls — Draft / Authoring Complete |
+| 5 | Database Security | [`../06-database-security/index.md`](../06-database-security/index.md) | 15 checklists + 6 profiles, 147 controls — Draft / Authoring Complete |
 
-Within each domain, the index lists the complete set of planned checklists and their
-identifiers. Checklists are authored and published incrementally; the index status reflects
-what has actually been published.
-
-**Domain 02 — Network Security.** Seventeen checklists are authored: network architecture,
-segmentation, firewall, router and switch, VPN, remote access, wireless, DNS, DHCP, network
-access control, IDS/IPS, DDoS protection, traffic monitoring, secure network protocols, TLS
-configuration, Zero Trust network architecture and network exposure management. They carry
-**153** controls in total. Every control has all eleven required fields, an exact
-verification procedure with its platform, privilege level, output interpretation and
-disruptive-effect warning, and a reference to a source recorded in the source registry.
-The checklists are at `Draft`: they pass every automated gate, and they await the
-independent technical review that publication requires.
+Within each domain, the index lists the complete set of checklists and their identifiers.
 
 **Deliverable per checklist:** a document that passes the strict validator, whose references
-have been confirmed against the original source, and whose controls are covered by the
-relevant mapping file.
+have been confirmed against the original source, and whose controls are verified before review.
 
 ## Phase 3 — Advanced Security Domains
 
-**Status: planned.** The remaining **fifteen** domains.
+**Status: in progress.** Three domains (07 Cloud, 08 Container & Orchestration, 09 DevSecOps)
+are authored at `Draft / Authoring Complete` (1,350 cumulative controls across Domains
+02–09); twelve domains (01, 10–20) remain planned, starting with Domain 10.
 
 **Domain accounting.** The knowledge base has **20 security domains** in total. **5** are
 developed at full depth in Phase 2 and **15** follow in Phase 3. No domain is merged into
@@ -98,28 +87,30 @@ page, and the two phases together account for all 20.
 | Phase 3 | 01, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 | 15 |
 | **Total** | | **20** |
 
-| Domain | Index |
-|---|---|
-| 01 · Governance, Risk & Compliance | [`../01-governance-risk/index.md`](../01-governance-risk/index.md) |
-| 07 · Cloud Security | [`../07-cloud-security/index.md`](../07-cloud-security/index.md) |
-| 08 · Container & Orchestration Security | [`../08-container-orchestration-security/index.md`](../08-container-orchestration-security/index.md) |
-| 09 · DevSecOps & Software Development Security | [`../09-devsecops-security/index.md`](../09-devsecops-security/index.md) |
-| 10 · Identity & Access Management | [`../10-identity-access-security/index.md`](../10-identity-access-security/index.md) |
-| 11 · Data Protection & Privacy | [`../11-data-privacy-security/index.md`](../11-data-privacy-security/index.md) |
-| 12 · Cryptography & Secrets Management | [`../12-cryptography-secrets/index.md`](../12-cryptography-secrets/index.md) |
-| 13 · Logging, Monitoring & SIEM | [`../13-logging-monitoring/index.md`](../13-logging-monitoring/index.md) |
-| 14 · Backup, Recovery & Disaster Recovery | [`../14-backup-disaster-recovery/index.md`](../14-backup-disaster-recovery/index.md) |
-| 15 · Incident Response | [`../15-incident-response/index.md`](../15-incident-response/index.md) |
-| 16 · Email, DNS & Domain Security | [`../16-email-dns-domain-security/index.md`](../16-email-dns-domain-security/index.md) |
-| 17 · Endpoint Security | [`../17-endpoint-security/index.md`](../17-endpoint-security/index.md) |
-| 18 · Mobile Security | [`../18-mobile-security/index.md`](../18-mobile-security/index.md) |
-| 19 · Physical Security | [`../19-physical-security/index.md`](../19-physical-security/index.md) |
-| 20 · Artificial Intelligence Security | [`../20-ai-security/index.md`](../20-ai-security/index.md) |
+| Domain | Index | State |
+|---|---|---|
+| 01 · Governance, Risk & Compliance | [`../01-governance-risk/index.md`](../01-governance-risk/index.md) | Planned |
+| 07 · Cloud Security | [`../07-cloud-security/index.md`](../07-cloud-security/index.md) | Draft / Authoring Complete (14 checklists + 3 profiles, 119 controls) |
+| 08 · Container & Orchestration Security | [`../08-container-orchestration-security/index.md`](../08-container-orchestration-security/index.md) | Draft / Authoring Complete (17 checklists, 119 controls) |
+| 09 · DevSecOps & Software Development Security | [`../09-devsecops-security/index.md`](../09-devsecops-security/index.md) | Draft / Authoring Complete (17 checklists, 119 controls) |
+| 10 · Identity & Access Management | [`../10-identity-access-security/index.md`](../10-identity-access-security/index.md) | Planned (next) |
+| 11 · Data Protection & Privacy | [`../11-data-privacy-security/index.md`](../11-data-privacy-security/index.md) | Planned |
+| 12 · Cryptography & Secrets Management | [`../12-cryptography-secrets/index.md`](../12-cryptography-secrets/index.md) | Planned |
+| 13 · Logging, Monitoring & SIEM | [`../13-logging-monitoring/index.md`](../13-logging-monitoring/index.md) | Planned |
+| 14 · Backup, Recovery & Disaster Recovery | [`../14-backup-disaster-recovery/index.md`](../14-backup-disaster-recovery/index.md) | Planned |
+| 15 · Incident Response | [`../15-incident-response/index.md`](../15-incident-response/index.md) | Planned |
+| 16 · Email, DNS & Domain Security | [`../16-email-dns-domain-security/index.md`](../16-email-dns-domain-security/index.md) | Planned |
+| 17 · Endpoint Security | [`../17-endpoint-security/index.md`](../17-endpoint-security/index.md) | Planned |
+| 18 · Mobile Security | [`../18-mobile-security/index.md`](../18-mobile-security/index.md) | Planned |
+| 19 · Physical Security | [`../19-physical-security/index.md`](../19-physical-security/index.md) | Planned |
+| 20 · Artificial Intelligence Security | [`../20-ai-security/index.md`](../20-ai-security/index.md) | Planned |
 
 Domains 10 (Identity & Access Management), 13 (Logging, Monitoring & SIEM) and 14 (Backup,
 Recovery & Disaster Recovery) were in the original priority ordering and remain in the
 roadmap; they are sequenced after the five Phase 2 domains because the Phase 2 content
-establishes the control identifiers and reference patterns they will follow.## Phase 4 — Profiles and Standards Mappings
+establishes the control identifiers and reference patterns they will follow.
+
+## Phase 4 — Profiles and Standards Mappings
 
 **Status: planned.**
 

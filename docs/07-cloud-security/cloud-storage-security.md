@@ -1,16 +1,19 @@
 # Cloud Storage Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-STORAGE
-**Last Reviewed:** 2026-11-21
+## Metadata
 
----
+- **Checklist ID:** CLD-STORAGE
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-21
+- **Last Reviewed:** 2026-11-21
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Cloud object storage (AWS S3, Azure Blob Storage, Google Cloud Storage) forms the primary repository for enterprise data lakes, database
 backups, application media, sensitive customer records, and analytical data stores. Because cloud storage architectures are globally
@@ -22,9 +25,9 @@ Azure, and Google Cloud Platform. It covers account-level public access blocking
 (CMEK), fine-grained bucket and IAM policies, immutable WORM object locks, comprehensive data access event logging, automated sensitive
 data discovery (DLP), and automated lifecycle retirement.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Cloud object storage systems: Amazon Simple Storage Service (AWS S3), Azure Blob Storage, and Google Cloud Storage (GCS).
 - Preventative public access blocking guardrails enforced at account, subscription, project, and bucket/container levels.
@@ -35,7 +38,9 @@ The scope of this checklist encompasses:
 - Automated discovery and classification of sensitive data (PII, PCI, secrets) via native cloud DLP services.
 - Automated lifecycle management policies, tier transitions, and cryptographic data sanitization.
 
-## 3. Key Concepts and Architecture
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Securing cloud object storage requires four synchronized layers of control:
 
@@ -51,7 +56,16 @@ Securing cloud object storage requires four synchronized layers of control:
    streamed to security analytics. Automated scanners (AWS Macie, Microsoft Purview, GCP Sensitive Data Protection) continuously audit
    buckets to detect unencrypted PII or exposed credentials.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Auditors and security engineers evaluating cloud storage security MUST:
 
@@ -70,9 +84,14 @@ Auditors and security engineers evaluating cloud storage security MUST:
 7. **Review DLP Finding Reports:** Inspect automated data classification dashboards to verify that sensitive data stores are cataloged
    and that discovered credentials or unmasked PII trigger immediate remediation.
 
----
+### Verification safety
 
-## 5. Security Controls and Verifiable Requirements
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-STORAGE-001 Public Access Prevention and Account-Level Storage Block Guardrails
 
@@ -296,24 +315,58 @@ Auditors and security engineers evaluating cloud storage security MUST:
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
   Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-STORAGE-001` | Public Access Prevention and Account-Level Storage Block Guardrails | Required | Draft | Automated |
-| `CLD-STORAGE-002` | Object Storage Server-Side Encryption with Customer-Managed Keys (CMEK/BYOK) | Required | Draft | Automated |
-| `CLD-STORAGE-003` | Fine-Grained Object-Level Access Control and Bucket Policies | Required | Draft | Automated |
-| `CLD-STORAGE-004` | Object Versioning, Immutability, and Write Once Read Many (WORM) Retention | Required | Draft | Automated |
-| `CLD-STORAGE-005` | Object Access Logging and Data Event Telemetry | Required | Draft | Automated |
-| `CLD-STORAGE-006` | Automated Data Discovery, Classification, and Sensitive Data Scanning | Recommended | Draft | Automated |
-| `CLD-STORAGE-007` | Storage Lifecycle Policies and Cryptographic Decommissioning | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-STORAGE-001 | Public Access Prevention and Account-Level Storage Block Guardrails | Required | NOT-TESTED | | | | |
+| CLD-STORAGE-002 | Object Storage Server-Side Encryption with Customer-Managed Keys (CMEK/BYOK) | Required | NOT-TESTED | | | | |
+| CLD-STORAGE-003 | Fine-Grained Object-Level Access Control and Bucket Policies | Required | NOT-TESTED | | | | |
+| CLD-STORAGE-004 | Object Versioning, Immutability, and Write Once Read Many (WORM) Retention | Required | NOT-TESTED | | | | |
+| CLD-STORAGE-005 | Object Access Logging and Data Event Telemetry | Required | NOT-TESTED | | | | |
+| CLD-STORAGE-006 | Automated Data Discovery, Classification, and Sensitive Data Scanning | Recommended | NOT-TESTED | | | | |
+| CLD-STORAGE-007 | Storage Lifecycle Policies and Cryptographic Decommissioning | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
+- Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
+  MICROSOFT-PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
 
 ---
 
-## 7. Change History
-
-| Date | Version | Author | Description |
-|---|---|---|---|
-| 2026-11-21 | 1.0.0 | Security Engineering | Initial release of Cloud Storage Security Checklist. |
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

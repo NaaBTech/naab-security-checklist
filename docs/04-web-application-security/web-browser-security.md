@@ -76,8 +76,8 @@ All controls are read-only.
 - **Expected Result:** A CSP is configured and restrictive.
 - **Evidence:** The response headers.
 - **Remediation:** Configure a CSP.
-- **References:** OWASP ASVS v5.0.0, V3.2.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.4.3, V3.4.7 — <https://asvs.owasp.org/>
 
 ### WEB-BROWSERSEC-002 Clickjacking Is Prevented
 
@@ -96,8 +96,8 @@ All controls are read-only.
 - **Expected Result:** Clickjacking is prevented.
 - **Evidence:** The response headers.
 - **Remediation:** Set X-Frame-Options or frame-ancestors.
-- **References:** OWASP ASVS v5.0.0, V3.2.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.4.6 — <https://asvs.owasp.org/>
 
 ### WEB-BROWSERSEC-003 MIME Sniffing Is Prevented
 
@@ -115,8 +115,8 @@ All controls are read-only.
 - **Expected Result:** MIME sniffing is prevented.
 - **Evidence:** The response headers.
 - **Remediation:** Set X-Content-Type-Options: nosniff.
-- **References:** OWASP ASVS v5.0.0, V3.2.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.4.4 — <https://asvs.owasp.org/>
 
 ### WEB-BROWSERSEC-004 Referrer Policy Is Configured
 
@@ -136,8 +136,8 @@ All controls are read-only.
 - **Expected Result:** Referrer policy is configured.
 - **Evidence:** The response headers.
 - **Remediation:** Set the Referrer-Policy header.
-- **References:** OWASP ASVS v5.0.0, V3.2.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.4.5 — <https://asvs.owasp.org/>
 
 ### WEB-BROWSERSEC-005 Browser Security Headers Are Set
 
@@ -157,8 +157,8 @@ All controls are read-only.
 - **Expected Result:** Browser security headers are set.
 - **Evidence:** The response headers.
 - **Remediation:** Set the browser security headers.
-- **References:** OWASP ASVS v5.0.0, V3.2.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.4.1, V3.4.4, V3.4.8 — <https://asvs.owasp.org/>
 
 ### WEB-BROWSERSEC-006 Subresource Integrity Is Used
 
@@ -178,8 +178,8 @@ All controls are read-only.
 - **Expected Result:** Subresource integrity is used.
 - **Evidence:** The HTML source.
 - **Remediation:** Add integrity attributes.
-- **References:** OWASP ASVS v5.0.0, V3.2.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.6.1 — <https://asvs.owasp.org/>
 
 ### WEB-BROWSERSEC-007 Browser Feature Policy Is Configured
 
@@ -198,8 +198,8 @@ All controls are read-only.
 - **Expected Result:** Browser feature policy is configured.
 - **Evidence:** The response headers.
 - **Remediation:** Configure Permissions-Policy.
-- **References:** OWASP ASVS v5.0.0, V3.2.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.1.1, V3.4.8 — <https://asvs.owasp.org/>
 
 ## 6. Assessment Summary
 

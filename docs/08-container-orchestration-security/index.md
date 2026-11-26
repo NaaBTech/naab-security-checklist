@@ -42,6 +42,7 @@ process that produces the images, which is
 | Admission Control | CTR-ADMISSION | Draft | Authoring Complete | 7 | [View](admission-control.md) |
 | Kubernetes Audit Logging | CTR-AUDIT | Draft | Authoring Complete | 7 | [View](kubernetes-audit-logging.md) |
 | Runtime Threat Detection | CTR-THREAT | Draft | Authoring Complete | 7 | [View](runtime-threat-detection.md) |
+| **Total** | | | | **119** | |
 
 ## Relevant Standards
 
@@ -49,8 +50,7 @@ process that produces the images, which is
 |---|---|---|
 | NIST SP 800-190 | — | Application Container Security Guide — the primary container baseline. |
 | NIST SP 800-53 Rev. 5 | Release 5.2.0 | CM, SA, AC, SC and SI families as applied to container platforms. |
-| NIST SP 800-218A | Rev. 1 | Secure software development for cyber-AI systems; build-pipeline integrity. |
-| OWASP ASVS | v5.0.0 | V13 Configuration and V15 Secure Coding and Architecture for containerised applications. |
+| NIST SP 800-218 | SSDF v1.1 | Secure software development practices and build-pipeline integrity. |
 | CIS Controls | v8.1 | Application and system software controls, and software supply chain safeguards. |
 | CIS Docker Benchmark / Kubernetes Benchmark | per version | Configuration baselines — referenced as **alignment** only. |
 | Docker documentation | current | Engine configuration reference, and Docker Hardened Images where applicable. |

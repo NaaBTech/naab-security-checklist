@@ -1,12 +1,19 @@
 # Secure Software Development Lifecycle (SSDLC) Checklist
 
-**Checklist ID:** DEV-SDLC
-**Domain:** 09 · DevSecOps & Software Development Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** DEV-SDLC
+- **Domain:** 09 · DevSecOps & Software Development Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** CI/CD pipelines, source repositories, build environments, and SDLC workflows
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 The Secure Software Development Lifecycle (SSDLC) integrates verifiable security controls, risk assessments,
 and assurance activities throughout every phase of the software engineering process. Built upon the National
@@ -27,7 +34,53 @@ traceability, release phase gates enforce objective verification criteria, devel
 secure coding training, vulnerability disclosure channels operate under defined coordination SLAs, and
 post-incident retrospectives drive continuous lifecycle refinement.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Organization-Wide SSDLC Policy and Security Role Definition (`DEV-SDLC-001`)
+- Threat Modeling and Secure Architecture Review (`DEV-SDLC-002`)
+- Security Requirements Engineering and Traceability Matrix (`DEV-SDLC-003`)
+- Phase-Gate Security Criteria and Deployment Sign-Off (`DEV-SDLC-004`)
+- Role-Specific Developer Security Training and Certification (`DEV-SDLC-005`)
+- Vulnerability Disclosure and Coordinated Vulnerability Management (`DEV-SDLC-006`)
+- Post-Incident Review and Continuous SSDLC Improvement (`DEV-SDLC-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 09 · DevSecOps & Software Development Security and
+  cross-cutting host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All software engineering teams and development projects across the enterprise.
+- All new software architectures, API redesigns, and significant feature updates.
+- All software engineering products and project backlogs.
+- All software release pipelines and deployment staging environments.
+- All software developers, QA engineers, and engineering management personnel.
+- All public-facing software applications, APIs, and open-source repositories.
+- All software engineering teams and product incident response processes.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to SCM repository settings, branch protection rules, CI/CD
+  workflow YAML, SAST/SCA/DAST consoles, artifact registries, and SDLC policy artifacts.
+- **Permissions:** Repository/organization security auditor and pipeline configuration read permissions.
+- **Preparation:** Inventory in-scope repositories, CI runners, build pipelines, artifact feeds, and
+  deployment gates before inspection.
+- **Authorisation:** Verification must be performed with written authorization of engineering and
+  DevSecOps leads; active DAST/exploit validation must run exclusively in non-production environments.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DEV-SDLC-001 Organization-Wide SSDLC Policy and Security Role Definition
 
@@ -53,9 +106,8 @@ post-incident retrospectives drive continuous lifecycle refinement.
   appointment records.
 - **Remediation:** Draft and publish a comprehensive SSDLC policy aligned with NIST SP 800-218. Appoint and
   train Security Champions within each software development squad.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, SA-3, SA-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.1.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  SA-3, SA-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DEV-SDLC-002 Threat Modeling and Secure Architecture Review
 
@@ -80,9 +132,8 @@ post-incident retrospectives drive continuous lifecycle refinement.
 - **Evidence:** Threat model artifacts (DFDs, threat matrices), design review sign-off records, and backlog tickets.
 - **Remediation:** Integrate threat modeling sessions into early sprint planning. Require threat model completion
   and AppSec sign-off as mandatory criteria for architecture design approval.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, SA-8, RA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.1.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  SA-8, RA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DEV-SDLC-003 Security Requirements Engineering and Traceability Matrix
 
@@ -107,9 +158,8 @@ post-incident retrospectives drive continuous lifecycle refinement.
 - **Evidence:** Requirement specifications, Jira security epics and user stories, and test case traceability reports.
 - **Remediation:** Author standardized security requirement templates based on OWASP ASVS. Mandate inclusion of
   security user stories in sprint backlog grooming.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, SA-4, CA-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.1.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  SA-4, CA-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DEV-SDLC-004 Phase-Gate Security Criteria and Deployment Sign-Off
 
@@ -135,9 +185,8 @@ post-incident retrospectives drive continuous lifecycle refinement.
 - **Evidence:** Pipeline gate configuration files, build failure logs for security test breaks, and sign-off records.
 - **Remediation:** Implement automated quality gates in release pipelines. Configure CI/CD orchestrators to reject
   deployment triggers when security test stages report unresolved high or critical findings.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, CM-3, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  CM-3, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DEV-SDLC-005 Role-Specific Developer Security Training and Certification
 
@@ -163,9 +212,8 @@ post-incident retrospectives drive continuous lifecycle refinement.
 - **Evidence:** Training course outlines, LMS completion transcripts, and repository access onboarding audit logs.
 - **Remediation:** Deploy interactive developer security training platforms (such as Secure Code Warrior or internal
   AppSec labs). Automate reminders and track annual compliance metrics.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, AT-2, AT-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.1.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  AT-2, AT-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DEV-SDLC-006 Vulnerability Disclosure and Coordinated Vulnerability Management
 
@@ -219,6 +267,60 @@ post-incident retrospectives drive continuous lifecycle refinement.
 - **Evidence:** Post-incident review documents, Jira preventive action tickets, and updated SAST or linter rulesets.
 - **Remediation:** Mandate post-incident reviews for all P1/P2 security vulnerabilities. Require AppSec validation
   of regression test cases and automated scanner rule enhancements before closing post-incident reports.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, CP-2, IR-4, SI-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.1.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  CP-2, IR-4, SI-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DEV-SDLC-001 | Organization-Wide SSDLC Policy and Security Role Definition | Required | NOT-TESTED | | | | |
+| DEV-SDLC-002 | Threat Modeling and Secure Architecture Review | Required | NOT-TESTED | | | | |
+| DEV-SDLC-003 | Security Requirements Engineering and Traceability Matrix | Required | NOT-TESTED | | | | |
+| DEV-SDLC-004 | Phase-Gate Security Criteria and Deployment Sign-Off | Required | NOT-TESTED | | | | |
+| DEV-SDLC-005 | Role-Specific Developer Security Training and Certification | Recommended | NOT-TESTED | | | | |
+| DEV-SDLC-006 | Vulnerability Disclosure and Coordinated Vulnerability Management | Required | NOT-TESTED | | | | |
+| DEV-SDLC-007 | Post-Incident Review and Continuous SSDLC Improvement | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 5 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- IETF RFC 9116 A File Format to Aid in Security Vulnerability Disclosure (RFC 9116) —
+  <https://www.rfc-editor.org/info/rfc9116> — IETF Trust Legal Provisions
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

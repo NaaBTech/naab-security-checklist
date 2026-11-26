@@ -236,9 +236,9 @@ deployment or a defined scope with the written authorisation of the system owner
   constant-time delay or a dummy hash computation for unknown usernames, and replace
   short-circuit comparisons with constant-time equivalents. Confirm the change
   against the request matrix.
-- **References:** OWASP ASVS v5.0.0, V6.3.8 — <https://asvs.owasp.org/> OWASP ASVS
-  v5.0.0, V11.2.4 — <https://asvs.owasp.org/> OWASP Top 10 2021, A07
-  Identification and Authentication Failures — <https://top10.owasp.org/>
+- **References:** OWASP ASVS v5.0.0, V6.3.8 — <https://asvs.owasp.org/>; OWASP ASVS
+  v5.0.0, V11.2.4 — <https://asvs.owasp.org/>; OWASP Top 10:2025, A07
+  Authentication Failures — <https://top10.owasp.org/>
 
 ### WEB-PWDSTORE-005 Password Storage Can Be Migrated Without Forcing a Reset
 
@@ -364,13 +364,13 @@ applications and accounts actually in scope, and those explicitly excluded.
 - OWASP Cheat Sheet Series, Password Storage Cheat Sheet —
   <https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html> —
   CC BY-SA 4.0
-- OWASP Top 10 2021, A07 Identification and Authentication Failures —
+- OWASP Top 10:2025, A07 Authentication Failures —
   <https://top10.owasp.org/> — OWASP
-- NIST SP 800-63B, Digital Identity Guidelines: Authentication and Lifecycle
-  Management — <https://csrc.nist.gov/pubs/sp/800/63/3/final> — US Government
+- NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator
+  Management — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final> — US Government
   public domain
 - NIST SP 800-132, Recommendation for Password-Based Key Derivation —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
+  <https://csrc.nist.gov/pubs/sp/800/132/final> — US Government public domain
 
 ---
 

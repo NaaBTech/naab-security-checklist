@@ -51,6 +51,7 @@ totaling 17 security documents and 119 controls:
 | Amazon Web Services Profile | `CLD-AWS` | Draft | Authoring Complete | 7 | [View](aws-profile.md) |
 | Microsoft Azure Profile | `CLD-AZURE` | Draft | Authoring Complete | 7 | [View](azure-profile.md) |
 | Google Cloud Platform Profile | `CLD-GCP` | Draft | Authoring Complete | 7 | [View](gcp-profile.md) |
+| **Domain Total** | | | | **119** | |
 
 ## Relevant Standards
 

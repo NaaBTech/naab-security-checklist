@@ -76,8 +76,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Command execution is avoided.
 - **Evidence:** The source code.
 - **Remediation:** Remove command execution or isolate it.
-- **References:** OWASP ASVS v5.0.0, V1.3.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.2.5, V1.3.2 — <https://asvs.owasp.org/>
 
 ### WEB-CMDTEMPL-002 Input Is Validated for OS Commands
 
@@ -97,8 +97,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Input is validated for OS commands.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Add allowlist validation.
-- **References:** OWASP ASVS v5.0.0, V1.3.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.2.5 — <https://asvs.owasp.org/>
 
 ### WEB-CMDTEMPL-003 Safe APIs Are Used
 
@@ -118,8 +118,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Safe APIs are used.
 - **Evidence:** The source code.
 - **Remediation:** Replace shell functions with safe APIs.
-- **References:** OWASP ASVS v5.0.0, V1.3.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.2.5, V1.3.2, V1.3.3 — <https://asvs.owasp.org/>
 
 ### WEB-CMDTEMPL-004 Template Engines Are Used Safely
 
@@ -139,8 +139,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Template engines are used safely.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Enable auto-escaping and prevent user-controlled templates.
-- **References:** OWASP ASVS v5.0.0, V1.3.4 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.3.7 — <https://asvs.owasp.org/>
 
 ### WEB-CMDTEMPL-005 Template Evaluation Is Sandboxed
 
@@ -161,8 +161,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Template evaluation is sandboxed.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Sandbox template evaluation.
-- **References:** OWASP ASVS v5.0.0, V1.3.5 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.3.5, V1.3.7 — <https://asvs.owasp.org/>
 
 ### WEB-CMDTEMPL-006 Expression Language Injection Is Prevented
 
@@ -183,8 +183,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Expression language injection is prevented.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Prevent user input from being evaluated as an expression.
-- **References:** OWASP ASVS v5.0.0, V1.3.6 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.3.2, V1.3.7 — <https://asvs.owasp.org/>
 
 ### WEB-CMDTEMPL-007 Expression Evaluation Is Safe
 
@@ -204,8 +204,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Expression evaluation is safe.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Sandbox expression evaluation.
-- **References:** OWASP ASVS v5.0.0, V1.3.7 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.3.2, V1.3.7 — <https://asvs.owasp.org/>
 
 ### WEB-CMDTEMPL-008 Command Injection Is Tested
 
@@ -226,8 +226,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Injection is tested in the pipeline.
 - **Evidence:** The test suite and the pipeline configuration.
 - **Remediation:** Add injection tests to the pipeline.
-- **References:** OWASP ASVS v5.0.0, V1.3.8 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.2.5, V1.3.7 — <https://asvs.owasp.org/>
 
 ## 6. Assessment Summary
 

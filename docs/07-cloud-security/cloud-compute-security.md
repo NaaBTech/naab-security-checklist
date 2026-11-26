@@ -1,16 +1,19 @@
 # Cloud Compute Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-COMPUTE
-**Last Reviewed:** 2026-11-21
+## Metadata
 
----
+- **Checklist ID:** CLD-COMPUTE
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-21
+- **Last Reviewed:** 2026-11-21
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Cloud compute infrastructure represents the dynamic execution environment hosting enterprise applications, background microservices,
 data pipelines, and serverless logic. Whether provisioned as virtual machine instances (AWS EC2, Azure VMs, GCP Compute Engine),
@@ -23,9 +26,9 @@ AWS, Azure, and Google Cloud Platform. It covers IMDSv2 enforcement, continuous 
 Confidential Computing memory encryption, tunnel-free administrative access (SSM/Bastion/IAP), ephemeral instance rotation, and
 cryptographic host storage sanitization.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Virtual machine instances across AWS (EC2), Microsoft Azure (Virtual Machines), and Google Cloud Platform (Compute Engine).
 - Instance Metadata Service (IMDS) configuration, token-based session enforcement, and network hop limit restriction.
@@ -36,7 +39,9 @@ The scope of this checklist encompasses:
 - Stateless, ephemeral compute auto-scaling patterns and automated periodic instance cycling.
 - Host-level root and ephemeral volume encryption, swap space protection, and cryptographic data sanitization.
 
-## 3. Key Concepts and Architecture
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Hardening cloud compute requires defense-in-depth across the hypervisor, operating system, and runtime execution boundaries:
 
@@ -53,7 +58,16 @@ Hardening cloud compute requires defense-in-depth across the hypervisor, operati
 5. **Least-Privilege Serverless Isolation:** Serverless functions execute within isolated micro-VM sandboxes, utilize dedicated IAM
    roles per function, operate with read-only root filesystems, and communicate through private VPC attachments.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Auditors and security engineers evaluating cloud compute security MUST:
 
@@ -70,9 +84,14 @@ Auditors and security engineers evaluating cloud compute security MUST:
 6. **Audit Host Storage and Volume Encryption:** Verify that all attached block storage volumes (EBS, Managed Disks, Persistent Disks)
    are encrypted with customer-managed keys and that ephemeral swap space is cryptographically wiped.
 
----
+### Verification safety
 
-## 5. Security Controls and Verifiable Requirements
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-COMPUTE-001 Virtual Machine Instance Metadata Service (IMDSv2) Enforcement
 
@@ -294,24 +313,58 @@ Auditors and security engineers evaluating cloud compute security MUST:
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
   Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-COMPUTE-001` | Virtual Machine Instance Metadata Service (IMDSv2) Enforcement | Required | Draft | Automated |
-| `CLD-COMPUTE-002` | Agentless and Agent-Based Compute Vulnerability Assessment | Required | Draft | Automated |
-| `CLD-COMPUTE-003` | Serverless Function Runtime Hardening and Ephemeral Execution Security | Required | Draft | Automated |
-| `CLD-COMPUTE-004` | Cryptographic Attestation and Confidential Computing VM Isolation | Recommended | Draft | Automated |
-| `CLD-COMPUTE-005` | Secure Administrative Access and Elimination of Bastion Hosts | Required | Draft | Automated |
-| `CLD-COMPUTE-006` | Ephemeral Infrastructure and Automated Auto-Scaling Instance Replacement | Recommended | Draft | Automated |
-| `CLD-COMPUTE-007` | Host-Level Storage Encryption and Ephemeral Swap/Scratch Sanitization | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-COMPUTE-001 | Virtual Machine Instance Metadata Service (IMDSv2) Enforcement | Required | NOT-TESTED | | | | |
+| CLD-COMPUTE-002 | Agentless and Agent-Based Compute Vulnerability Assessment | Required | NOT-TESTED | | | | |
+| CLD-COMPUTE-003 | Serverless Function Runtime Hardening and Ephemeral Execution Security | Required | NOT-TESTED | | | | |
+| CLD-COMPUTE-004 | Cryptographic Attestation and Confidential Computing VM Isolation | Recommended | NOT-TESTED | | | | |
+| CLD-COMPUTE-005 | Secure Administrative Access and Elimination of Bastion Hosts | Required | NOT-TESTED | | | | |
+| CLD-COMPUTE-006 | Ephemeral Infrastructure and Automated Auto-Scaling Instance Replacement | Recommended | NOT-TESTED | | | | |
+| CLD-COMPUTE-007 | Host-Level Storage Encryption and Ephemeral Swap/Scratch Sanitization | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 5 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
+- Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
+  MICROSOFT-PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
 
 ---
 
-## 7. Change History
-
-| Date | Version | Author | Description |
-|---|---|---|---|
-| 2026-11-21 | 1.0.0 | Security Engineering | Initial release of Cloud Compute Security Checklist. |
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

@@ -107,6 +107,8 @@ def validate(root: Path, strict: bool = False) -> Report:
     checks.check_control_references(documents, control_registry, report)
     checks.check_internal_links(root, documents, report)
     checks.check_source_registry(documents, sources, report)
+    if sources:
+        checks.check_source_markdown_sync(root, sources, report)
     checks.check_asvs_citations(documents, asvs_requirements, report)
     checks.check_mappings(root, documents, control_registry, asvs_requirements, report)
     checks.check_markdown_hygiene(root, documents, report)

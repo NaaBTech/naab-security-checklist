@@ -19,7 +19,7 @@ It contains two distinct kinds of content:
    Microsoft SQL Server, Oracle Database and MongoDB.
 
 The separation is deliberate and is enforced by the control identifier scheme: vendor-specific
-controls use the vendor as the topic segment (`DB-MYSQL-001`, `DB-PGSQL-001`,
+controls use the vendor as the topic segment (`DB-MYSQL-001`, `DB-MARIADB-001`, `DB-PGSQL-001`,
 `DB-MSSQL-001`, `DB-ORACLE-001`, `DB-MONGODB-001`), so no vendor's recommendation can ever be
 read as another vendor's. A MySQL setting is never presented as a PostgreSQL setting, and a
 control that is genuinely cross-vendor is stated once in the universal family.
@@ -62,6 +62,7 @@ totaling 21 security documents and 147 controls:
 | Microsoft SQL Server Profile | `DB-MSSQL` | Draft | Authoring Complete | 7 | [mssql-profile.md](mssql-profile.md) |
 | Oracle Database Profile | `DB-ORACLE` | Draft | Authoring Complete | 7 | [oracle-profile.md](oracle-profile.md) |
 | MongoDB Profile | `DB-MONGODB` | Draft | Authoring Complete | 7 | [mongodb-profile.md](mongodb-profile.md) |
+| **Domain Total** | | | | **147** | |
 
 ## Relevant Standards
 

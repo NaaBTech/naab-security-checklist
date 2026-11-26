@@ -77,8 +77,8 @@ All controls are read-only.
 - **Expected Result:** Password reset uses a secure, single-use, time-limited token.
 - **Evidence:** The reset flow and the token.
 - **Remediation:** Implement secure password reset.
-- **References:** OWASP ASVS v5.0.0, V6.6.1 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 5.1.2 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 4.2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V6.4.1, V6.4.3 — <https://asvs.owasp.org/>
 
 ### WEB-AUTHRECOVERY-002 Reset Tokens Are Invalidated After Use
 
@@ -97,8 +97,8 @@ All controls are read-only.
 - **Expected Result:** Used tokens are invalidated.
 - **Evidence:** The test result.
 - **Remediation:** Invalidate tokens after use.
-- **References:** OWASP ASVS v5.0.0, V6.6.2 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 5.1.2 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 4.2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V6.4.1, V6.4.3 — <https://asvs.owasp.org/>
 
 ### WEB-AUTHRECOVERY-003 Account Recovery Verifies Identity
 
@@ -117,8 +117,8 @@ All controls are read-only.
 - **Expected Result:** Recovery verifies identity through a registered channel.
 - **Evidence:** The recovery flow.
 - **Remediation:** Replace security questions with verified channels.
-- **References:** OWASP ASVS v5.0.0, V6.6.3 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 5.1.2 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 4.2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V6.4.2, V6.4.4 — <https://asvs.owasp.org/>
 
 ### WEB-AUTHRECOVERY-004 Remember-Me Tokens Are Secure
 
@@ -139,8 +139,8 @@ All controls are read-only.
 - **Expected Result:** Remember-me tokens are secure and revocable.
 - **Evidence:** The source code and the configuration.
 - **Remediation:** Secure the remember-me tokens.
-- **References:** OWASP ASVS v5.0.0, V7.2.1 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 7.2 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 5 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V7.2.2, V7.2.3 — <https://asvs.owasp.org/>
 
 ### WEB-AUTHRECOVERY-005 Persistent Login Is Limited
 
@@ -159,8 +159,8 @@ All controls are read-only.
 - **Expected Result:** Persistent login has a limited duration.
 - **Evidence:** The configuration and the documentation.
 - **Remediation:** Limit the persistent login duration.
-- **References:** OWASP ASVS v5.0.0, V7.2.2 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 7.2 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 5 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V7.3.1, V7.3.2 — <https://asvs.owasp.org/>
 
 ### WEB-AUTHRECOVERY-006 Reauthentication Is Required for Sensitive Operations
 
@@ -180,8 +180,8 @@ All controls are read-only.
 - **Expected Result:** Sensitive operations require re-authentication.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Require re-authentication for sensitive operations.
-- **References:** OWASP ASVS v5.0.0, V7.2.3 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 4.3 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V7.5.1, V7.5.3 — <https://asvs.owasp.org/>
 
 ### WEB-AUTHRECOVERY-007 Step-Up Authentication Is Used
 
@@ -203,8 +203,8 @@ All controls are read-only.
 - **Expected Result:** High-risk operations require step-up.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Require step-up for high-risk operations.
-- **References:** OWASP ASVS v5.0.0, V7.2.4 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 4.3 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V7.5.3 — <https://asvs.owasp.org/>
 
 ### WEB-AUTHRECOVERY-008 Session Is Re-Validated After Authentication Changes
 
@@ -226,8 +226,8 @@ All controls are read-only.
 - **Expected Result:** Sessions are invalidated after authentication changes.
 - **Evidence:** The test result.
 - **Remediation:** Invalidate sessions after authentication changes.
-- **References:** OWASP ASVS v5.0.0, V7.2.4 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V7.2.4, V7.4.3 — <https://asvs.owasp.org/>
 
 ### WEB-AUTHRECOVERY-009 Recovery Events Are Logged
 
@@ -295,8 +295,8 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-53 Rev. 5, _Security and Privacy Controls for Information Systems and
   Organizations_ (Release 5.2.0) —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
-- NIST SP 800-63-3, _Digital Identity Guidelines_ (2020) —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final> — US Government public domain
+- NIST SP 800-63B-4, _Digital Identity Guidelines: Authentication and Authenticator Management_ (July 2025) —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final> — US Government public domain
 - OWASP ASVS v5.0.0 — <https://asvs.owasp.org/> — CC BY-SA 4.0
 - OWASP Top 10:2025 — <https://top10.owasp.org/> — CC BY-SA 4.0
 

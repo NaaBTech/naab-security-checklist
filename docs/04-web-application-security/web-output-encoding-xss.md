@@ -75,8 +75,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Output encoding is context-aware.
 - **Evidence:** The source code.
 - **Remediation:** Apply context-aware encoding.
-- **References:** OWASP ASVS v5.0.0, V1.1.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.1.2, V1.2.1 — <https://asvs.owasp.org/>
 
 ### WEB-OUTENC-002 Cross-Site Scripting Is Prevented
 
@@ -96,8 +96,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** XSS is prevented.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Encode output and validate input.
-- **References:** OWASP ASVS v5.0.0, V1.1.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.1.2, V1.2.1, V3.2.2 — <https://asvs.owasp.org/>
 
 ### WEB-OUTENC-003 DOM-Based XSS Is Prevented
 
@@ -119,8 +119,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** DOM-based XSS is prevented.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Encode untrusted data in client-side code.
-- **References:** OWASP ASVS v5.0.0, V3.1.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.2.2, V3.2.3 — <https://asvs.owasp.org/>
 
 ### WEB-OUTENC-004 HTML Injection Is Prevented
 
@@ -139,8 +139,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** HTML injection is prevented.
 - **Evidence:** The test result.
 - **Remediation:** Encode HTML in user input.
-- **References:** OWASP ASVS v5.0.0, V1.1.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.2.1, V1.3.1 — <https://asvs.owasp.org/>
 
 ### WEB-OUTENC-005 JavaScript Context Security Is Enforced
 
@@ -160,8 +160,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** JavaScript context is secure.
 - **Evidence:** The source code.
 - **Remediation:** Remove eval and use safe parsing.
-- **References:** OWASP ASVS v5.0.0, V3.1.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.2.3 — <https://asvs.owasp.org/>
 
 ### WEB-OUTENC-006 Template Auto-Escaping Is Enabled
 
@@ -180,8 +180,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Template auto-escaping is enabled.
 - **Evidence:** The template configuration.
 - **Remediation:** Enable auto-escaping.
-- **References:** OWASP ASVS v5.0.0, V3.1.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.1.2, V1.3.7 — <https://asvs.owasp.org/>
 
 ### WEB-OUTENC-007 Encoding Is Verified
 
@@ -200,8 +200,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Encoding is verified.
 - **Evidence:** The verification records.
 - **Remediation:** Add encoding verification.
-- **References:** OWASP ASVS v5.0.0, V3.1.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.1.2, V1.2.1 — <https://asvs.owasp.org/>
 
 ### WEB-OUTENC-008 XSS Is Tested
 
@@ -220,8 +220,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** XSS is tested in the pipeline.
 - **Evidence:** The test suite and the pipeline configuration.
 - **Remediation:** Add XSS tests to the pipeline.
-- **References:** OWASP ASVS v5.0.0, V3.1.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.1.2, V1.2.1 — <https://asvs.owasp.org/>
 
 ## 6. Assessment Summary
 

@@ -1,16 +1,20 @@
 # Database Encryption at Rest Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-ENCREST
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-ENCREST
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Encryption at rest is a foundational security control that protects sensitive database contents against physical theft of storage media,
 unauthorized access to underlying operating system volume blocks, storage volume cloning, and decommissioned disk exposure.
@@ -18,9 +22,9 @@ This checklist establishes verifiable technical requirements for deploying crypt
 databases, encompassing Transparent Data Encryption (TDE), tablespace encryption, cryptographic key hierarchies, hardware security
 module (HSM) and cloud Key Management Service (KMS) integration, zero-downtime key rotation, and backup snapshot encryption.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Transparent Data Encryption (TDE) for tablespaces, database files, transaction write-ahead logs (WAL), and tempdb files.
 - Operating system storage volume, virtual disk, and block storage encryption.
@@ -30,11 +34,15 @@ The scope of this checklist encompasses:
 - Key lifecycle governance, automated zero-downtime key re-encryption, and keystore backup procedures.
 - Mandatory encryption of all automated database snapshots, differential backups, and archival export files.
 
-*Out of Scope:* Transport-layer encryption (TLS client connections and inter-node replication wire security) is governed in
-database encryption in transit controls (DB-ENCTRANSIT). Database-side injection mitigation is covered in
-`sql-injection-protection.md`.
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Transport-layer encryption (TLS client connections and inter-node replication wire security) is governed in
+- database encryption in transit controls (DB-ENCTRANSIT). Database-side injection mitigation is covered in
+- `sql-injection-protection.md`.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Effective database encryption at rest relies on a multi-tiered cryptographic architecture:
 
@@ -52,7 +60,16 @@ Effective database encryption at rest relies on a multi-tiered cryptographic arc
 4. **Keystore and Wallet Lifecycle:** Storage of database master keys in hardware-backed keystores (AWS KMS, Azure Key Vault, HashiCorp
    Vault, Oracle Wallet, or PKCS#11 HSMs) decoupled from database data volumes.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 - Database administrative privileges (`SYSDBA`, `SUPERUSER`, `CONTROL SERVER`, or cloud database administrator role).
 - Access to database server host operating system and cloud storage configuration consoles.
@@ -60,9 +77,14 @@ Effective database encryption at rest relies on a multi-tiered cryptographic arc
 - Execution of database queries checking encryption status of tablespaces, logs, and database files.
 - Inspection of database backup manifests to verify ciphertext status prior to off-site replication.
 
----
+### Verification safety
 
-## 5. Security Controls
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-ENCREST-001 Transparent Data Encryption (TDE) for Database Storage
 
@@ -265,31 +287,67 @@ Effective database encryption at rest relies on a multi-tiered cryptographic arc
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   OWASP ASVS v5.0.0, V14.2.4 — <https://asvs.owasp.org/>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-ENCREST-001` | Transparent Data Encryption (TDE) for Database Storage | Required | Draft | Automated |
-| `DB-ENCREST-002` | Tablespace and Storage Volume-Level Encryption Enforcement | Required | Draft | Automated |
-| `DB-ENCREST-003` | Cryptographic Key Hierarchy and Master Key Management | Required | Draft | Manual |
-| `DB-ENCREST-004` | Envelope Encryption and External Key Management Service (KMS) Integration | Recommended | Draft | Automated |
-| `DB-ENCREST-005` | Application and Column-Level Cryptographic Protection for Sensitive Fields | Recommended | Draft | Automated |
-| `DB-ENCREST-006` | Zero-Downtime Key Rotation and Keystore Lifecycle | Required | Draft | Manual |
-| `DB-ENCREST-007` | Database Backup and Snapshot Encryption Enforcement | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-ENCREST-001 | Transparent Data Encryption (TDE) for Database Storage | Required | NOT-TESTED | | | | |
+| DB-ENCREST-002 | Tablespace and Storage Volume-Level Encryption Enforcement | Required | NOT-TESTED | | | | |
+| DB-ENCREST-003 | Cryptographic Key Hierarchy and Master Key Management | Required | NOT-TESTED | | | | |
+| DB-ENCREST-004 | Envelope Encryption and External Key Management Service (KMS) Integration | Recommended | NOT-TESTED | | | | |
+| DB-ENCREST-005 | Application and Column-Level Cryptographic Protection for Sensitive Fields | Recommended | NOT-TESTED | | | | |
+| DB-ENCREST-006 | Zero-Downtime Key Rotation and Keystore Lifecycle | Required | NOT-TESTED | | | | |
+| DB-ENCREST-007 | Database Backup and Snapshot Encryption Enforcement | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 5 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- PostgreSQL Documentation (16 / 17) — <https://www.postgresql.org/docs/> — PostgreSQL License
+- MySQL Reference Manual (8.4 LTS) — <https://dev.mysql.com/doc/refman/8.4/en/> — GPLv2 / Commercial
+- NIST SP 800-57 Key Management — <https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final> — US-GOV-PUBLIC-DOMAIN
+- Microsoft SQL Server Security Documentation (2022) —
+  <https://learn.microsoft.com/en-us/sql/relational-databases/security/> — Microsoft Documentation License
+
+**Related checklists**
+
+- [database-access-control.md](database-access-control.md) (`DB-ACCESS`)
+- [database-authentication.md](database-authentication.md) (`DB-AUTH`)
+- [database-privilege-management.md](database-privilege-management.md) (`DB-PRIV`)
+- [database-network-exposure.md](database-network-exposure.md) (`DB-NETWORK`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/06-database-security/database-access-control.md` (`DB-ACCESS`)
-- `docs/06-database-security/database-authentication.md` (`DB-AUTH`)
-- `docs/06-database-security/database-privilege-management.md` (`DB-PRIV`)
-- `docs/06-database-security/database-network-exposure.md` (`DB-NETWORK`)
-- Database encryption in transit controls (DB-ENCTRANSIT)
-- Database configuration hardening controls (DB-HARDENING)
-- Database backup security controls (planned, DB-BACKUP)
-- NIST SP 800-53 Rev. 5: SC-12, SC-13, SC-28, CP-9
-- NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management
-- OWASP ASVS v5.0.0: Chapters V11 (Cryptography) and V14 (Data Protection)
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

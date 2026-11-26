@@ -1,16 +1,20 @@
 # Database Replication Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-REPLICATION
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-REPLICATION
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 High-availability database architectures, distributed database clusters, and read-scaling topologies rely on continuous replication
 mechanisms to synchronize transactions from primary instances to standby replicas. Because replication streams transmit every committed
@@ -21,9 +25,9 @@ This checklist provides verifiable technical requirements for securing database 
 mandatory transport-layer encryption, dedicated least-privilege replication credentials, read-only enforcement on secondary nodes,
 replication lag alerting, cluster membership authentication, binlog retention bounds, and split-brain containment.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Transport-layer security (TLS 1.3 / 1.2) and mutual authentication for all inter-node replication feeds and cluster traffic.
 - Dedicated least-privilege replication service accounts decoupled from administrative and application database roles.
@@ -33,10 +37,14 @@ The scope of this checklist encompasses:
 - Write-ahead log (WAL) and binary log (binlog) storage retention bounds and replication slot protection.
 - Fencing mechanisms, quorum-based voting, and split-brain prevention protocols.
 
-*Out of Scope:* General database network isolation and subnet boundaries are governed in `database-network-exposure.md`.
-Application-level high-availability failover routing is detailed in `database-availability-resilience.md`.
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- General database network isolation and subnet boundaries are governed in `database-network-exposure.md`.
+- Application-level high-availability failover routing is detailed in `database-availability-resilience.md`.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Securing database replication requires defense-in-depth across the data transmission and cluster membership planes:
 
@@ -53,7 +61,16 @@ Securing database replication requires defense-in-depth across the data transmis
    Enforcing odd-numbered quorum nodes (or witness/arbiter daemons) and automated STONITH ("Shoot The Other Node In The Head") fencing
    prevents split-brain data divergence and conflicting writes.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 - Administrative query privileges on primary and standby database nodes.
 - Access to database cluster configuration files (`postgresql.conf`, `pg_hba.conf`, `my.cnf`, MongoDB replica set configuration).
@@ -61,9 +78,14 @@ Securing database replication requires defense-in-depth across the data transmis
 - Query interface access to replication monitoring catalog views (`pg_stat_replication`, `SHOW REPLICA STATUS`).
 - Access to cluster management consoles (Patroni, Pacemaker/Corosync, Orchestrator, MongoDB Ops Manager).
 
----
+### Verification safety
 
-## 5. Security Controls
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-REPLICATION-001 Mandatory Transport Encryption and Mutual TLS for Replication Links
 
@@ -258,29 +280,65 @@ Securing database replication requires defense-in-depth across the data transmis
 - **References:** NIST SP 800-53 Rev. 5, CP-2, CP-10, SC-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-REPLICATION-001` | Mandatory Transport Encryption and Mutual TLS for Replication Links | Required | Draft | Automated |
-| `DB-REPLICATION-002` | Dedicated Least-Privilege Replication User Accounts | Required | Draft | Automated |
-| `DB-REPLICATION-003` | Strict Read-Only Enforcement on Standby Replicas | Required | Draft | Automated |
-| `DB-REPLICATION-004` | Continuous Replication Lag Monitoring and Heartbeat Alerting | Required | Draft | Automated |
-| `DB-REPLICATION-005` | Cluster Membership Authentication and Cryptographic Node Enrollment | Required | Draft | Automated |
-| `DB-REPLICATION-006` | Write-Ahead Log Retention Bounds and Replication Slot Protection | Required | Draft | Automated |
-| `DB-REPLICATION-007` | Split-Brain Mitigation, Quorum Governance, and Node Fencing | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-REPLICATION-001 | Mandatory Transport Encryption and Mutual TLS for Replication Links | Required | NOT-TESTED | | | | |
+| DB-REPLICATION-002 | Dedicated Least-Privilege Replication User Accounts | Required | NOT-TESTED | | | | |
+| DB-REPLICATION-003 | Strict Read-Only Enforcement on Standby Replicas | Required | NOT-TESTED | | | | |
+| DB-REPLICATION-004 | Continuous Replication Lag Monitoring and Heartbeat Alerting | Required | NOT-TESTED | | | | |
+| DB-REPLICATION-005 | Cluster Membership Authentication and Cryptographic Node Enrollment | Required | NOT-TESTED | | | | |
+| DB-REPLICATION-006 | Write-Ahead Log Retention Bounds and Replication Slot Protection | Required | NOT-TESTED | | | | |
+| DB-REPLICATION-007 | Split-Brain Mitigation, Quorum Governance, and Node Fencing | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-52 Guidelines for TLS Implementations (2) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- PostgreSQL Documentation (16 / 17) — <https://www.postgresql.org/docs/> — PostgreSQL License
+
+**Related checklists**
+
+- [database-network-exposure.md](database-network-exposure.md) (`DB-NETWORK`)
+- [encryption-in-transit.md](encryption-in-transit.md) (`DB-ENCTRANSIT`)
+- [`database-availability-resilience.md`](database-availability-resilience.md) (`DB-AVAIL`)
+- [`database-monitoring.md`](database-monitoring.md) (`DB-MONITOR`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/06-database-security/database-network-exposure.md` (`DB-NETWORK`)
-- `docs/06-database-security/encryption-in-transit.md` (`DB-ENCTRANSIT`)
-- [`database-availability-resilience.md`](database-availability-resilience.md) (`DB-AVAIL`)
-- [`database-monitoring.md`](database-monitoring.md) (`DB-MONITOR`)
-- NIST SP 800-52 Rev. 2: Guidelines for TLS Implementations
-- NIST SP 800-53 Rev. 5: AC-3, AC-6, CP-2, CP-9, CP-10, IA-2, SC-5, SC-8, SC-13, SI-4
-- CIS Benchmarks: Database High Availability & Replication Security
-- OWASP ASVS v5.0.0: Chapter V12 (Secure Communication)
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

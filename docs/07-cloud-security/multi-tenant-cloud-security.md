@@ -1,16 +1,19 @@
 # Multi-Tenant Cloud Architecture Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-MULTITENANT
-**Last Reviewed:** 2026-11-21
+## Metadata
 
----
+- **Checklist ID:** CLD-MULTITENANT
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-21
+- **Last Reviewed:** 2026-11-21
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Multi-tenant cloud architectures—where physical and logical infrastructure, computing clusters, databases, and microservices are
 shared across multiple distinct customer organizations (tenants)—represent the foundational operational model for Software as a
@@ -23,9 +26,9 @@ models (pool vs. silo), tenant-aware contextual identity propagation, database-t
 sandboxing, per-tenant cryptographic separation (CMEK), 'noisy neighbor' resource quota throttling, and cryptographically verified
 tenant offboarding and data destruction.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Multi-tenant cloud architectures across pooled, siloed, and hybrid SaaS deployment models.
 - Contextual identity propagation, tenant ID claim binding in JWT tokens, and Attribute-Based Access Control (ABAC).
@@ -35,7 +38,9 @@ The scope of this checklist encompasses:
 - Tenant resource governance, noisy neighbor mitigation, and per-tenant rate limiting and concurrency throttling.
 - Tenant lifecycle de-provisioning, automated data purging, cryptographic erasure (crypto-shredding), and compliance attestation.
 
-## 3. Key Concepts and Architecture
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Secure multi-tenant cloud architecture enforces isolation across five concentric technical boundaries:
 
@@ -52,7 +57,16 @@ Secure multi-tenant cloud architecture enforces isolation across five concentric
 5. **Fair-Share Resource Governance:** Strict rate limiting, compute quotas, and database connection pooling prevent any single tenant
    from monopolizing shared resources ('noisy neighbor' effect) or causing Denial of Service for co-tenants.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Auditors and security engineers evaluating multi-tenant cloud security MUST:
 
@@ -69,9 +83,14 @@ Auditors and security engineers evaluating multi-tenant cloud security MUST:
 6. **Verify Tenant Offboarding Crypto-Shredding:** Test tenant deletion automation in a staging environment; confirm that disabling
    or destroying the tenant's KMS key renders all corresponding historical data permanently unrecoverable within 60 seconds.
 
----
+### Verification safety
 
-## 5. Security Controls and Verifiable Requirements
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-MULTITENANT-001 Tenant Boundary Isolation Models and Data Partitioning Architecture
 
@@ -296,24 +315,58 @@ Auditors and security engineers evaluating multi-tenant cloud security MUST:
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
   Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-MULTITENANT-001` | Tenant Boundary Isolation Models and Data Partitioning Architecture | Required | Draft | Automated |
-| `CLD-MULTITENANT-002` | Tenant-Aware Identity and Dynamic Contextual Access Tokens | Required | Draft | Automated |
-| `CLD-MULTITENANT-003` | Database-Tier Multi-Tenant Isolation and Row-Level Security (RLS) | Required | Draft | Automated |
-| `CLD-MULTITENANT-004` | Compute and Container Runtime Tenant Sandboxing | Required | Draft | Automated |
-| `CLD-MULTITENANT-005` | Cryptographic Tenant Data Separation and Per-Tenant KMS Keys | Recommended | Draft | Automated |
-| `CLD-MULTITENANT-006` | Noisy Neighbor Prevention and Per-Tenant Rate Limiting | Required | Draft | Automated |
-| `CLD-MULTITENANT-007` | Tenant Offboarding, Cryptographic Data Destruction, and Audit Attestation | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-MULTITENANT-001 | Tenant Boundary Isolation Models and Data Partitioning Architecture | Required | NOT-TESTED | | | | |
+| CLD-MULTITENANT-002 | Tenant-Aware Identity and Dynamic Contextual Access Tokens | Required | NOT-TESTED | | | | |
+| CLD-MULTITENANT-003 | Database-Tier Multi-Tenant Isolation and Row-Level Security (RLS) | Required | NOT-TESTED | | | | |
+| CLD-MULTITENANT-004 | Compute and Container Runtime Tenant Sandboxing | Required | NOT-TESTED | | | | |
+| CLD-MULTITENANT-005 | Cryptographic Tenant Data Separation and Per-Tenant KMS Keys | Recommended | NOT-TESTED | | | | |
+| CLD-MULTITENANT-006 | Noisy Neighbor Prevention and Per-Tenant Rate Limiting | Required | NOT-TESTED | | | | |
+| CLD-MULTITENANT-007 | Tenant Offboarding, Cryptographic Data Destruction, and Audit Attestation | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
+- Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
+  MICROSOFT-PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
 
 ---
 
-## 7. Change History
-
-| Date | Version | Author | Description |
-|---|---|---|---|
-| 2026-11-21 | 1.0.0 | Security Engineering | Initial release of Multi-Tenant Cloud Architecture Security Checklist. |
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

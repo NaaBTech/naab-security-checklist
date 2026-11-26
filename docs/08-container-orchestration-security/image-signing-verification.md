@@ -1,12 +1,19 @@
 # Image Signing and Verification Checklist
 
-**Checklist ID:** CTR-SIGNING
-**Domain:** 08 · Container & Orchestration Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** CTR-SIGNING
+- **Domain:** 08 · Container & Orchestration Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** Container hosts, OCI images, container registries, and Kubernetes clusters
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Container image signing and cryptographic verification guarantee the authenticity, provenance, and
 integrity of container artifacts throughout their lifecycle from build time to runtime deployment.
@@ -23,7 +30,54 @@ enforcing admission verification in Kubernetes clusters, logging signing events 
 transparency logs, implementing keyless signing architectures, ensuring signature immutability,
 and governing signing key lifecycles.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Cryptographic Container Image Signing in CI/CD Pipelines (`CTR-SIGNING-001`)
+- Automated Signature Verification at Cluster Admission (`CTR-SIGNING-002`)
+- Transparency Log Verification and Inclusion Proof Checking (`CTR-SIGNING-003`)
+- Keyless Identity-Based Signing with Ephemeral OIDC Workload Identity (`CTR-SIGNING-004`)
+- OCI Signature and Attestation Digest Immutability (`CTR-SIGNING-005`)
+- Segregation of Signing Credentials from Developer and General CI Environments (`CTR-SIGNING-006`)
+- Cryptographic Signing Key Lifecycle, Rotation, and Revocation Governance (`CTR-SIGNING-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 08 · Container & Orchestration Security and cross-cutting
+  host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All container images deployed into production and staging environments.
+- All Kubernetes clusters and container orchestration environments.
+- All container signing and verification architectures.
+- All automated CI/CD container build and release pipelines.
+- All container registries supporting OCI artifact storage.
+- All environments utilizing private key or KMS-based image signing.
+- All organizations using persistent cryptographic keys for container signing.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to Docker daemon / container runtime configuration, OCI
+  registries, cluster `kubeconfig` (audit RBAC), and IaC/Helm/GitOps manifests.
+- **Permissions:** Cluster read-only RBAC permissions, registry metadata read access, and host runtime
+  inspection (`docker info`, `crictl info`).
+- **Preparation:** Identify target cluster versions, CNI plugins, admission policy engines, and exempt
+  system namespaces prior to assessment.
+- **Authorisation:** Verification must be executed with written authorization of platform engineering;
+  intrusive pod/admission probes must target staging or isolated test namespaces.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CTR-SIGNING-001 Cryptographic Container Image Signing in CI/CD Pipelines
 
@@ -50,12 +104,11 @@ and governing signing key lifecycles.
   validation.
 - **Remediation:** Integrate Cosign or Notation into the CI/CD pipeline immediately following image build and push. Require valid
   signing before release triggers complete.
-- **References:** Sigstore Documentation — <https://docs.sigstore.dev/>;
-  Supply-chain Levels for Software Artifacts (SLSA) — <https://slsa.dev/spec/v1.0/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+- **References:** Sigstore Documentation — <https://docs.sigstore.dev/>; Supply-chain Levels for Software
+  Artifacts (SLSA) — <https://slsa.dev/spec/v1.0/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SI-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-218 —
+  <https://csrc.nist.gov/pubs/sp/800/218/final>
 
 ### CTR-SIGNING-002 Automated Signature Verification at Cluster Admission
 
@@ -84,10 +137,9 @@ and governing signing key lifecycles.
   unsigned images.
 - **Remediation:** Deploy Kyverno or Sigstore Policy Controller and configure a ClusterPolicy requiring valid cryptographic
   signatures on all container images matching production repository prefixes.
-- **References:** Sigstore Documentation — <https://docs.sigstore.dev/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+- **References:** Sigstore Documentation — <https://docs.sigstore.dev/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, SI-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-SIGNING-003 Transparency Log Verification and Inclusion Proof Checking
 
@@ -112,11 +164,10 @@ and governing signing key lifecycles.
 - **Evidence:** Transcript of cosign verify and rekor-cli query output showing valid transparency log entries.
 - **Remediation:** Configure Cosign and admission controllers with transparency log enforcement enabled (e.g., verifying
   'rekor.url' in policy controller definitions).
-- **References:** Sigstore Documentation — <https://docs.sigstore.dev/>;
-  Supply-chain Levels for Software Artifacts (SLSA) — <https://slsa.dev/spec/v1.0/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AU-2, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+- **References:** Sigstore Documentation — <https://docs.sigstore.dev/>; Supply-chain Levels for Software
+  Artifacts (SLSA) — <https://slsa.dev/spec/v1.0/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AU-2, SI-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-SIGNING-004 Keyless Identity-Based Signing with Ephemeral OIDC Workload Identity
 
@@ -143,12 +194,11 @@ and governing signing key lifecycles.
 - **Evidence:** CI/CD workflow definitions demonstrating keyless Cosign execution and verification command output.
 - **Remediation:** Adopt Sigstore keyless signing in CI workflows by granting 'id-token: write' permissions and verifying images
   using '--certificate-identity' and '--certificate-oidc-issuer'.
-- **References:** Sigstore Documentation — <https://docs.sigstore.dev/>;
-  Supply-chain Levels for Software Artifacts (SLSA) — <https://slsa.dev/spec/v1.0/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, IA-2, SC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+- **References:** Sigstore Documentation — <https://docs.sigstore.dev/>; Supply-chain Levels for Software
+  Artifacts (SLSA) — <https://slsa.dev/spec/v1.0/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, IA-2, SC-12 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-218 —
+  <https://csrc.nist.gov/pubs/sp/800/218/final>
 
 ### CTR-SIGNING-005 OCI Signature and Attestation Digest Immutability
 
@@ -166,17 +216,18 @@ and governing signing key lifecycles.
   1. Inspect repository tag immutability policies to verify that companion signature tags (`*.sig`, `*.att`) are covered under
      immutability protections:
      `aws ecr describe-repositories --repository-names <repo-name> --query 'repositories[*].imageTagMutability'`
-  2. Attempt to delete or overwrite an existing signature artifact in the repository:
-     `docker rmi <registry-domain>/<repo-name>:sha256-<digest>.sig 2>&1`
-  3. Verify that the registry enforces write-once protections on signature artifacts.
+  2. Attempt an authorized remote overwrite or deletion test against an immutable non-production companion signature artifact
+     using the registry API or CLI (for example, `aws ecr batch-delete-image --repository-name <repo-name> --image-ids
+     imageTag=sha256-<digest>.sig` when delete/immutability protections apply, or `oras push` overwriting the existing tag).
+  3. Verify that the remote registry rejects mutable tag overwrite or unauthorized deletion with an access/immutability error
+     and preserves write-once protections on signature artifacts.
 - **Expected Result:** Signature artifacts inherit repository tag immutability and cannot be modified or deleted post-publication.
 - **Evidence:** Repository immutability configuration settings and rejected artifact deletion logs.
 - **Remediation:** Ensure repository tag immutability rules apply across all tags, including companion artifact suffixes (`*.sig`
   and `*.att`).
-- **References:** Sigstore Documentation — <https://docs.sigstore.dev/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+- **References:** Sigstore Documentation — <https://docs.sigstore.dev/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SI-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-SIGNING-006 Segregation of Signing Credentials from Developer and General CI Environments
 
@@ -201,10 +252,9 @@ and governing signing key lifecycles.
 - **Evidence:** IAM and KMS policy documents demonstrating strict principal segregation for signing operations.
 - **Remediation:** Restrict kms:Sign or signing key access to a dedicated release runner role. Separate build and sign stages into
   independent pipeline jobs with distinct credentials.
-- **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-6, SC-12, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5,
+  AC-6, SC-12, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-218 —
+  <https://csrc.nist.gov/pubs/sp/800/218/final>
 
 ### CTR-SIGNING-007 Cryptographic Signing Key Lifecycle, Rotation, and Revocation Governance
 
@@ -230,7 +280,63 @@ and governing signing key lifecycles.
 - **Evidence:** Signed key ceremony documentation, KMS key metadata records, and admission policy multi-key configuration files.
 - **Remediation:** Establish annual key rotation in cloud KMS or key management tooling. Update cluster admission policies to
   accept the new verification key before retiring the old key.
-- **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5,
+  SC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-218 —
+  <https://csrc.nist.gov/pubs/sp/800/218/final>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CTR-SIGNING-001 | Cryptographic Container Image Signing in CI/CD Pipelines | Required | NOT-TESTED | | | | |
+| CTR-SIGNING-002 | Automated Signature Verification at Cluster Admission | Required | NOT-TESTED | | | | |
+| CTR-SIGNING-003 | Transparency Log Verification and Inclusion Proof Checking | Required | NOT-TESTED | | | | |
+| CTR-SIGNING-004 | Keyless Identity-Based Signing with Ephemeral OIDC Workload Identity | Recommended | NOT-TESTED | | | | |
+| CTR-SIGNING-005 | OCI Signature and Attestation Digest Immutability | Required | NOT-TESTED | | | | |
+| CTR-SIGNING-006 | Segregation of Signing Credentials from Developer and General CI Environments | Required | NOT-TESTED | | | | |
+| CTR-SIGNING-007 | Cryptographic Signing Key Lifecycle, Rotation, and Revocation Governance | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Sigstore Documentation — <https://docs.sigstore.dev/> — APACHE-2.0
+- Supply-chain Levels for Software Artifacts (SLSA) (v1.0) — <https://slsa.dev/spec/v1.0/> — CC-BY-4.0
+- NIST SP 800-190 Application Container Security Guide (1) — <https://csrc.nist.gov/pubs/sp/800/190/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

@@ -74,8 +74,8 @@ All controls are read-only.
 - **Expected Result:** Sessions are created securely.
 - **Evidence:** The source code.
 - **Remediation:** Generate session identifiers with a CSPRNG after authentication.
-- **References:** OWASP ASVS v5.0.0, V7.1.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V7.2.2, V7.2.4, V7.6.2 — <https://asvs.owasp.org/>
 
 ### WEB-SESS-002 Session Identifiers Have Sufficient Entropy
 
@@ -95,8 +95,8 @@ All controls are read-only.
 - **Expected Result:** Session identifiers have sufficient entropy.
 - **Evidence:** The session identifiers.
 - **Remediation:** Use a CSPRNG for session identifiers.
-- **References:** OWASP ASVS v5.0.0, V7.1.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V7.2.3 — <https://asvs.owasp.org/>
 
 ### WEB-SESS-003 Session Fixation Is Prevented
 
@@ -117,8 +117,8 @@ All controls are read-only.
 - **Expected Result:** Session identifier is regenerated on login.
 - **Evidence:** The test result.
 - **Remediation:** Regenerate the session identifier on authentication.
-- **References:** OWASP ASVS v5.0.0, V7.1.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V7.2.4 — <https://asvs.owasp.org/>
 
 ### WEB-SESS-004 Session Hijacking Is Prevented
 
@@ -138,8 +138,8 @@ All controls are read-only.
 - **Expected Result:** Session hijacking is prevented.
 - **Evidence:** The test result.
 - **Remediation:** Bind the session to the client.
-- **References:** OWASP ASVS v5.0.0, V7.1.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.3.1, V3.3.4, V7.2.1 — <https://asvs.owasp.org/>
 
 ### WEB-SESS-005 Session Storage Is Secure
 
@@ -159,8 +159,8 @@ All controls are read-only.
 - **Expected Result:** Session storage is server-side and protected.
 - **Evidence:** The source code and the configuration.
 - **Remediation:** Move session storage server-side.
-- **References:** OWASP ASVS v5.0.0, V7.1.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.3.4, V14.3.3 — <https://asvs.owasp.org/>
 
 ### WEB-SESS-006 Session Identifiers Are Not in URLs
 
@@ -179,8 +179,8 @@ All controls are read-only.
 - **Expected Result:** Session identifiers are not in URLs.
 - **Evidence:** The URL review.
 - **Remediation:** Remove session identifiers from URLs.
-- **References:** OWASP ASVS v5.0.0, V7.1.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V14.2.1 — <https://asvs.owasp.org/>
 
 ### WEB-SESS-007 Session Management Is Tested
 
@@ -201,8 +201,8 @@ All controls are read-only.
 - **Expected Result:** Session management is tested in the pipeline.
 - **Evidence:** The test suite and the pipeline configuration.
 - **Remediation:** Add session management tests to the pipeline.
-- **References:** OWASP ASVS v5.0.0, V7.1.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V7.2.1, V7.4.1 — <https://asvs.owasp.org/>
 
 ## 6. Assessment Summary
 

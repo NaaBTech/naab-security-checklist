@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import csv
 import sys
+from datetime import date
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -45,7 +46,7 @@ REGISTRY_FIELDS = [
     "successor_id",
 ]
 
-TODAY = "2026-11-12"
+TODAY = date.today().isoformat()
 
 
 def collect_defined_controls(root: Path) -> dict[str, dict[str, str]]:
@@ -104,6 +105,20 @@ def check(root: Path) -> int:
                 f"registry status for {control_id} is "
                 f"'{registry[control_id].status}', expected "
                 f"'{entry['status']}'"
+            )
+            problems += 1
+        elif registry[control_id].checklist_id != entry["checklist_id"]:
+            print(
+                f"registry checklist_id for {control_id} is "
+                f"'{registry[control_id].checklist_id}', expected "
+                f"'{entry['checklist_id']}'"
+            )
+            problems += 1
+        elif registry[control_id].title != entry["title"]:
+            print(
+                f"registry title for {control_id} is "
+                f"'{registry[control_id].title}', expected "
+                f"'{entry['title']}'"
             )
             problems += 1
 
@@ -181,15 +196,24 @@ def update(root: Path) -> int:
         if row[4] == "Retired":
             continue
 
+        row_changed = False
         if row[1] != entry["title"]:
             row[1] = entry["title"]
+            row_changed = True
+        if row[2] != entry["checklist_id"]:
+            row[2] = entry["checklist_id"]
+            row_changed = True
         if row[4] == "Reserved":
             promoted += 1
             print(f"promoted: {control_id} — {entry['title']}")
+            row_changed = True
         elif row[4] != entry["status"]:
-            resynchronised += 1
-        row[4] = entry["status"]
-        row[6] = entry["last_reviewed"]
+            row_changed = True
+        if row_changed:
+            if row[4] != "Reserved":
+                resynchronised += 1
+            row[4] = entry["status"]
+            row[6] = entry["last_reviewed"]
 
     if added or promoted or resynchronised:
         with path.open("w", encoding="utf-8", newline="") as handle:

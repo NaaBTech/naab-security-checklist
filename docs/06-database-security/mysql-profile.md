@@ -1,16 +1,20 @@
 # MySQL Database Security Hardening Profile
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-MYSQL
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-MYSQL
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 This profile provides concrete, verifiable technical security requirements and implementation procedures for Oracle MySQL database
 instances, covering current Long-Term Support releases (MySQL 9.7 LTS, MySQL 8.4 LTS) alongside hardening requirements for legacy
@@ -21,9 +25,9 @@ This profile establishes the baseline configuration for securing MySQL server da
 authentication, mandatory transport TLS, InnoDB tablespace and redo/undo log encryption, the `audit_log` subsystem, `local_infile`
 attack surface reduction, binary log security, and Group Replication transport protection.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this profile encompasses:
+**In scope**
 
 - MySQL 9.7 LTS and 8.4 LTS enterprise and community server deployments across Linux and Windows operating systems.
 - Supported version classification and lifecycle migration guidance for legacy MySQL 8.0 deployments.
@@ -34,6 +38,10 @@ The scope of this profile encompasses:
 - Disabling dangerous client-side file reading (`local_infile`) and unprivileged user file operations.
 - Encrypted binary logging (binlog) and automated point-in-time recovery (PITR) configuration.
 - Group Replication and asynchronous primary-standby replication wire encryption.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 ### Supported Version Classification (Source Verified: 2026-11-20)
 
@@ -47,8 +55,6 @@ The scope of this profile encompasses:
 
 *Out of Scope:* MariaDB-specific plugins and storage engines are governed in [`mariadb-profile.md`](mariadb-profile.md).
 General database access control principles are detailed in `database-access-control.md`.
-
-## 3. Key Concepts and Architecture
 
 Hardening MySQL requires understanding the security architecture of the MySQL server and version-specific transitions:
 
@@ -68,7 +74,16 @@ Hardening MySQL requires understanding the security architecture of the MySQL se
 4. **File System Boundaries:** Setting `local_infile = OFF` prevents attackers who discover SQL injection flaws from leveraging
    `LOAD DATA LOCAL INFILE` to read arbitrary host files from the client or server filesystem.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 - Administrative query privileges on target MySQL instances (`SYSTEM_VARIABLES_ADMIN`, `AUDIT_ADMIN`, or full `SUPER`/DBA).
 - Access to MySQL configuration files (`my.cnf`, `/etc/mysql/my.cnf`, or `/etc/my.cnf.d/`).
@@ -76,16 +91,22 @@ Hardening MySQL requires understanding the security architecture of the MySQL se
 - Inspection of active server variables via `SHOW VARIABLES` and `SHOW STATUS` queries.
 - Inspection of the MySQL data directory file system permissions on the host.
 
----
+### Verification safety
 
-## 5. Security Controls
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-MYSQL-001 Native Authentication and caching_sha2_password Enforcement
 
 - **Requirement:** MySQL user accounts MUST enforce `caching_sha2_password` as the mandatory authentication plugin. Legacy and insecure
   authentication plugins (specifically `mysql_native_password` and `sha256_password`) MUST NOT be used for application or administrative
-  accounts. In MySQL 8.4, `mysql_native_password` MUST remain disabled (`mysql_native_password = OFF`). The default authentication
-  plugin parameter `default_authentication_plugin` MUST be configured to `caching_sha2_password`.
+  accounts. On MySQL 8.4 LTS and MySQL 9.x, the default plugin policy `authentication_policy` MUST specify `caching_sha2_password`
+  (`authentication_policy = 'caching_sha2_password,,'`), and `mysql_native_password` MUST remain disabled (`OFF` on 8.4; removed in 9.x).
+  (Note: `default_authentication_plugin` was deprecated in 8.0 and removed in MySQL 8.4.0.)
 - **Security Objective:** Protect user password credentials using SHA-256 password hashing with salting and memory-hard caching,
   preventing offline credential recovery and dictionary attacks.
 - **Risk:** `mysql_native_password` relies on un-salted double SHA-1 hashing, which is highly vulnerable to rapid offline cracking
@@ -97,13 +118,16 @@ Hardening MySQL requires understanding the security architecture of the MySQL se
   1. Query `mysql.user` to inspect authentication plugins:
      `SELECT user, host, plugin FROM mysql.user WHERE plugin != 'caching_sha2_password' AND account_locked = 'N';`.
   2. Verify that zero active accounts use `mysql_native_password` or other legacy plugins.
-  3. Query active server configuration: `SHOW VARIABLES LIKE 'default_authentication_plugin';` and confirm `caching_sha2_password`.
-  4. In MySQL 8.4, check `SHOW VARIABLES LIKE 'mysql_native_password';` and confirm `OFF`. In MySQL 9.7, verify the plugin is absent.
+  3. Query active server configuration: on MySQL 8.4+ / 9.x, execute `SHOW VARIABLES LIKE 'authentication_policy';` and confirm factor 1
+     is `caching_sha2_password` (on legacy MySQL 8.0 only, check `default_authentication_plugin`).
+  4. In MySQL 8.4, verify the legacy plugin is inactive via
+     `SELECT PLUGIN_STATUS FROM information_schema.PLUGINS WHERE PLUGIN_NAME = 'mysql_native_password';`
+     (expected `DISABLED` or empty). In MySQL 9.x, confirm the plugin is absent.
 - **Expected Result:** All active user accounts authenticate via `caching_sha2_password`; legacy plugins are absent or disabled.
 - **Evidence:** Query output from `mysql.user` and server variable status listings.
 - **Remediation:** Alter existing user accounts to use the modern plugin:
   `ALTER USER 'username'@'host' IDENTIFIED WITH caching_sha2_password BY 'StrongPassword!';`, and set
-  `default_authentication_plugin = caching_sha2_password` in `my.cnf`.
+  `authentication_policy = 'caching_sha2_password,,'` in `my.cnf` (do not use removed `default_authentication_plugin` on MySQL 8.4+).
 - **References:** CIS Benchmarks: MySQL Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   MySQL Reference Manual — <https://dev.mysql.com/doc/refman/8.4/en/>;
   NIST SP 800-53 Rev. 5, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
@@ -282,30 +306,66 @@ Hardening MySQL requires understanding the security architecture of the MySQL se
   NIST SP 800-53 Rev. 5, SC-8, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V12.3.5 — <https://asvs.owasp.org/>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-MYSQL-001` | Native Authentication and caching_sha2_password Enforcement | Required | Draft | Automated |
-| `DB-MYSQL-002` | Mandatory TLS Encryption and Cipher Suite Configuration | Required | Draft | Automated |
-| `DB-MYSQL-003` | InnoDB Tablespace, Redo Log, and Undo Log Encryption at Rest | Required | Draft | Automated |
-| `DB-MYSQL-004` | Native Audit Log Plugin and Security Event Auditing | Required | Draft | Automated |
-| `DB-MYSQL-005` | Local Infile and Operating System Boundary Hardening | Required | Draft | Automated |
-| `DB-MYSQL-006` | Binary Log Encryption, Retention, and PITR Configuration | Required | Draft | Automated |
-| `DB-MYSQL-007` | Group Replication and Replication Feed Transport Security | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-MYSQL-001 | Native Authentication and caching_sha2_password Enforcement | Required | NOT-TESTED | | | | |
+| DB-MYSQL-002 | Mandatory TLS Encryption and Cipher Suite Configuration | Required | NOT-TESTED | | | | |
+| DB-MYSQL-003 | InnoDB Tablespace, Redo Log, and Undo Log Encryption at Rest | Required | NOT-TESTED | | | | |
+| DB-MYSQL-004 | Native Audit Log Plugin and Security Event Auditing | Required | NOT-TESTED | | | | |
+| DB-MYSQL-005 | Local Infile and Operating System Boundary Hardening | Required | NOT-TESTED | | | | |
+| DB-MYSQL-006 | Binary Log Encryption, Retention, and PITR Configuration | Required | NOT-TESTED | | | | |
+| DB-MYSQL-007 | Group Replication and Replication Feed Transport Security | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** *To be completed during the assessment*
+**Assessment date:** *To be completed during the assessment*
+**Authorisation reference:** *To be completed during the assessment*
+**Scope boundaries:** *To be completed during the assessment* — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- MySQL Reference Manual (8.4 LTS) — <https://dev.mysql.com/doc/refman/8.4/en/> — GPLv2 / Commercial
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- NIST SP 800-52 Guidelines for TLS Implementations (2) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final> —
+  US-GOV-PUBLIC-DOMAIN
+
+**Related checklists**
+
+- [database-access-control.md](database-access-control.md) (`DB-ACCESS`)
+- [database-authentication.md](database-authentication.md) (`DB-AUTH`)
+- [encryption-at-rest.md](encryption-at-rest.md) (`DB-ENCREST`)
+- [encryption-in-transit.md](encryption-in-transit.md) (`DB-ENCTRANSIT`)
+- [`mariadb-profile.md`](mariadb-profile.md) (`DB-MARIADB`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/06-database-security/database-access-control.md` (`DB-ACCESS`)
-- `docs/06-database-security/database-authentication.md` (`DB-AUTH`)
-- `docs/06-database-security/encryption-at-rest.md` (`DB-ENCREST`)
-- `docs/06-database-security/encryption-in-transit.md` (`DB-ENCTRANSIT`)
-- [`mariadb-profile.md`](mariadb-profile.md) (`DB-MARIADB`)
-- CIS Benchmarks: MySQL 8.0 Benchmark
-- MySQL 8.4 Reference Manual: Security Guide
-- NIST SP 800-53 Rev. 5: AC-3, AC-6, AU-2, AU-3, CP-9, IA-5, SC-8, SC-13, SC-28
-- OWASP ASVS v5.0.0: Chapters V11, V12, V14, V16
+*Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements.*

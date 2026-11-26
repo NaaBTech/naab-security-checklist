@@ -1,16 +1,19 @@
 # Cloud Configuration Management and Posture Governance Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-CONFIG
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** CLD-CONFIG
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Cloud configuration management and posture governance provide the continuous mechanisms required to ensure that cloud resources
 remain within an approved, hardened, and compliant operational baseline throughout their entire lifecycle. Unlike traditional static
@@ -21,9 +24,9 @@ This checklist provides verifiable technical security requirements and assessmen
 Infrastructure as Code (IaC) governance, automated drift detection, mandatory resource tagging, event-driven automated remediation,
 golden machine image pipelines, cryptographic secrets management, and Cloud Security Posture Management (CSPM).
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Continuous configuration recording, resource inventory, and state tracking across AWS, Azure, and Google Cloud environments.
 - Declarative Infrastructure as Code (IaC) lifecycle management, automated drift detection, and elimination of manual console changes.
@@ -33,7 +36,9 @@ The scope of this checklist encompasses:
 - Enterprise secrets management integration, automated credential rotation, and prohibition of plaintext credentials.
 - Multi-cloud posture governance, continuous compliance auditing, and centralized Cloud Security Posture Management (CSPM).
 
-## 3. Key Concepts and Architecture
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Effective cloud configuration governance rests upon six core architectural pillars:
 
@@ -50,7 +55,16 @@ Effective cloud configuration governance rests upon six core architectural pilla
 6. **Centralized Posture Management (CSPM):** Centralized platforms (AWS Security Hub, Microsoft Defender for Cloud, GCP Security
    Command Center) aggregate configuration telemetry, measure compliance against CIS Benchmarks, and prioritize risk remediation.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Auditors and security engineers evaluating cloud configuration governance MUST:
 
@@ -69,9 +83,14 @@ Auditors and security engineers evaluating cloud configuration governance MUST:
 7. **Review CSPM Compliance Dashboards:** Examine posture scores, unresolved high-severity findings, and integration with incident
    response ticket queues.
 
----
+### Verification safety
 
-## 5. Security Controls and Verifiable Requirements
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-CONFIG-001 Continuous Configuration Recording and State Tracking
 
@@ -274,8 +293,9 @@ Auditors and security engineers evaluating cloud configuration governance MUST:
 ### CLD-CONFIG-007 Cloud Security Posture Management (CSPM) and Continuous Compliance Auditing
 
 - **Requirement:** Organizations MUST deploy and maintain a centralized Cloud Security Posture Management (CSPM) platform (e.g., AWS
-  Security Hub, Microsoft Defender for Cloud, Google Cloud Security Command Center Enterprise, or approved third-party multi-cloud CSPM)
-  across 100% of cloud accounts, subscriptions, and active regions. The CSPM MUST: (1) continuously evaluate cloud resource configurations
+  Security Hub, Microsoft Defender for Cloud, Google Cloud Security Command Center Premium — noting the legacy SCC Enterprise tier is
+  deprecated with scheduled shutdown on May 21, 2027 — or approved third-party multi-cloud CSPM) across 100% of cloud accounts,
+  subscriptions, and active regions. The CSPM MUST: (1) continuously evaluate cloud resource configurations
   against established security benchmarks (CIS Cloud Benchmarks, NIST CSF, PCI DSS); (2) aggregate and correlate multi-cloud security
   findings into a unified dashboard; (3) calculate contextual risk scores prioritizing toxic combinations of misconfigurations; and (4)
   integrate with enterprise SIEM and ticketing systems for automated incident triage.
@@ -306,24 +326,58 @@ Auditors and security engineers evaluating cloud configuration governance MUST:
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
   Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-CONFIG-001` | Continuous Configuration Recording and State Tracking | Required | Draft | Automated |
-| `CLD-CONFIG-002` | Automated Drift Detection and Immutable Infrastructure Governance | Required | Draft | Automated |
-| `CLD-CONFIG-003` | Cloud Resource Tagging, Ownership Metadata, and Allocation Enforcement | Required | Draft | Automated |
-| `CLD-CONFIG-004` | Automated Policy Remediations and Self-Healing Infrastructure | Recommended | Draft | Automated |
-| `CLD-CONFIG-005` | Golden Image Pipeline and Secure Baseline Machine Images | Required | Draft | Automated |
-| `CLD-CONFIG-006` | Cryptographic Secrets Management and Cloud Secrets Store Integration | Required | Draft | Automated |
-| `CLD-CONFIG-007` | Cloud Security Posture Management (CSPM) and Continuous Compliance Auditing | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-CONFIG-001 | Continuous Configuration Recording and State Tracking | Required | NOT-TESTED | | | | |
+| CLD-CONFIG-002 | Automated Drift Detection and Immutable Infrastructure Governance | Required | NOT-TESTED | | | | |
+| CLD-CONFIG-003 | Cloud Resource Tagging, Ownership Metadata, and Allocation Enforcement | Required | NOT-TESTED | | | | |
+| CLD-CONFIG-004 | Automated Policy Remediations and Self-Healing Infrastructure | Recommended | NOT-TESTED | | | | |
+| CLD-CONFIG-005 | Golden Image Pipeline and Secure Baseline Machine Images | Required | NOT-TESTED | | | | |
+| CLD-CONFIG-006 | Cryptographic Secrets Management and Cloud Secrets Store Integration | Required | NOT-TESTED | | | | |
+| CLD-CONFIG-007 | Cloud Security Posture Management (CSPM) and Continuous Compliance Auditing | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
+- Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
+  MICROSOFT-PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
 
 ---
 
-## 7. Change History
-
-| Date | Version | Author | Description |
-|---|---|---|---|
-| 2026-11-20 | 1.0.0 | Security Engineering | Initial release of Cloud Configuration Management and Posture Governance Checklist. |
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

@@ -77,8 +77,8 @@ All controls are read-only.
 - **Expected Result:** No observable difference between valid and invalid usernames.
 - **Evidence:** The test result.
 - **Remediation:** Unify the responses.
-- **References:** OWASP ASVS v5.0.0, V6.3.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V6.3.8 — <https://asvs.owasp.org/>
 
 ### WEB-ACCTABUSE-002 Error Messages Are Uniform
 
@@ -99,8 +99,8 @@ All controls are read-only.
 - **Expected Result:** Error messages are identical.
 - **Evidence:** The test result.
 - **Remediation:** Use a single generic error message.
-- **References:** OWASP ASVS v5.0.0, V6.3.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V6.3.8 — <https://asvs.owasp.org/>
 
 ### WEB-ACCTABUSE-003 Timing Attacks Are Prevented
 
@@ -121,8 +121,8 @@ All controls are read-only.
 - **Expected Result:** Response times are consistent.
 - **Evidence:** The timing measurements.
 - **Remediation:** Make the response time independent of the username's existence.
-- **References:** OWASP ASVS v5.0.0, V6.3.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V6.3.8 — <https://asvs.owasp.org/>
 
 ### WEB-ACCTABUSE-004 Account Lockout Policy Is Configured
 
@@ -141,8 +141,8 @@ All controls are read-only.
 - **Expected Result:** Account lockout is configured and enforced.
 - **Evidence:** The lockout policy and the test result.
 - **Remediation:** Configure account lockout.
-- **References:** OWASP ASVS v5.0.0, V6.3.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V6.1.1, V6.3.1 — <https://asvs.owasp.org/>
 
 ### WEB-ACCTABUSE-005 Progressive Delays Are Applied
 
@@ -163,8 +163,8 @@ All controls are read-only.
 - **Expected Result:** Progressive delays are applied.
 - **Evidence:** The timing measurements.
 - **Remediation:** Implement progressive delays.
-- **References:** OWASP ASVS v5.0.0, V6.3.4 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V6.3.1 — <https://asvs.owasp.org/>
 
 ### WEB-ACCTABUSE-006 Rate Limiting Is Applied to Authentication Endpoints
 
@@ -185,8 +185,8 @@ All controls are read-only.
 - **Expected Result:** Rate limiting is applied and enforced.
 - **Evidence:** The test result and the configuration.
 - **Remediation:** Add rate limiting to authentication endpoints.
-- **References:** OWASP ASVS v5.0.0, V6.3.5 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V6.1.1, V6.3.1 — <https://asvs.owasp.org/>
 
 ### WEB-ACCTABUSE-007 CAPTCHA or Bot Protection Is Used
 
@@ -207,8 +207,8 @@ All controls are read-only.
 - **Expected Result:** Bot protection is configured and triggered appropriately.
 - **Evidence:** The configuration and the test result.
 - **Remediation:** Add bot protection to authentication endpoints.
-- **References:** OWASP ASVS v5.0.0, V6.3.6 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V2.4.1 — <https://asvs.owasp.org/>
 
 ### WEB-ACCTABUSE-008 IP-Based Throttling Is Configured
 
@@ -229,8 +229,8 @@ All controls are read-only.
 - **Expected Result:** IP-based throttling is configured for distributed attacks.
 - **Evidence:** The configuration and the test result.
 - **Remediation:** Configure IP-based throttling.
-- **References:** OWASP ASVS v5.0.0, V6.3.7 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V2.4.1, V6.3.1 — <https://asvs.owasp.org/>
 
 ### WEB-ACCTABUSE-009 Distributed Attack Protection Is Implemented
 
@@ -253,8 +253,8 @@ All controls are read-only.
 - **Expected Result:** Distributed attack protection is implemented.
 - **Evidence:** The configuration and the monitoring.
 - **Remediation:** Implement distributed attack protection.
-- **References:** OWASP ASVS v5.0.0, V6.3.8 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V2.4.1, V6.3.1 — <https://asvs.owasp.org/>
 
 ## 6. Assessment Summary
 

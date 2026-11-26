@@ -95,35 +95,41 @@ restarts a service.
 
 ### WND-AUTH-002 Kerberos Is Configured Securely
 
-- **Requirement:** Kerberos is configured with secure settings: the ticket lifetime is
-  limited, weak encryption types are disabled, and the Key Distribution Center is
-  protected.
-- **Security Objective:** Kerberos tickets cannot be used for an extended period, and
-  weak cryptography cannot be negotiated.
-- **Risk:** A long ticket lifetime extends the window in which a stolen ticket is
-  usable. Weak encryption types, such as RC4, can be attacked offline to recover the
-  account password.
-- **Applicability:** Applies to every Active Directory domain.
+- **Requirement:** Windows Kerberos authentication policies enforce bounded ticket and
+  clock-skew lifetimes via Group Policy, disable legacy DES and RC4 encryption types in
+  favor of AES-128/AES-256, and enable Kerberos Armoring (FAST) where supported without
+  silently downgrading to NTLM.
+- **Security Objective:** Bound the window during which stolen Kerberos tickets can be
+  replayed, prevent weak-cipher offline cracking and AS-REQ downgrade attacks, and ensure
+  consistent client-side authentication policy enforcement.
+- **Risk:** Long ticket lifetimes widen stolen-credential exposure, while RC4 (`rc4_hmac`)
+  and DES session keys enable rapid offline cracking, Overpass-the-Hash, and Kerberos
+  downgrade attacks against service and user accounts.
+- **Applicability:** Applies to every domain-joined Windows server and Domain Controller
+  enforcing Kerberos policy.
 - **Priority:** Required
 - **Verification Type:** Manual
 - **Verification Procedure:**
-  1. Confirm the Kerberos policy. The default domain policy and the Kerberos settings
-     are reviewed and require administrative privilege.
-  2. Confirm that the maximum ticket lifetime and the maximum renewal lifetime are set
-     to the organisation's standard.
-  3. Confirm that weak encryption types are disabled, and that only AES-based
-     encryption types are permitted.
-  4. Confirm that the Key Distribution Center is protected, and that its service account
-     is not used for any other purpose.
-  5. Confirm that the Kerberos settings are applied through Group Policy and are not
-     overridden locally.
-- **Expected Result:** Kerberos is configured with limited ticket lifetimes, weak
-  encryption types are disabled, and the KDC is protected.
-- **Evidence:** The Kerberos policy, the encryption type configuration, and the KDC
-  configuration.
-- **Remediation:** Set the Kerberos policy through Group Policy, disable weak
-  encryption types, and protect the KDC. Apply the change with a rollback, because
-  disabling an encryption type can interrupt legacy clients.
+  1. Inspect Domain Controller Kerberos policy under Computer Configuration, Policies,
+     Windows Settings, Security Settings, Account Policies, Kerberos Policy (`MaxTicketAge`
+     at most 10 hours, `MaxRenewAge` at most 7 days, `MaxClockSkew` at most 5 minutes).
+  2. Verify the Group Policy setting `Network security: Configure encryption types allowed
+     for Kerberos` permits `AES128_HMAC_SHA1`, `AES256_HMAC_SHA1`, and future encryption
+     types only, with DES and `RC4_HMAC_MD5` disabled.
+  3. Confirm `msDS-SupportedEncryptionTypes` on servers and service accounts does not rely
+     on RC4 where all relying clients support AES, and inspect Kerberos Armoring (FAST)
+     and compound authentication policies where deployed.
+  4. Verify local security policies on member servers do not override domain-level Kerberos
+     encryption restrictions.
+- **Expected Result:** Kerberos ticket lifetimes meet organizational maximums, DES and RC4
+  are disallowed via GPO, and Windows hosts enforce AES-based Kerberos authentication.
+- **Evidence:** Exported GPO Kerberos Policy report, Registry values under
+  `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\Parameters`, and
+  Resultant Set of Policy (`gpresult`) output.
+- **Remediation:** Configure Kerberos Policy lifetimes and `Network security: Configure
+  encryption types allowed for Kerberos` in Group Policy, stage RC4 deprecation using
+  Kerberos Event ID 4768/4769 encryption-type telemetry to avoid breaking legacy
+  appliances, and enable Kerberos Armoring where supported.
 - **References:** NIST SP 800-53 Rev. 5, IA-2, Identification and Authentication
   (Organizational Users) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   RFC 4120, The Kerberos Network Authentication Service (V5) —
@@ -159,8 +165,8 @@ restarts a service.
   a rollback, because increasing the minimum length can interrupt users whose passwords
   do not meet the new requirement.
 - **References:** NIST SP 800-53 Rev. 5, IA-5, Authenticator Management —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-63 Rev. 3, Digital
-  Identity Guidelines — <https://csrc.nist.gov/pubs/sp/800/63/3/final>;
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-63B-4, Digital
+  Identity Guidelines — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>;
   SRC-VENDOR-WINDOWS, Microsoft Windows Security Documentation —
   <https://learn.microsoft.com/en-us/windows/security/>
 
@@ -319,8 +325,8 @@ restarts a service.
   enrolled.
 - **References:** NIST SP 800-53 Rev. 5, IA-2, Identification and Authentication
   (Organizational Users) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  NIST SP 800-63 Rev. 3, Digital Identity Guidelines —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final>; SRC-VENDOR-WINDOWS, Microsoft Windows
+  NIST SP 800-63B-4 —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; SRC-VENDOR-WINDOWS, Microsoft Windows
   Security Documentation — <https://learn.microsoft.com/en-us/windows/security/>
 
 ## 6. Assessment Summary
@@ -366,8 +372,8 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-53 Rev. 5, _Security and Privacy Controls for Information Systems and
   Organizations_ (Release 5.2.0) —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
-- NIST SP 800-63 Rev. 3, _Digital Identity Guidelines_ (2020) —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final> — US Government public domain
+- NIST SP 800-63B-4, _Digital Identity Guidelines: Authentication and Authenticator Management_ (July 2025) —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final> — US Government public domain
 - RFC 4120, _The Kerberos Network Authentication Service (V5)_ (2006) —
   <https://www.rfc-editor.org/info/rfc4120> — IETF Trust legal provisions
 - SRC-VENDOR-WINDOWS, _Microsoft Windows Security Documentation_ —

@@ -50,14 +50,14 @@ planned for it, the standards it draws on, and its honest development status.
 | # | Domain | Status |
 |---|---|---|
 | 01 | [Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned |
-| 02 | [Network Security](../02-network-security/index.md) | In Progress |
-| 03 | [Server & OS Security](../03-server-os-security/index.md) | In Progress |
-| 04 | [Web Application Security](../04-web-application-security/index.md) | In Progress |
-| 05 | [API & Web Services Security](../05-api-web-services-security/index.md) | In Progress |
-| 06 | [Database Security](../06-database-security/index.md) | In Progress |
-| 07 | [Cloud Security](../07-cloud-security/index.md) | Planned |
-| 08 | [Container & Orchestration Security](../08-container-orchestration-security/index.md) | Planned |
-| 09 | [DevSecOps & Software Development Security](../09-devsecops-security/index.md) | Planned |
+| 02 | [Network Security](../02-network-security/index.md) | Draft |
+| 03 | [Server & OS Security](../03-server-os-security/index.md) | Draft |
+| 04 | [Web Application Security](../04-web-application-security/index.md) | Draft |
+| 05 | [API & Web Services Security](../05-api-web-services-security/index.md) | Draft |
+| 06 | [Database Security](../06-database-security/index.md) | Draft |
+| 07 | [Cloud Security](../07-cloud-security/index.md) | Draft |
+| 08 | [Container & Orchestration Security](../08-container-orchestration-security/index.md) | Draft |
+| 09 | [DevSecOps & Software Development Security](../09-devsecops-security/index.md) | Draft |
 | 10 | [Identity & Access Management](../10-identity-access-security/index.md) | Planned |
 | 11 | [Data Protection & Privacy](../11-data-privacy-security/index.md) | Planned |
 | 12 | [Cryptography & Secrets Management](../12-cryptography-secrets/index.md) | Planned |
@@ -133,7 +133,7 @@ a control does not apply has not finished the assessment.
 | Element | Rule |
 |---|---|
 | `DOMAIN-CODE` | Two to five uppercase letters mapped to exactly one domain directory. Domain 03 is subdivided into `SRV`, `LNX` and `WND`. |
-| `TOPIC-CODE` | Two to eight uppercase letters or digits for the subject. Vendor-specific subjects use the vendor, for example `DB-MYSQL-001` and `CLD-AWS-001`. The upper bound is eight because the published checklist identifiers include `NET-REMOTE`, `NET-WIRELESS`, `NET-IDSIPS` and `NET-EXPOSE`; the original rule of two to five was corrected during Phase 2, when authoring the first document under one of those identifiers revealed that the validator silently parsed it as containing no controls. |
+| `TOPIC-CODE` | Two to fifteen uppercase letters or digits for the subject. Vendor-specific subjects use the vendor, for example `DB-MYSQL-001` and `CLD-AWS-001`. The original two-to-five rule was expanded during Phase 2 and Domain 04 for identifiers such as `NET-WIRELESS`, `DB-ENCTRANSIT`, and `WEB-AUTHRECOVERY`. |
 | `NNN` | Three digits, monotonically increasing, **never reused**. |
 
 Identifiers are **append-only**: a retired control is marked `Retired` in
@@ -226,12 +226,12 @@ distinct, and confusing them is a common source of error in assessment records.
 
 ### Why reservation matters
 
-The 18 identifiers currently in the registry are **reservations**, not published controls.
-They exist because the documentation already cites them as examples — `NET-FW-001`,
-`LNX-SSH-002`, `DB-PGSQL-001`, `CLD-AWS-001` and so on. Reserving them means that when
-the corresponding checklist is authored, the example in the documentation and the real
-control are the same control, and no unrelated requirement can take an identifier that
-readers have already seen associated with a specific topic.
+Identifiers cited in documentation or reserved ahead of domain authoring are recorded as
+**reservations** so no unrelated requirement can claim an identifier readers have already
+seen associated with a specific topic. After authoring Domains 02–09 (promoting earlier
+reservations such as `NET-FW-001`, `LNX-SSH-001`, `WEB-AUTH-001`, `DB-ACCESS-001`,
+`CLD-AWS-001`, and `CTR-IMAGE-001`), one reserved identifier remains (`IAM-MFA-001`) for
+upcoming Domain 10.
 
 ### The append-only rule
 

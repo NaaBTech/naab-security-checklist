@@ -234,8 +234,8 @@ endpoints must satisfy all Required controls.
 - **Expected Result:** Security headers are uniformly present across all API responses.
 - **Evidence:** Automated header compliance scan reports and gateway configuration policies.
 - **Remediation:** Enforce security headers globally at the API Gateway or edge reverse proxy layer.
-- **References:** OWASP ASVS v5.0.0, V4.1.1 — <https://asvs.owasp.org/>; OWASP API Security Top 10:2023,
-  API8:2023 — <https://api-security.owasp.org/>
+- **References:** OWASP API Security Top 10:2023, API8:2023 — <https://api-security.owasp.org/>; OWASP ASVS
+  v5.0.0, V3.4.3, V3.4.4 — <https://asvs.owasp.org/>
 
 ### API-REST-007 Sensitive API Responses Enforce Restrictive Cache Directives
 

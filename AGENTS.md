@@ -25,7 +25,12 @@ docs/           Documentation and checklists
   02-network-security/  Domain 02 checklists (17 checklists, 163 controls)
   03-server-os-security/ Domain 03 checklists (30 checklists, 231 controls)
   04-web-application-security/ Domain 04 checklists (38 checklists, 312 controls)
-  05-..20-     Remaining domains (planned)
+  05-api-web-services-security/ Domain 05 checklists (20 checklists, 140 controls)
+  06-database-security/ Domain 06 (15 checklists + 6 profiles, 147 controls)
+  07-cloud-security/    Domain 07 (14 checklists + 3 profiles, 119 controls)
+  08-container-orchestration-security/ Domain 08 (17 checklists, 119 controls)
+  09-devsecops-security/ Domain 09 (17 checklists, 119 controls)
+  10-..20-     Remaining domains (planned)
   mappings/     Standards mapping CSVs (NIST SP 800-53, NIST CSF, OWASP ASVS)
   profiles/     Technology-specific implementation profiles
   references/   Control registry, source registry, vendor ASVS data
@@ -112,7 +117,6 @@ python3 scripts/check-workflows.py
 
 ## Current State
 
-- **Current commit:** `c04509d`
 - **Branch:** `main`
 - **Domains complete:** 02, 03, 04, 05, 06, 07, 08, 09 (all at Draft/Authoring Complete)
 - **Domain in progress:** None (Domain 09 complete)

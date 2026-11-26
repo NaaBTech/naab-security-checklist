@@ -73,8 +73,8 @@ All controls are read-only.
 - **Expected Result:** All sensitive cookies have the Secure attribute.
 - **Evidence:** The Set-Cookie headers.
 - **Remediation:** Add the Secure attribute to all sensitive cookies.
-- **References:** OWASP ASVS v5.0.0, V3.4.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SC-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SC-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.3.1 — <https://asvs.owasp.org/>
 
 ### WEB-COOKIE-002 Cookies Have the HttpOnly Attribute
 
@@ -93,8 +93,8 @@ All controls are read-only.
 - **Expected Result:** All sensitive cookies have the HttpOnly attribute.
 - **Evidence:** The Set-Cookie headers.
 - **Remediation:** Add the HttpOnly attribute to all sensitive cookies.
-- **References:** OWASP ASVS v5.0.0, V3.4.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.3.4 — <https://asvs.owasp.org/>
 
 ### WEB-COOKIE-003 Cookies Have the SameSite Attribute
 
@@ -113,8 +113,8 @@ All controls are read-only.
 - **Expected Result:** All sensitive cookies have SameSite set to Lax or Strict.
 - **Evidence:** The Set-Cookie headers.
 - **Remediation:** Add the SameSite attribute.
-- **References:** OWASP ASVS v5.0.0, V3.4.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.3.2 — <https://asvs.owasp.org/>
 
 ### WEB-COOKIE-004 Cookie Scope Is Minimal
 
@@ -135,8 +135,8 @@ All controls are read-only.
 - **Expected Result:** Cookie scope is minimal.
 - **Evidence:** The Set-Cookie headers.
 - **Remediation:** Narrow the cookie scope.
-- **References:** OWASP ASVS v5.0.0, V3.4.4 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.3.3 — <https://asvs.owasp.org/>
 
 ### WEB-COOKIE-005 Cookie Expiration Is Limited
 
@@ -155,8 +155,8 @@ All controls are read-only.
 - **Expected Result:** Cookie expiration is limited.
 - **Evidence:** The Set-Cookie headers.
 - **Remediation:** Set a cookie expiration.
-- **References:** OWASP ASVS v5.0.0, V3.4.5 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V7.3.1, V7.3.2 — <https://asvs.owasp.org/>
 
 ### WEB-COOKIE-006 Cookie Prefixes Are Used
 
@@ -175,8 +175,8 @@ All controls are read-only.
 - **Expected Result:** Sensitive cookies use a prefix.
 - **Evidence:** The Set-Cookie headers.
 - **Remediation:** Add the `__Secure-` or `__Host-` prefix.
-- **References:** OWASP ASVS v5.0.0, V3.4.6 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.3.1, V3.3.3 — <https://asvs.owasp.org/>
 
 ### WEB-COOKIE-007 Cookie Integrity Is Protected
 
@@ -196,8 +196,8 @@ All controls are read-only.
 - **Expected Result:** Cookie integrity is protected.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Protect cookie integrity.
-- **References:** OWASP ASVS v5.0.0, V3.4.7 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V9.1.1, V11.3.3 — <https://asvs.owasp.org/>
 
 ## 6. Assessment Summary
 

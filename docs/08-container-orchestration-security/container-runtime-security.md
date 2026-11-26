@@ -1,16 +1,19 @@
 # Container Runtime Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 08 — Container & Orchestration Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CTR-RUNTIME
-**Last Reviewed:** 2026-11-22
+## Metadata
 
----
+- **Checklist ID:** CTR-RUNTIME
+- **Domain:** 08 · Container & Orchestration Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** Container hosts, OCI images, container registries, and Kubernetes clusters
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 This checklist provides technical security requirements and assessment procedures for container runtime daemons and low-level OCI runtime
 engines, including `containerd`, `CRI-O`, and runc. Container runtimes are the foundational software components responsible for launching,
@@ -21,9 +24,9 @@ This checklist establishes mandatory controls for container runtime hardening, d
 mandatory seccomp and AppArmor/SELinux security profiles, isolation sandboxing with gVisor or Kata Containers for untrusted workloads,
 prohibition of privileged containers (`--privileged`), and enforcement of read-only root filesystems.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Container runtime daemons, specifically `containerd` and `CRI-O` operating in Kubernetes and standalone environments.
 - Low-level OCI container runtime engines, including `runc`, `crun`, `gVisor` (`runsc`), and `Kata Containers`.
@@ -32,10 +35,14 @@ The scope of this checklist encompasses:
 - Filesystem mount configurations, including read-only root filesystems (`--read-only`) and tmpfs mounts.
 - Container runtime socket security (`/run/containerd/containerd.sock`, `/var/run/crio/crio.sock`).
 
-*Out of Scope:* Higher-level Kubernetes pod specification security is covered in `kubernetes-pod-security-standards.md`.
-Host operating system kernel hardening is covered in `03 · Server & OS Security`.
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Higher-level Kubernetes pod specification security is covered in `kubernetes-pod-security-standards.md`.
+- Host operating system kernel hardening is covered in `03 · Server & OS Security`.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Securing the container runtime requires enforcing layered defense-in-depth across the kernel-runtime interface:
 
@@ -48,7 +55,16 @@ Securing the container runtime requires enforcing layered defense-in-depth acros
 3. **The Danger of Privileged Execution:** Running a container with `--privileged` disables all AppArmor, Seccomp, and cgroup restrictions
    and exposes all host devices (`/dev/*`) to the container, effectively negating all container isolation.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only access to Docker daemon / container runtime configuration, OCI
+  registries, cluster `kubeconfig` (audit RBAC), and IaC/Helm/GitOps manifests.
+- **Permissions:** Cluster read-only RBAC permissions, registry metadata read access, and host runtime
+  inspection (`docker info`, `crictl info`).
+- **Preparation:** Identify target cluster versions, CNI plugins, admission policy engines, and exempt
+  system namespaces prior to assessment.
+- **Authorisation:** Verification must be executed with written authorization of platform engineering;
+  intrusive pod/admission probes must target staging or isolated test namespaces.
 
 Assessments require authorized root or sudo access to the container host or Kubernetes worker node:
 
@@ -56,9 +72,16 @@ Assessments require authorized root or sudo access to the container host or Kube
    `crictl info` or `containerd --version` or `crio --version`
 2. **Configuration Inspection:** Inspect runtime configuration files:
    `/etc/containerd/config.toml` or `/etc/crio/crio.conf`
-3. **Execution Safety:** All verification commands are non-destructive queries and process inspections.
 
-## 5. Security Controls
+### Verification safety
+
+- All verification commands are non-destructive queries and process inspections.
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CTR-RUNTIME-001 OCI Runtime Hardening and gVisor / Kata Containers Sandboxing
 
@@ -92,7 +115,7 @@ Assessments require authorized root or sudo access to the container host or Kube
 - **Remediation:** Install gVisor (`runsc`) or Kata Containers on worker nodes. Ensure hardware virtualization or cloud nested
   virtualization is active. Register the runtime handler in `config.toml` and create a `RuntimeClass` resource for workload assignment.
 - **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Kubernetes Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, SC-7, SC-39 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -122,7 +145,7 @@ Assessments require authorized root or sudo access to the container host or Kube
 - **Remediation:** Configure `chmod 0660 /run/containerd/containerd.sock` and `chown root:root /run/containerd/containerd.sock`. Ensure
   systemd unit enforces restrictive socket ownership.
 - **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Kubernetes Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, MP-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -150,7 +173,7 @@ Assessments require authorized root or sudo access to the container host or Kube
 - **Evidence:** JSON excerpt from `crictl info` and socket stat output.
 - **Remediation:** Edit `/etc/crio/crio.conf` to define a minimal `default_capabilities` list. Restart the `crio` service via systemctl.
 - **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Kubernetes Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, AC-6, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -178,11 +201,10 @@ Assessments require authorized root or sudo access to the container host or Kube
 - **Evidence:** Output from `docker inspect` or `kubectl` querying seccomp security context properties.
 - **Remediation:** Configure `seccompProfile: {type: RuntimeDefault}` in pod security contexts or ensure the runtime daemon enables
   the default seccomp profile globally.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, CM-7, SC-7, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, CM-7, SC-7, SI-4 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-RUNTIME-005 Linux Kernel Security Profiles: AppArmor and SELinux Mandatory Access Control
 
@@ -212,7 +234,7 @@ Assessments require authorized root or sudo access to the container host or Kube
 - **Remediation:** Enable AppArmor or SELinux on the host kernel (`systemctl enable apparmor` or `setenforce 1`). Configure runtimes to
   assign the default MAC profile to all containers.
 - **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Kubernetes Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, AC-6, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -239,11 +261,10 @@ Assessments require authorized root or sudo access to the container host or Kube
 - **Evidence:** CLI query output from `docker inspect` and `kubectl` confirming absence of privileged containers.
 - **Remediation:** Remove `privileged: true` from deployment manifests. Replace broad privileges with granular capabilities (e.g.
   `CAP_NET_BIND_SERVICE` or `CAP_CHOWN`) and enforce Pod Security Admission `Restricted` policy.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, AC-6, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, AC-6, CM-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-RUNTIME-007 Read-Only Container Root Filesystem Enforcement
 
@@ -271,36 +292,70 @@ Assessments require authorized root or sudo access to the container host or Kube
 - **Evidence:** Container inspection outputs and command transcripts confirming read-only error responses.
 - **Remediation:** Configure `securityContext: {readOnlyRootFilesystem: true}` in pod specifications. Provision dedicated `emptyDir` or
   `tmpfs` volumes for paths requiring write access.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, CM-7, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
-
----
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, CM-7, SI-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CTR-RUNTIME-001` | OCI Runtime Hardening and gVisor / Kata Containers Sandboxing | Recommended | Draft | Automated |
-| `CTR-RUNTIME-002` | containerd Daemon Socket Permissions and NRI Plugin Hardening | Required | Draft | Automated |
-| `CTR-RUNTIME-003` | CRI-O Runtime Configuration and Drop-in Capability Restrictions | Required | Draft | Automated |
-| `CTR-RUNTIME-004` | Linux Kernel Security Profiles: Seccomp System Call Filtering | Required | Draft | Automated |
-| `CTR-RUNTIME-005` | Linux Kernel Security Profiles: AppArmor and SELinux Mandatory Access Control | Required | Draft | Automated |
-| `CTR-RUNTIME-006` | Prohibition of Privileged Container Execution | Required | Draft | Automated |
-| `CTR-RUNTIME-007` | Read-Only Container Root Filesystem Enforcement | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CTR-RUNTIME-001 | OCI Runtime Hardening and gVisor / Kata Containers Sandboxing | Recommended | NOT-TESTED | | | | |
+| CTR-RUNTIME-002 | containerd Daemon Socket Permissions and NRI Plugin Hardening | Required | NOT-TESTED | | | | |
+| CTR-RUNTIME-003 | CRI-O Runtime Configuration and Drop-in Capability Restrictions | Required | NOT-TESTED | | | | |
+| CTR-RUNTIME-004 | Linux Kernel Security Profiles: Seccomp System Call Filtering | Required | NOT-TESTED | | | | |
+| CTR-RUNTIME-005 | Linux Kernel Security Profiles: AppArmor and SELinux Mandatory Access Control | Required | NOT-TESTED | | | | |
+| CTR-RUNTIME-006 | Prohibition of Privileged Container Execution | Required | NOT-TESTED | | | | |
+| CTR-RUNTIME-007 | Read-Only Container Root Filesystem Enforcement | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Kubernetes Documentation — <https://kubernetes.io/docs/home/> — CC-BY-4.0
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-190 Application Container Security Guide (1) — <https://csrc.nist.gov/pubs/sp/800/190/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- Docker Documentation — <https://docs.docker.com/> — APACHE-2.0
+
+**Related checklists**
+
+- [docker-security.md](docker-security.md) (`CTR-DOCKER`)
+- [container-isolation.md](container-isolation.md) (`CTR-ISOLATION`)
+- [kubernetes-security.md](kubernetes-security.md) (`CTR-K8S`)
+- [kubernetes-pod-security-standards.md](kubernetes-pod-security-standards.md) (`CTR-PSS`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/08-container-orchestration-security/docker-security.md` (`CTR-DOCKER`)
-- `docs/08-container-orchestration-security/container-isolation.md` (`CTR-ISOLATION`)
-- `docs/08-container-orchestration-security/kubernetes-security.md` (`CTR-K8S`)
-- `docs/08-container-orchestration-security/kubernetes-pod-security-standards.md` (`CTR-PSS`)
-- Kubernetes Documentation: Container Runtimes — <https://kubernetes.io/docs/home/>
-- CIS Kubernetes Benchmark v1.8.0 — <https://www.cisecurity.org/cis-benchmarks/>
-- NIST SP 800-190: Application Container Security Guide — <https://csrc.nist.gov/pubs/sp/800/190/final>
-- NIST SP 800-53 Rev. 5: AC-3, AC-6, CM-7, MP-2, SC-7, SC-39, SI-4, SI-7
-- OWASP ASVS v5.0.0: Chapters V13, V15
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

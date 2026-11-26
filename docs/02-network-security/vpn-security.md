@@ -107,8 +107,8 @@ discovered only when a user cannot reach something.
   and remove the password-only path. Roll out in stages with a pilot group and a
   rollback plan, because a blanket enforcement change locks out users whose second
   factor is not yet enrolled.
-- **References:** NIST SP 800-63-3, Digital Identity Guidelines, Section 4 —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final>; NIST SP 800-207, Section 3 —
+- **References:** NIST SP 800-63B-4, Section 2 —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; NIST SP 800-207, Section 3 —
   <https://csrc.nist.gov/pubs/sp/800/207/final>
 
 ### NET-VPN-002 VPN Access Is Granted Per User and Revoked When It Is No Longer Required
@@ -142,8 +142,8 @@ discovered only when a user cannot reach something.
   a suspected credential and disable it immediately rather than investigating it in
   place.
 - **References:** NIST SP 800-207, Section 3 —
-  <https://csrc.nist.gov/pubs/sp/800/207/final>; NIST SP 800-63-3, Section 3 —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+  <https://csrc.nist.gov/pubs/sp/800/207/final>; NIST SP 800-63B-4, Section 3 —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### NET-VPN-003 A VPN Session Cannot Reach Resources That Are Not Required For The User's Role
 
@@ -491,8 +491,8 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-52 Rev. 2, _Guidelines for the Selection, Configuration, and Use of
   Transport Layer Security Implementations_ (2019) —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final> — US Government public domain
-- NIST SP 800-63-3, _Digital Identity Guidelines_ (2020) —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final> — US Government public domain
+- NIST SP 800-63B-4, _Digital Identity Guidelines: Authentication and Authenticator Management_ (July 2025) —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final> — US Government public domain
 - NIST SP 800-92, _Guide to Computer Security Log Management_ (2006) —
   <https://csrc.nist.gov/pubs/sp/800/92/final> — US Government public domain
 - NIST SP 800-131A Rev. 2, _Transitioning Cryptographic Technologies_ (2018) —

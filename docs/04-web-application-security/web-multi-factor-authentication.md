@@ -75,7 +75,7 @@ All controls are read-only.
 - **Evidence:** The registration flow and the account settings.
 - **Remediation:** Add MFA to registration and account settings.
 - **References:** OWASP ASVS v5.0.0, V6.5.1 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 4.3 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+  800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### WEB-MFA-002 MFA Is Enforced for Sensitive Operations
 
@@ -99,7 +99,7 @@ All controls are read-only.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Require MFA for sensitive operations.
 - **References:** OWASP ASVS v5.0.0, V6.5.2 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 4.3 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+  800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### WEB-MFA-003 Phishing-Resistant Factors Are Supported
 
@@ -120,7 +120,7 @@ All controls are read-only.
 - **Evidence:** The MFA configuration and the user interface.
 - **Remediation:** Add a phishing-resistant factor.
 - **References:** OWASP ASVS v5.0.0, V6.5.3 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 4.3 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+  800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### WEB-MFA-004 MFA Bypass Is Prevented
 
@@ -142,7 +142,7 @@ All controls are read-only.
 - **Evidence:** The test result.
 - **Remediation:** Fix the MFA bypass.
 - **References:** OWASP ASVS v5.0.0, V6.5.4 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 4.3 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+  800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### WEB-MFA-005 MFA Recovery Is Secure
 
@@ -165,7 +165,7 @@ All controls are read-only.
 - **Evidence:** The recovery process and the log entries.
 - **Remediation:** Secure the MFA recovery process.
 - **References:** OWASP ASVS v5.0.0, V6.5.5 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 5.2 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+  800-63B-4, Section 3 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### WEB-MFA-006 MFA Enrollment Is Secure
 
@@ -186,7 +186,7 @@ All controls are read-only.
 - **Evidence:** The enrollment flow and the test result.
 - **Remediation:** Require re-authentication for MFA enrollment.
 - **References:** OWASP ASVS v5.0.0, V6.5.6 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 5.2 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+  800-63B-4, Section 3 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### WEB-MFA-007 MFA Step-Up Is Used for Sensitive Operations
 
@@ -207,7 +207,7 @@ All controls are read-only.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Require MFA step-up for sensitive operations.
 - **References:** OWASP ASVS v5.0.0, V6.5.7 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 4.3 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+  800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ## 6. Assessment Summary
 
@@ -251,8 +251,8 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-53 Rev. 5, _Security and Privacy Controls for Information Systems and
   Organizations_ (Release 5.2.0) —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
-- NIST SP 800-63-3, _Digital Identity Guidelines_ (2020) —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final> — US Government public domain
+- NIST SP 800-63B-4, _Digital Identity Guidelines: Authentication and Authenticator Management_ (July 2025) —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final> — US Government public domain
 - OWASP ASVS v5.0.0 — <https://asvs.owasp.org/> — CC BY-SA 4.0
 - OWASP Top 10:2025 — <https://top10.owasp.org/> — CC BY-SA 4.0
 

@@ -132,17 +132,12 @@ DOMAIN_CODES = (
 
 #: A control identifier: ``DOMAIN-TOPIC-NNN``.
 #:
-#: The topic code is two to eight uppercase letters or digits. The upper bound
-#: is eight rather than five because the checklist identifiers published in
-#: the Phase 1 domain indexes — ``NET-REMOTE``, ``NET-WIRELESS``,
-#: ``NET-IDSIPS`` and ``NET-EXPOSE`` — use topic codes of six to eight
-#: characters. The original two-to-five rule was documented in the same
-#: release that published those identifiers, and the inconsistency was found
-#: only when the first document using one of them was authored: the validator
-#: rejected the identifier and parsed the document as containing no controls
-#: at all. The identifiers are retained, because the control identifier scheme
-#: is append-only and renaming them would break published references; the
-#: rule is widened instead.
+#: The topic code is two to fifteen uppercase letters or digits. It was originally
+#: documented as two to five characters, widened to eight for Phase 1 identifiers
+#: such as ``NET-REMOTE``, ``NET-WIRELESS``, ``NET-IDSIPS`` and ``NET-EXPOSE``,
+#: and subsequently widened to fifteen characters so descriptive Domain 04–09
+#: checklist identifiers (for example ``WEB-TENANTAUTHZ`` and ``DB-ENCTRANSIT``)
+#: remain valid without breaking the append-only scheme.
 CONTROL_ID_RE = re.compile(r"^[A-Z]{2,5}-[A-Z0-9]{2,15}-\d{3}$")
 
 #: A control identifier appearing anywhere in text.
@@ -464,16 +459,12 @@ class Document:
         """Return the GitHub-style heading anchors present in this document."""
         from .parser import github_anchor
 
+        seen: set[str] = set()
         return {
             github_anchor(text, seen)
-            for seen, (_, text, _) in enumerate(
-                sorted(
-                    (
-                        (idx, text, line)
-                        for idx, (level, text, line) in enumerate(self.headings)
-                    ),
-                    key=lambda item: item[2],
-                )
+            for _level, text, _line in sorted(
+                self.headings,
+                key=lambda item: item[2],
             )
         }
 

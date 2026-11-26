@@ -1,16 +1,20 @@
 # Database Patch Management Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-PATCH
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-PATCH
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Database management systems are complex software platforms that are frequently targeted by threat actors seeking remote code
 execution, privilege escalation, and authentication bypass vulnerabilities. Failing to apply timely security patches leaves databases
@@ -20,9 +24,9 @@ This checklist provides verifiable technical requirements for database patch and
 vulnerability tracking, risk-based remediation SLAs, pre-deployment testing in representative staging environments, zero-downtime
 rolling patch updates, third-party extension patching, end-of-life (EOL) version governance, and tested rollback procedures.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Continuous monitoring of vendor security advisories, CVE alerts, and database vulnerability feeds.
 - Timely, risk-based application of security patches and cumulative maintenance updates.
@@ -32,10 +36,14 @@ The scope of this checklist encompasses:
 - End-of-Life (EOL) tracking, vendor support lifecycle monitoring, and planned major version upgrades.
 - Pre-patch full backup verification and tested emergency rollback playbooks.
 
-*Out of Scope:* Host operating system kernel and system package patching is governed in Domain 03 (`LNX-PKG` and `WIN-PATCH`).
-Application dependency vulnerability scanning is detailed in Domain 09 (`DEVSECOPS`).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Host operating system kernel and system package patching is governed in Domain 03 (`LNX-PKG` and `WND-PATCH`).
+- Application dependency vulnerability scanning is detailed in Domain 09 (`DEV-SCA`, `DEV-DEPS`).
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Maintaining a secure, resilient database patching pipeline requires structured lifecycle governance:
 
@@ -50,7 +58,16 @@ Maintaining a secure, resilient database patching pipeline requires structured l
 4. **Third-Party Extension Security:** Extensions (e.g., PostGIS, `pgcrypto`, MySQL authentication plugins) introduce external code
    into the database kernel and must be tracked and patched alongside the core database engine.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 - Administrative access to query database version, build numbers, and installed extension versions
   (`SELECT version();`, `SELECT @@version`).
@@ -59,9 +76,14 @@ Maintaining a secure, resilient database patching pipeline requires structured l
 - Documented patch deployment runbooks and change control ticket records.
 - Access to staging environment test execution transcripts and pre-patch backup verification records.
 
----
+### Verification safety
 
-## 5. Security Controls
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-PATCH-001 Continuous Database Vulnerability Tracking and Security Advisory Monitoring
 
@@ -250,28 +272,60 @@ Maintaining a secure, resilient database patching pipeline requires structured l
 - **References:** NIST SP 800-53 Rev. 5, CP-9, CP-10, SI-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-PATCH-001` | Continuous Database Vulnerability Tracking and Security Advisory Monitoring | Required | Draft | Manual |
-| `DB-PATCH-002` | Risk-Based Security Patch Remediation SLAs | Required | Draft | Automated |
-| `DB-PATCH-003` | Pre-Production Staging Verification and Regression Testing | Required | Draft | Automated |
-| `DB-PATCH-004` | Zero-Downtime Rolling Patch Updates for Clustered Environments | Required | Draft | Manual |
-| `DB-PATCH-005` | Third-Party Extension and Plugin Vulnerability Governance | Required | Draft | Automated |
-| `DB-PATCH-006` | End-of-Life (EOL) Version Tracking and Major Upgrade Lifecycle | Required | Draft | Automated |
-| `DB-PATCH-007` | Pre-Patch Backup Verification and Emergency Rollback Playbooks | Required | Draft | Manual |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-PATCH-001 | Continuous Database Vulnerability Tracking and Security Advisory Monitoring | Required | NOT-TESTED | | | | |
+| DB-PATCH-002 | Risk-Based Security Patch Remediation SLAs | Required | NOT-TESTED | | | | |
+| DB-PATCH-003 | Pre-Production Staging Verification and Regression Testing | Required | NOT-TESTED | | | | |
+| DB-PATCH-004 | Zero-Downtime Rolling Patch Updates for Clustered Environments | Required | NOT-TESTED | | | | |
+| DB-PATCH-005 | Third-Party Extension and Plugin Vulnerability Governance | Required | NOT-TESTED | | | | |
+| DB-PATCH-006 | End-of-Life (EOL) Version Tracking and Major Upgrade Lifecycle | Required | NOT-TESTED | | | | |
+| DB-PATCH-007 | Pre-Patch Backup Verification and Emergency Rollback Playbooks | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+
+**Related checklists**
+
+- [database-configuration-hardening.md](database-configuration-hardening.md) (`DB-HARDENING`)
+- [database-backup-security.md](database-backup-security.md) (`DB-BACKUP`)
+- [`database-availability-resilience.md`](database-availability-resilience.md) (`DB-AVAIL`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/06-database-security/database-configuration-hardening.md` (`DB-HARDENING`)
-- `docs/06-database-security/database-backup-security.md` (`DB-BACKUP`)
-- [`database-availability-resilience.md`](database-availability-resilience.md) (`DB-AVAIL`)
-- Linux Package Management and Updates (`LNX-PKG`)
-- Windows Patch Management (`WIN-PATCH`)
-- NIST SP 800-53 Rev. 5: CA-2, CM-3, CM-4, CM-7, CM-8, CP-2, CP-9, CP-10, RA-5, SA-22, SI-2
-- CIS Benchmarks: Database Server Maintenance & Vulnerability Management
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

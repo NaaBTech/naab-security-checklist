@@ -1,16 +1,20 @@
 # Database Encryption in Transit Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-ENCTRANSIT
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-ENCTRANSIT
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Database wire protocols transmit highly sensitive SQL queries, query execution plans, schema structures, and returned business
 records across internal networks. Without cryptographic protection, network eavesdroppers, rogue virtual network taps, or compromised
@@ -19,9 +23,9 @@ This checklist provides verifiable technical requirements for enforcing transpor
 mandating modern TLS protocol versions, hardened cipher suites, strict server certificate validation, mutual TLS (mTLS) client
 authentication, encrypted inter-node replication, and automated certificate lifecycle management.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Mandatory TLS configuration for all application-to-database connections.
 - Hardening of database daemon TLS protocol versions (TLS 1.3 and TLS 1.2) and cipher suites.
@@ -31,10 +35,14 @@ The scope of this checklist encompasses:
 - Administrative consoles, CLI utilities, and monitoring agent connection encryption.
 - Automated certificate monitoring, expiration alerting, and zero-downtime rotation.
 
-*Out of Scope:* Storage volume and tablespace encryption at rest is detailed in [`encryption-at-rest.md`](encryption-at-rest.md).
-Network-layer firewall baseline rules are governed in Domain 02 (`NET-FW` and `NET-TLS`).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Storage volume and tablespace encryption at rest is detailed in [`encryption-at-rest.md`](encryption-at-rest.md).
+- Network-layer firewall baseline rules are governed in Domain 02 (`NET-FW` and `NET-TLS`).
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Securing database communications requires end-to-end cryptographic integrity across all network pathways:
 
@@ -50,7 +58,16 @@ Securing database communications requires end-to-end cryptographic integrity acr
 4. **Cluster Inter-Node Security:** High-availability database clusters (such as PostgreSQL streaming replication, MySQL Group Replication,
    MongoDB replica sets, and Cassandra node gossip) exchange data across dedicated inter-node channels that must be encrypted with mTLS.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 - Network access to database listener ports from authorized client network segments.
 - Command-line diagnostic utilities (`openssl s_client`, `nmap --script ssl-enum-ciphers`, database native CLIs).
@@ -58,9 +75,14 @@ Securing database communications requires end-to-end cryptographic integrity acr
 - Client application connection string configuration files or environment manifests.
 - Internal PKI certificate authority roots and validity inspection tools.
 
----
+### Verification safety
 
-## 5. Security Controls
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-ENCTRANSIT-001 Mandatory TLS Encryption for Client-Server Database Connections
 
@@ -76,7 +98,7 @@ Securing database communications requires end-to-end cryptographic integrity acr
 - **Verification Type:** Automated
 - **Verification Procedure:**
   1. Attempt a plaintext TCP connection using a database client configured with SSL disabled (e.g., `psql "sslmode=disable"`,
-     `mysql --ssl-mode=DISABLED`, or `sqlcmd -N "false"`).
+     `mysql --ssl-mode=DISABLED`, or `sqlcmd` without `-N` / go-sqlcmd `-N disable`).
   2. Verify that the database daemon immediately terminates the connection with an SSL requirement error.
   3. Inspect database configuration files: in PostgreSQL verify `ssl = on` and `pg_hba.conf` uses `hostssl` records exclusively;
      in MySQL verify `require_secure_transport = ON`; in SQL Server check `ForceEncryption = Yes`; in MongoDB check
@@ -115,7 +137,7 @@ Securing database communications requires end-to-end cryptographic integrity acr
 - **Evidence:** `nmap` or `sslscan` execution transcripts and database cipher configuration settings.
 - **Remediation:** Configure `ssl_min_protocol_version = 'TLSv1.2'` and modern `ssl_ciphers` in `postgresql.conf`; configure
   `tls_version = 'TLSv1.2,TLSv1.3'` and `tls_ciphersuites` in MySQL `my.cnf`.
-- **References:** RFC 8446 — <https://www.rfc-editor.org/info/rfc8446>;
+- **References:** RFC 9846 — <https://www.rfc-editor.org/info/rfc9846>;
   RFC 9846 — <https://www.rfc-editor.org/info/rfc9846>;
   NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
   NIST SP 800-131A Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final>;
@@ -267,30 +289,66 @@ Securing database communications requires end-to-end cryptographic integrity acr
   NIST SP 800-53 Rev. 5, SC-8, SC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-ENCTRANSIT-001` | Mandatory TLS Encryption for Client-Server Database Connections | Required | Draft | Automated |
-| `DB-ENCTRANSIT-002` | TLS Protocol Version and Cipher Suite Hardening | Required | Draft | Automated |
-| `DB-ENCTRANSIT-003` | Server Certificate Verification and Hostname Validation | Required | Draft | Automated |
-| `DB-ENCTRANSIT-004` | Mutual TLS (mTLS) Client Certificate Authentication | Recommended | Draft | Automated |
-| `DB-ENCTRANSIT-005` | Cluster Replication and Inter-Node Wire Encryption | Required | Draft | Automated |
-| `DB-ENCTRANSIT-006` | Database Administrative and Monitoring Tool TLS Enforcement | Required | Draft | Manual |
-| `DB-ENCTRANSIT-007` | Certificate Expiration Monitoring and Automated Renewal | Recommended | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-ENCTRANSIT-001 | Mandatory TLS Encryption for Client-Server Database Connections | Required | NOT-TESTED | | | | |
+| DB-ENCTRANSIT-002 | TLS Protocol Version and Cipher Suite Hardening | Required | NOT-TESTED | | | | |
+| DB-ENCTRANSIT-003 | Server Certificate Verification and Hostname Validation | Required | NOT-TESTED | | | | |
+| DB-ENCTRANSIT-004 | Mutual TLS (mTLS) Client Certificate Authentication | Recommended | NOT-TESTED | | | | |
+| DB-ENCTRANSIT-005 | Cluster Replication and Inter-Node Wire Encryption | Required | NOT-TESTED | | | | |
+| DB-ENCTRANSIT-006 | Database Administrative and Monitoring Tool TLS Enforcement | Required | NOT-TESTED | | | | |
+| DB-ENCTRANSIT-007 | Certificate Expiration Monitoring and Automated Renewal | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 5 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-52 Guidelines for TLS Implementations (2) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- IETF TLS 1.3 (RFC 9846) — <https://www.rfc-editor.org/info/rfc9846> — IETF-TRUST-LEGAL
+- NIST SP 800-131A Transitioning Cryptographic Technologies (2) —
+  <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final> — US-GOV-PUBLIC-DOMAIN
+
+**Related checklists**
+
+- [database-network-exposure.md](database-network-exposure.md) (`DB-NETWORK`)
+- [database-authentication.md](database-authentication.md) (`DB-AUTH`)
+- [`encryption-at-rest.md`](encryption-at-rest.md) (`DB-ENCREST`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/06-database-security/database-network-exposure.md` (`DB-NETWORK`)
-- `docs/06-database-security/database-authentication.md` (`DB-AUTH`)
-- [`encryption-at-rest.md`](encryption-at-rest.md) (`DB-ENCREST`)
-- Database configuration hardening controls (DB-HARDENING)
-- Database replication security controls (planned, DB-REPLICATION)
-- RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3
-- RFC 9846: Deprecating Obsolete TLS Versions
-- NIST SP 800-52 Rev. 2: Guidelines for the Selection, Configuration, and Use of TLS Implementations
-- OWASP ASVS v5.0.0: Chapter V12 (Secure Communication)
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

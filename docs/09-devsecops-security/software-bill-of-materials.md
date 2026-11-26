@@ -1,12 +1,19 @@
 # Software Bill of Materials (SBOM) Checklist
 
-**Checklist ID:** DEV-SBOM
-**Domain:** 09 · DevSecOps & Software Development Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** DEV-SBOM
+- **Domain:** 09 · DevSecOps & Software Development Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** CI/CD pipelines, source repositories, build environments, and SDLC workflows
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 A Software Bill of Materials (SBOM) provides an exhaustive, machine-readable inventory of all software components, direct and transitive
 libraries, operating system packages, compiler toolchains, and proprietary modules that comprise a software release artifact. Driven by
@@ -26,7 +33,53 @@ SBOMs are cryptographically signed with tamper-evident attestations, VEX stateme
 channels provide secure access to authorized consumers, published SBOMs undergo retrospective monitoring, and complex systems maintain
 hierarchical SBOM aggregation.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Automated Build-Time SBOM Generation (`DEV-SBOM-001`)
+- Comprehensive Component and Toolchain Cataloging (`DEV-SBOM-002`)
+- Cryptographic SBOM Signing and Attestation (`DEV-SBOM-003`)
+- Vulnerability Exploitability eXchange (VEX) Integration (`DEV-SBOM-004`)
+- SBOM Publication and Secure Distribution (`DEV-SBOM-005`)
+- Continuous SBOM Ingestion and Retrospective Monitoring (`DEV-SBOM-006`)
+- Multi-Tier and Hierarchical SBOM Aggregation (`DEV-SBOM-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 09 · DevSecOps & Software Development Security and
+  cross-cutting host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All production software build and release packaging pipelines.
+- All generated SBOMs across all software packaging ecosystems.
+- All production releases, container images, and distributed software packages.
+- All production software products and microservices distributed to customers or internal teams.
+- All commercial software products, APIs, and enterprise internal systems.
+- All deployed production applications, firmware, and customer-facing releases.
+- All containerized workloads, distributed microservice architectures, and composite software systems.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to SCM repository settings, branch protection rules, CI/CD
+  workflow YAML, SAST/SCA/DAST consoles, artifact registries, and SDLC policy artifacts.
+- **Permissions:** Repository/organization security auditor and pipeline configuration read permissions.
+- **Preparation:** Inventory in-scope repositories, CI runners, build pipelines, artifact feeds, and
+  deployment gates before inspection.
+- **Authorisation:** Verification must be performed with written authorization of engineering and
+  DevSecOps leads; active DAST/exploit validation must run exclusively in non-production environments.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DEV-SBOM-001 Automated Build-Time SBOM Generation
 
@@ -220,3 +273,65 @@ hierarchical SBOM aggregation.
   SPDX Specification — <https://spdx.github.io/spdx-spec/v2.3/>;
   NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   OWASP ASVS v5.0.0, V15.1.2 — <https://asvs.owasp.org/>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DEV-SBOM-001 | Automated Build-Time SBOM Generation | Required | NOT-TESTED | | | | |
+| DEV-SBOM-002 | Comprehensive Component and Toolchain Cataloging | Required | NOT-TESTED | | | | |
+| DEV-SBOM-003 | Cryptographic SBOM Signing and Attestation | Required | NOT-TESTED | | | | |
+| DEV-SBOM-004 | Vulnerability Exploitability eXchange (VEX) Integration | Recommended | NOT-TESTED | | | | |
+| DEV-SBOM-005 | SBOM Publication and Secure Distribution | Required | NOT-TESTED | | | | |
+| DEV-SBOM-006 | Continuous SBOM Ingestion and Retrospective Monitoring | Required | NOT-TESTED | | | | |
+| DEV-SBOM-007 | Multi-Tier and Hierarchical SBOM Aggregation | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 5 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CycloneDX Specification (1.6) — <https://cyclonedx.org/specification/overview/> — Apache-2.0
+- System Package Data Exchange (SPDX) Specification (2.3) — <https://spdx.github.io/spdx-spec/v2.3/> —
+  CC-BY-3.0
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OpenSSF Scorecard (v5.0) — <https://securityscorecards.dev/> — Apache-2.0
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- Sigstore Documentation — <https://docs.sigstore.dev/> — APACHE-2.0
+- in-toto Supply Chain Security Framework (1.0) — <https://in-toto.io/> — Apache-2.0
+- Supply-chain Levels for Software Artifacts (SLSA) (v1.0) — <https://slsa.dev/spec/v1.0/> — CC-BY-4.0
+- GitHub Documentation — <https://docs.github.com/> — CC-BY-4.0
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

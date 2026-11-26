@@ -98,8 +98,8 @@ All controls are read-only.
 - **Expected Result:** Access is denied by default.
 - **Evidence:** The test result.
 - **Remediation:** Implement default-deny.
-- **References:** OWASP ASVS v5.0.0, V8.1.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V8.2.1, V8.3.1 — <https://asvs.owasp.org/>
 
 ### WEB-AUTHZ-003 Roles Are Defined and Assigned
 
@@ -144,8 +144,8 @@ All controls are read-only.
 - **Expected Result:** Role hierarchy is enforced.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Enforce the role hierarchy.
-- **References:** OWASP ASVS v5.0.0, V8.2.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V8.2.1 — <https://asvs.owasp.org/>
 
 ### WEB-AUTHZ-005 Permissions Are Granular
 
@@ -165,8 +165,8 @@ All controls are read-only.
 - **Expected Result:** Permissions are granular.
 - **Evidence:** The permission definitions.
 - **Remediation:** Refactor to granular permissions.
-- **References:** OWASP ASVS v5.0.0, V8.2.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V8.2.1, V8.2.2, V8.2.3 — <https://asvs.owasp.org/>
 
 ### WEB-AUTHZ-006 Attribute-Based Access Control Is Used Where Appropriate
 
@@ -233,8 +233,8 @@ All controls are read-only.
 - **Expected Result:** Enforcement is separate and cannot be bypassed.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Separate the enforcement point.
-- **References:** OWASP ASVS v5.0.0, V8.3.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V8.3.1 — <https://asvs.owasp.org/>
 
 ### WEB-AUTHZ-009 Authorization Decisions Are Logged
 
@@ -255,8 +255,8 @@ All controls are read-only.
 - **Expected Result:** Authorization decisions are logged and reviewed.
 - **Evidence:** The logging configuration and the log entries.
 - **Remediation:** Add authorization decision logging.
-- **References:** OWASP ASVS v5.0.0, V16.1.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AU-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AU-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V16.3.2 — <https://asvs.owasp.org/>
 
 ## 6. Assessment Summary
 

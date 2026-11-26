@@ -1,12 +1,19 @@
 # Kubernetes Secrets Checklist
 
-**Checklist ID:** CTR-SECRETS
-**Domain:** 08 · Container & Orchestration Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** CTR-SECRETS
+- **Domain:** 08 · Container & Orchestration Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** Container hosts, OCI images, container registries, and Kubernetes clusters
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Kubernetes Secret objects store and manage sensitive data such as API tokens, passwords, cryptographic
 keys, and certificates required by cluster workloads. In native Kubernetes, Secrets are merely base64-encoded
@@ -26,7 +33,54 @@ workload credentials are provided via tmpfs-backed volume mounts rather than env
 secrets enforce immutability, rotation schedules are documented, and automated pipeline scanners block
 unencrypted secret commits.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- etcd Secret Encryption at Rest with Customer-Managed KMS Keys (`CTR-SECRETS-001`)
+- External Secrets Integration via Secrets Store CSI Driver or ESO (`CTR-SECRETS-002`)
+- Secret Volume Mounting Over Insecure Environment Variable Injection (`CTR-SECRETS-003`)
+- Memory-Backed Storage (tmpfs) for Mounted Secret Volumes (`CTR-SECRETS-004`)
+- Secret Immutability for Static Configuration Credentials (`CTR-SECRETS-005`)
+- Automated Cryptographic Secret Lifecycle and Rotation Governance (`CTR-SECRETS-006`)
+- Elimination of Secrets from Version Control and Manifest Repositories (`CTR-SECRETS-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 08 · Container & Orchestration Security and cross-cutting
+  host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All Kubernetes control planes across self-hosted and cloud-managed environments.
+- All production Kubernetes workloads consuming external service credentials.
+- All Kubernetes workloads consuming sensitive credentials.
+- All Kubernetes worker nodes and secret volume configurations.
+- All static and configuration Secret resources.
+- All secrets and application credentials.
+- All source code repositories, Helm charts, and GitOps configuration repositories.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to Docker daemon / container runtime configuration, OCI
+  registries, cluster `kubeconfig` (audit RBAC), and IaC/Helm/GitOps manifests.
+- **Permissions:** Cluster read-only RBAC permissions, registry metadata read access, and host runtime
+  inspection (`docker info`, `crictl info`).
+- **Preparation:** Identify target cluster versions, CNI plugins, admission policy engines, and exempt
+  system namespaces prior to assessment.
+- **Authorisation:** Verification must be executed with written authorization of platform engineering;
+  intrusive pod/admission probes must target staging or isolated test namespaces.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CTR-SECRETS-001 etcd Secret Encryption at Rest with Customer-Managed KMS Keys
 
@@ -54,11 +108,10 @@ unencrypted secret commits.
 - **Evidence:** EncryptionConfiguration YAML manifest excerpt or cloud provider cluster encryption API response.
 - **Remediation:** Configure an EncryptionConfiguration with KMS or AES-GCM and restart kube-apiserver. In managed clusters,
   enable secret envelope encryption with a customer KMS key during cluster provisioning.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SC-12, SC-13, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V14.2.4 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SC-12, SC-13, SC-28 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-SECRETS-002 External Secrets Integration via Secrets Store CSI Driver or ESO
 
@@ -84,11 +137,10 @@ unencrypted secret commits.
   resources.
 - **Remediation:** Deploy the Secrets Store CSI Driver or External Secrets Operator via Helm. Configure SecretProviderClass
   resources pointing to enterprise cloud vaults.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, IA-2, SC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, IA-2, SC-12 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-SECRETS-003 Secret Volume Mounting Over Insecure Environment Variable Injection
 
@@ -115,11 +167,10 @@ unencrypted secret commits.
 - **Remediation:** Refactor deployment manifests to remove 'env.valueFrom.secretKeyRef'. Mount the secret as a volume
   ('volumeMounts: [ { name: secret-vol, mountPath: /etc/secrets, readOnly: true } ]') and configure applications to read
   credentials from the filesystem.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SC-28 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-SECRETS-004 Memory-Backed Storage (tmpfs) for Mounted Secret Volumes
 
@@ -144,11 +195,10 @@ unencrypted secret commits.
 - **Evidence:** Node mount table dumps and pod manifest inspection logs confirming tmpfs backing for secret volumes.
 - **Remediation:** Configure emptyDir volumes with 'medium: Memory' when used for secret staging. Ensure kubelet mounts standard
   Secret volumes on tmpfs.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SC-28, SI-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V14.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SC-28, SI-12 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-SECRETS-005 Secret Immutability for Static Configuration Credentials
 
@@ -173,11 +223,10 @@ unencrypted secret commits.
 - **Evidence:** Secret resource definitions and command output demonstrating rejected patch attempts on immutable secrets.
 - **Remediation:** Add 'immutable: true' to the metadata specification of static Secret resources upon creation. Deploy updates
   using blue-green secret versioning.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, CM-3, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, CM-3, SI-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-SECRETS-006 Automated Cryptographic Secret Lifecycle and Rotation Governance
 
@@ -202,11 +251,10 @@ unencrypted secret commits.
 - **Evidence:** Secrets management audit logs, rotation policy documents, and application credential reload verification records.
 - **Remediation:** Configure automated rotation schedules in external secrets vaults. Enable autorotation in Secrets Store CSI
   Driver ('--enable-secret-rotation=true') and configure application reload triggers.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, IA-5, SC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, IA-5, SC-12 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-SECRETS-007 Elimination of Secrets from Version Control and Manifest Repositories
 
@@ -231,8 +279,62 @@ unencrypted secret commits.
 - **Evidence:** CI/CD workflow definitions and secret scanner execution output reports demonstrating clean repository history.
 - **Remediation:** Implement pre-commit secret detection hooks. Remove any accidentally committed secrets from git history using
   'git-filter-repo', rotate the exposed credentials immediately, and use Sealed Secrets or External Secrets.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SA-11, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SA-11, SI-4 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CTR-SECRETS-001 | etcd Secret Encryption at Rest with Customer-Managed KMS Keys | Required | NOT-TESTED | | | | |
+| CTR-SECRETS-002 | External Secrets Integration via Secrets Store CSI Driver or ESO | Required | NOT-TESTED | | | | |
+| CTR-SECRETS-003 | Secret Volume Mounting Over Insecure Environment Variable Injection | Required | NOT-TESTED | | | | |
+| CTR-SECRETS-004 | Memory-Backed Storage (tmpfs) for Mounted Secret Volumes | Required | NOT-TESTED | | | | |
+| CTR-SECRETS-005 | Secret Immutability for Static Configuration Credentials | Recommended | NOT-TESTED | | | | |
+| CTR-SECRETS-006 | Automated Cryptographic Secret Lifecycle and Rotation Governance | Required | NOT-TESTED | | | | |
+| CTR-SECRETS-007 | Elimination of Secrets from Version Control and Manifest Repositories | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Kubernetes Documentation — <https://kubernetes.io/docs/home/> — CC-BY-4.0
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-190 Application Container Security Guide (1) — <https://csrc.nist.gov/pubs/sp/800/190/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

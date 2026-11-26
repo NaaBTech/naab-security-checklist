@@ -41,8 +41,8 @@ mechanisms themselves, which are
 
 | Source | Version | Relevance |
 |---|---|---|
-| NIST SP 800-63 | Rev. 3 | Digital identity guidelines: identity proofing, enrolment and authentication. **Confirm the current revision at authoring time** — SP 800-63-4 was published as a final revision. |
-| NIST SP 800-63B | current revision | Authenticator and authentication lifecycle requirements. |
+| NIST SP 800-63-4 | Jul 2025 | Digital identity guidelines: identity proofing, enrolment and authentication (supersedes Rev. 3). |
+| NIST SP 800-63B-4 | Jul 2025 | Authenticator and authentication lifecycle requirements. |
 | NIST SP 800-53 Rev. 5 | Release 5.2.0 | AC and IA control families, including AC-6 Least Privilege, AC-2 Account Management, IA-2 Identification and Authentication. |
 | NIST SP 800-207 | Aug 2020 | Zero Trust continuous verification and per-session authorisation. |
 | OWASP ASVS | v5.0.0 | V6 Authentication (47 requirements), V7 Session Management, V8 Authorization, V9 Self-contained Tokens. |

@@ -1,12 +1,19 @@
 # Software Supply Chain Security Checklist
 
-**Checklist ID:** DEV-SUPPLY
-**Domain:** 09 · DevSecOps & Software Development Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** DEV-SUPPLY
+- **Domain:** 09 · DevSecOps & Software Development Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** CI/CD pipelines, source repositories, build environments, and SDLC workflows
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Software supply chain security addresses the integrity, authenticity, and resilience of the entire software production chain, spanning
 source code authoring, third-party library dependencies, developer tooling, version control systems, continuous integration pipelines,
@@ -26,7 +33,54 @@ Assessment procedures verify that SLSA provenance is generated and validated, Op
 in-toto supply chain layouts enforce step verification, two-party reviews govern state transitions, compromise detection monitors pipeline
 integrity, hermetic compilation ensures reproducible builds, and upstream open-source engagements are responsibly governed.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- End-to-End SLSA Provenance Generation (`DEV-SUPPLY-001`)
+- OpenSSF Scorecard Compliance and Supply Chain Posture (`DEV-SUPPLY-002`)
+- In-Toto Supply Chain Layout and Step Verification (`DEV-SUPPLY-003`)
+- Two-Party Review Enforcement Across All Supply Chain Links (`DEV-SUPPLY-004`)
+- Supply Chain Compromise Detection and Canary Monitoring (`DEV-SUPPLY-005`)
+- Hermetic Build Verification for Critical Releases (`DEV-SUPPLY-006`)
+- Upstream Open-Source Contribution and Sponsorship Governance (`DEV-SUPPLY-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 09 · DevSecOps & Software Development Security and
+  cross-cutting host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All production software releases, binary packages, and container images.
+- All internal and open-source software repositories maintained by the organization.
+- All high-assurance software applications, core infrastructure components, and regulated software
+  releases.
+- All software engineering pipelines, production repositories, and deployment environments.
+- All version control systems, CI/CD runner pools, and developer identity systems.
+- Critical infrastructure software, cryptographic libraries, and core operating system components.
+- All enterprises with significant consumption of open-source software components.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to SCM repository settings, branch protection rules, CI/CD
+  workflow YAML, SAST/SCA/DAST consoles, artifact registries, and SDLC policy artifacts.
+- **Permissions:** Repository/organization security auditor and pipeline configuration read permissions.
+- **Preparation:** Inventory in-scope repositories, CI runners, build pipelines, artifact feeds, and
+  deployment gates before inspection.
+- **Authorisation:** Verification must be performed with written authorization of engineering and
+  DevSecOps leads; active DAST/exploit validation must run exclusively in non-production environments.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DEV-SUPPLY-001 End-to-End SLSA Provenance Generation
 
@@ -213,6 +267,64 @@ integrity, hermetic compilation ensures reproducible builds, and upstream open-s
 - **Evidence:** Corporate open-source contribution policy documents, Open Source Program Office (OSPO) records, and sponsorship receipts.
 - **Remediation:** Establish an Open Source Program Office (OSPO) or steering committee. Allocate annual corporate funding to sponsor
   key open-source foundations (e.g., Linux Foundation, OpenSSF) and maintainers of critical dependencies.
-- **References:** OpenSSF Scorecard — <https://securityscorecards.dev/>;
-  NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  OWASP ASVS v5.0.0, V15.1.4 — <https://asvs.owasp.org/>
+- **References:** OpenSSF Scorecard — <https://securityscorecards.dev/>; NIST SP 800-218 —
+  <https://csrc.nist.gov/pubs/sp/800/218/final>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DEV-SUPPLY-001 | End-to-End SLSA Provenance Generation | Required | NOT-TESTED | | | | |
+| DEV-SUPPLY-002 | OpenSSF Scorecard Compliance and Supply Chain Posture | Required | NOT-TESTED | | | | |
+| DEV-SUPPLY-003 | In-Toto Supply Chain Layout and Step Verification | Recommended | NOT-TESTED | | | | |
+| DEV-SUPPLY-004 | Two-Party Review Enforcement Across All Supply Chain Links | Required | NOT-TESTED | | | | |
+| DEV-SUPPLY-005 | Supply Chain Compromise Detection and Canary Monitoring | Recommended | NOT-TESTED | | | | |
+| DEV-SUPPLY-006 | Hermetic Build Verification for Critical Releases | Advanced | NOT-TESTED | | | | |
+| DEV-SUPPLY-007 | Upstream Open-Source Contribution and Sponsorship Governance | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 3 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 3 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Supply-chain Levels for Software Artifacts (SLSA) (v1.0) — <https://slsa.dev/spec/v1.0/> — CC-BY-4.0
+- in-toto Supply Chain Security Framework (1.0) — <https://in-toto.io/> — Apache-2.0
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OpenSSF Scorecard (v5.0) — <https://securityscorecards.dev/> — Apache-2.0
+- GitHub Documentation — <https://docs.github.com/> — CC-BY-4.0
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OWASP Top 10 CI/CD Security Risks (2022) — <https://owasp.org/www-project-top-10-ci-cd-security-risks/> —
+  CC-BY-SA-4.0
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

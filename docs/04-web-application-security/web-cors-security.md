@@ -509,9 +509,9 @@ applications and accounts actually in scope, and those explicitly excluded.
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
 - OWASP ASVS v5.0.0, _Application Security Verification Standard_ —
   <https://asvs.owasp.org/> — CC BY-SA 4.0
-- OWASP Cheat Sheet Series, _Cross-Origin Resource Sharing Cheat Sheet_ —
+- OWASP Cheat Sheet Series, _CORS Security Cheat Sheet_ —
   <https://cheatsheetseries.owasp.org/cheatsheets/CORS_Security_Cheat_Sheet.html>
-- OWASP Top 10 (2021), A01 Broken Access Control and A05 Security Misconfiguration —
+- OWASP Top 10:2025, A01 Broken Access Control and A02 Security Misconfiguration —
   <https://top10.owasp.org/>
 
 ---

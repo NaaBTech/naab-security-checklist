@@ -1,12 +1,19 @@
 # Source Code Security Checklist
 
-**Checklist ID:** DEV-SOURCE
-**Domain:** 09 · DevSecOps & Software Development Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** DEV-SOURCE
+- **Domain:** 09 · DevSecOps & Software Development Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** CI/CD pipelines, source repositories, build environments, and SDLC workflows
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Source code represents an organization's core intellectual property and the foundational blueprint of its
 deployed systems. Source code security encompasses repository hygiene, the systematic exclusion of sensitive
@@ -27,7 +34,53 @@ debug notes and development flags are stripped before release, open-source licen
 compliance, Git commit hashes and tree states are cryptographically verified, and automated DLP protections
 guard against intellectual property exfiltration.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Mandatory '.gitignore' Hygiene and Sensitive Asset Exclusion (`DEV-SOURCE-001`)
+- Prohibition of Committed Secrets, Credentials, and Private Keys (`DEV-SOURCE-002`)
+- Exclusion of Compiled Binaries, Archives, and External Artifacts (`DEV-SOURCE-003`)
+- Source Code Comment, Test Stub, and Debug Flag Sanitization (`DEV-SOURCE-004`)
+- Open Source License Compliance and Header Attribution (`DEV-SOURCE-005`)
+- Source Code Tamper Detection and Git Commit Hash Integrity (`DEV-SOURCE-006`)
+- Intellectual Property Protection and Data Loss Prevention (DLP) for Repositories (`DEV-SOURCE-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 09 · DevSecOps & Software Development Security and
+  cross-cutting host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All source code repositories across all programming languages and environments.
+- All source code repositories and historical commit logs.
+- All source code repositories.
+- All production software applications, client-side bundles, and public APIs.
+- All software codebases, open-source releases, and commercial products.
+- All version control systems and active Git repositories.
+- All private enterprise source code repositories and version control management platforms.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to SCM repository settings, branch protection rules, CI/CD
+  workflow YAML, SAST/SCA/DAST consoles, artifact registries, and SDLC policy artifacts.
+- **Permissions:** Repository/organization security auditor and pipeline configuration read permissions.
+- **Preparation:** Inventory in-scope repositories, CI runners, build pipelines, artifact feeds, and
+  deployment gates before inspection.
+- **Authorisation:** Verification must be performed with written authorization of engineering and
+  DevSecOps leads; active DAST/exploit validation must run exclusively in non-production environments.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DEV-SOURCE-001 Mandatory '.gitignore' Hygiene and Sensitive Asset Exclusion
 
@@ -164,9 +217,8 @@ guard against intellectual property exfiltration.
 - **Evidence:** License scanning summary reports and CI license compliance check logs.
 - **Remediation:** Add missing license headers using automated tooling (e.g., 'reuse annotate'). Replace incompatible
   copyleft dependencies with permissively licensed alternatives (Apache-2.0, MIT, BSD-3-Clause).
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, CM-10, SA-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.1.2 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  CM-10, SA-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DEV-SOURCE-006 Source Code Tamper Detection and Git Commit Hash Integrity
 
@@ -193,10 +245,9 @@ guard against intellectual property exfiltration.
 - **Evidence:** Git log signature output and repository branch protection API query responses.
 - **Remediation:** Configure commit signing locally ('git config commit.gpgsign true'). Enable mandatory commit
   signing in repository settings ('Require signed commits' in branch protection rules).
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, SI-7, AU-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>;
-  Git Documentation — <https://git-scm.com/doc>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  SI-7, AU-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; Git Documentation —
+  <https://git-scm.com/doc>
 
 ### DEV-SOURCE-007 Intellectual Property Protection and Data Loss Prevention (DLP) for Repositories
 
@@ -226,3 +277,59 @@ guard against intellectual property exfiltration.
 - **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   NIST SP 800-53 Rev. 5, AC-3, SC-28, AU-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   GitHub Documentation — <https://docs.github.com/>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DEV-SOURCE-001 | Mandatory '.gitignore' Hygiene and Sensitive Asset Exclusion | Required | NOT-TESTED | | | | |
+| DEV-SOURCE-002 | Prohibition of Committed Secrets, Credentials, and Private Keys | Required | NOT-TESTED | | | | |
+| DEV-SOURCE-003 | Exclusion of Compiled Binaries, Archives, and External Artifacts | Required | NOT-TESTED | | | | |
+| DEV-SOURCE-004 | Source Code Comment, Test Stub, and Debug Flag Sanitization | Recommended | NOT-TESTED | | | | |
+| DEV-SOURCE-005 | Open Source License Compliance and Header Attribution | Recommended | NOT-TESTED | | | | |
+| DEV-SOURCE-006 | Source Code Tamper Detection and Git Commit Hash Integrity | Required | NOT-TESTED | | | | |
+| DEV-SOURCE-007 | Intellectual Property Protection and Data Loss Prevention (DLP) for Repositories | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 5 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- Git Documentation — <https://git-scm.com/doc> — GPLv2
+- GitHub Documentation — <https://docs.github.com/> — CC-BY-4.0
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

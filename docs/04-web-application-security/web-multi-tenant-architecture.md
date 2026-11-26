@@ -490,7 +490,7 @@ applications and accounts actually in scope, and those explicitly excluded.
 - OWASP Cheat Sheet Series — <https://cheatsheetseries.owasp.org/> — CC BY-SA 4.0
 - OWASP Top 10 2025 — <https://top10.owasp.org/> — CC BY-SA 4.0
 - NIST SP 800-53 Rev. 5 Release 5.2.0 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
-- NIST SP 800-63 Digital Identity Guidelines Rev. 3 — <https://csrc.nist.gov/pubs/sp/800/63/3/final> — US Government public domain
+- NIST SP 800-63-4 Digital Identity Guidelines — <https://csrc.nist.gov/pubs/sp/800/63/4/final> — US Government public domain
 
 ---
 

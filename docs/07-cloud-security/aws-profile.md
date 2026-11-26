@@ -1,16 +1,19 @@
 # Amazon Web Services Cloud Security Hardening Profile
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-AWS
-**Last Reviewed:** 2026-11-21
+## Metadata
 
----
+- **Checklist ID:** CLD-AWS
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-21
+- **Last Reviewed:** 2026-11-21
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 This profile provides concrete, verifiable technical security requirements and operational implementation procedures for Amazon Web
 Services (AWS) enterprise cloud environments. AWS delivers hyperscale multi-tenant infrastructure, serverless compute, managed data stores,
@@ -22,9 +25,9 @@ This profile codifies AWS-specific hardening controls, detailing concrete assess
 centralized threat detection architectures using Amazon GuardDuty and AWS Security Hub, centralized network egress filtering via AWS
 Network Firewall, and zero-standing privilege access via AWS Systems Manager Session Manager.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this profile encompasses:
+**In scope**
 
 - AWS Organizations, AWS Control Tower, and multi-account landing zone governance.
 - Centralized workforce identity federation using AWS IAM Identity Center and IAM permission boundaries.
@@ -33,6 +36,10 @@ The scope of this profile encompasses:
 - Secure administrative access to Amazon EC2 compute instances eliminating direct SSH/RDP ingress via AWS Systems Manager Session Manager.
 - Cryptographic key management using AWS Key Management Service (AWS KMS) customer managed keys (CMKs) and default EBS volume encryption.
 - Perimeter and egress network security using AWS Network Firewall, AWS Transit Gateway, and VPC route table architectures.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 ### Service Classification (Source Verified: 2026-11-21)
 
@@ -48,8 +55,6 @@ The scope of this profile encompasses:
 *Out of Scope:* Universal cloud security requirements are detailed in `cloud-architecture-security.md` and `cloud-iam.md`.
 Operating system host hardening within Amazon EC2 virtual machines is covered in `03 · Server & OS Security`.
 
-## 3. Key Concepts and Architecture
-
 Securing AWS estates requires implementing foundational architectural patterns designed for multi-account scalability:
 
 1. **Multi-Account Landing Zone Strategy:** AWS accounts represent the fundamental security isolation boundary. Deploying workloads across
@@ -62,7 +67,16 @@ Securing AWS estates requires implementing foundational architectural patterns d
    AWS Systems Manager Session Manager communicates over outbound HTTPS via AWS Systems Manager endpoints, eliminating inbound firewall
    rules entirely.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Assessments must be conducted by an authorized security auditor equipped with read-only administrative credentials across the AWS
 Organization or the delegated administrator security account:
@@ -71,9 +85,17 @@ Organization or the delegated administrator security account:
    `aws sts get-caller-identity`
 2. **Delegated Administrator Scope:** Security assessments must evaluate configuration from the designated Security Operations account
    to verify organization-wide coverage for Security Hub, GuardDuty, and Organizations SCPs.
-3. **Execution Safety:** All verification commands in this profile are non-destructive read-only queries (`get`, `describe`, `list`).
 
-## 5. Security Controls
+### Verification safety
+
+- All verification commands in this profile are non-destructive read-only queries (`get`, `describe`,
+  `list`).
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-AWS-001 AWS Control Tower and Organization Multi-Account Governance
 
@@ -205,10 +227,9 @@ Organization or the delegated administrator security account:
 - **Evidence:** AWS CLI output from `get-detector`, `describe-organization-configuration`, and `get-enabled-standards`.
 - **Remediation:** Enable GuardDuty and Security Hub organization-wide via the management account, designate the Security account as the
   delegated administrator, and enable auto-enrollment for all current and future accounts.
-- **References:** AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-53 Rev. 5, AU-6, CA-7, IR-4, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
+- **References:** AWS Security Documentation — <https://docs.aws.amazon.com/security/>; CIS Benchmarks:
+  Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-53 Rev. 5, AU-6, CA-7, IR-4,
+  SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CLD-AWS-005 AWS Systems Manager Session Manager for Zero-Bastion Host Management
 
@@ -272,10 +293,9 @@ Organization or the delegated administrator security account:
 - **Evidence:** AWS CLI output showing EBS encryption default status and KMS key rotation status.
 - **Remediation:** Execute `aws ec2 enable-ebs-encryption-by-default` in every active AWS region. Provision Customer Managed Keys with
   annual rotation enabled (`aws kms enable-key-rotation --key-id <key-id>`) and configure them as default keys.
-- **References:** AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-53 Rev. 5, SC-12, SC-13, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
+- **References:** AWS Security Documentation — <https://docs.aws.amazon.com/security/>; CIS Benchmarks:
+  Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-53 Rev. 5, SC-12, SC-13,
+  SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CLD-AWS-007 AWS Network Firewall and Centralized Transit Gateway Inspection
 
@@ -314,31 +334,66 @@ Organization or the delegated administrator security account:
   NIST SP 800-53 Rev. 5, AC-4, CA-3, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST Cybersecurity Framework (CSF) 2.0 — <https://www.nist.gov/cyberframework>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-AWS-001` | AWS Control Tower and Organization Multi-Account Governance | Required | Draft | Automated |
-| `CLD-AWS-002` | AWS IAM Identity Center and Permission Boundary Scoping | Required | Draft | Automated |
-| `CLD-AWS-003` | AWS Organizations Service Control Policies (SCPs) Guardrails | Required | Draft | Automated |
-| `CLD-AWS-004` | Amazon GuardDuty and Security Hub Centralized Threat Detection | Required | Draft | Automated |
-| `CLD-AWS-005` | AWS Systems Manager Session Manager for Zero-Bastion Host Management | Required | Draft | Automated |
-| `CLD-AWS-006` | AWS KMS Customer Managed Keys and Default Account-Level EBS Encryption | Required | Draft | Automated |
-| `CLD-AWS-007` | AWS Network Firewall and Centralized Transit Gateway Inspection | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-AWS-001 | AWS Control Tower and Organization Multi-Account Governance | Required | NOT-TESTED | | | | |
+| CLD-AWS-002 | AWS IAM Identity Center and Permission Boundary Scoping | Required | NOT-TESTED | | | | |
+| CLD-AWS-003 | AWS Organizations Service Control Policies (SCPs) Guardrails | Required | NOT-TESTED | | | | |
+| CLD-AWS-004 | Amazon GuardDuty and Security Hub Centralized Threat Detection | Required | NOT-TESTED | | | | |
+| CLD-AWS-005 | AWS Systems Manager Session Manager for Zero-Bastion Host Management | Required | NOT-TESTED | | | | |
+| CLD-AWS-006 | AWS KMS Customer Managed Keys and Default Account-Level EBS Encryption | Required | NOT-TESTED | | | | |
+| CLD-AWS-007 | AWS Network Firewall and Centralized Transit Gateway Inspection | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** *To be completed during the assessment*
+**Assessment date:** *To be completed during the assessment*
+**Authorisation reference:** *To be completed during the assessment*
+**Scope boundaries:** *To be completed during the assessment* — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- NIST Cybersecurity Framework (2.0) — <https://www.nist.gov/cyberframework> — US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-207 Zero Trust Architecture — <https://csrc.nist.gov/pubs/sp/800/207/final> —
+  US-GOV-PUBLIC-DOMAIN
+
+**Related checklists**
+
+- [cloud-architecture-security.md](cloud-architecture-security.md) (`CLD-ARCH`)
+- [cloud-iam.md](cloud-iam.md) (`CLD-IAM`)
+- [cloud-network-security.md](cloud-network-security.md) (`CLD-NETWORK`)
+- [cloud-encryption.md](cloud-encryption.md) (`CLD-ENCRYPTION`)
+- [cloud-logging-monitoring.md](cloud-logging-monitoring.md) (`CLD-LOGGING`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/07-cloud-security/cloud-architecture-security.md` (`CLD-ARCH`)
-- `docs/07-cloud-security/cloud-iam.md` (`CLD-IAM`)
-- `docs/07-cloud-security/cloud-network-security.md` (`CLD-NETWORK`)
-- `docs/07-cloud-security/cloud-encryption.md` (`CLD-ENCRYPTION`)
-- `docs/07-cloud-security/cloud-logging-monitoring.md` (`CLD-LOGGING`)
-- AWS Security Documentation: Best Practices — <https://docs.aws.amazon.com/security/>
-- CIS AWS Foundations Benchmark v3.0.0 — <https://www.cisecurity.org/cis-benchmarks/>
-- NIST SP 800-53 Rev. 5: AC-2, AC-3, AC-6, AC-17, AU-6, CM-7, IR-4, SC-7, SC-12, SC-13, SI-4
-- NIST SP 800-207: Zero Trust Architecture
-- OWASP ASVS v5.0.0: Chapters V11, V12, V14
+*Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements.*

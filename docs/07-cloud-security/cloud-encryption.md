@@ -1,16 +1,19 @@
 # Cloud Encryption and Key Management Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-ENCRYPTION
-**Last Reviewed:** 2026-11-21
+## Metadata
 
----
+- **Checklist ID:** CLD-ENCRYPTION
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-21
+- **Last Reviewed:** 2026-11-21
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Cryptography serves as the ultimate protective barrier ensuring data confidentiality and integrity across public cloud platforms. In
 multi-tenant cloud architectures where physical storage media and network backbones are shared, encryption guarantees that data remains
@@ -22,9 +25,9 @@ across AWS (KMS, CloudHSM), Azure (Key Vault, Managed HSM), and Google Cloud Pla
 Managed Keys (CMEK/BYOK) governance, automated key rotation, FIPS 140-2/3 Level 3 HSM hardware backing, envelope encryption patterns,
 mandatory TLS 1.3/1.2 transport encryption, cross-account key boundary security, and cryptographically verified data erasure.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Cloud Key Management Services: AWS KMS, Azure Key Vault, Google Cloud Key Management Service (Cloud KMS).
 - Hardware Security Modules (HSM): AWS CloudHSM / KMS Custom Key Stores, Azure Dedicated/Managed HSM, GCP Cloud HSM.
@@ -35,7 +38,9 @@ The scope of this checklist encompasses:
 - Cross-account and cross-tenant key sharing boundaries, external trust restrictions, and condition key guardrails.
 - Cryptographic sanitization (crypto-shredding) and secure key destruction procedures.
 
-## 3. Key Concepts and Architecture
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Enterprise cloud encryption enforces cryptographic custody across data at rest, data in transit, and data in use:
 
@@ -51,7 +56,16 @@ Enterprise cloud encryption enforces cryptographic custody across data at rest, 
 5. **Cryptographic Erasure (Crypto-Shredding):** When decommissioning cloud datasets or offboarding tenants, permanently deleting or
    disabling the specific KMS key renders all associated ciphertexts mathematically unrecoverable across all storage tiers and backups.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Auditors and security engineers evaluating cloud encryption MUST:
 
@@ -69,9 +83,14 @@ Auditors and security engineers evaluating cloud encryption MUST:
 7. **Test Cryptographic Revocation:** Perform an authorized key disablement drill in a staging environment to confirm that disabling
    the KMS key immediately halts read access to associated data stores within 60 seconds.
 
----
+### Verification safety
 
-## 5. Security Controls and Verifiable Requirements
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-ENCRYPTION-001 Customer Managed Keys (CMEK/BYOK) Governance and Policy Enforcement
 
@@ -122,7 +141,8 @@ Auditors and security engineers evaluating cloud encryption MUST:
 - **Verification Procedure:**
   1. In AWS, query key rotation status for all customer keys: `aws kms get-key-rotation-status --key-id <key-id>`.
   2. Verify that `KeyRotationEnabled` is `true` for 100% of symmetric encryption keys.
-  3. In Azure, verify Key Vault key rotation policy: `az keyvault key get-rotation-policy --vault-name <vault> --name <key>`.
+  3. In Azure, verify Key Vault key rotation policy:
+     `az keyvault key rotation-policy show --vault-name <vault> --name <key>`.
   4. Verify that rotation lifetime actions specify a maximum rotation period of 1 year (`P1Y`).
   5. In GCP, verify Cloud KMS rotation schedule: `gcloud kms keys describe <key> --keyring=<ring> --location=<loc>`.
   6. Confirm that `rotationPeriod` is set to `31536000s` (365 days) and `nextRotationTime` is scheduled.
@@ -153,7 +173,7 @@ Auditors and security engineers evaluating cloud encryption MUST:
 - **Verification Procedure:**
   1. In AWS, inspect KMS Custom Key Stores: `aws kms describe-custom-key-stores`.
   2. Verify that `CustomKeyStoreType` is `AWS_CLOUDHSM` and connection state is `CONNECTED`.
-  3. In Azure, verify Managed HSM status: `az keyvault list --hsm-name <name>` and confirm FIPS 140-2 Level 3 certification status.
+  3. In Azure, verify Managed HSM status: `az keyvault show --hsm-name <name>` and confirm FIPS 140-2/3 Level 3 certification status.
   4. In GCP, verify Cloud HSM key protection level: `gcloud kms keys describe <key> --keyring=<ring> --location=<loc>`.
   5. Confirm that `protectionLevel` is `HSM`.
   6. Inspect M-of-N quorum policy settings; confirm that key destruction requires approval from at least two authorized security officers.
@@ -284,7 +304,8 @@ Auditors and security engineers evaluating cloud encryption MUST:
      attempt `s3:GetObject` on an encrypted file.
   4. Confirm that the read operation fails immediately with `KMS.DisabledException` within 60 seconds.
   5. In Azure, verify key disablement: `az keyvault key set-attributes --vault-name <vault> --name <key> --enabled false`.
-  6. In GCP, verify crypto-key version destroy: `gcloud kms keys versions destroy <version> --key=<key> --keyring=<ring>`.
+  6. In GCP, verify crypto-key version destroy:
+     `gcloud kms keys versions destroy <version> --key=<key> --keyring=<ring> --location=<loc>`.
 - **Expected Result:** Emergency key disablement immediately halts data decryption; key deletion schedules enforce mandatory grace periods.
 - **Evidence:** Key revocation SOP documents, sandbox key disablement test logs, and key deletion audit records.
 - **Remediation:** Automate emergency key revocation handlers in SOAR playbooks; implement automated key deletion scheduling for
@@ -295,24 +316,58 @@ Auditors and security engineers evaluating cloud encryption MUST:
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
   Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-ENCRYPTION-001` | Customer Managed Keys (CMEK/BYOK) Governance and Policy Enforcement | Required | Draft | Automated |
-| `CLD-ENCRYPTION-002` | Automated Cryptographic Key Rotation and Lifecycle Governance | Required | Draft | Automated |
-| `CLD-ENCRYPTION-003` | Hardware Security Module (HSM) FIPS 140-2/3 Level 3 Dedicated Key Storage | Recommended | Draft | Automated |
-| `CLD-ENCRYPTION-004` | Envelope Encryption Architecture and Data Encryption Key (DEK) Management | Required | Draft | Automated |
-| `CLD-ENCRYPTION-005` | Mandatory Transport Encryption and TLS 1.3/1.2 Protocol Hardening | Required | Draft | Automated |
-| `CLD-ENCRYPTION-006` | Cross-Account Cryptographic Key Sharing and Boundary Governance | Required | Draft | Automated |
-| `CLD-ENCRYPTION-007` | Cryptographic Erasure and Key Revocation Procedures | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-ENCRYPTION-001 | Customer Managed Keys (CMEK/BYOK) Governance and Policy Enforcement | Required | NOT-TESTED | | | | |
+| CLD-ENCRYPTION-002 | Automated Cryptographic Key Rotation and Lifecycle Governance | Required | NOT-TESTED | | | | |
+| CLD-ENCRYPTION-003 | Hardware Security Module (HSM) FIPS 140-2/3 Level 3 Dedicated Key Storage | Recommended | NOT-TESTED | | | | |
+| CLD-ENCRYPTION-004 | Envelope Encryption Architecture and Data Encryption Key (DEK) Management | Required | NOT-TESTED | | | | |
+| CLD-ENCRYPTION-005 | Mandatory Transport Encryption and TLS 1.3/1.2 Protocol Hardening | Required | NOT-TESTED | | | | |
+| CLD-ENCRYPTION-006 | Cross-Account Cryptographic Key Sharing and Boundary Governance | Required | NOT-TESTED | | | | |
+| CLD-ENCRYPTION-007 | Cryptographic Erasure and Key Revocation Procedures | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
+- Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
+  MICROSOFT-PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
 
 ---
 
-## 7. Change History
-
-| Date | Version | Author | Description |
-|---|---|---|---|
-| 2026-11-21 | 1.0.0 | Security Engineering | Initial release of Cloud Encryption and Key Management Security Checklist. |
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

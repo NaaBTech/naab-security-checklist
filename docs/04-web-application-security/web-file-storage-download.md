@@ -28,7 +28,7 @@ execution.
 This checklist states the requirements for the storage, temporary handling,
 download, scanning, extraction and processing of files after they have been
 accepted, drawn from OWASP ASVS V5 File Handling and V14 Data Protection, with
-OWASP Top 10:2025 categories A01, A03, A04 and A08 providing the risk framing.
+OWASP Top 10:2025 categories A01, A05, A06 and A08 providing the risk framing.
 
 ## 2. Scope
 

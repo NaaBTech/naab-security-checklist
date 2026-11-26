@@ -1,16 +1,19 @@
 # Cloud Logging and Monitoring Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-LOGGING
-**Last Reviewed:** 2026-11-21
+## Metadata
 
----
+- **Checklist ID:** CLD-LOGGING
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-21
+- **Last Reviewed:** 2026-11-21
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Comprehensive logging and continuous monitoring form the bedrock of threat detection, incident response, and regulatory compliance
 across enterprise cloud estates. Cloud platforms execute millions of API calls daily, controlling infrastructure provisioning, identity
@@ -23,9 +26,9 @@ cloud logging and monitoring across AWS, Azure, and Google Cloud Platform. It co
 logging, isolated tamper-resistant log repository accounts, cryptographic log digest verification, real-time SIEM analytics, critical
 security event alerting, application log sanitization, and regulatory retention lifecycle management.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Cloud management plane and control plane audit logs (AWS CloudTrail, Azure Activity Log, GCP Cloud Audit Logs).
 - Data plane telemetry (AWS S3/KMS/Lambda data events, Azure Storage/Key Vault diagnostic logs, GCP Data Access logs).
@@ -36,7 +39,9 @@ The scope of this checklist encompasses:
 - Application and container log collection, masking of sensitive PII/secrets, and structured format enforcement.
 - Long-term archival policies, warm/cold lifecycle tiering, and compliance retention enforcement (minimum 365 days).
 
-## 3. Key Concepts and Architecture
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Enterprise cloud audit logging relies on five core architectural principles:
 
@@ -51,7 +56,16 @@ Enterprise cloud audit logging relies on five core architectural principles:
 5. **Real-Time Detection and Escalation:** High-priority security violations (e.g., root account login, disabling guardrails, network
    gateway deletions) trigger automated alerts to the Security Operations Center (SOC) within 5 minutes of event generation.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Auditors and security engineers evaluating cloud logging and monitoring MUST:
 
@@ -70,9 +84,14 @@ Auditors and security engineers evaluating cloud logging and monitoring MUST:
 7. **Audit Retention and Lifecycle Rules:** Confirm that audit log storage buckets enforce automated lifecycle retention rules
    preserving records for at least 365 days.
 
----
+### Verification safety
 
-## 5. Security Controls and Verifiable Requirements
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-LOGGING-001 Multi-Region Management and Control Plane Audit Logging
 
@@ -298,24 +317,58 @@ Auditors and security engineers evaluating cloud logging and monitoring MUST:
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
   Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-LOGGING-001` | Multi-Region Management and Control Plane Audit Logging | Required | Draft | Automated |
-| `CLD-LOGGING-002` | Centralized Tamper-Resistant Security Logging Architecture and Account Isolation | Required | Draft | Automated |
-| `CLD-LOGGING-003` | Audit Log Integrity Validation and Cryptographic Digest Verification | Required | Draft | Automated |
-| `CLD-LOGGING-004` | Real-Time Threat Detection, SIEM Integration, and Security Analytics | Required | Draft | Automated |
-| `CLD-LOGGING-005` | Alerting on Critical Cloud Security Events and Architectural Anti-patterns | Required | Draft | Automated |
-| `CLD-LOGGING-006` | Application and Container Log Aggregation and Sanitization | Required | Draft | Automated |
-| `CLD-LOGGING-007` | Cloud Log Retention Lifecycle and Regulatory Archival Compliance | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-LOGGING-001 | Multi-Region Management and Control Plane Audit Logging | Required | NOT-TESTED | | | | |
+| CLD-LOGGING-002 | Centralized Tamper-Resistant Security Logging Architecture and Account Isolation | Required | NOT-TESTED | | | | |
+| CLD-LOGGING-003 | Audit Log Integrity Validation and Cryptographic Digest Verification | Required | NOT-TESTED | | | | |
+| CLD-LOGGING-004 | Real-Time Threat Detection, SIEM Integration, and Security Analytics | Required | NOT-TESTED | | | | |
+| CLD-LOGGING-005 | Alerting on Critical Cloud Security Events and Architectural Anti-patterns | Required | NOT-TESTED | | | | |
+| CLD-LOGGING-006 | Application and Container Log Aggregation and Sanitization | Required | NOT-TESTED | | | | |
+| CLD-LOGGING-007 | Cloud Log Retention Lifecycle and Regulatory Archival Compliance | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
+- Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
+  MICROSOFT-PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
 
 ---
 
-## 7. Change History
-
-| Date | Version | Author | Description |
-|---|---|---|---|
-| 2026-11-21 | 1.0.0 | Security Engineering | Initial release of Cloud Logging and Monitoring Security Checklist. |
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

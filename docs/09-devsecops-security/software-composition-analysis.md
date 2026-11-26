@@ -1,12 +1,19 @@
 # Software Composition Analysis (SCA) Checklist
 
-**Checklist ID:** DEV-SCA
-**Domain:** 09 · DevSecOps & Software Development Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** DEV-SCA
+- **Domain:** 09 · DevSecOps & Software Development Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** CI/CD pipelines, source repositories, build environments, and SDLC workflows
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Modern software development relies extensively on open-source libraries, third-party frameworks, and public package registries (such as
 npm, PyPI, Maven Central, crates.io, and NuGet), with third-party code commonly accounting for over 80 percent of a production codebase.
@@ -27,7 +34,53 @@ Assessment procedures verify that SCA runs automatically in CI/CD pipelines, tra
 automated patch pull requests maintain currency, open-source licenses comply with organizational legal policies, package health ratings
 are assessed, remediation SLAs are strictly enforced, and malicious package indicators are intercepted.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Automated Pipeline SCA Vulnerability Scanning (`DEV-SCA-001`)
+- Transitive and Indirect Dependency Analysis (`DEV-SCA-002`)
+- Automated Dependency Patching and PR Generation (`DEV-SCA-003`)
+- Open-Source License Compliance Scanning (`DEV-SCA-004`)
+- Package Health and OpenSSF Scorecard Evaluation (`DEV-SCA-005`)
+- Remediation SLAs and Compensating Controls (`DEV-SCA-006`)
+- Malicious Package and Typo-Squatting Detection (`DEV-SCA-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 09 · DevSecOps & Software Development Security and
+  cross-cutting host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All software development projects consuming open-source or third-party dependencies.
+- All software projects utilizing package managers with transitive dependency resolution.
+- All software repositories consuming third-party packages.
+- All commercial software applications and enterprise software development pipelines.
+- All software dependencies consumed in production applications.
+- All third-party dependencies deployed in production environments.
+- All developer workstations, CI build environments, and package manager workflows.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to SCM repository settings, branch protection rules, CI/CD
+  workflow YAML, SAST/SCA/DAST consoles, artifact registries, and SDLC policy artifacts.
+- **Permissions:** Repository/organization security auditor and pipeline configuration read permissions.
+- **Preparation:** Inventory in-scope repositories, CI runners, build pipelines, artifact feeds, and
+  deployment gates before inspection.
+- **Authorisation:** Verification must be performed with written authorization of engineering and
+  DevSecOps leads; active DAST/exploit validation must run exclusively in non-production environments.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DEV-SCA-001 Automated Pipeline SCA Vulnerability Scanning
 
@@ -43,7 +96,7 @@ are assessed, remediation SLAs are strictly enforced, and malicious package indi
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. Inspect CI/CD pipeline definitions for automated SCA scanning steps (e.g., `trivy fs --security-checks vuln .` or `snyk test`).
+  1. Inspect CI/CD pipeline definitions for automated SCA scanning steps (e.g., `trivy fs --scanners vuln .` or `snyk test`).
   2. Verify that the workflow is triggered on pull requests modifying package manifests (e.g., `package.json`, `pom.xml`,
      `requirements.txt`).
   3. Verify that the scanner fails the pipeline when Critical or High vulnerabilities with available fixes are detected.
@@ -53,10 +106,10 @@ are assessed, remediation SLAs are strictly enforced, and malicious package indi
 - **Evidence:** CI workflow YAML files, scanner execution logs displaying dependency CVE analysis, and branch protection API configurations.
 - **Remediation:** Configure automated SCA tools (such as Trivy, Snyk, or Dependabot) in repository CI workflows. Require passing SCA checks
   in branch protection settings.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, SA-12, SR-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>;
-  OpenSSF Scorecard — <https://securityscorecards.dev/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  SA-12, SR-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OpenSSF Scorecard —
+  <https://securityscorecards.dev/>; OWASP ASVS v5.0.0, V15.1.2, V15.2.1, V15.2.4 —
+  <https://asvs.owasp.org/>
 
 ### DEV-SCA-002 Transitive and Indirect Dependency Analysis
 
@@ -80,9 +133,9 @@ are assessed, remediation SLAs are strictly enforced, and malicious package indi
 - **Evidence:** Repository lockfiles, SCA dependency graph reports, and vulnerability alerts showing parent-to-child dependency lineage.
 - **Remediation:** Enforce the use and Git tracking of lockfiles across all package managers. Configure SCA scanners to inspect lockfiles
   rather than top-level manifest files alone.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, SA-12, SR-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  SA-12, SR-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP ASVS v5.0.0, V15.1.2, V15.2.1,
+  V15.2.4 — <https://asvs.owasp.org/>
 
 ### DEV-SCA-003 Automated Dependency Patching and PR Generation
 
@@ -126,7 +179,7 @@ are assessed, remediation SLAs are strictly enforced, and malicious package indi
 - **Verification Type:** Automated
 - **Verification Procedure:**
   1. Review organizational open-source legal license policies defining approved, restricted, and prohibited license categories.
-  2. Inspect CI/CD pipeline SCA steps for license scanning configurations (e.g., `trivy fs --security-checks license .` or Snyk License).
+  2. Inspect CI/CD pipeline SCA steps for license scanning configurations (e.g., `trivy fs --scanners license .` or Snyk License).
   3. Verify that the scanner is configured with an allowlist of permitted permissive licenses (e.g., MIT, Apache 2.0, BSD-3-Clause).
   4. Test with a simulated package declaring a prohibited license (e.g., AGPL-3.0); verify that the pipeline fails and blocks merge.
 - **Expected Result:** SCA scanner identifies all dependency licenses; prohibited or unapproved licenses fail the CI pipeline and
@@ -134,9 +187,8 @@ are assessed, remediation SLAs are strictly enforced, and malicious package indi
 - **Evidence:** License scanning policy definitions, CI pipeline execution logs, and legal exception sign-off records.
 - **Remediation:** Configure license compliance checks in SCA scanning tools. Establish a formal legal review workflow for evaluating
   dependencies with ambiguous or dual licensing terms.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, SA-12, PL-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.1.2 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  SA-12, PL-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DEV-SCA-005 Package Health and OpenSSF Scorecard Evaluation
 
@@ -187,9 +239,9 @@ are assessed, remediation SLAs are strictly enforced, and malicious package indi
 - **Evidence:** Vulnerability remediation tracking metrics, SLA compliance reports, and formal risk acceptance documentation.
 - **Remediation:** Establish automated ticketing for SCA findings with SLA deadline tracking. Implement compensating architectural
   controls (e.g., input sanitization, firewall filtering) when waiting for upstream vendor patches.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, RA-5, SI-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  RA-5, SI-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP ASVS v5.0.0, V15.1.1, V15.2.1 —
+  <https://asvs.owasp.org/>
 
 ### DEV-SCA-007 Malicious Package and Typo-Squatting Detection
 
@@ -220,3 +272,61 @@ are assessed, remediation SLAs are strictly enforced, and malicious package indi
   NIST SP 800-53 Rev. 5, SA-12, SI-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OpenSSF Scorecard — <https://securityscorecards.dev/>;
   OWASP Top 10 CI/CD Security Risks — <https://owasp.org/www-project-top-10-ci-cd-security-risks/>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DEV-SCA-001 | Automated Pipeline SCA Vulnerability Scanning | Required | NOT-TESTED | | | | |
+| DEV-SCA-002 | Transitive and Indirect Dependency Analysis | Required | NOT-TESTED | | | | |
+| DEV-SCA-003 | Automated Dependency Patching and PR Generation | Required | NOT-TESTED | | | | |
+| DEV-SCA-004 | Open-Source License Compliance Scanning | Required | NOT-TESTED | | | | |
+| DEV-SCA-005 | Package Health and OpenSSF Scorecard Evaluation | Recommended | NOT-TESTED | | | | |
+| DEV-SCA-006 | Remediation SLAs and Compensating Controls | Required | NOT-TESTED | | | | |
+| DEV-SCA-007 | Malicious Package and Typo-Squatting Detection | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- OpenSSF Scorecard (v5.0) — <https://securityscorecards.dev/> — Apache-2.0
+- GitHub Documentation — <https://docs.github.com/> — CC-BY-4.0
+- OWASP Top 10 CI/CD Security Risks (2022) — <https://owasp.org/www-project-top-10-ci-cd-security-risks/> —
+  CC-BY-SA-4.0
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

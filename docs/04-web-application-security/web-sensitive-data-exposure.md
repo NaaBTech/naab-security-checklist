@@ -47,14 +47,14 @@ handles, and for protecting data at rest and in transit at the application layer
 
 - Transport-layer TLS configuration and certificate management — see
   [03 · Server & OS Security](../03-server-os-security/index.md) and
-  04 · Web Application Security, TLS
+  [02 · Network Security, TLS Configuration](../02-network-security/tls-configuration.md)
 - Storage-layer and database-level encryption — see
-  08 · Data Protection & Privacy
+  [11 · Data Protection & Privacy](../11-data-privacy-security/index.md)
 - Identity, authentication and session management — see
-  04 · Web Application Security, Session Management and
+  [Web Session Management](web-session-management.md) and
   [10 · Identity & Access Management](../10-identity-access-security/index.md)
 - Data retention and deletion policy — see
-  08 · Data Protection & Privacy
+  [11 · Data Protection & Privacy](../11-data-privacy-security/index.md)
 
 ## 3. Applicability
 
@@ -514,10 +514,10 @@ applications and accounts actually in scope, and those explicitly excluded.
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
 - OWASP ASVS v5.0.0, _Application Security Verification Standard_ —
   <https://asvs.owasp.org/> — CC BY-SA 4.0
-- OWASP Cheat Sheet Series, _Sensitive Data Exposure Prevention Cheat Sheet_ —
+- OWASP Cheat Sheet Series, _Cryptographic Storage Cheat Sheet_ —
   <https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html>
-- OWASP Top 10 (2021), A01 Broken Access Control, A04 Insecure Design and
-  A05 Security Misconfiguration — <https://top10.owasp.org/>
+- OWASP Top 10:2025, A01 Broken Access Control, A02 Security Misconfiguration,
+  A04 Cryptographic Failures and A06 Insecure Design — <https://top10.owasp.org/2025/>
 
 ---
 _Contributions to this checklist are welcome. See

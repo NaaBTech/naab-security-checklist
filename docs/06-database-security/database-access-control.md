@@ -1,18 +1,20 @@
 # Database Access Control Security Checklist
 
-| Field | Value |
-|---|---|
-| **Document ID** | `DB-ACCESS` |
-| **Domain** | 06 — Database Security |
-| **Lifecycle State** | Draft |
-| **Review State** | Authoring Complete |
-| **Version** | 1.0.0 |
-| **Date** | 2026-11-20 |
-| **Target Audience** | Database administrators (DBAs), cloud security architects, backend engineers, and compliance auditors |
+## Metadata
 
----
+- **Checklist ID:** DB-ACCESS
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Overview
+## 1. Purpose
 
 Database access control governs the fundamental security boundary between database management systems (DBMS) and client entities,
 dictating who may connect to a database cluster, which client hosts are permitted, and what objects connected principals are authorized
@@ -25,13 +27,13 @@ between administrative and application identities, restricting client host origi
 mandating row-level and column-level access boundaries for multi-tenant datasets. By enforcing least-privilege principles directly within
 the database engine, organizations ensure that a breach at the application layer cannot cascade into universal database compromise.
 
-## 2. Purpose and Scope
-
 This checklist establishes mandatory and recommended controls for governing access to relational, document, and NoSQL databases. It
 aligns with OWASP Top 10 (2025) A01:2025 (Broken Access Control) and A02:2025 (Security Misconfiguration), OWASP ASVS v5.0.0,
 NIST SP 800-53 Rev. 5 Access Control (AC) family, and CIS Database Benchmarks.
 
-The scope of this checklist encompasses:
+## 2. Scope
+
+**In scope**
 
 - Elimination, renaming, and credential hardening of default vendor database accounts.
 - Separation of administrative, application runtime, migration, and diagnostic user identities.
@@ -41,11 +43,15 @@ The scope of this checklist encompasses:
 - Continuous identification, deactivation, and deprovisioning of dormant database accounts.
 - Row-level security (RLS) and column-level permissions for shared multi-tenant datastores.
 
-*Out of Scope:* Low-level authentication mechanisms and password hashing are addressed in
-[`database-authentication.md`](database-authentication.md). Network subnet segregation and listener binding are covered in
-[`database-network-exposure.md`](database-network-exposure.md).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Low-level authentication mechanisms and password hashing are addressed in
+- [`database-authentication.md`](database-authentication.md). Network subnet segregation and listener binding are covered in
+- [`database-network-exposure.md`](database-network-exposure.md).
+
+## 3. Applicability
+
+These requirements apply across all systems and service boundaries defined in Scope above.
 
 Database access control operates through layered security abstractions:
 
@@ -60,7 +66,16 @@ Database access control operates through layered security abstractions:
 4. **Engine-Level Row and Column Isolation:** In shared database architectures, row-level security (RLS) policies enforce tenant
    isolation at the engine level, guaranteeing that a flawed `WHERE` clause in application code cannot expose foreign tenant records.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 Evaluating database access control requires active permission enumeration, configuration audits, and privilege escalation probes:
 
@@ -71,6 +86,13 @@ Evaluating database access control requires active permission enumeration, confi
   (`SUPER`, `DBA`, `sysadmin`, `CREATE USER`).
 - **Row-Level Security Verification:** Execute test queries as restricted tenant roles to verify that row-level security policies
   suppress unauthorized tenant records automatically.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
 
 ## 5. Security Checklist
 
@@ -100,7 +122,7 @@ Evaluating database access control requires active permission enumeration, confi
 - **Remediation:** Drop sample databases, lock or rename factory administrative accounts (e.g., in MySQL execute
   `ALTER USER 'root'@'localhost' ACCOUNT LOCK;` or alter `sa` in SQL Server), and create custom administrative accounts.
 - **References:** CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-53 Rev. 5,
-  IA-2, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP ASVS v5.0.0, V6.1.1 —
+  IA-2, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP ASVS v5.0.0, V6.3.2, V13.2.3 —
   <https://asvs.owasp.org/>
 
 ### DB-ACCESS-002 Separation of Administrative, Application, and Diagnostic Roles
@@ -299,6 +321,25 @@ and is independent of the assessment result.
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
-**Assessor:** *To be completed during the assessment*
-**Assessment Date:** *To be completed during the assessment*
-**Target System:** *To be completed during the assessment*
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- PostgreSQL Documentation (16 / 17) — <https://www.postgresql.org/docs/> — PostgreSQL License
+- MySQL Reference Manual (8.4 LTS) — <https://dev.mysql.com/doc/refman/8.4/en/> — GPLv2 / Commercial
+- Microsoft SQL Server Security Documentation (2022) —
+  <https://learn.microsoft.com/en-us/sql/relational-databases/security/> — Microsoft Documentation License
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

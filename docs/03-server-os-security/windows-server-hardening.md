@@ -235,8 +235,8 @@ All controls are read-only. No control restarts a service or changes a configura
   standard. Apply the change with a rollback, because disabling an account that a
   service depends on interrupts the service.
 - **References:** NIST SP 800-53 Rev. 5, IA-5, Authenticator Management —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-63 Rev. 3, Digital
-  Identity Guidelines — <https://csrc.nist.gov/pubs/sp/800/63/3/final>;
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-63B-4, Digital
+  Identity Guidelines — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>;
   SRC-VENDOR-WINDOWS, Microsoft Windows Security Documentation —
   <https://learn.microsoft.com/en-us/windows/security/>
 
@@ -423,8 +423,8 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-53 Rev. 5, _Security and Privacy Controls for Information Systems and
   Organizations_ (Release 5.2.0) —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
-- NIST SP 800-63 Rev. 3, _Digital Identity Guidelines_ (2020) —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final> — US Government public domain
+- NIST SP 800-63B-4, _Digital Identity Guidelines: Authentication and Authenticator Management_ (July 2025) —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final> — US Government public domain
 - NIST SP 800-115, _Technical Guide to Information Security Testing and Assessment_ (2008)
   — <https://csrc.nist.gov/pubs/sp/800/115/final> — US Government public domain
 - NIST SP 800-123, _Guide to General Server Security_ (2017) —

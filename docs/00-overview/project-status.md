@@ -3,9 +3,8 @@
 ## Current State
 
 - **Branch:** `main`
-- **Commit:** `c04509d`
-- **Date:** 2026-11-22
-- **Working tree:** clean
+- **Last updated:** 2026-11-26
+- **Working tree:** audit remediation pass ready for verification and commit
 
 ## Domain Completion
 
@@ -33,15 +32,15 @@ technical review is required before publication.
 - Duplicate IDs: 0
 - Retired IDs: 0
 
-## Validation Status (last run: 2026-11-22)
+## Validation Status (last run: 2026-11-26)
 
 | Check | Result |
 |---|---|
 | `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings) |
-| `pytest` | 87 passed |
-| Markdown lint | 0 issues (233 files) |
-| Internal links | 933 resolve |
-| Registry consistency | 1350 defined / 1351 registered, consistent |
+| `pytest` | 97 passed |
+| Markdown lint | 0 issues (233 applicable files) |
+| Internal links | 1140 resolve |
+| Registry consistency | 1350 defined / 1351 registered, consistent; 192 sources synced |
 | Navigation | 218 documents consistent |
 | Workflows | valid |
 | `mkdocs build --strict` | built successfully |
@@ -51,7 +50,7 @@ technical review is required before publication.
 - 1 reserved identifier remains for future domains (`IAM-MFA-001`).
 - 10 technology profiles exist (6 database profiles + 3 cloud profiles + `cisco-catalyst-switching.md`).
 - ASVS mapping CSV currently covers Domain 02 controls.
-- No remote configured; all work is local.
+- Origin remote (`https://github.com/NaaBTech/naab-security-checklist.git`) is configured locally.
 - Git author email uses `.invalid` suffix (GitHub attribution limitation).
 
 ## Recommended Next Task

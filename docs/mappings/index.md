@@ -94,7 +94,7 @@ The validator checks every mapping file:
 - `notes` is present for `Partial` and `Related` rows.
 - For the ASVS mapping specifically, every `external_control_id` exists in the vendored
   ASVS 5.0.0 requirement list — so an invented ASVS requirement identifier fails the build.
-- No duplicate row for the same internal control and standard.
+- No duplicate `(internal_control_id, external_standard, external_control_id)` mapping row within the same file.
 
 ## CIS material
 

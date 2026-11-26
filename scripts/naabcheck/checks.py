@@ -241,14 +241,24 @@ def check_domain_indexes(root: Path, documents: dict[str, Document], report: Rep
 def check_checklist_structure(root: Path, documents: dict[str, Document], report: Report) -> None:
     """Verify section structure, metadata and the eleven required control fields.
 
-    The section and metadata rules apply to documents that declare themselves to
-    be a checklist. The control-field rules apply to **every** document that
-    defines a control, so that a control cannot escape validation by living in a
-    document that is not a full checklist.
+    Every document defining controls must declare valid checklist metadata
+    (``## Metadata`` with a valid ``Checklist ID``) and satisfy the eight-section
+    checklist layout. The control-field rules apply to every control as well.
     """
     for relative, doc in sorted(documents.items()):
         if doc.is_checklist:
             _check_checklist_sections(doc, report)
+        elif doc.controls:
+            report.error(
+                "CHECKLIST-INVALID-FORMAT",
+                "document defines controls without valid '## Metadata' and 'Checklist ID'",
+                relative,
+                doc.controls[0].line,
+                hint=(
+                    "declare '## Metadata' with '- **Checklist ID:**' and the "
+                    "required checklist sections"
+                ),
+            )
 
         for control in doc.controls:
             _check_control_fields(doc, control, report)
@@ -329,6 +339,34 @@ def _check_checklist_sections(doc: Document, report: Report) -> None:
                     + ", ".join(permitted),
                 )
 
+    summary_heading = next(
+        (
+            index
+            for index, (level, text, _line) in enumerate(doc.headings)
+            if level == 2 and text == "6. Assessment Summary"
+        ),
+        None,
+    )
+    if summary_heading is not None and doc.controls:
+        start_line = doc.headings[summary_heading][2]
+        end_line = next(
+            (
+                line - 1
+                for level, _text, line in doc.headings[summary_heading + 1 :]
+                if level == 2
+            ),
+            len(doc.lines),
+        )
+        summary_block = "\n".join(doc.lines[start_line:end_line])
+        for control in doc.controls:
+            if control.control_id not in summary_block:
+                report.error(
+                    "CHECKLIST-SUMMARY-MISSING-CONTROL",
+                    f"checklist assessment summary is missing control '{control.control_id}'",
+                    relative,
+                    control.line,
+                )
+
 
 def _check_control_fields(doc: Document, control: Control, report: Report) -> None:
     """Verify that a single control defines all eleven required fields."""
@@ -402,10 +440,17 @@ def _check_control_fields(doc: Document, control: Control, report: Report) -> No
     references = control.field("References")
     if references:
         body = "\n".join([references.value] + references.continuation_lines)
-        if "http://" in body or "https://" not in body:
+        if "https://" not in body:
             report.error(
                 "CONTROL-MISSING-REFERENCE-URL",
-                f"control {control.control_id} does not cite a source with a URL",
+                f"control {control.control_id} does not cite a source with an HTTPS URL",
+                doc.rel_path,
+                references.line,
+            )
+        if "http://" in body:
+            report.error(
+                "CONTROL-INSECURE-REFERENCE-URL",
+                f"control {control.control_id} cites an insecure 'http://' URL; use 'https://'",
                 doc.rel_path,
                 references.line,
             )
@@ -596,8 +641,6 @@ def check_control_references(
     """
     known = set(control_registry)
     for relative, doc in sorted(documents.items()):
-        if doc.is_checklist:
-            continue
         if not relative.endswith(".md"):
             continue
         prose = _markdown_text_only(doc.lines)
@@ -625,36 +668,51 @@ def check_control_references(
 # --------------------------------------------------------------------------- #
 
 
+def _check_internal_target(
+    root: Path,
+    relative: str,
+    doc: Document,
+    documents: dict[str, Document],
+    target: str,
+    line: int | None,
+    report: Report,
+) -> None:
+    """Verify one relative internal link target and optional heading anchor."""
+    if _is_external(target):
+        return
+    resolved = _resolve_link(root, doc.path, target)
+    if resolved is None:
+        report.error(
+            "BROKEN-LINK",
+            f"internal link target does not exist: {target}",
+            relative,
+            line,
+        )
+        return
+    if resolved.suffix.lower() == ".md" and "#" in target:
+        anchor = ANCHOR_RE.match("#" + target.split("#", 1)[1])
+        if anchor:
+            target_doc = documents.get(_rel(root, resolved))
+            if target_doc is not None:
+                if anchor.group("anchor").lower() not in target_doc.anchors():
+                    report.warning(
+                        "BROKEN-ANCHOR",
+                        f"anchor '{target}' does not match any heading in "
+                        f"{_rel(root, resolved)}",
+                        relative,
+                        line,
+                    )
+
+
 def check_internal_links(
     root: Path, documents: dict[str, Document], report: Report
 ) -> None:
     """Verify that every relative Markdown link resolves."""
     for relative, doc in sorted(documents.items()):
         for target, line in doc.links:
-            if _is_external(target):
-                continue
-            resolved = _resolve_link(root, doc.path, target)
-            if resolved is None:
-                report.error(
-                    "BROKEN-LINK",
-                    f"internal link target does not exist: {target}",
-                    relative,
-                    line,
-                )
-                continue
-            if resolved.suffix.lower() == ".md" and "#" in target:
-                anchor = ANCHOR_RE.match(target.split("#", 1)[1])
-                if anchor:
-                    target_doc = documents.get(_rel(root, resolved))
-                    if target_doc is not None:
-                        if anchor.group("anchor").lower() not in target_doc.anchors():
-                            report.warning(
-                                "BROKEN-ANCHOR",
-                                f"anchor '{target}' does not match any heading in "
-                                f"{_rel(root, resolved)}",
-                                relative,
-                                line,
-                            )
+            _check_internal_target(root, relative, doc, documents, target, line, report)
+        for _label, target in sorted(doc.reference_links.items()):
+            _check_internal_target(root, relative, doc, documents, target, None, report)
 
 
 def _is_external(target: str) -> bool:
@@ -759,7 +817,19 @@ def check_source_registry(
         # are not subject to this check.
         if not relative.startswith("docs/"):
             continue
-        for url, line in doc.bare_urls:
+        candidates: list[tuple[str, int | None]] = list(doc.bare_urls)
+        for target, line in doc.links:
+            if target.startswith(("http://", "https://")):
+                candidates.append((target, line))
+        for _label, target in sorted(doc.reference_links.items()):
+            if target.startswith(("http://", "https://")):
+                candidates.append((target, None))
+
+        seen_url_lines: set[tuple[str, int | None]] = set()
+        for url, line in candidates:
+            if (url, line) in seen_url_lines:
+                continue
+            seen_url_lines.add((url, line))
             normalised = url.rstrip("/")
             if normalised in known_urls:
                 continue
@@ -775,6 +845,34 @@ def check_source_registry(
                     "source by its registered canonical URL"
                 ),
             )
+
+
+def check_source_markdown_sync(
+    root: Path,
+    sources: list[SourceRecord],
+    report: Report,
+) -> None:
+    """Verify that docs/references/source-registry.md matches source-registry.csv."""
+    from .sources import build_source_markdown
+
+    target = root / "docs" / "references" / "source-registry.md"
+    if not target.is_file():
+        report.error(
+            "SOURCE-MARKDOWN-MISSING",
+            "docs/references/source-registry.md is missing",
+            "docs/references/source-registry.md",
+            hint="run 'py -3 scripts/build-registry.py --sources'",
+        )
+        return
+    expected = build_source_markdown(sources)
+    actual = target.read_text(encoding="utf-8")
+    if actual != expected:
+        report.warning(
+            "SOURCE-MARKDOWN-OUT-OF-SYNC",
+            "docs/references/source-registry.md is out of sync with source-registry.csv",
+            "docs/references/source-registry.md",
+            hint="run 'py -3 scripts/build-registry.py --sources'",
+        )
 
 
 def _url_is_registered_under_root(url: str, known_urls: set[str]) -> bool:
@@ -889,7 +987,7 @@ def check_mappings(
             )
             continue
 
-        seen: set[tuple[str, str]] = set()
+        seen: set[tuple[str, str, str]] = set()
         for index, row in enumerate(rows):
             line_number = index + 2
             internal = row.get("internal_control_id", "")

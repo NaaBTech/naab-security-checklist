@@ -259,10 +259,10 @@ deployment or a defined scope with the written authorisation of the system owner
   call producing at least 128 bits, and confirm the change against the flows that
   consume the value. Where a system-generated initial secret is involved, confirm it
   cannot become the long-term credential.
-- **References:** OWASP ASVS v5.0.0, V11.5.1 — <https://asvs.owasp.org/> OWASP ASVS
-  v5.0.0, V11.5.2 — <https://asvs.owasp.org/> OWASP ASVS v5.0.0, V6.4.1 —
-  <https://asvs.owasp.org/> NIST SP 800-90A —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** OWASP ASVS v5.0.0, V11.5.1 — <https://asvs.owasp.org/>; OWASP ASVS
+  v5.0.0, V11.5.2 — <https://asvs.owasp.org/>; OWASP ASVS v5.0.0, V6.4.1 —
+  <https://asvs.owasp.org/>; NIST SP 800-90A Rev. 1 —
+  <https://csrc.nist.gov/pubs/sp/800/90/a/r1/final>
 
 ### WEB-CRYPTO-005 Tokens and Signed Messages Are Verified Before Use
 
@@ -419,8 +419,8 @@ deployment or a defined scope with the written authorisation of the system owner
   replace short-circuit comparisons with constant-time equivalents, and confirm the
   change against the test matrix. Where a dependency performs the comparison, verify
   it is constant-time or wrap it.
-- **References:** OWASP ASVS v5.0.0, V11.2.4 — <https://asvs.owasp.org/> OWASP ASVS
-  v5.0.0, V11.2.5 — <https://asvs.owasp.org/> OWASP Top 10 2021, A02 Cryptographic
+- **References:** OWASP ASVS v5.0.0, V11.2.4 — <https://asvs.owasp.org/>; OWASP ASVS
+  v5.0.0, V11.2.5 — <https://asvs.owasp.org/>; OWASP Top 10:2025, A04 Cryptographic
   Failures — <https://top10.owasp.org/>
 
 ### WEB-CRYPTO-009 Deprecated and Broken Algorithms Are Prevented From Being Used
@@ -507,13 +507,13 @@ applications and accounts actually in scope, and those explicitly excluded.
 
 - OWASP Application Security Verification Standard v5.0.0 — <https://asvs.owasp.org/> —
   CC BY-SA 4.0
-- OWASP Top 10 2021, A02 Cryptographic Failures — <https://top10.owasp.org/> — OWASP
+- OWASP Top 10:2025, A04 Cryptographic Failures — <https://top10.owasp.org/> — OWASP
 - NIST SP 800-53 Rev. 5 Release 5.2.0, SC-8, SC-12, SC-28 —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
 - NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management: Part 1 (2020) —
   <https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final> — US Government public domain
-- NIST SP 800-90A, Recommendation for Random Number Generation Using Deterministic
-  Random Bit Generators — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government
+- NIST SP 800-90A Rev. 1, Recommendation for Random Number Generation Using Deterministic
+  Random Bit Generators — <https://csrc.nist.gov/pubs/sp/800/90/a/r1/final> — US Government
   public domain
 - OWASP Cheat Sheet Series, Cryptographic Storage Cheat Sheet —
   <https://cheatsheetseries.owasp.org/> — CC BY-SA 4.0

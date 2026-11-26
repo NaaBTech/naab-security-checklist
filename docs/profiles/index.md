@@ -1,6 +1,6 @@
 # Technology & Environment Profiles
 
-**Status:** In progress — one profile is published (Cisco Catalyst switching).
+**Status:** In progress — ten technology profiles are authored at `Draft / Authoring Complete`; environment profiles remain planned.
 
 ## What a profile is
 
@@ -45,11 +45,28 @@ eventually exists in two versions, and the reader cannot tell which one was asse
 | `docker-host` | A host running Docker workloads | 03, 08, 12 | Planned |
 | `kubernetes-cluster` | A Kubernetes cluster | 08, 10, 12, 13 | Planned |
 
-## Published profiles
+## Authored technology profiles
+
+The following ten technology profiles are authored at `Draft / Authoring Complete` (awaiting
+independent technical review before publication):
+
+| Profile | Covers | Domain(s) | Status |
+|---|---|---|---|
+| [`cisco-catalyst-switching.md`](cisco-catalyst-switching.md) | Catalyst 9000 / 9200 / 9300 switches running Cisco IOS XE | 02 (`NET-DEV`), 10, 13 | Draft / Authoring Complete |
+| [`mysql-profile.md`](../06-database-security/mysql-profile.md) | MySQL 8.0 / 8.4 / 9.x database deployments | 06 (`DB-MYSQL`) | Draft / Authoring Complete |
+| [`mariadb-profile.md`](../06-database-security/mariadb-profile.md) | MariaDB 10.11 / 11.4 database deployments | 06 (`DB-MARIADB`) | Draft / Authoring Complete |
+| [`postgresql-profile.md`](../06-database-security/postgresql-profile.md) | PostgreSQL database deployments | 06 (`DB-PGSQL`) | Draft / Authoring Complete |
+| [`mssql-profile.md`](../06-database-security/mssql-profile.md) | Microsoft SQL Server deployments | 06 (`DB-MSSQL`) | Draft / Authoring Complete |
+| [`oracle-profile.md`](../06-database-security/oracle-profile.md) | Oracle Database deployments | 06 (`DB-ORACLE`) | Draft / Authoring Complete |
+| [`mongodb-profile.md`](../06-database-security/mongodb-profile.md) | MongoDB deployments | 06 (`DB-MONGODB`) | Draft / Authoring Complete |
+| [`aws-profile.md`](../07-cloud-security/aws-profile.md) | Amazon Web Services cloud environments | 07 (`CLD-AWS`) | Draft / Authoring Complete |
+| [`azure-profile.md`](../07-cloud-security/azure-profile.md) | Microsoft Azure cloud environments | 07 (`CLD-AZURE`) | Draft / Authoring Complete |
+| [`gcp-profile.md`](../07-cloud-security/gcp-profile.md) | Google Cloud Platform environments | 07 (`CLD-GCP`) | Draft / Authoring Complete |
+
+Additional planned multi-domain environment profiles:
 
 | Profile | Covers | Primary domains | Status |
 |---|---|---|---|
-| [`cisco-catalyst-switching.md`](cisco-catalyst-switching.md) | Catalyst 9000 / 9200 / 9300 switches running Cisco IOS XE | 02 (NET-DEV), 10, 13 | Published |
 | `production-database` | A production database platform | 06, 12, 13, 14 | Planned |
 | `cicd-environment` | A CI/CD environment | 09, 10, 12, 13 | Planned |
 | `security-operations-environment` | A SOC or security operations platform | 13, 15, 19 | Planned |

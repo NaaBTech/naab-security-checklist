@@ -85,8 +85,8 @@ All controls are read-only.
 - **Evidence:** The registration form and the test result.
 - **Remediation:** Set the minimum to 12 and the maximum to at least 64, and
   remove character class requirements.
-- **References:** OWASP ASVS v5.0.0, V6.2.2 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 5.1.1.2 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 3.1.1 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V6.2.1, V6.2.5, V6.2.9 — <https://asvs.owasp.org/>
 
 ### WEB-PWD-002 Passwords Are Checked Against Breach Databases
 
@@ -109,8 +109,8 @@ All controls are read-only.
 - **Evidence:** The registration form and the test result.
 - **Remediation:** Add a breach check to the registration and password change
   flows.
-- **References:** OWASP ASVS v5.0.0, V6.2.3 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 5.1.1.2 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 3.1.1 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V6.2.4, V6.2.12 — <https://asvs.owasp.org/>
 
 ### WEB-PWD-003 Passwords Are Hashed With a Memory-Hard Function
 
@@ -131,8 +131,8 @@ All controls are read-only.
 - **Expected Result:** Passwords are hashed with a memory-hard function.
 - **Evidence:** The source code and the configuration.
 - **Remediation:** Migrate to a memory-hard function.
-- **References:** OWASP ASVS v5.0.0, V6.2.4 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 5.1.1.2 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 3.1.1 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
 
 ### WEB-PWD-004 Password Salts Are Unique and Random
 
@@ -153,8 +153,8 @@ All controls are read-only.
 - **Expected Result:** Each password has a unique random salt.
 - **Evidence:** The source code.
 - **Remediation:** Generate a unique random salt per password.
-- **References:** OWASP ASVS v5.0.0, V6.2.5 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 5.1.1.2 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 3.1.1 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V11.4.2, V11.5.1 — <https://asvs.owasp.org/>
 
 ### WEB-PWD-005 The Work Factor Is Configured Appropriately
 
@@ -176,8 +176,8 @@ All controls are read-only.
 - **Expected Result:** Hashing takes at least 250 milliseconds.
 - **Evidence:** The configuration and the measurement.
 - **Remediation:** Increase the work factor and measure.
-- **References:** OWASP ASVS v5.0.0, V6.2.6 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 5.1.1.2 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 3.1.1 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V11.4.2, V11.4.4 — <https://asvs.owasp.org/>
 
 ### WEB-PWD-006 Legacy Password Hashes Are Migrated
 
@@ -199,8 +199,8 @@ All controls are read-only.
 - **Expected Result:** Legacy hashes are migrated on login.
 - **Evidence:** The source code and the migration tracking.
 - **Remediation:** Implement the migration on login.
-- **References:** OWASP ASVS v5.0.0, V6.2.7 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 5.1.1.2 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 3.1.1 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V11.2.2 — <https://asvs.owasp.org/>
 
 ### WEB-PWD-007 Password Reset Is Secure
 
@@ -224,8 +224,8 @@ All controls are read-only.
 - **Expected Result:** Password reset uses a single-use, time-limited token.
 - **Evidence:** The reset flow and the test result.
 - **Remediation:** Implement secure password reset.
-- **References:** OWASP ASVS v5.0.0, V6.2.8 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 5.1.2 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 4.2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V6.4.1, V6.4.3 — <https://asvs.owasp.org/>
 
 ### WEB-PWD-008 Password Change Requires the Current Password
 
@@ -247,8 +247,8 @@ All controls are read-only.
 - **Expected Result:** Password change requires the current password.
 - **Evidence:** The password change form and the test result.
 - **Remediation:** Require the current password for password change.
-- **References:** OWASP ASVS v5.0.0, V6.2.9 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 5.1.2 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 4.2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V6.2.2, V6.2.3 — <https://asvs.owasp.org/>
 
 ## 6. Assessment Summary
 
@@ -293,8 +293,8 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-53 Rev. 5, _Security and Privacy Controls for Information Systems and
   Organizations_ (Release 5.2.0) —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
-- NIST SP 800-63-3, _Digital Identity Guidelines_ (2020) —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final> — US Government public domain
+- NIST SP 800-63B-4, _Digital Identity Guidelines: Authentication and Authenticator Management_ (July 2025) —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final> — US Government public domain
 - OWASP ASVS v5.0.0 — <https://asvs.owasp.org/> — CC BY-SA 4.0
 - OWASP Top 10:2025 — <https://top10.owasp.org/> — CC BY-SA 4.0
 

@@ -1,16 +1,20 @@
 # Microsoft SQL Server Database Security Hardening Profile
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-MSSQL
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-MSSQL
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 This profile provides concrete, verifiable technical security requirements and implementation procedures for Microsoft SQL Server
 enterprise instances, covering current mainstream releases (SQL Server 2025 and 2022) and extended support releases (SQL Server 2019).
@@ -22,9 +26,9 @@ This profile establishes the baseline configuration for securing SQL Server data
 Authentication enforcement, mandatory TLS encryption, TDE with EKM integration, Always Encrypted field protection, SQL Server Audit
 specifications, surface area reduction, and Always On Availability Group endpoint security.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this profile encompasses:
+**In scope**
 
 - Microsoft SQL Server 2025, 2022, and 2019 deployments across Windows Server and Linux hosts.
 - Authentication mode hardening, Windows Integrated Authentication, and disabled `sa` account governance.
@@ -34,6 +38,10 @@ The scope of this profile encompasses:
 - SQL Server Audit specifications covering server-level and database-level security events.
 - Surface area reduction: disabling `xp_cmdshell`, OLE Automation, CLR integration, and `cross db ownership chaining`.
 - Always On Availability Groups, database mirroring endpoints, and encrypted HADR replication streams.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 ### Supported Version Classification (Source Verified: 2026-11-20)
 
@@ -46,10 +54,9 @@ The scope of this profile encompasses:
 | Legacy / EOL | SQL Server 2016 | End-of-Life | Extended Support EOL July 2026. Unsupported without paid commercial ESU. |
 | Legacy / EOL | SQL Server 2014 & older | End-of-Life | Obsolete. Missing modern Always Encrypted VBS enclaves and strict TLS. |
 
-*Out of Scope:* Windows operating system host-level security and Active Directory controls are governed in Domain 03 (`WIN-AD`, `WIN-SEC`).
+*Out of Scope:* Windows operating system host-level security and Active Directory controls are governed in Domain 03
+(`WND-AD`, `WND-LSP`, `WND-HARDEN`).
 Universal database auditing architecture is detailed in `database-auditing.md`.
-
-## 3. Key Concepts and Architecture
 
 Securing Microsoft SQL Server requires configuring its distinct security features and managing version differences:
 
@@ -69,7 +76,16 @@ Securing Microsoft SQL Server requires configuring its distinct security feature
    directly with the underlying Windows OS and file system. Restricting these features via `sp_configure` prevents SQL injection flaws
    from escalating into host command execution.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 - Administrative query privileges on SQL Server instances (`sysadmin` or `CONTROL SERVER` server role).
 - Access to SQL Server Configuration Manager (on Windows) or `mssql-conf` utility (on Linux).
@@ -77,9 +93,14 @@ Securing Microsoft SQL Server requires configuring its distinct security feature
 - Query interface access to metadata views (`sys.configurations`, `sys.server_audits`, `sys.database_encryption_keys`).
 - Inspection of Windows Certificate Store or Azure Key Vault for TDE and Always Encrypted master keys.
 
----
+### Verification safety
 
-## 5. Security Controls
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-MSSQL-001 Windows Authentication and Contained Database Authentication Hardening
 
@@ -110,10 +131,10 @@ Securing Microsoft SQL Server requires configuring its distinct security feature
 - **Evidence:** Server property query output and `sys.server_principals` status listings.
 - **Remediation:** In SSMS, open Server Properties -> Security, select "Windows Authentication mode", restart SQL Server, and execute
   `ALTER LOGIN sa DISABLE;`.
-- **References:** CIS Benchmarks: Microsoft SQL Server Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
-  Microsoft SQL Server Security Documentation — <https://learn.microsoft.com/en-us/sql/relational-databases/security/>;
-  NIST SP 800-53 Rev. 5, IA-2, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
+- **References:** CIS Benchmarks: Microsoft SQL Server Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; Microsoft SQL Server Security Documentation —
+  <https://learn.microsoft.com/en-us/sql/relational-databases/security/>; NIST SP 800-53 Rev. 5, IA-2, IA-5
+  — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DB-MSSQL-002 Mandatory Network Encryption via ForceEncryption and Strict TLS
 
@@ -299,30 +320,66 @@ Securing Microsoft SQL Server requires configuring its distinct security feature
   NIST SP 800-53 Rev. 5, SC-8, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V12.3.5 — <https://asvs.owasp.org/>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-MSSQL-001` | Windows Authentication and Contained Database Authentication Hardening | Required | Draft | Automated |
-| `DB-MSSQL-002` | Mandatory Network Encryption via ForceEncryption and Strict TLS | Required | Draft | Automated |
-| `DB-MSSQL-003` | Transparent Data Encryption (TDE) with Extensible Key Management (EKM) | Required | Draft | Automated |
-| `DB-MSSQL-004` | Always Encrypted with Secure Enclaves for Sensitive Columns | Recommended | Draft | Automated |
-| `DB-MSSQL-005` | Server Audit and Database Audit Specification Architecture | Required | Draft | Automated |
-| `DB-MSSQL-006` | Surface Area Reduction and Disabling Dangerous Extended Procedures | Required | Draft | Automated |
-| `DB-MSSQL-007` | Always On Availability Groups Endpoints and Replication Encryption | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-MSSQL-001 | Windows Authentication and Contained Database Authentication Hardening | Required | NOT-TESTED | | | | |
+| DB-MSSQL-002 | Mandatory Network Encryption via ForceEncryption and Strict TLS | Required | NOT-TESTED | | | | |
+| DB-MSSQL-003 | Transparent Data Encryption (TDE) with Extensible Key Management (EKM) | Required | NOT-TESTED | | | | |
+| DB-MSSQL-004 | Always Encrypted with Secure Enclaves for Sensitive Columns | Recommended | NOT-TESTED | | | | |
+| DB-MSSQL-005 | Server Audit and Database Audit Specification Architecture | Required | NOT-TESTED | | | | |
+| DB-MSSQL-006 | Surface Area Reduction and Disabling Dangerous Extended Procedures | Required | NOT-TESTED | | | | |
+| DB-MSSQL-007 | Always On Availability Groups Endpoints and Replication Encryption | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** *To be completed during the assessment*
+**Assessment date:** *To be completed during the assessment*
+**Authorisation reference:** *To be completed during the assessment*
+**Scope boundaries:** *To be completed during the assessment* — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- Microsoft SQL Server Security Documentation (2022) —
+  <https://learn.microsoft.com/en-us/sql/relational-databases/security/> — Microsoft Documentation License
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- NIST SP 800-52 Guidelines for TLS Implementations (2) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final> —
+  US-GOV-PUBLIC-DOMAIN
+
+**Related checklists**
+
+- [database-access-control.md](database-access-control.md) (`DB-ACCESS`)
+- [database-authentication.md](database-authentication.md) (`DB-AUTH`)
+- [encryption-at-rest.md](encryption-at-rest.md) (`DB-ENCREST`)
+- [encryption-in-transit.md](encryption-in-transit.md) (`DB-ENCTRANSIT`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/06-database-security/database-access-control.md` (`DB-ACCESS`)
-- `docs/06-database-security/database-authentication.md` (`DB-AUTH`)
-- `docs/06-database-security/encryption-at-rest.md` (`DB-ENCREST`)
-- `docs/06-database-security/encryption-in-transit.md` (`DB-ENCTRANSIT`)
-- Active Directory Security (`WIN-AD`)
-- CIS Benchmarks: Microsoft SQL Server 2019 & 2022 Benchmark
-- Microsoft SQL Server Security Documentation
-- NIST SP 800-53 Rev. 5: AC-3, AC-6, AU-2, AU-3, CM-7, IA-2, IA-5, SC-8, SC-13, SC-28, SI-3
-- OWASP ASVS v5.0.0: Chapters V11, V12, V14, V16
+*Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements.*

@@ -1,16 +1,19 @@
 # Container Image Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 08 — Container & Orchestration Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CTR-IMAGE
-**Last Reviewed:** 2026-11-22
+## Metadata
 
----
+- **Checklist ID:** CTR-IMAGE
+- **Domain:** 08 · Container & Orchestration Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** Container hosts, OCI images, container registries, and Kubernetes clusters
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 This checklist provides verifiable technical security requirements and operational assessment procedures for container image construction,
 base image selection, and static image hardening. Container images represent the primary deployable artifact in containerized environments.
@@ -21,9 +24,9 @@ This checklist establishes mandatory controls for container images across all OC
 mandating minimal and distroless base images, explicit unprivileged `USER` execution, elimination of embedded secrets and setuid binaries,
 multi-stage build isolation, and immutable cryptographic digest pinning.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Container image build definitions, including `Dockerfile`, `Containerfile`, and cloud build manifests.
 - OCI and Docker image layers, filesystem configurations, and metadata attributes.
@@ -32,10 +35,14 @@ The scope of this checklist encompasses:
 - Build-time secret handling, build arguments (`ARG`), and credential leak prevention.
 - Multi-stage build architectures separating build-time dependencies from production runtime images.
 
-*Out of Scope:* Container registry access control and artifact vulnerability scanning are covered in `container-registry-security.md` and
-`container-vulnerability-management.md`. Image signing with Cosign is covered in `image-signing-verification.md`.
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Container registry access control and artifact vulnerability scanning are covered in `container-registry-security.md` and
+- `container-vulnerability-management.md`. Image signing with Cosign is covered in `image-signing-verification.md`.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Securing container images requires adhering to zero-trust artifact design principles:
 
@@ -49,16 +56,32 @@ Securing container images requires adhering to zero-trust artifact design princi
    registry. Referencing images by their immutable cryptographic SHA-256 digest (`image@sha256:...`) guarantees that the exact tested
    artifact is deployed without drift.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only access to Docker daemon / container runtime configuration, OCI
+  registries, cluster `kubeconfig` (audit RBAC), and IaC/Helm/GitOps manifests.
+- **Permissions:** Cluster read-only RBAC permissions, registry metadata read access, and host runtime
+  inspection (`docker info`, `crictl info`).
+- **Preparation:** Identify target cluster versions, CNI plugins, admission policy engines, and exempt
+  system namespaces prior to assessment.
+- **Authorisation:** Verification must be executed with written authorization of platform engineering;
+  intrusive pod/admission probes must target staging or isolated test namespaces.
 
 Assessments require access to source repositories, build manifests (`Dockerfile`), and image inspection tools (`docker`, `skopeo`, `dive`):
 
 1. **Image Inspection:** Inspect container image metadata using the Docker CLI or Skopeo:
    `docker image inspect <image-name>`
 2. **Filesystem Analysis:** Inspect layer composition and file permissions using layer exploration tools.
-3. **Execution Safety:** All verification commands are read-only inspections of image metadata and static build files.
 
-## 5. Security Controls
+### Verification safety
+
+- All verification commands are read-only inspections of image metadata and static build files.
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CTR-IMAGE-001 Container Base Image Minimization and Distroless Construction
 
@@ -87,7 +110,7 @@ Assessments require access to source repositories, build manifests (`Dockerfile`
 - **Remediation:** Refactor Dockerfiles to utilize distroless runtime base images (`gcr.io/distroless/static` or language-specific
   distroless runtimes) using multi-stage builds.
 - **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Docker Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, CM-7, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -116,11 +139,10 @@ Assessments require access to source repositories, build manifests (`Dockerfile`
 - **Evidence:** Image inspection JSON output showing `.Config.User` and `id` command output transcript.
 - **Remediation:** Add `RUN groupadd -g 10001 appgroup && useradd -u 10001 -g appgroup -s /sbin/nologin appuser` and declare
   `USER 10001:10001` at the end of the `Dockerfile`.
-- **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-2, AC-3, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Docker Documentation — <https://docs.docker.com/>; CIS Docker Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-2, AC-3, AC-6 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-IMAGE-003 Elimination of Embedded Secrets, Private Keys, and Build Tokens
 
@@ -147,11 +169,10 @@ Assessments require access to source repositories, build manifests (`Dockerfile`
 - **Evidence:** Automated scanner JSON reports and `docker history` inspection logs.
 - **Remediation:** Remove hardcoded credentials from Dockerfiles. Refactor build pipelines to utilize Docker BuildKit secret mounts
   (`RUN --mount=type=secret,id=npmrc ...`) and pass runtime credentials via Kubernetes Secrets or KMS.
-- **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, IA-5, SC-12, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V14.1.1 — <https://asvs.owasp.org/>
+- **References:** Docker Documentation — <https://docs.docker.com/>; CIS Docker Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, IA-5, SC-12, SC-28 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-IMAGE-004 Multi-Stage Build Optimization and Build Tool Elimination
 
@@ -180,7 +201,7 @@ Assessments require access to source repositories, build manifests (`Dockerfile`
 - **Remediation:** Refactor Dockerfile to use multi-stage builds, compiling in a heavy build image and copying only runtime artifacts to a
   minimal base image.
 - **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Docker Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, CM-7, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -208,11 +229,10 @@ Assessments require access to source repositories, build manifests (`Dockerfile`
 - **Evidence:** Manifest inspection grep outputs and build configuration references.
 - **Remediation:** Update deployment manifests and Dockerfiles to specify explicit SHA-256 digests (`image@sha256:<digest>`). Configure
   admission controllers (Kyverno or Gatekeeper) to reject pods using mutable tags.
-- **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, CM-2, CM-3, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+- **References:** Docker Documentation — <https://docs.docker.com/>; CIS Docker Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, CM-2, CM-3, SI-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-IMAGE-006 Setuid and Setgid Binary Elimination in Container File Systems
 
@@ -237,7 +257,7 @@ Assessments require access to source repositories, build manifests (`Dockerfile`
 - **Remediation:** Add `RUN find / -xdev -perm /6000 -type f -exec chmod a-s {} + 2>/dev/null || true` to the `Dockerfile` during the
   final runtime stage build.
 - **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Docker Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, AC-6, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -268,34 +288,68 @@ Assessments require access to source repositories, build manifests (`Dockerfile`
 - **Remediation:** Consolidate package installation and cleanup into single `RUN` commands with
   `rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*`.
 - **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Docker Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, CM-7, SI-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CTR-IMAGE-001` | Container Base Image Minimization and Distroless Construction | Required | Draft | Automated |
-| `CTR-IMAGE-002` | Explicit Non-Root User Declaration in Container Images | Required | Draft | Automated |
-| `CTR-IMAGE-003` | Elimination of Embedded Secrets, Private Keys, and Build Tokens | Required | Draft | Automated |
-| `CTR-IMAGE-004` | Multi-Stage Build Optimization and Build Tool Elimination | Required | Draft | Automated |
-| `CTR-IMAGE-005` | Immutable Tagging and Digest-Based Image Pinning | Required | Draft | Automated |
-| `CTR-IMAGE-006` | Setuid and Setgid Binary Elimination in Container File Systems | Required | Draft | Automated |
-| `CTR-IMAGE-007` | Container Package Management Cleanup and Ephemeral Build Artifact Removal | Recommended | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CTR-IMAGE-001 | Container Base Image Minimization and Distroless Construction | Required | NOT-TESTED | | | | |
+| CTR-IMAGE-002 | Explicit Non-Root User Declaration in Container Images | Required | NOT-TESTED | | | | |
+| CTR-IMAGE-003 | Elimination of Embedded Secrets, Private Keys, and Build Tokens | Required | NOT-TESTED | | | | |
+| CTR-IMAGE-004 | Multi-Stage Build Optimization and Build Tool Elimination | Required | NOT-TESTED | | | | |
+| CTR-IMAGE-005 | Immutable Tagging and Digest-Based Image Pinning | Required | NOT-TESTED | | | | |
+| CTR-IMAGE-006 | Setuid and Setgid Binary Elimination in Container File Systems | Required | NOT-TESTED | | | | |
+| CTR-IMAGE-007 | Container Package Management Cleanup and Ephemeral Build Artifact Removal | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Docker Documentation — <https://docs.docker.com/> — APACHE-2.0
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-190 Application Container Security Guide (1) — <https://csrc.nist.gov/pubs/sp/800/190/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+**Related checklists**
+
+- [docker-security.md](docker-security.md) (`CTR-DOCKER`)
+- [container-registry-security.md](container-registry-security.md) (`CTR-REGISTRY`)
+- [image-signing-verification.md](image-signing-verification.md) (`CTR-SIGNING`)
+- [container-vulnerability-management.md](container-vulnerability-management.md) (`CTR-VULN`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/08-container-orchestration-security/docker-security.md` (`CTR-DOCKER`)
-- `docs/08-container-orchestration-security/container-registry-security.md` (`CTR-REGISTRY`)
-- `docs/08-container-orchestration-security/image-signing-verification.md` (`CTR-SIGNING`)
-- `docs/08-container-orchestration-security/container-vulnerability-management.md` (`CTR-VULN`)
-- Docker Documentation: Best Practices for Writing Dockerfiles — <https://docs.docker.com/>
-- CIS Docker Benchmark v1.6.0 — <https://www.cisecurity.org/cis-benchmarks/>
-- NIST SP 800-190: Application Container Security Guide — <https://csrc.nist.gov/pubs/sp/800/190/final>
-- NIST SP 800-53 Rev. 5: AC-2, AC-3, AC-6, CM-2, CM-3, CM-7, IA-5, SA-10, SC-12, SC-28, SI-2, SI-7
-- OWASP ASVS v5.0.0: Chapters V13, V14, V15
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

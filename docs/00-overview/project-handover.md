@@ -77,9 +77,9 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 - Reserved identifiers: 1
 - Total registered identifiers: 1351
 - Retired identifiers: 0
-- References: 190
+- References: 192
 - Mapping rows: 7 (ASVS, Domain 02 only)
-- Automated tests: 87
+- Automated tests: 97
 - Control registry: 1351 rows (1350 defined + 1 reserved)
 
 ## F. Known Limitations
@@ -87,7 +87,7 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 1. 1 reserved identifier remains for future domains (`IAM-MFA-001`).
 2. 10 technology profiles exist (6 database profiles + 3 cloud profiles + `cisco-catalyst-switching.md`).
 3. ASVS mapping CSV has only 7 rows (Domain 02). Domain 04–09 mappings not populated.
-4. No remote configured; all work is local.
+4. Origin remote (`https://github.com/NaaBTech/naab-security-checklist.git`) is configured locally.
 5. Git author email uses `.invalid` suffix.
 6. Domains 01, 10–20 are planned but not authored.
 
@@ -103,9 +103,9 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 2. Read `docs/00-overview/project-status.md`.
 3. Run `git status` and `git log`.
 4. Run the full validation suite.
-5. Read `docs/00-overview/registry-reconciliation.md` for control count details.
+5. Read `docs/00-overview/registry-reconciliation.md` for historical Domain 02–04 reconciliation details.
 6. Read `docs/00-overview/contributing-checklist.md` for authoring standards.
-7. Do not start Domain 05 without presenting a completion report.
+7. Proceed to Domain 10 (`10-identity-access-security/`) for Phase 5 development.
 
 ## Key Files
 

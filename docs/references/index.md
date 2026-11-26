@@ -1,7 +1,7 @@
 # Reference Registry
 
-**Status:** Active — the source registry is seeded and maintained; the control registry is
-established and currently contains no published controls.
+**Status:** Active — the source registry tracks 192 authoritative sources; the control registry tracks
+1,351 identifiers (1,350 Draft controls across Domains 02–09 and 1 Reserved identifier).
 
 ## Contents
 
@@ -67,10 +67,11 @@ The control registry is the project's ledger of identifiers. It is **append-only
 
 ### Registry statuses
 
-| Status | Meaning |
+| Registry state | Meaning |
 |---|---|
-| `Published` | The control is defined in a published checklist and verified by the validator. |
-| `Reserved` | The identifier is reserved — typically for a planned control or for an identifier cited in documentation — but no content is published yet. |
+| `Published` | The control has passed independent technical review and is released. |
+| `Draft` | The control is written and validated in a checklist at `Authoring Complete` or `Authoring In Progress`, awaiting independent technical review. |
+| `Reserved` | The identifier is reserved — typically for a planned control or for an identifier cited in documentation — but no control is defined yet. |
 | `Retired` | The control has been withdrawn. The identifier is permanently unavailable. |
 
 The validator enforces the registry against the documents: a control defined in a document

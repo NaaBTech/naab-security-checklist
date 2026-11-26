@@ -1,16 +1,19 @@
 # Cloud Shared Responsibility Model Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-SHARED
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** CLD-SHARED
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 The cloud shared responsibility model dictates how security obligations are partitioned between Cloud Service Providers (CSPs) and
 their enterprise customers. Misunderstanding this division—specifically assuming that a cloud provider automatically secures, backs up,
@@ -20,9 +23,9 @@ responsibility model across Infrastructure as a Service (IaaS), Platform as a Se
 establishes rigorous verification criteria for customer control implementation, compliance attestation review, incident escalation
 interfaces, cryptographic key custody, and secure decommissioning.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Enterprise cloud workloads deployed across public cloud environments, including Amazon Web Services (AWS), Microsoft Azure,
   and Google Cloud Platform (GCP).
@@ -34,10 +37,14 @@ The scope of this checklist encompasses:
 - Cryptographic key custody and customer-controlled Key Management Service (KMS) governance.
 - Cloud resource decommissioning, snapshot sanitization, and cryptographic data erasure.
 
-*Out of Scope:* Host-level operating system patching is governed in Domain 03 (`SRV`).
-Application software development security is governed in Domain 09 (`DEV`).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Host-level operating system patching is governed in Domain 03 (`SRV`).
+- Application software development security is governed in Domain 09 (`DEV`).
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Navigating cloud security boundaries requires understanding the fundamental tiers of the shared responsibility framework:
 
@@ -54,7 +61,16 @@ Navigating cloud security boundaries requires understanding the fundamental tier
 3. **Confidential Computing:** Modern cloud hypervisors support memory encryption technologies (e.g., AMD SEV-SNP, Intel TDX) that
    isolate running virtual machines and enclaves from the hypervisor and CSP administrators, establishing hardware-verified isolation.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Security assessments of shared responsibility governance must execute the following procedures:
 
@@ -64,9 +80,14 @@ Security assessments of shared responsibility governance must execute the follow
 3. **Technical Configuration Scan:** Query cloud APIs via CLI tools (`aws`, `az`, `gcloud`) to ensure customer responsibilities are enabled.
 4. **Key Custody Verification:** Audit KMS key policies to confirm customer administrative custody and absence of broad provider defaults.
 
----
+### Verification safety
 
-## 5. Security Controls and Verifiable Requirements
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-SHARED-001 Service Model Responsibility Matrix and Boundary Definition
 
@@ -158,11 +179,11 @@ Security assessments of shared responsibility governance must execute the follow
 - **Evidence:** CLI query outputs confirming private network binding, CMEK association, and SIEM logging ingestion.
 - **Remediation:** Reconfigure PaaS resources to disable public endpoints, bind services to private VPC subnets via private endpoints,
   associate customer-managed KMS keys, and configure diagnostic log streaming.
-- **References:** NIST SP 800-53 Rev. 5, AC-3, SC-7, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
-  Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>;
-  OWASP ASVS v5.0.0, V14.2.4 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-53 Rev. 5, AC-3, SC-7, SC-28 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; AWS Security Documentation —
+  <https://docs.aws.amazon.com/security/>; Microsoft Azure Security Documentation —
+  <https://learn.microsoft.com/en-us/azure/security/>; Google Cloud Security Documentation —
+  <https://cloud.google.com/security/docs>
 
 ### CLD-SHARED-004 Hypervisor and Physical Hardware Isolation Assurance in IaaS
 
@@ -260,11 +281,11 @@ Security assessments of shared responsibility governance must execute the follow
 - **Evidence:** KMS key policy documents, CLI rotation status outputs, and storage volume encryption attributes.
 - **Remediation:** Create dedicated customer-managed keys (CMKs), configure automated annual rotation, update resource encryption
   configurations to use the customer CMK, and revoke broad KMS administration rights from application roles.
-- **References:** NIST SP 800-53 Rev. 5, SC-12, SC-13, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
-  Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>;
-  OWASP ASVS v5.0.0, V14.2.4 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-53 Rev. 5, SC-12, SC-13, SC-28 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; AWS Security Documentation —
+  <https://docs.aws.amazon.com/security/>; Microsoft Azure Security Documentation —
+  <https://learn.microsoft.com/en-us/azure/security/>; Google Cloud Security Documentation —
+  <https://cloud.google.com/security/docs>
 
 ### CLD-SHARED-007 Cloud Service Decommissioning and Cryptographic Data Sanitization
 
@@ -297,24 +318,59 @@ Security assessments of shared responsibility governance must execute the follow
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
   Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-SHARED-001` | Service Model Responsibility Matrix and Boundary Definition | Required | Draft | Manual |
-| `CLD-SHARED-002` | Verification of Cloud Service Provider Compliance and Attestation | Required | Draft | Manual |
-| `CLD-SHARED-003` | Customer Control Responsibilities (CCR) Implementation in PaaS and SaaS | Required | Draft | Automated |
-| `CLD-SHARED-004` | Hypervisor and Physical Hardware Isolation Assurance in IaaS | Recommended | Draft | Automated |
-| `CLD-SHARED-005` | Cloud Incident Response Interface and Mutual Notification Handshake | Required | Draft | Manual |
-| `CLD-SHARED-006` | Cryptographic Key Custody and KMS Boundary Separation | Required | Draft | Automated |
-| `CLD-SHARED-007` | Cloud Service Decommissioning and Cryptographic Data Sanitization | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-SHARED-001 | Service Model Responsibility Matrix and Boundary Definition | Required | NOT-TESTED | | | | |
+| CLD-SHARED-002 | Verification of Cloud Service Provider Compliance and Attestation | Required | NOT-TESTED | | | | |
+| CLD-SHARED-003 | Customer Control Responsibilities (CCR) Implementation in PaaS and SaaS | Required | NOT-TESTED | | | | |
+| CLD-SHARED-004 | Hypervisor and Physical Hardware Isolation Assurance in IaaS | Recommended | NOT-TESTED | | | | |
+| CLD-SHARED-005 | Cloud Incident Response Interface and Mutual Notification Handshake | Required | NOT-TESTED | | | | |
+| CLD-SHARED-006 | Cryptographic Key Custody and KMS Boundary Separation | Required | NOT-TESTED | | | | |
+| CLD-SHARED-007 | Cloud Service Decommissioning and Cryptographic Data Sanitization | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-145 The NIST Definition of Cloud Computing (Final) —
+  <https://csrc.nist.gov/pubs/sp/800/145/final> — Public Domain
+- AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
+- Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
+  MICROSOFT-PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
 
 ---
 
-## 7. Change History
-
-| Date | Version | Author | Description |
-|---|---|---|---|
-| 2026-11-20 | 1.0.0 | Security Engineering | Initial release of Cloud Shared Responsibility Model Security Checklist. |
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

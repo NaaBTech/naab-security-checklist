@@ -1,12 +1,19 @@
 # Admission Control Checklist
 
-**Checklist ID:** CTR-ADMISSION
-**Domain:** 08 · Container & Orchestration Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** CTR-ADMISSION
+- **Domain:** 08 · Container & Orchestration Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** Container hosts, OCI images, container registries, and Kubernetes clusters
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Kubernetes Dynamic Admission Control intercepts, validates, and potentially mutates API requests prior to
 persistence in etcd, serving as the definitive policy gatekeeper for all cluster workloads. Admission
@@ -25,7 +32,55 @@ a fail-closed posture, webhook endpoints enforce mutual TLS with valid CA bundle
 API server latency spikes, namespace exemptions are strictly governed, admission decisions are fully audited,
 and webhook deployments maintain high availability through PodDisruptionBudgets.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Policy Engine and ValidatingAdmissionPolicy Binding Deployment (`CTR-ADMISSION-001`)
+- Fail-Closed Admission Policy and Webhook Enforcement (`CTR-ADMISSION-002`)
+- Mutual TLS Authentication and CA Bundle Verification for Webhook Endpoints (`CTR-ADMISSION-003`)
+- Webhook Request Timeout and Resource Limitation Tuning (`CTR-ADMISSION-004`)
+- System Namespace Exemption Governance and Webhook Bypass Protection (`CTR-ADMISSION-005`)
+- Auditing and Monitoring of Admission Controller Decisions (`CTR-ADMISSION-006`)
+- Admission Webhook High Availability and Disruption Budget Protection (`CTR-ADMISSION-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 08 · Container & Orchestration Security and cross-cutting
+  host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All production and multi-tenant Kubernetes clusters (Kubernetes 1.28+ for ValidatingAdmissionPolicy).
+- All admission webhooks and ValidatingAdmissionPolicies enforcing security policies in production
+  environments.
+- All Kubernetes admission webhook configurations (Validating and Mutating).
+- All validating and mutating webhook configurations and policy controller pods.
+- All admission webhook configurations governing cluster security policies.
+- All deployed admission controllers and policy engines.
+- All production admission webhook controller deployments.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to Docker daemon / container runtime configuration, OCI
+  registries, cluster `kubeconfig` (audit RBAC), and IaC/Helm/GitOps manifests.
+- **Permissions:** Cluster read-only RBAC permissions, registry metadata read access, and host runtime
+  inspection (`docker info`, `crictl info`).
+- **Preparation:** Identify target cluster versions, CNI plugins, admission policy engines, and exempt
+  system namespaces prior to assessment.
+- **Authorisation:** Verification must be executed with written authorization of platform engineering;
+  intrusive pod/admission probes must target staging or isolated test namespaces.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CTR-ADMISSION-001 Policy Engine and ValidatingAdmissionPolicy Binding Deployment
 
@@ -52,11 +107,10 @@ and webhook deployments maintain high availability through PodDisruptionBudgets.
 - **Evidence:** Command transcripts demonstrating active ValidatingAdmissionPolicyBindings and running policy controller pods.
 - **Remediation:** Create missing ValidatingAdmissionPolicyBinding resources referencing policies with validationActions: Deny.
   Deploy Kyverno or Gatekeeper with redundant controller replicas.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, CM-6 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-ADMISSION-002 Fail-Closed Admission Policy and Webhook Enforcement
 
@@ -81,11 +135,10 @@ and webhook deployments maintain high availability through PodDisruptionBudgets.
 - **Evidence:** JSON query output inspecting failurePolicy values across validatingwebhookconfigurations and validatingadmissionpolicies.
 - **Remediation:** Update validatingwebhookconfiguration and validatingadmissionpolicy manifests to set 'failurePolicy: Fail' on all
   security-critical gates. Ensure webhook controllers run with multiple replicas to handle API traffic reliably.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, SI-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-ADMISSION-003 Mutual TLS Authentication and CA Bundle Verification for Webhook Endpoints
 
@@ -111,11 +164,10 @@ and webhook deployments maintain high availability through PodDisruptionBudgets.
 - **Evidence:** JSON query output demonstrating populated caBundle fields and TLS certificate inspection command transcripts.
 - **Remediation:** Deploy cert-manager with a CA injector to automatically generate, rotate, and inject valid CA bundles into
   validating and mutating webhook configurations.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SC-8, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.2.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SC-8, SC-13 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-ADMISSION-004 Webhook Request Timeout and Resource Limitation Tuning
 
@@ -142,11 +194,10 @@ and webhook deployments maintain high availability through PodDisruptionBudgets.
 - **Evidence:** JSON query transcripts of webhook timeout parameters and pod container resource definitions.
 - **Remediation:** Set 'timeoutSeconds: 3' in webhook configurations. Configure appropriate CPU and memory limits in the Helm
   values for the policy engine deployment.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SC-5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SC-5, SI-4 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-ADMISSION-005 System Namespace Exemption Governance and Webhook Bypass Protection
 
@@ -171,11 +222,10 @@ and webhook deployments maintain high availability through PodDisruptionBudgets.
 - **Evidence:** JSON query output demonstrating strict namespaceSelector rules across all validating webhook configurations.
 - **Remediation:** Refactor webhook namespaceSelectors to strictly match on immutable system namespace names rather than arbitrary
   user-mutable labels.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, CM-6 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-ADMISSION-006 Auditing and Monitoring of Admission Controller Decisions
 
@@ -201,11 +251,10 @@ and webhook deployments maintain high availability through PodDisruptionBudgets.
 - **Evidence:** Prometheus scrape target configurations, metric query results, and sample SIEM admission audit log extracts.
 - **Remediation:** Enable metrics export in the policy engine deployment configuration. Configure alerting rules for elevated
   admission rejection rates or webhook evaluation latencies.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AU-2, AU-6, AU-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AU-2, AU-6, AU-12 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-ADMISSION-007 Admission Webhook High Availability and Disruption Budget Protection
 
@@ -232,8 +281,62 @@ and webhook deployments maintain high availability through PodDisruptionBudgets.
 - **Evidence:** Kubectl get deployment, PDB, and pod anti-affinity YAML configuration extracts for admission controllers.
 - **Remediation:** Scale policy controller deployments to 3 replicas with podAntiAffinity configured. Deploy a PodDisruptionBudget
   with 'minAvailable: 2' or 'maxUnavailable: 1'.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, CP-2, SC-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, CP-2, SC-5 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CTR-ADMISSION-001 | Policy Engine and ValidatingAdmissionPolicy Binding Deployment | Required | NOT-TESTED | | | | |
+| CTR-ADMISSION-002 | Fail-Closed Admission Policy and Webhook Enforcement | Required | NOT-TESTED | | | | |
+| CTR-ADMISSION-003 | Mutual TLS Authentication and CA Bundle Verification for Webhook Endpoints | Required | NOT-TESTED | | | | |
+| CTR-ADMISSION-004 | Webhook Request Timeout and Resource Limitation Tuning | Required | NOT-TESTED | | | | |
+| CTR-ADMISSION-005 | System Namespace Exemption Governance and Webhook Bypass Protection | Required | NOT-TESTED | | | | |
+| CTR-ADMISSION-006 | Auditing and Monitoring of Admission Controller Decisions | Required | NOT-TESTED | | | | |
+| CTR-ADMISSION-007 | Admission Webhook High Availability and Disruption Budget Protection | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Kubernetes Documentation — <https://kubernetes.io/docs/home/> — CC-BY-4.0
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-190 Application Container Security Guide (1) — <https://csrc.nist.gov/pubs/sp/800/190/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

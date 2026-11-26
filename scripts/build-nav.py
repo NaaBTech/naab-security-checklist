@@ -61,22 +61,6 @@ def check(root: Path) -> int:
     return 0
 
 
-def print_expected(root: Path) -> int:
-    """Print the navigation the documentation tree implies."""
-    from naabcheck.nav import build_nav_yaml
-
-    print(build_nav_yaml(root))
-    return 0
-
-
-def print_expected(root: Path) -> int:
-    """Print the navigation the documentation tree implies."""
-    from naabcheck.nav import build_nav_yaml
-
-    print(build_nav_yaml(root))
-    return 0
-
-
 def main(argv: list[str] | None = None) -> int:
     """Entry point. Returns the process exit code."""
     parser = argparse.ArgumentParser(

@@ -116,8 +116,8 @@ All controls are read-only.
 - **Expected Result:** Logout revokes the session server-side.
 - **Evidence:** The test result.
 - **Remediation:** Revoke the session on logout.
-- **References:** OWASP ASVS v5.0.0, V7.3.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V7.4.1 — <https://asvs.owasp.org/>
 
 ### WEB-SESSCTRL-004 Concurrent Sessions Are Limited
 
@@ -137,8 +137,8 @@ All controls are read-only.
 - **Expected Result:** Concurrent sessions are limited.
 - **Evidence:** The configuration and the test result.
 - **Remediation:** Limit concurrent sessions.
-- **References:** OWASP ASVS v5.0.0, V7.3.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V7.1.2 — <https://asvs.owasp.org/>
 
 ### WEB-SESSCTRL-005 Logout Is Secure
 
@@ -159,8 +159,8 @@ All controls are read-only.
 - **Expected Result:** Logout clears all session data.
 - **Evidence:** The test result.
 - **Remediation:** Clear all session data on logout.
-- **References:** OWASP ASVS v5.0.0, V7.3.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V7.4.1, V7.4.4 — <https://asvs.owasp.org/>
 
 ### WEB-SESSCTRL-006 Session Is Invalidated on Password Change
 
@@ -179,8 +179,8 @@ All controls are read-only.
 - **Expected Result:** Password change invalidates all sessions.
 - **Evidence:** The test result.
 - **Remediation:** Invalidate all sessions on password change.
-- **References:** OWASP ASVS v5.0.0, V7.3.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V7.4.3 — <https://asvs.owasp.org/>
 
 ### WEB-SESSCTRL-007 Session Is Invalidated on Privilege Change
 
@@ -201,8 +201,8 @@ All controls are read-only.
 - **Expected Result:** Privilege change invalidates sessions.
 - **Evidence:** The test result.
 - **Remediation:** Invalidate sessions on privilege change.
-- **References:** OWASP ASVS v5.0.0, V7.3.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V7.2.4, V8.3.2 — <https://asvs.owasp.org/>
 
 ### WEB-SESSCTRL-008 Session Is Monitored
 
@@ -223,8 +223,8 @@ All controls are read-only.
 - **Expected Result:** Session activity is monitored with alerts.
 - **Evidence:** The monitoring configuration and the alert records.
 - **Remediation:** Add session monitoring.
-- **References:** OWASP ASVS v5.0.0, V7.3.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V16.3.1, V16.3.3 — <https://asvs.owasp.org/>
 
 ## 6. Assessment Summary
 

@@ -1,16 +1,19 @@
 # Container Isolation Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 08 — Container & Orchestration Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CTR-ISOLATION
-**Last Reviewed:** 2026-11-22
+## Metadata
 
----
+- **Checklist ID:** CTR-ISOLATION
+- **Domain:** 08 · Container & Orchestration Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** Container hosts, OCI images, container registries, and Kubernetes clusters
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 This checklist provides verifiable technical security requirements and assessment procedures for container isolation boundaries on Linux
 hosts. Container isolation relies on kernel namespaces (PID, IPC, UTS, Mount, Network, User), control groups (cgroups v2), and capability
@@ -21,9 +24,9 @@ This checklist establishes mandatory controls for enforcing strict container iso
 limits (CPU, memory, swap), prohibition of host namespaces (`hostPID`, `hostIPC`, `hostUTS`), process limit enforcement (`pids-limit`) to
 prevent fork bombs, dropping all default Linux capabilities (`CAP_DROP=ALL`), and enforcing the `no-new-privileges` execution flag.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Linux kernel namespace isolation across all containerized workloads (Docker, containerd, CRI-O, Kubernetes).
 - Host namespace sharing prevention (`--pid=host`, `--ipc=host`, `--uts=host`, `--net=host`).
@@ -32,10 +35,14 @@ The scope of this checklist encompasses:
 - Process execution limits (`pids-limit`) preventing exhaustion attacks.
 - Kernel security flags, specifically `no-new-privileges`.
 
-*Out of Scope:* Container network driver isolation is covered in `container-network-security.md`.
-Kubernetes pod security admission standards are covered in `kubernetes-pod-security-standards.md`.
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Container network driver isolation is covered in `container-network-security.md`.
+- Kubernetes pod security admission standards are covered in `kubernetes-pod-security-standards.md`.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Securing container isolation requires eliminating shared state between the container and host operating system:
 
@@ -47,7 +54,16 @@ Securing container isolation requires eliminating shared state between the conta
 3. **No-New-Privileges:** The `PR_SET_NO_NEW_PRIVS` kernel flag guarantees that a process and all its children cannot gain additional
    privileges via setuid or setgid binaries, completely neutralizing setuid-based local privilege escalation.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only access to Docker daemon / container runtime configuration, OCI
+  registries, cluster `kubeconfig` (audit RBAC), and IaC/Helm/GitOps manifests.
+- **Permissions:** Cluster read-only RBAC permissions, registry metadata read access, and host runtime
+  inspection (`docker info`, `crictl info`).
+- **Preparation:** Identify target cluster versions, CNI plugins, admission policy engines, and exempt
+  system namespaces prior to assessment.
+- **Authorisation:** Verification must be executed with written authorization of platform engineering;
+  intrusive pod/admission probes must target staging or isolated test namespaces.
 
 Assessments require authorized administrative access to the container host or Kubernetes cluster:
 
@@ -55,9 +71,16 @@ Assessments require authorized administrative access to the container host or Ku
    `stat -fc %T /sys/fs/cgroup/` (returns `cgroup2fs`).
 2. **Container Inspection:** Inspect runtime container namespace bindings:
    `docker inspect <container-name>` or `crictl inspect <container-id>`
-3. **Execution Safety:** All verification commands are non-destructive queries and process inspections.
 
-## 5. Security Controls
+### Verification safety
+
+- All verification commands are non-destructive queries and process inspections.
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CTR-ISOLATION-001 Linux Kernel Control Groups (cgroups v2) Memory and CPU Limits
 
@@ -88,7 +111,7 @@ Assessments require authorized administrative access to the container host or Ku
 - **Remediation:** Enable cgroups v2 at boot (`systemd.unified_cgroup_hierarchy=1`). Configure `resources: {limits: {memory: "512Mi",
   cpu: "500m"}, requests: {memory: "256Mi", cpu: "250m"}}` in pod specs or specify `--memory="512m" --cpus="1.0"` in docker run.
 - **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Kubernetes Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, SC-5, SC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -115,7 +138,7 @@ Assessments require authorized administrative access to the container host or Ku
 - **Evidence:** CLI output from `docker inspect` and `kubectl get pods` filtering on `hostPID`.
 - **Remediation:** Remove `--pid=host` from container launch scripts and `hostPID: true` from Kubernetes pod specifications.
 - **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Kubernetes Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, SC-7, SC-39 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -142,7 +165,7 @@ Assessments require authorized administrative access to the container host or Ku
 - **Evidence:** CLI query output from `docker inspect` and `kubectl` confirming absence of `hostIPC`.
 - **Remediation:** Remove `--ipc=host` from container run flags and `hostIPC: true` from Kubernetes pod specifications.
 - **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Kubernetes Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -168,7 +191,7 @@ Assessments require authorized administrative access to the container host or Ku
 - **Evidence:** Query output from `docker inspect` and `kubectl` confirming absence of host UTS sharing.
 - **Remediation:** Remove `--uts=host` from container launch commands and `hostUTS: true` from Kubernetes pod specifications.
 - **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Kubernetes Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -196,7 +219,7 @@ Assessments require authorized administrative access to the container host or Ku
 - **Remediation:** Set `--pids-limit 512` in Docker run commands or configure `"default-pids-limit": 512` in `/etc/docker/daemon.json`.
   Configure `podPidsLimit: 4096` in kubelet configuration.
 - **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Kubernetes Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, SC-5, SC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -226,11 +249,10 @@ Assessments require authorized administrative access to the container host or Ku
 - **Evidence:** Query output from `docker inspect` or `kubectl` displaying capability lists.
 - **Remediation:** Configure `securityContext` to drop all capabilities (`capabilities.drop` containing ALL) and add back only strictly
   necessary capabilities in deployment manifests.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, AC-6, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, AC-6, CM-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-ISOLATION-007 No-New-Privileges Flag Enforcement
 
@@ -255,36 +277,70 @@ Assessments require authorized administrative access to the container host or Ku
 - **Evidence:** CLI query output from `docker inspect` and `kubectl` confirming privilege escalation prevention.
 - **Remediation:** Configure `securityContext: {allowPrivilegeEscalation: false}` in Kubernetes pod manifests or add
   `--security-opt=no-new-privileges:true` to Docker launch configurations.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, AC-6, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
-
----
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, AC-6, CM-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CTR-ISOLATION-001` | Linux Kernel Control Groups (cgroups v2) Memory and CPU Limits | Required | Draft | Automated |
-| `CTR-ISOLATION-002` | Host PID Namespace Isolation Prohibition | Required | Draft | Automated |
-| `CTR-ISOLATION-003` | Host IPC Namespace Isolation Prohibition | Required | Draft | Automated |
-| `CTR-ISOLATION-004` | Host UTS Namespace Isolation Prohibition | Required | Draft | Automated |
-| `CTR-ISOLATION-005` | Process Limit and Fork Bomb Prevention | Required | Draft | Automated |
-| `CTR-ISOLATION-006` | Linux Kernel Capabilities Dropping and Least Privilege | Required | Draft | Automated |
-| `CTR-ISOLATION-007` | No-New-Privileges Flag Enforcement | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CTR-ISOLATION-001 | Linux Kernel Control Groups (cgroups v2) Memory and CPU Limits | Required | NOT-TESTED | | | | |
+| CTR-ISOLATION-002 | Host PID Namespace Isolation Prohibition | Required | NOT-TESTED | | | | |
+| CTR-ISOLATION-003 | Host IPC Namespace Isolation Prohibition | Required | NOT-TESTED | | | | |
+| CTR-ISOLATION-004 | Host UTS Namespace Isolation Prohibition | Required | NOT-TESTED | | | | |
+| CTR-ISOLATION-005 | Process Limit and Fork Bomb Prevention | Required | NOT-TESTED | | | | |
+| CTR-ISOLATION-006 | Linux Kernel Capabilities Dropping and Least Privilege | Required | NOT-TESTED | | | | |
+| CTR-ISOLATION-007 | No-New-Privileges Flag Enforcement | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Kubernetes Documentation — <https://kubernetes.io/docs/home/> — CC-BY-4.0
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-190 Application Container Security Guide (1) — <https://csrc.nist.gov/pubs/sp/800/190/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- Docker Documentation — <https://docs.docker.com/> — APACHE-2.0
+
+**Related checklists**
+
+- [docker-security.md](docker-security.md) (`CTR-DOCKER`)
+- [container-runtime-security.md](container-runtime-security.md) (`CTR-RUNTIME`)
+- [kubernetes-pod-security-standards.md](kubernetes-pod-security-standards.md) (`CTR-PSS`)
+- [runtime-threat-detection.md](runtime-threat-detection.md) (`CTR-THREAT`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/08-container-orchestration-security/docker-security.md` (`CTR-DOCKER`)
-- `docs/08-container-orchestration-security/container-runtime-security.md` (`CTR-RUNTIME`)
-- `docs/08-container-orchestration-security/kubernetes-pod-security-standards.md` (`CTR-PSS`)
-- `docs/08-container-orchestration-security/runtime-threat-detection.md` (`CTR-THREAT`)
-- Kubernetes Documentation: Configure a Security Context for a Pod or Container — <https://kubernetes.io/docs/home/>
-- CIS Kubernetes Benchmark v1.8.0 — <https://www.cisecurity.org/cis-benchmarks/>
-- NIST SP 800-190: Application Container Security Guide — <https://csrc.nist.gov/pubs/sp/800/190/final>
-- NIST SP 800-53 Rev. 5: AC-3, AC-6, CM-7, SC-5, SC-6, SC-7, SC-39
-- OWASP ASVS v5.0.0: Chapters V13, V15
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

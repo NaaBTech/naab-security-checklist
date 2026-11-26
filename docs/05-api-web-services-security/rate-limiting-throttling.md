@@ -1,18 +1,19 @@
 # Rate Limiting and Throttling Security Checklist
 
-| Field | Value |
-|---|---|
-| **Document ID** | `API-RATELIMIT` |
-| **Domain** | 05 — API & Web Services Security |
-| **Lifecycle State** | Draft |
-| **Review State** | Authoring Complete |
-| **Version** | 1.0.0 |
-| **Date** | 2026-11-20 |
-| **Target Audience** | API engineers, security architects, DevOps engineers, and compliance auditors |
+## Metadata
 
----
+- **Checklist ID:** API-RATELIMIT
+- **Domain:** 05 · API & Web Services Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, partner, and internal APIs and web services
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Overview
+## 1. Purpose
 
 Rate limiting and traffic throttling are fundamental security defenses designed to preserve the availability, performance, and
 economic viability of API platforms. Application programming interfaces are prime targets for automated abuse, including distributed
@@ -25,13 +26,13 @@ middleware—employing mathematical throttling algorithms such as token buckets,
 standardized HTTP signaling using status code 429 and response headers ensures transparent feedback to legitimate API consumers,
 enabling clients to self-regulate request dispatching without triggering security blocks.
 
-## 2. Purpose and Scope
-
 This checklist establishes mandatory and recommended security controls for rate limiting, throttling, and traffic quota management
 across all public, partner, and internal web services. It addresses threat vectors outlined in OWASP API Security Top 10 (2023)
 API4:2023 (Unrestricted Resource Consumption) and aligns with OWASP ASVS v5.0.0 and IETF RFC standards.
 
-The scope of this checklist encompasses:
+## 2. Scope
+
+**In scope**
 
 - Multi-dimensional client identification and quota enforcement across IPs, users, API keys, and tenants.
 - Selection, tuning, and deployment of mathematical throttling algorithms (token bucket, sliding window).
@@ -41,10 +42,14 @@ The scope of this checklist encompasses:
 - Sensitive endpoint tiering and cost-aware computation throttling.
 - Gateway connection limits, circuit breaking, and concurrency quotas.
 
-*Out of Scope:* GraphQL query complexity and depth analysis are covered separately in [`graphql-security.md`](graphql-security.md).
-Network-layer DDoS mitigation (Layer 3/4 SYN floods) is addressed in Domain 02 (`NET-DDOS`).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- GraphQL query complexity and depth analysis are covered separately in [`graphql-security.md`](graphql-security.md).
+- Network-layer DDoS mitigation (Layer 3/4 SYN floods) is addressed in Domain 02 (`NET-DDOS`).
+
+## 3. Applicability
+
+These requirements apply across all systems and service boundaries defined in Scope above.
 
 Effective API rate limiting relies on four key operational pillars:
 
@@ -59,7 +64,15 @@ Effective API rate limiting relies on four key operational pillars:
 4. **Standardized HTTP Signaling:** Rejections are communicated using HTTP `429 Too Many Requests`, accompanied by the `Retry-After`
    header and rate-limiting telemetry headers (`RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`).
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read access to API gateway definitions, service configuration,
+  authentication/validation middleware, and OpenAPI/GraphQL schemas.
+- **Permissions:** Read-only access to staging or test API endpoints and configuration repositories.
+- **Preparation:** Confirm endpoint inventory and coordinate test traffic windows with API service
+  owners.
+- **Authorisation:** Verification must be executed by, or with written authorization of, the API and
+  platform owners within agreed scope.
 
 Security assessments of rate-limiting implementations combine automated boundary testing and architecture review:
 
@@ -70,6 +83,13 @@ Security assessments of rate-limiting implementations combine automated boundary
   be bypassed by distributed spraying.
 - **Identity Isolation Testing:** Verify that rate limiting an abusive IP or tenant does not inadvertently starve neighboring tenants or
   authenticated users on shared NAT gateways.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
 
 ## 5. Security Checklist
 
@@ -172,8 +192,7 @@ Security assessments of rate-limiting implementations combine automated boundary
 - **Expected Result:** API responses contain accurate rate-limiting telemetry headers reflecting real-time quota state.
 - **Evidence:** HTTP response header captures for successive API requests displaying decrementing quota counters.
 - **Remediation:** Enable standard rate-limit telemetry headers in API gateway policies or framework rate-limiting middleware.
-- **References:** IETF RFC 9110 — <https://www.rfc-editor.org/info/rfc9110>; OWASP ASVS v5.0.0,
-  V6.1.1 — <https://asvs.owasp.org/>
+- **References:** IETF RFC 9110 — <https://www.rfc-editor.org/info/rfc9110>
 
 ### API-RATELIMIT-005 Distributed Rate-Limiting State Synchronization
 
@@ -249,8 +268,8 @@ Security assessments of rate-limiting implementations combine automated boundary
 - **Evidence:** Load test reports demonstrating concurrency shedding and circuit-breaker tripping logs.
 - **Remediation:** Configure gateway connection limits (e.g., NGINX `limit_conn` or Envoy `max_connections`) and deploy circuit-breaker
   policies across all backend route definitions.
-- **References:** OWASP ASVS v5.0.0, V17.3.1 — <https://asvs.owasp.org/>; NIST SP 800-53 Rev. 5,
-  SC-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SC-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V13.1.2, V13.1.3, V16.5.2 — <https://asvs.owasp.org/>
 
 ## 6. Assessment Summary
 
@@ -287,5 +306,23 @@ and is independent of the assessment result.
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** *To be completed during the assessment*
-**Assessment Date:** *To be completed during the assessment*
-**Target System:** *To be completed during the assessment*
+**Assessment date:** *To be completed during the assessment*
+**Authorisation reference:** *To be completed during the assessment*
+**Scope boundaries:** *To be completed during the assessment* — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- OWASP API Security Top 10 (2023) — <https://api-security.owasp.org/> — CC-BY-SA-4.0
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- IETF Additional HTTP Status Codes (RFC 6585) (RFC 6585) — <https://www.rfc-editor.org/info/rfc6585> — IETF
+  Trust Legal Provisions
+- IETF HTTP Semantics (RFC 9110) — <https://www.rfc-editor.org/info/rfc9110> — IETF-TRUST-LEGAL
+
+---
+
+*Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements.*

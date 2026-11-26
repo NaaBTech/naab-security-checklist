@@ -1,12 +1,19 @@
 # Dependency Security Checklist
 
-**Checklist ID:** DEV-DEPS
-**Domain:** 09 · DevSecOps & Software Development Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** DEV-DEPS
+- **Domain:** 09 · DevSecOps & Software Development Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** CI/CD pipelines, source repositories, build environments, and SDLC workflows
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Software dependencies form the bedrock of modern application architectures, yet they simultaneously represent one of the most volatile
 and vulnerable links in the software supply chain. Attackers routinely exploit weaknesses in package resolution logic—such as dependency
@@ -26,7 +33,54 @@ procedures verify that dependency confusion defenses protect internal namespaces
 lockfiles cryptographically verify package integrity hashes, unpinned version wildcards are eliminated, new packages undergo automated
 quarantine evaluation, local mirrors guard against upstream unavailability, and advisory monitoring tracks emerging threats.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Dependency Confusion and Namespace Reservation (`DEV-DEPS-001`)
+- Authenticated and Scoped Private Package Registries (`DEV-DEPS-002`)
+- Cryptographic Lockfile Integrity Verification (`DEV-DEPS-003`)
+- Prohibition of Unpinned Floating Dependencies (`DEV-DEPS-004`)
+- Automated Dependency Intake and Quarantine Evaluation (`DEV-DEPS-005`)
+- Local Mirroring and Fallback Resilience (`DEV-DEPS-006`)
+- Dependency Vulnerability Tracking and Upstream Monitoring (`DEV-DEPS-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 09 · DevSecOps & Software Development Security and
+  cross-cutting host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All organizations maintaining internal, proprietary, or private packages alongside public package
+  managers.
+- All enterprise software engineering workstations and automated CI build environments.
+- All software builds consuming third-party dependencies.
+- All manifest files across all software projects.
+- All new third-party dependency additions across enterprise development teams.
+- All production applications and mission-critical software systems.
+- All third-party dependencies deployed in production environments.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to SCM repository settings, branch protection rules, CI/CD
+  workflow YAML, SAST/SCA/DAST consoles, artifact registries, and SDLC policy artifacts.
+- **Permissions:** Repository/organization security auditor and pipeline configuration read permissions.
+- **Preparation:** Inventory in-scope repositories, CI runners, build pipelines, artifact feeds, and
+  deployment gates before inspection.
+- **Authorisation:** Verification must be performed with written authorization of engineering and
+  DevSecOps leads; active DAST/exploit validation must run exclusively in non-production environments.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DEV-DEPS-001 Dependency Confusion and Namespace Reservation
 
@@ -197,9 +251,8 @@ quarantine evaluation, local mirrors guard against upstream unavailability, and 
   internal mirrors.
 - **Remediation:** Configure artifact repositories with remote cache repositories that retain packages permanently. Disable automatic
   garbage collection of cached binaries for production dependencies.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, CP-2, SA-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  CP-2, SA-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DEV-DEPS-007 Dependency Vulnerability Tracking and Upstream Monitoring
 
@@ -224,6 +277,63 @@ quarantine evaluation, local mirrors guard against upstream unavailability, and 
 - **Evidence:** Advisory notification logs, webhook routing configurations, and incident assessment ticketing records.
 - **Remediation:** Configure automated security advisory alerts in GitHub, GitLab, or commercial SCA platforms. Establish an AppSec on-call
   rotation responsible for triaging newly disclosed dependency advisories within 24 hours.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, RA-5, SI-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  RA-5, SI-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP ASVS v5.0.0, V15.1.1, V15.2.1 —
+  <https://asvs.owasp.org/>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DEV-DEPS-001 | Dependency Confusion and Namespace Reservation | Required | NOT-TESTED | | | | |
+| DEV-DEPS-002 | Authenticated and Scoped Private Package Registries | Required | NOT-TESTED | | | | |
+| DEV-DEPS-003 | Cryptographic Lockfile Integrity Verification | Required | NOT-TESTED | | | | |
+| DEV-DEPS-004 | Prohibition of Unpinned Floating Dependencies | Required | NOT-TESTED | | | | |
+| DEV-DEPS-005 | Automated Dependency Intake and Quarantine Evaluation | Recommended | NOT-TESTED | | | | |
+| DEV-DEPS-006 | Local Mirroring and Fallback Resilience | Required | NOT-TESTED | | | | |
+| DEV-DEPS-007 | Dependency Vulnerability Tracking and Upstream Monitoring | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OpenSSF Scorecard (v5.0) — <https://securityscorecards.dev/> — Apache-2.0
+- OWASP Top 10 CI/CD Security Risks (2022) — <https://owasp.org/www-project-top-10-ci-cd-security-risks/> —
+  CC-BY-SA-4.0
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

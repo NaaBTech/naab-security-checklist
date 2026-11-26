@@ -1,12 +1,19 @@
 # Kubernetes Network Policies Checklist
 
-**Checklist ID:** CTR-NETPOL
-**Domain:** 08 · Container & Orchestration Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** CTR-NETPOL
+- **Domain:** 08 · Container & Orchestration Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** Container hosts, OCI images, container registries, and Kubernetes clusters
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Kubernetes NetworkPolicies regulate packet-level traffic flows between pods, namespaces, and external
 network endpoints. By default, Kubernetes operates a flat, non-isolated network model: every pod can
@@ -26,7 +33,53 @@ namespace, DNS traffic is scoped to cluster resolvers, pod-to-pod communication 
 filtering, external egress is constrained to authorized CIDRs, and network policies undergo continuous
 auditing.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- CNI NetworkPolicy Enforcement Engine Deployment (`CTR-NETPOL-001`)
+- Default-Deny Ingress NetworkPolicy Enforcement (`CTR-NETPOL-002`)
+- Default-Deny Egress NetworkPolicy Enforcement (`CTR-NETPOL-003`)
+- Explicit Cluster DNS Egress Permission Scoping (`CTR-NETPOL-004`)
+- Intra-Namespace and Cross-Namespace Pod Selector Segmentation (`CTR-NETPOL-005`)
+- External Egress CIDR and Port Filtering (`CTR-NETPOL-006`)
+- Automated Continuous Network Policy Validation and Connectivity Auditing (`CTR-NETPOL-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 08 · Container & Orchestration Security and cross-cutting
+  host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All Kubernetes clusters across self-hosted and cloud-managed environments.
+- All application and tenant Kubernetes namespaces.
+- All application namespaces enforcing default-deny egress.
+- All multi-tier application deployments in Kubernetes.
+- All container workloads requiring external network egress.
+- All production Kubernetes clusters.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to Docker daemon / container runtime configuration, OCI
+  registries, cluster `kubeconfig` (audit RBAC), and IaC/Helm/GitOps manifests.
+- **Permissions:** Cluster read-only RBAC permissions, registry metadata read access, and host runtime
+  inspection (`docker info`, `crictl info`).
+- **Preparation:** Identify target cluster versions, CNI plugins, admission policy engines, and exempt
+  system namespaces prior to assessment.
+- **Authorisation:** Verification must be executed with written authorization of platform engineering;
+  intrusive pod/admission probes must target staging or isolated test namespaces.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CTR-NETPOL-001 CNI NetworkPolicy Enforcement Engine Deployment
 
@@ -54,11 +107,10 @@ auditing.
 - **Evidence:** Kubectl daemonset listings and cloud provider CNI add-on configuration manifests.
 - **Remediation:** Deploy a policy-enforcing CNI plugin (such as Cilium via Helm or Calico operator). In managed cloud clusters,
   enable the native network policy add-on (e.g. update AWS VPC CNI to v1.14+ with ENABLE_NETWORK_POLICY=true or enable GKE Dataplane V2).
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.2.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-4, SC-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-NETPOL-002 Default-Deny Ingress NetworkPolicy Enforcement
 
@@ -83,11 +135,10 @@ auditing.
 - **Evidence:** Command output of cluster networkpolicy queries demonstrating default-deny coverage across all tenant namespaces.
 - **Remediation:** Deploy a default-deny ingress manifest in every namespace with 'podSelector: {}', 'policyTypes: ("Ingress")', and
   no ingress rules.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.2.2 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-4, SC-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-NETPOL-003 Default-Deny Egress NetworkPolicy Enforcement
 
@@ -112,11 +163,10 @@ auditing.
 - **Evidence:** Kubectl networkpolicy inspection output demonstrating default-deny egress policies across namespaces.
 - **Remediation:** Deploy a default-deny egress NetworkPolicy in each namespace with 'podSelector: {}', 'policyTypes: ("Egress")',
   and no egress rules.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.2.2 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-4, SC-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-NETPOL-004 Explicit Cluster DNS Egress Permission Scoping
 
@@ -143,11 +193,10 @@ auditing.
 - **Evidence:** YAML manifests of DNS egress NetworkPolicies from representative tenant namespaces.
 - **Remediation:** Refactor DNS egress rules to target CoreDNS explicitly using 'namespaceSelector: { matchLabels: {
   kubernetes.io/metadata.name: kube-system } }' and 'podSelector: { matchLabels: { k8s-app: kube-dns } }' on port 53.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.2.2 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-4, SC-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-NETPOL-005 Intra-Namespace and Cross-Namespace Pod Selector Segmentation
 
@@ -172,11 +221,10 @@ auditing.
 - **Evidence:** NetworkPolicy manifest definitions and connectivity test transcripts verifying pod isolation.
 - **Remediation:** Define additive NetworkPolicies for backend tiers specifying 'ingress.from.podSelector.matchLabels: { app:
   frontend }' with explicit port numbers.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.2.2 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-4, SC-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-NETPOL-006 External Egress CIDR and Port Filtering
 
@@ -200,11 +248,10 @@ auditing.
 - **Evidence:** NetworkPolicy manifests containing scoped ipBlock egress rules.
 - **Remediation:** Scope egress rules to exact external service CIDRs and ports. For dynamic external domain endpoints, leverage
   CNI FQDN-based egress policies (e.g. CiliumNetworkPolicy).
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.2.2 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-4, SC-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-NETPOL-007 Automated Continuous Network Policy Validation and Connectivity Auditing
 
@@ -228,8 +275,62 @@ auditing.
 - **Evidence:** Audit scan reports and CI/CD network policy validation test execution transcripts.
 - **Remediation:** Integrate Cyclonus or automated policy linting into pipeline verification steps. Configure alerts for newly
   created pods that do not match existing NetworkPolicy selectors.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, CA-7, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, CA-7, SI-4 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CTR-NETPOL-001 | CNI NetworkPolicy Enforcement Engine Deployment | Required | NOT-TESTED | | | | |
+| CTR-NETPOL-002 | Default-Deny Ingress NetworkPolicy Enforcement | Required | NOT-TESTED | | | | |
+| CTR-NETPOL-003 | Default-Deny Egress NetworkPolicy Enforcement | Required | NOT-TESTED | | | | |
+| CTR-NETPOL-004 | Explicit Cluster DNS Egress Permission Scoping | Required | NOT-TESTED | | | | |
+| CTR-NETPOL-005 | Intra-Namespace and Cross-Namespace Pod Selector Segmentation | Required | NOT-TESTED | | | | |
+| CTR-NETPOL-006 | External Egress CIDR and Port Filtering | Required | NOT-TESTED | | | | |
+| CTR-NETPOL-007 | Automated Continuous Network Policy Validation and Connectivity Auditing | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Kubernetes Documentation — <https://kubernetes.io/docs/home/> — CC-BY-4.0
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-190 Application Container Security Guide (1) — <https://csrc.nist.gov/pubs/sp/800/190/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

@@ -1,18 +1,19 @@
 # API Inventory and Exposure Management Security Checklist
 
-| Field | Value |
-|---|---|
-| **Document ID** | `API-INVENTORY` |
-| **Domain** | 05 — API & Web Services Security |
-| **Lifecycle State** | Draft |
-| **Review State** | Authoring Complete |
-| **Version** | 1.0.0 |
-| **Date** | 2026-11-20 |
-| **Target Audience** | Enterprise security architects, API product owners, DevSecOps engineers, and audit teams |
+## Metadata
 
----
+- **Checklist ID:** API-INVENTORY
+- **Domain:** 05 · API & Web Services Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, partner, and internal APIs and web services
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Overview
+## 1. Purpose
 
 As organizations scale their digital architectures and embrace microservices, the volume and diversity of application programming
 interfaces expand rapidly. Without centralized visibility and rigorous exposure governance, organizations suffer from severe visibility
@@ -27,13 +28,13 @@ services, strictly isolating non-production environments from public networks, r
 and debug endpoints, and actively detecting contract drift, organizations ensure that every exposed endpoint is accounted for and
 hardened.
 
-## 2. Purpose and Scope
-
 This checklist establishes mandatory and recommended controls for identifying, cataloging, governing, and restricting the exposure of
 API endpoints across public, partner, and internal network domains. It aligns with OWASP API Security Top 10 (2023) API9:2023,
 OWASP ASVS v5.0.0, and NIST SP 800-53 Rev. 5 asset management controls.
 
-The scope of this checklist encompasses:
+## 2. Scope
+
+**In scope**
 
 - Establishing and maintaining a centralized, machine-readable API asset inventory (OpenAPI 3.x).
 - Automated discovery and detection of unmanaged shadow and rogue API endpoints.
@@ -42,11 +43,15 @@ The scope of this checklist encompasses:
 - Access control, authentication, and suppression of interactive API documentation (Swagger UI) and debug endpoints.
 - Automated schema drift auditing comparing live production traffic against registered contracts.
 
-*Out of Scope:* Deprecation signaling headers (RFC 8594, RFC 9745) are covered in
-[`api-versioning-deprecation.md`](api-versioning-deprecation.md). Network perimeter firewall rules are governed in Domain 02
-(`NET-FW`).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Deprecation signaling headers (RFC 8594, RFC 9745) are covered in
+- [`api-versioning-deprecation.md`](api-versioning-deprecation.md). Network perimeter firewall rules are governed in Domain 02
+- (`NET-FW`).
+
+## 3. Applicability
+
+These requirements apply across all systems and service boundaries defined in Scope above.
 
 API exposure management relies on continuous discovery, contract alignment, and boundary enforcement:
 
@@ -61,7 +66,15 @@ API exposure management relies on continuous discovery, contract alignment, and 
 5. **Debug and Administrative Exposure:** Diagnostic routes (e.g., `/actuator`, `/debug`, `/metrics`, Swagger UI consoles) expose
    actionable reconnaissance data and must be restricted to internal management networks.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read access to API gateway definitions, service configuration,
+  authentication/validation middleware, and OpenAPI/GraphQL schemas.
+- **Permissions:** Read-only access to staging or test API endpoints and configuration repositories.
+- **Preparation:** Confirm endpoint inventory and coordinate test traffic windows with API service
+  owners.
+- **Authorisation:** Verification must be executed by, or with written authorization of, the API and
+  platform owners within agreed scope.
 
 Evaluating API inventory and exposure controls combines passive catalog verification and active attack surface scanning:
 
@@ -73,6 +86,13 @@ Evaluating API inventory and exposure controls combines passive catalog verifica
   `/openapi.json`, `/actuator/env`, `/graphiql`, `/_debug`) to verify access is blocked with HTTP 401, 403, or 404.
 - **Traffic Drift Auditing:** Analyze sample production gateway request logs against registered schema models to detect uncataloged
   parameters or undocumented endpoint paths.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
 
 ## 5. Security Checklist
 
@@ -98,9 +118,8 @@ Evaluating API inventory and exposure controls combines passive catalog verifica
 - **Evidence:** Centralized API registry repository links, sample OpenAPI 3.x contracts, and gateway route synchronization logs.
 - **Remediation:** Implement an automated catalog pipeline where CI/CD workflows publish OpenAPI definitions to a centralized developer
   portal (e.g., Backstage or API gateway registry) on every production release.
-- **References:** OWASP ASVS v5.0.0, V15.1.2 — <https://asvs.owasp.org/>; OWASP API Security Top 10 (2023),
-  API9:2023 — <https://api-security.owasp.org/>; NIST SP 800-53 Rev. 5, CM-8 —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** OWASP API Security Top 10 (2023), API9:2023 — <https://api-security.owasp.org/>; NIST SP
+  800-53 Rev. 5, CM-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### API-INVENTORY-002 Continuous Shadow and Rogue API Discovery
 
@@ -151,9 +170,8 @@ Evaluating API inventory and exposure controls combines passive catalog verifica
 - **Evidence:** API gateway traffic analytics reports, zombie endpoint identification lists, and route removal change tickets.
 - **Remediation:** Automate monthly gateway analytics reporting to identify low-traffic routes and schedule automated decommissioning
   reviews with service owners.
-- **References:** OWASP API Security Top 10 (2023), API9:2023 — <https://api-security.owasp.org/>;
-  OWASP ASVS v5.0.0, V15.1.4 — <https://asvs.owasp.org/>; NIST SP 800-53 Rev. 5, CM-8 —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** OWASP API Security Top 10 (2023), API9:2023 — <https://api-security.owasp.org/>; NIST SP
+  800-53 Rev. 5, CM-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### API-INVENTORY-004 Strict Environment Segregation and Traffic Isolation
 
@@ -232,8 +250,7 @@ Evaluating API inventory and exposure controls combines passive catalog verifica
 - **Evidence:** Schema drift detection reports, anomaly alert logs, and contract audit records.
 - **Remediation:** Deploy API traffic inspection plugins (e.g., Akita, Traceable, or Kong plugins) that analyze live traffic payloads
   against registered OpenAPI definitions and generate alerts on contract violations.
-- **References:** OWASP ASVS v5.0.0, V15.1.2 — <https://asvs.owasp.org/>; NIST SP 800-53 Rev. 5,
-  CA-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, CA-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ## 6. Assessment Summary
 
@@ -268,6 +285,21 @@ and is independent of the assessment result.
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
-**Assessor:** *To be completed during the assessment*
-**Assessment Date:** *To be completed during the assessment*
-**Target System:** *To be completed during the assessment*
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- OWASP API Security Top 10 (2023) — <https://api-security.owasp.org/> — CC-BY-SA-4.0
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

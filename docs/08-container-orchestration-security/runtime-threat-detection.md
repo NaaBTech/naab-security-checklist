@@ -1,12 +1,19 @@
 # Runtime Threat Detection Checklist
 
-**Checklist ID:** CTR-THREAT
-**Domain:** 08 · Container & Orchestration Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** CTR-THREAT
+- **Domain:** 08 · Container & Orchestration Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** Container hosts, OCI images, container registries, and Kubernetes clusters
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Runtime threat detection provides the final defensive layer for containerised workloads, detecting and
 intercepting malicious activity that bypasses build-time image scanning, admission control policies, and
@@ -26,7 +33,54 @@ nodes, rules detect shell spawning and reverse connections, foreign binary execu
 container breakout attempts trigger immediate alerts, file integrity monitoring protects node paths,
 automated response mechanisms isolate compromised pods, and rules undergo attack simulation testing.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Kernel-Level Runtime Threat Detection Engine Deployment (Falco or Tetragon) (`CTR-THREAT-001`)
+- Detection of Interactive Shell Spawning and Remote Reverse Shells (`CTR-THREAT-002`)
+- Detection of Unexpected Binary Execution and Package Manager Invocation (`CTR-THREAT-003`)
+- Detection of Container Escape and Kernel Exploitation Behaviors (`CTR-THREAT-004`)
+- File Integrity and Sensitive Host File Access Monitoring (`CTR-THREAT-005`)
+- Real-Time Incident Response and Automated Workload Isolation (`CTR-THREAT-006`)
+- Continuous Threat Rule Tuning, Testing, and Attack Simulation (`CTR-THREAT-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 08 · Container & Orchestration Security and cross-cutting
+  host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All Kubernetes worker nodes and container runtime hosts.
+- All production application containers.
+- All running container workloads in production.
+- All Kubernetes worker nodes and container runtimes.
+- All Kubernetes worker nodes and infrastructure pods.
+- All production Kubernetes clusters.
+- All container runtime threat detection deployments.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to Docker daemon / container runtime configuration, OCI
+  registries, cluster `kubeconfig` (audit RBAC), and IaC/Helm/GitOps manifests.
+- **Permissions:** Cluster read-only RBAC permissions, registry metadata read access, and host runtime
+  inspection (`docker info`, `crictl info`).
+- **Preparation:** Identify target cluster versions, CNI plugins, admission policy engines, and exempt
+  system namespaces prior to assessment.
+- **Authorisation:** Verification must be executed with written authorization of platform engineering;
+  intrusive pod/admission probes must target staging or isolated test namespaces.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CTR-THREAT-001 Kernel-Level Runtime Threat Detection Engine Deployment (Falco or Tetragon)
 
@@ -56,11 +110,10 @@ automated response mechanisms isolate compromised pods, and rules undergo attack
 - **Evidence:** Kubectl get daemonset output, BTF verification transcripts, and runtime agent startup log records.
 - **Remediation:** Deploy Falco or Tetragon via official Helm charts configured with modern eBPF driver mode across all cluster
   nodes. Ensure kernel BTF support is enabled (`CONFIG_DEBUG_INFO_BTF=y`) on host worker node images.
-- **References:** Falco Documentation — <https://falco.org/docs/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SI-4, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
+- **References:** Falco Documentation — <https://falco.org/docs/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SI-4, SI-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-THREAT-002 Detection of Interactive Shell Spawning and Remote Reverse Shells
 
@@ -85,11 +138,10 @@ automated response mechanisms isolate compromised pods, and rules undergo attack
 - **Evidence:** Falco or Tetragon alert log records demonstrating capture of the test shell spawning event.
 - **Remediation:** Enable the default Falco rule 'Run shell in container' and configure notification sinks (Slack, SIEM, or
   PagerDuty) via Falcosidekick.
-- **References:** Falco Documentation — <https://falco.org/docs/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+- **References:** Falco Documentation — <https://falco.org/docs/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SI-4 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-THREAT-003 Detection of Unexpected Binary Execution and Package Manager Invocation
 
@@ -114,11 +166,10 @@ automated response mechanisms isolate compromised pods, and rules undergo attack
 - **Evidence:** Audit log extracts from runtime threat detection engine showing alerts for foreign binary execution.
 - **Remediation:** Enable Falco rules 'Package management process launched in container' and 'Network reconnaissance activity
   detected'. Use minimal base images (Distroless) that omit these utilities.
-- **References:** Falco Documentation — <https://falco.org/docs/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+- **References:** Falco Documentation — <https://falco.org/docs/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SI-4 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-THREAT-004 Detection of Container Escape and Kernel Exploitation Behaviors
 
@@ -143,11 +194,10 @@ automated response mechanisms isolate compromised pods, and rules undergo attack
 - **Evidence:** Configuration rules from runtime detection engines and test alert execution transcripts.
 - **Remediation:** Activate Falco core rules including 'Kernel module injection detected', 'Namespace change detected', and
   'Sensitive mount attempt'.
-- **References:** Falco Documentation — <https://falco.org/docs/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SI-4, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+- **References:** Falco Documentation — <https://falco.org/docs/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SI-4, SI-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-THREAT-005 File Integrity and Sensitive Host File Access Monitoring
 
@@ -170,11 +220,10 @@ automated response mechanisms isolate compromised pods, and rules undergo attack
 - **Evidence:** Runtime detection rule definitions and test event alert logs for sensitive file access attempts.
 - **Remediation:** Enable Falco rules 'Read sensitive file untrusted' and 'Write below etc'. Configure SIEM alerts for any process
   reading host credentials.
-- **References:** Falco Documentation — <https://falco.org/docs/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SI-4, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
+- **References:** Falco Documentation — <https://falco.org/docs/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SI-4, SI-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-THREAT-006 Real-Time Incident Response and Automated Workload Isolation
 
@@ -200,11 +249,10 @@ automated response mechanisms isolate compromised pods, and rules undergo attack
 - **Evidence:** Response framework YAML configuration files and incident containment execution audit logs.
 - **Remediation:** Deploy Falcosidekick configured with response actions or integrate runtime alert webhooks with an automated
   incident response workflow to quarantine compromised pods.
-- **References:** Falco Documentation — <https://falco.org/docs/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, IR-4, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
+- **References:** Falco Documentation — <https://falco.org/docs/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, IR-4, SI-4 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-THREAT-007 Continuous Threat Rule Tuning, Testing, and Attack Simulation
 
@@ -229,8 +277,62 @@ automated response mechanisms isolate compromised pods, and rules undergo attack
 - **Evidence:** Adversary emulation test reports, rule validation test transcripts, and detection tuning change tickets.
 - **Remediation:** Establish a quarterly adversary simulation testing program using Stratus Red Team. Track detection coverage
   against the MITRE ATT&CK for Containers matrix and tune rule logic.
-- **References:** Falco Documentation — <https://falco.org/docs/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, CA-7, IR-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
+- **References:** Falco Documentation — <https://falco.org/docs/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, CA-7, IR-5 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CTR-THREAT-001 | Kernel-Level Runtime Threat Detection Engine Deployment (Falco or Tetragon) | Required | NOT-TESTED | | | | |
+| CTR-THREAT-002 | Detection of Interactive Shell Spawning and Remote Reverse Shells | Required | NOT-TESTED | | | | |
+| CTR-THREAT-003 | Detection of Unexpected Binary Execution and Package Manager Invocation | Required | NOT-TESTED | | | | |
+| CTR-THREAT-004 | Detection of Container Escape and Kernel Exploitation Behaviors | Required | NOT-TESTED | | | | |
+| CTR-THREAT-005 | File Integrity and Sensitive Host File Access Monitoring | Required | NOT-TESTED | | | | |
+| CTR-THREAT-006 | Real-Time Incident Response and Automated Workload Isolation | Recommended | NOT-TESTED | | | | |
+| CTR-THREAT-007 | Continuous Threat Rule Tuning, Testing, and Attack Simulation | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 5 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Falco Documentation — <https://falco.org/docs/> — APACHE-2.0
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-190 Application Container Security Guide (1) — <https://csrc.nist.gov/pubs/sp/800/190/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

@@ -35,6 +35,7 @@ canonical URL and its license.
 | [OWASP Top 10 for LLM and GenAI Applications](https://genai.owasp.org/llm-top-10/) | 2025 | — | 2026-11-12 | `stable` | CC-BY-SA-4.0 |
 | [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) | — | — | 2026-11-12 | `stable` | CC-BY-SA-4.0 |
 | [OWASP Top 10 Proactive Controls](https://owasp.org/www-project-proactive-controls/) | 2018 | — | 2026-11-12 | `stable` | CC-BY-SA-4.0 |
+| [OWASP Top 10 CI/CD Security Risks](https://owasp.org/www-project-top-10-ci-cd-security-risks/) | 2022 | 2022 | 2026-11-22 | `stable` | CC-BY-SA-4.0 |
 
 ## NIST
 
@@ -56,6 +57,21 @@ canonical URL and its license.
 | [NIST SP 800-63C-4 Federation and Assertions](https://csrc.nist.gov/pubs/sp/800/63/c/4/final) | 4 | 2025-07 | 2026-11-19 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-131A Transitioning Cryptographic Technologies](https://csrc.nist.gov/pubs/sp/800/131/a/r2/final) | 2 | 2018-11 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) | 1.0 | 2023-01-26 | 2026-11-12 | `under-review` | US-GOV-PUBLIC-DOMAIN |
+| [NIST AI RMF Generative AI Profile](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) | 1 | 2024-07-26 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [Systems Security and Privacy Engineering](https://csrc.nist.gov/pubs/sp/800/160/final) | 1 | — | 2026-11-12 | `draft` | US-GOV-PUBLIC-DOMAIN |
+| [Cybersecurity Supply Chain Risk Management Practices](https://csrc.nist.gov/pubs/sp/800/161/final) | 1 | — | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-41 Guidelines on Firewalls and Firewall Policy](https://csrc.nist.gov/pubs/sp/800/41/r1/final) | Rev. 1 | 2009-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-81-2 Secure Domain Name System (DNS) Deployment Guide](https://csrc.nist.gov/pubs/sp/800/81/2/final) | Rev. 2 | 2021-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-119 Guidelines for the Secure Deployment of IPv6](https://csrc.nist.gov/pubs/sp/800/119/final) | — | 2011-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-153 Guidelines for Securing Wireless Local Area Networks](https://csrc.nist.gov/pubs/sp/800/153/final) | — | 2012-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-115 Technical Guide to Information Security Testing and Assessment](https://csrc.nist.gov/pubs/sp/800/115/final) | — | 2008-10 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-30 Guide for Conducting Risk Assessments](https://csrc.nist.gov/pubs/sp/800/30/r1/final) | Rev. 1 | 2012-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-123 Guide to General Server Security](https://csrc.nist.gov/pubs/sp/800/123/final) | — | 2017-06 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-34 Contingency Planning Guide for Federal Information Systems](https://csrc.nist.gov/pubs/sp/800/34/r1/final) | Rev. 1 | 2010-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-40 Guide to Enterprise Patch Management Planning](https://csrc.nist.gov/pubs/sp/800/40/r4/final) | Rev. 4 | 2022-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-92 Guide to Computer Security Log Management](https://csrc.nist.gov/pubs/sp/800/92/final) | — | 2006-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-145 The NIST Definition of Cloud Computing](https://csrc.nist.gov/pubs/sp/800/145/final) | Final | 2011 | 2026-11-20 | `stable` | Public Domain |
+| [NIST SP 800-190 Application Container Security Guide](https://csrc.nist.gov/pubs/sp/800/190/final) | 1 | 2017-09 | 2026-11-22 | `stable` | US-GOV-PUBLIC-DOMAIN |
 
 ## Center for Internet Security (CIS)
 
@@ -91,7 +107,16 @@ canonical URL and its license.
 | [IETF Certificate Transparency (RFC 6962)](https://www.rfc-editor.org/info/rfc6962) | — | 2013-06 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF DNSSEC Protocol (RFC 4033)](https://www.rfc-editor.org/info/rfc4033) | — | 2005-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF DNSSEC Resource Records (RFC 4034)](https://www.rfc-editor.org/info/rfc4034) | — | 2005-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 4035 Protocol Modifications for the DNS Security Extensions](https://www.rfc-editor.org/info/rfc4035) | — | 2005-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8499 DNS Terminology](https://www.rfc-editor.org/info/rfc8499) | — | 2018-11 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 7858 Specification for DNS over Transport Layer Security (TLS)](https://www.rfc-editor.org/info/rfc7858) | — | 2016-05 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8484 DNS Queries over HTTPS (DoH)](https://www.rfc-editor.org/info/rfc8484) | — | 2018-07 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8659 DNS Certification Authority Authorization (CAA) Resource Record](https://www.rfc-editor.org/info/rfc8659) | — | 2019-11 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 6376 DomainKeys Identified Mail (DKIM) Signatures](https://www.rfc-editor.org/info/rfc6376) | — | 2011-09 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF DMARC (RFC 7489)](https://www.rfc-editor.org/info/rfc7489) | — | 2015-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 7208 Sender Policy Framework (SPF) for Authorizing Use of Domains in Email, Version 1](https://www.rfc-editor.org/info/rfc7208) | — | 2014-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 7671 The DNS-Based Authentication of Named Entities (DANE) Protocol: Updates and Operational Guidance](https://www.rfc-editor.org/info/rfc7671) | — | 2015-09 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8945 Secret Key Transaction Authentication for DNS (TSIG)](https://www.rfc-editor.org/info/rfc8945) | — | 2021-02 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF URI Generic Syntax (RFC 3986)](https://www.rfc-editor.org/info/rfc3986) | — | 2005-01 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF Key words for use in RFCs (RFC 2119)](https://www.rfc-editor.org/info/rfc2119) | — | 1997-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF TLS 1.3 (RFC 8446)](https://www.rfc-editor.org/info/rfc8446) | — | 2018-08 | 2026-11-12 | `obsolete` | IETF-TRUST-LEGAL |
@@ -102,24 +127,94 @@ canonical URL and its license.
 | [IETF RFC 2104 HMAC: Keyed-Hashing for Message Authentication](https://www.rfc-editor.org/info/rfc2104) | RFC 2104 | 1997-02 | 2026-11-19 | `stable` | IETF Trust Legal Provisions |
 | [IETF JSON Web Algorithms (RFC 7518)](https://www.rfc-editor.org/info/rfc7518) | RFC 7518 | 2015-05 | 2026-11-20 | `stable` | IETF Trust Legal Provisions |
 | [IETF Additional HTTP Status Codes (RFC 6585)](https://www.rfc-editor.org/info/rfc6585) | RFC 6585 | 2012-04 | 2026-11-20 | `stable` | IETF Trust Legal Provisions |
+| [IETF RFC 9116 A File Format to Aid in Security Vulnerability Disclosure](https://www.rfc-editor.org/info/rfc9116) | RFC 9116 | 2022-04 | 2026-11-22 | `stable` | IETF Trust Legal Provisions |
+| [IETF RFC 1918 Address Allocation for Private Internets](https://www.rfc-editor.org/info/rfc1918) | — | 1996-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 6598 IANA-Reserved IPv4 Prefix for Shared Address Space](https://www.rfc-editor.org/info/rfc6598) | — | 2012-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 4291 IP Version 6 Addressing Architecture](https://www.rfc-editor.org/info/rfc4291) | — | 2006-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 4632 Classless Inter-domain Routing (CIDR): The Internet Address Assignment and Aggregation Plan](https://www.rfc-editor.org/info/rfc4632) | — | 2006-10 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 5735 Special Use IPv4 Addresses](https://www.rfc-editor.org/info/rfc5735) | — | 2010-01 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 6888 Common Requirements for Carrier-Grade NATs (CGNs)](https://www.rfc-editor.org/info/rfc6888) | — | 2013-07 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 4890 Recommendations for Filtering ICMPv6 Messages in Firewalls](https://www.rfc-editor.org/info/rfc4890) | — | 2007-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 6980 Security Implications of IPv6 Fragmentation with IPv6 Neighbor Discovery](https://www.rfc-editor.org/info/rfc6980) | — | 2013-07 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 7126 Recommendations on Filtering of IPv4 Packets Containing IPv4 Options](https://www.rfc-editor.org/info/rfc7126) | — | 2014-01 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 3041 Privacy Extensions for Stateless Address Autoconfiguration in IPv6](https://www.rfc-editor.org/info/rfc3041) | — | 2002-11 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8981 Temporary Address Extensions for Stateless Address Autoconfiguration in IPv6](https://www.rfc-editor.org/info/rfc8981) | — | 2021-02 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8201 Path MTU Discovery for IP version 6](https://www.rfc-editor.org/info/rfc8201) | — | 2017-07 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 4443 Internet Control Message Protocol (ICMPv6) for the Internet Protocol Version 6 (IPv6) Specification](https://www.rfc-editor.org/info/rfc4443) | — | 2006-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 826 An Ethernet Address Resolution Protocol (ARP)](https://www.rfc-editor.org/info/rfc826) | — | 1982-11 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 5227 IPv4 Address Conflict Detection](https://www.rfc-editor.org/info/rfc5227) | — | 2008-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 2131 Dynamic Host Configuration Protocol](https://www.rfc-editor.org/info/rfc2131) | — | 1997-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8415 Dynamic Host Configuration Protocol for IPv6 (DHCPv6)](https://www.rfc-editor.org/info/rfc8415) | — | 2018-07 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 3225 Indicating Resolver Support of DNSSEC](https://www.rfc-editor.org/info/rfc3225) | — | 2002-02 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 5905 Network Time Protocol Version 4: Protocol and Algorithms Specification](https://www.rfc-editor.org/info/rfc5905) | — | 2010-06 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8915 Network Time Security for the Network Time Protocol](https://www.rfc-editor.org/info/rfc8915) | — | 2020-06 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 9325 Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)](https://www.rfc-editor.org/info/rfc9325) | — | 2022-11 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 7457 Summarizing Known Attacks on Transport Layer Security (TLS) and Datagram TLS (DTLS)](https://www.rfc-editor.org/info/rfc7457) | — | 2015-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 4732 Internet Denial-of-Service Considerations](https://www.rfc-editor.org/info/rfc4732) | — | 2007-01 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8782 Distributed Denial-of-Service Open Threat Signaling (DOTS) Signal Channel Specification](https://www.rfc-editor.org/info/rfc8782) | — | 2020-06 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 2328 OSPF Version 2](https://www.rfc-editor.org/info/rfc2328) | — | 1998-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 5709 OSPFv2 HMAC-SHA Cryptographic Authentication](https://www.rfc-editor.org/info/rfc5709) | — | 2009-10 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 2385 Protection of BGP Sessions via the TCP MD5 Signature Option](https://www.rfc-editor.org/info/rfc2385) | — | 1998-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 7454 BGP Operations and Security](https://www.rfc-editor.org/info/rfc7454) | — | 2015-01 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 2453 RIP Version 2](https://www.rfc-editor.org/info/rfc2453) | — | 1998-11 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 4253 The Secure Shell (SSH) Transport Layer Protocol](https://www.rfc-editor.org/info/rfc4253) | — | 2006-01 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 4252 The Secure Shell (SSH) Authentication Protocol](https://www.rfc-editor.org/info/rfc4252) | — | 2006-01 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 4254 The Secure Shell (SSH) Connection Protocol](https://www.rfc-editor.org/info/rfc4254) | — | 2006-01 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8332 Use of RSA Keys with SHA-256 and SHA-512 in the Secure Shell (SSH) Protocol](https://www.rfc-editor.org/info/rfc8332) | — | 2018-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 6242 Using the NETCONF Protocol over Secure Shell (SSH)](https://www.rfc-editor.org/info/rfc6242) | — | 2011-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 3411 An Architecture for Describing Simple Network Management Protocol (SNMP) Management Frameworks](https://www.rfc-editor.org/info/rfc3411) | — | 2002-12 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 3414 User-based Security Model (USM) for version 3 of the Simple Network Management Protocol (SNMPv3)](https://www.rfc-editor.org/info/rfc3414) | — | 2002-12 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 3415 View-based Access Control Model (VACM) for the Simple Network Management Protocol (SNMP)](https://www.rfc-editor.org/info/rfc3415) | — | 2002-12 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 7860 HMAC-SHA-2 Authentication Protocols in User-Based Security Model (USM) for SNMPv3](https://www.rfc-editor.org/info/rfc7860) | — | 2015-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8907 The Terminal Access Controller Access-Control System Plus (TACACS+) Protocol](https://www.rfc-editor.org/info/rfc8907) | — | 2020-08 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 2865 Remote Authentication Dial-In User Service (RADIUS)](https://www.rfc-editor.org/info/rfc2865) | — | 2000-07 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 2866 RADIUS Accounting](https://www.rfc-editor.org/info/rfc2866) | — | 2000-07 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 5176 Dynamic Authorization Extensions to Remote Authentication Dial In User Service (RADIUS)](https://www.rfc-editor.org/info/rfc5176) | — | 2008-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 6614 Transport Layer Security (TLS) Encryption for RADIUS](https://www.rfc-editor.org/info/rfc6614) | — | 2012-05 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 3162 RADIUS and IPv6](https://www.rfc-editor.org/info/rfc3162) | — | 2000-06 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 4120 The Kerberos Network Authentication Service (V5)](https://www.rfc-editor.org/info/rfc4120) | — | 2006-07 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 4511 Lightweight Directory Access Protocol (LDAP): The Protocol](https://www.rfc-editor.org/info/rfc4511) | — | 2006-06 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 4301 Security Architecture for the Internet Protocol](https://www.rfc-editor.org/info/rfc4301) | — | 2005-12 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 4302 IP Authentication Header](https://www.rfc-editor.org/info/rfc4302) | — | 2005-12 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 4303 IP Encapsulating Security Payload (ESP)](https://www.rfc-editor.org/info/rfc4303) | — | 2005-12 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 4868 Using HMAC-SHA-256, HMAC-SHA-384, and HMAC-SHA-512 with IPsec](https://www.rfc-editor.org/info/rfc4868) | — | 2007-12 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 7634 ChaCha20, Poly1305, and Their Use in the Internet Key Exchange Protocol (IKE) and IPsec](https://www.rfc-editor.org/info/rfc7634) | — | 2015-09 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8702 Use of the SHAKE One-Way Hash Functions in the Cryptographic Message Syntax (CMS)](https://www.rfc-editor.org/info/rfc8702) | — | 2020-02 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8555 Automatic Certificate Management Environment (ACME)](https://www.rfc-editor.org/info/rfc8555) | — | 2019-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 5424 The Syslog Protocol](https://www.rfc-editor.org/info/rfc5424) | — | 2009-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 5425 Transport Layer Security (TLS) Transport Mapping for Syslog](https://www.rfc-editor.org/info/rfc5425) | — | 2009-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 
-## OpenID Foundation
+## IEEE, OASIS, OpenID, and Open Standards
 
 | Source | Version | Published | Verified | Status | Licence |
 |---|---|---|---|---|---|
+| [ISO/IEC/IEEE 8802-1Q:2024 Bridges and Bridged Networks (adoption of IEEE Std 802.1Q-2022)](https://www.iso.org/standard/86733.html) | 2024 | 2024-11 | 2026-11-16 | `stable` | IEEE-STANDARDS-REFERENCE-ONLY |
+| [IEEE 802.1 Working Group 802.1Q-2022 Revision](https://1.ieee802.org/maintenance/802-1q-2022-rev/) | P802.1Q-2022-Rev | — | 2026-11-16 | `stable` | IEEE-STANDARDS-REFERENCE-ONLY |
+| [IEEE Std 802.1X Port-Based Network Access Control](https://standards.ieee.org/ieee/802.1X/6044/) | 802.1X-2020 | 2020-02 | 2026-11-16 | `stable` | IEEE-STANDARDS-REFERENCE-ONLY |
 | [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) | 1.0 | 2014-11-08 | 2026-11-19 | `stable` | OpenID Foundation IPR Policy |
 | [OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html) | 1.0 | 2014-11-08 | 2026-11-19 | `stable` | OpenID Foundation IPR Policy |
 | [OpenID Connect RP-Initiated Logout 1.0](https://openid.net/specs/openid-connect-rpinitiated-1_0.html) | 1.0 | 2022-09-12 | 2026-11-19 | `stable` | OpenID Foundation IPR Policy |
 | [OpenID Connect Front-Channel Logout 1.0](https://openid.net/specs/openid-connect-frontchannel-1_0.html) | 1.0 | 2022-09-12 | 2026-11-20 | `stable` | OpenID Foundation IPR Policy |
 | [OpenID Connect Back-Channel Logout 1.0](https://openid.net/specs/openid-connect-backchannel-1_0.html) | 1.0 | 2022-09-12 | 2026-11-20 | `stable` | OpenID Foundation IPR Policy |
+| [OpenAPI Specification](https://spec.openapis.org/oas/v3.1.0) | 3.1.0 | 2021-02-15 | 2026-11-20 | `stable` | Apache-2.0 |
+| [JSON Schema Specification](https://json-schema.org/) | 2020-12 | 2020-12 | 2026-11-20 | `stable` | BSD-style |
+| [OASIS Static Analysis Results Interchange Format (SARIF)](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html) | 2.1.0 | 2020-03 | 2026-11-22 | `stable` | OASIS IPR Policy |
+| [System Package Data Exchange (SPDX) Specification](https://spdx.github.io/spdx-spec/v2.3/) | 2.3 | 2022-11 | 2026-11-22 | `stable` | CC-BY-3.0 |
+| [CycloneDX Specification](https://cyclonedx.org/specification/overview/) | 1.6 | 2024-04 | 2026-11-22 | `stable` | Apache-2.0 |
 
-## OpenAPI Initiative
+## Supply Chain, Runtime, and Toolchain Frameworks
 
 | Source | Version | Published | Verified | Status | Licence |
 |---|---|---|---|---|---|
-| [OpenAPI Specification](https://spec.openapis.org/oas/v3.1.0) | 3.1.0 | 2021-02-15 | 2026-11-20 | `stable` | Apache-2.0 |
+| [Supply-chain Levels for Software Artifacts (SLSA)](https://slsa.dev/spec/v1.0/) | v1.0 | 2023-04 | 2026-11-22 | `stable` | CC-BY-4.0 |
+| [Sigstore Documentation](https://docs.sigstore.dev/) | — | — | 2026-11-22 | `stable` | APACHE-2.0 |
+| [in-toto Supply Chain Security Framework](https://in-toto.io/) | 1.0 | 2021-08 | 2026-11-22 | `stable` | Apache-2.0 |
+| [OpenSSF Scorecard](https://securityscorecards.dev/) | v5.0 | 2024 | 2026-11-22 | `stable` | Apache-2.0 |
+| [Falco Documentation](https://falco.org/docs/) | — | — | 2026-11-22 | `stable` | APACHE-2.0 |
+| [Git Documentation](https://git-scm.com/doc) | — | — | 2026-11-22 | `stable` | GPLv2 |
+| [GitHub Documentation](https://docs.github.com/) | — | — | 2026-11-22 | `stable` | CC-BY-4.0 |
 
-## Vendor documentation
+## Operating System, Container, and Cloud Vendors
 
 | Source | Version | Published | Verified | Status | Licence |
 |---|---|---|---|---|---|
@@ -130,6 +225,11 @@ canonical URL and its license.
 | [AWS Security Documentation](https://docs.aws.amazon.com/security/) | — | — | 2026-11-12 | `stable` | PROPRIETARY |
 | [Microsoft Azure Security Documentation](https://learn.microsoft.com/en-us/azure/security/) | — | — | 2026-11-12 | `stable` | MICROSOFT-PROPRIETARY |
 | [Google Cloud Security Documentation](https://cloud.google.com/security/docs) | — | — | 2026-11-12 | `stable` | PROPRIETARY |
+
+## Database Vendors
+
+| Source | Version | Published | Verified | Status | Licence |
+|---|---|---|---|---|---|
 | [PostgreSQL Documentation](https://www.postgresql.org/docs/) | 16 / 17 | 2024 | 2026-11-20 | `stable` | PostgreSQL License |
 | [MySQL Reference Manual](https://dev.mysql.com/doc/refman/8.4/en/) | 8.4 LTS | 2024 | 2026-11-20 | `stable` | GPLv2 / Commercial |
 | [MariaDB Documentation](https://mariadb.com/kb/en/documentation/) | 11.4 LTS | 2024 | 2026-11-20 | `stable` | GPLv2 / CC BY-SA 3.0 |
@@ -137,90 +237,10 @@ canonical URL and its license.
 | [Oracle Database Security Guide](https://docs.oracle.com/en/database/oracle/oracle-database/23/dbseg/) | 23ai | 2024 | 2026-11-20 | `stable` | Oracle License |
 | [MongoDB Security Documentation](https://www.mongodb.com/docs/manual/security/) | 8.0 | 2024 | 2026-11-20 | `stable` | SSPL / CC BY-NC-SA 3.0 |
 
-## Other registered sources
+## Network Equipment Vendors
 
 | Source | Version | Published | Verified | Status | Licence |
 |---|---|---|---|---|---|
-| [NIST AI RMF Generative AI Profile](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) | 1 | 2024-07-26 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [Systems Security and Privacy Engineering](https://csrc.nist.gov/pubs/sp/800/160/final) | 1 | — | 2026-11-12 | `draft` | US-GOV-PUBLIC-DOMAIN |
-| [Cybersecurity Supply Chain Risk Management Practices](https://csrc.nist.gov/pubs/sp/800/161/final) | 1 | — | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [IETF RFC 6376 DomainKeys Identified Mail (DKIM) Signatures](https://www.rfc-editor.org/info/rfc6376) | — | 2011-09 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 7208 Sender Policy Framework (SPF) for Authorizing Use of Domains in Email, Version 1](https://www.rfc-editor.org/info/rfc7208) | — | 2014-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [NIST SP 800-41 Guidelines on Firewalls and Firewall Policy](https://csrc.nist.gov/pubs/sp/800/41/r1/final) | Rev. 1 | 2009-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [NIST SP 800-81-2 Secure Domain Name System (DNS) Deployment Guide](https://csrc.nist.gov/pubs/sp/800/81/2/final) | Rev. 2 | 2021-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [NIST SP 800-119 Guidelines for the Secure Deployment of IPv6](https://csrc.nist.gov/pubs/sp/800/119/final) | — | 2011-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [NIST SP 800-153 Guidelines for Securing Wireless Local Area Networks](https://csrc.nist.gov/pubs/sp/800/153/final) | — | 2012-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [NIST SP 800-115 Technical Guide to Information Security Testing and Assessment](https://csrc.nist.gov/pubs/sp/800/115/final) | — | 2008-10 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [NIST SP 800-30 Guide for Conducting Risk Assessments](https://csrc.nist.gov/pubs/sp/800/30/r1/final) | Rev. 1 | 2012-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [NIST SP 800-123 Guide to General Server Security](https://csrc.nist.gov/pubs/sp/800/123/final) | — | 2017-06 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [IETF RFC 1918 Address Allocation for Private Internets](https://www.rfc-editor.org/info/rfc1918) | — | 1996-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 6598 IANA-Reserved IPv4 Prefix for Shared Address Space](https://www.rfc-editor.org/info/rfc6598) | — | 2012-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 4291 IP Version 6 Addressing Architecture](https://www.rfc-editor.org/info/rfc4291) | — | 2006-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 4035 Protocol Modifications for the DNS Security Extensions](https://www.rfc-editor.org/info/rfc4035) | — | 2005-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 8499 DNS Terminology](https://www.rfc-editor.org/info/rfc8499) | — | 2018-11 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 7858 Specification for DNS over Transport Layer Security (TLS)](https://www.rfc-editor.org/info/rfc7858) | — | 2016-05 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 8484 DNS Queries over HTTPS (DoH)](https://www.rfc-editor.org/info/rfc8484) | — | 2018-07 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 8659 DNS Certification Authority Authorization (CAA) Resource Record](https://www.rfc-editor.org/info/rfc8659) | — | 2019-11 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 4890 Recommendations for Filtering ICMPv6 Messages in Firewalls](https://www.rfc-editor.org/info/rfc4890) | — | 2007-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 6980 Security Implications of IPv6 Fragmentation with IPv6 Neighbor Discovery](https://www.rfc-editor.org/info/rfc6980) | — | 2013-07 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 7126 Recommendations on Filtering of IPv4 Packets Containing IPv4 Options](https://www.rfc-editor.org/info/rfc7126) | — | 2014-01 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 3041 Privacy Extensions for Stateless Address Autoconfiguration in IPv6](https://www.rfc-editor.org/info/rfc3041) | — | 2002-11 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 8981 Temporary Address Extensions for Stateless Address Autoconfiguration in IPv6](https://www.rfc-editor.org/info/rfc8981) | — | 2021-02 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 9325 Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)](https://www.rfc-editor.org/info/rfc9325) | — | 2022-11 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 4732 Internet Denial-of-Service Considerations](https://www.rfc-editor.org/info/rfc4732) | — | 2007-01 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 8907 The Terminal Access Controller Access-Control System Plus (TACACS+) Protocol](https://www.rfc-editor.org/info/rfc8907) | — | 2020-08 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 3414 User-based Security Model (USM) for version 3 of the Simple Network Management Protocol (SNMPv3)](https://www.rfc-editor.org/info/rfc3414) | — | 2002-12 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 7860 HMAC-SHA-2 Authentication Protocols in User-Based Security Model (USM) for SNMPv3](https://www.rfc-editor.org/info/rfc7860) | — | 2015-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 6242 Using the NETCONF Protocol over Secure Shell (SSH)](https://www.rfc-editor.org/info/rfc6242) | — | 2011-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 2131 Dynamic Host Configuration Protocol](https://www.rfc-editor.org/info/rfc2131) | — | 1997-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 3225 Indicating Resolver Support of DNSSEC](https://www.rfc-editor.org/info/rfc3225) | — | 2002-02 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 5709 OSPFv2 HMAC-SHA Cryptographic Authentication](https://www.rfc-editor.org/info/rfc5709) | — | 2009-10 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 2385 Protection of BGP Sessions via the TCP MD5 Signature Option](https://www.rfc-editor.org/info/rfc2385) | — | 1998-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 7454 BGP Operations and Security](https://www.rfc-editor.org/info/rfc7454) | — | 2015-01 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 5905 Network Time Protocol Version 4: Protocol and Algorithms Specification](https://www.rfc-editor.org/info/rfc5905) | — | 2010-06 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 5735 Special Use IPv4 Addresses](https://www.rfc-editor.org/info/rfc5735) | — | 2010-01 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 6888 Common Requirements for Carrier-Grade NATs (CGNs)](https://www.rfc-editor.org/info/rfc6888) | — | 2013-07 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 8702 Use of the SHAKE One-Way Hash Functions in the Cryptographic Message Syntax (CMS)](https://www.rfc-editor.org/info/rfc8702) | — | 2020-02 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 8555 Automatic Certificate Management Environment (ACME)](https://www.rfc-editor.org/info/rfc8555) | — | 2019-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [NIST SP 800-34 Contingency Planning Guide for Federal Information Systems](https://csrc.nist.gov/pubs/sp/800/34/r1/final) | Rev. 1 | 2010-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [IETF RFC 2328 OSPF Version 2](https://www.rfc-editor.org/info/rfc2328) | — | 1998-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [NIST SP 800-40 Guide to Enterprise Patch Management Planning](https://csrc.nist.gov/pubs/sp/800/40/r4/final) | Rev. 4 | 2022-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [IETF RFC 4253 The Secure Shell (SSH) Transport Layer Protocol](https://www.rfc-editor.org/info/rfc4253) | — | 2006-01 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 4252 The Secure Shell (SSH) Authentication Protocol](https://www.rfc-editor.org/info/rfc4252) | — | 2006-01 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 4254 The Secure Shell (SSH) Connection Protocol](https://www.rfc-editor.org/info/rfc4254) | — | 2006-01 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 8332 Use of RSA Keys with SHA-256 and SHA-512 in the Secure Shell (SSH) Protocol](https://www.rfc-editor.org/info/rfc8332) | — | 2018-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 3411 An Architecture for Describing Simple Network Management Protocol (SNMP) Management Frameworks](https://www.rfc-editor.org/info/rfc3411) | — | 2002-12 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 3415 View-based Access Control Model (VACM) for the Simple Network Management Protocol (SNMP)](https://www.rfc-editor.org/info/rfc3415) | — | 2002-12 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 4301 Security Architecture for the Internet Protocol](https://www.rfc-editor.org/info/rfc4301) | — | 2005-12 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 4302 IP Authentication Header](https://www.rfc-editor.org/info/rfc4302) | — | 2005-12 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 4303 IP Encapsulating Security Payload (ESP)](https://www.rfc-editor.org/info/rfc4303) | — | 2005-12 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 4868 Using HMAC-SHA-256, HMAC-SHA-384, and HMAC-SHA-512 with IPsec](https://www.rfc-editor.org/info/rfc4868) | — | 2007-12 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 7634 ChaCha20, Poly1305, and Their Use in the Internet Key Exchange Protocol (IKE) and IPsec](https://www.rfc-editor.org/info/rfc7634) | — | 2015-09 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 2865 Remote Authentication Dial-In User Service (RADIUS)](https://www.rfc-editor.org/info/rfc2865) | — | 2000-07 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 2866 RADIUS Accounting](https://www.rfc-editor.org/info/rfc2866) | — | 2000-07 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 5176 Dynamic Authorization Extensions to Remote Authentication Dial In User Service (RADIUS)](https://www.rfc-editor.org/info/rfc5176) | — | 2008-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 6614 Transport Layer Security (TLS) Encryption for RADIUS](https://www.rfc-editor.org/info/rfc6614) | — | 2012-05 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 3162 RADIUS and IPv6](https://www.rfc-editor.org/info/rfc3162) | — | 2000-06 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 4120 The Kerberos Network Authentication Service (V5)](https://www.rfc-editor.org/info/rfc4120) | — | 2006-07 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 5424 The Syslog Protocol](https://www.rfc-editor.org/info/rfc5424) | — | 2009-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 5425 Transport Layer Security (TLS) Transport Mapping for Syslog](https://www.rfc-editor.org/info/rfc5425) | — | 2009-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 4511 Lightweight Directory Access Protocol (LDAP): The Protocol](https://www.rfc-editor.org/info/rfc4511) | — | 2006-06 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 2453 RIP Version 2](https://www.rfc-editor.org/info/rfc2453) | — | 1998-11 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 4632 Classless Inter-domain Routing (CIDR): The Internet Address Assignment and Aggregation Plan](https://www.rfc-editor.org/info/rfc4632) | — | 2006-10 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 826 An Ethernet Address Resolution Protocol (ARP)](https://www.rfc-editor.org/info/rfc826) | — | 1982-11 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 5227 IPv4 Address Conflict Detection](https://www.rfc-editor.org/info/rfc5227) | — | 2008-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 8201 Path MTU Discovery for IP version 6](https://www.rfc-editor.org/info/rfc8201) | — | 2017-07 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 4443 Internet Control Message Protocol (ICMPv6) for the Internet Protocol Version 6 (IPv6) Specification](https://www.rfc-editor.org/info/rfc4443) | — | 2006-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 8415 Dynamic Host Configuration Protocol for IPv6 (DHCPv6)](https://www.rfc-editor.org/info/rfc8415) | — | 2018-07 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 8915 Network Time Security for the Network Time Protocol](https://www.rfc-editor.org/info/rfc8915) | — | 2020-06 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 7671 The DNS-Based Authentication of Named Entities (DANE) Protocol: Updates and Operational Guidance](https://www.rfc-editor.org/info/rfc7671) | — | 2015-09 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [NIST SP 800-92 Guide to Computer Security Log Management](https://csrc.nist.gov/pubs/sp/800/92/final) | — | 2006-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [IETF RFC 7457 Summarizing Known Attacks on Transport Layer Security (TLS) and Datagram TLS (DTLS)](https://www.rfc-editor.org/info/rfc7457) | — | 2015-04 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 8782 Distributed Denial-of-Service Open Threat Signaling (DOTS) Signal Channel Specification](https://www.rfc-editor.org/info/rfc8782) | — | 2020-06 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF RFC 8945 Secret Key Transaction Authentication for DNS (TSIG)](https://www.rfc-editor.org/info/rfc8945) | — | 2021-02 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [ISO/IEC/IEEE 8802-1Q:2024 Bridges and Bridged Networks (adoption of IEEE Std 802.1Q-2022)](https://www.iso.org/standard/86733.html) | 2024 | 2024-11 | 2026-11-16 | `stable` | IEEE-STANDARDS-REFERENCE-ONLY |
-| [IEEE 802.1 Working Group 802.1Q-2022 Revision](https://1.ieee802.org/maintenance/802-1q-2022-rev/) | P802.1Q-2022-Rev | — | 2026-11-16 | `stable` | IEEE-STANDARDS-REFERENCE-ONLY |
-| [IEEE Std 802.1X Port-Based Network Access Control](https://standards.ieee.org/ieee/802.1X/6044/) | 802.1X-2020 | 2020-02 | 2026-11-16 | `stable` | IEEE-STANDARDS-REFERENCE-ONLY |
 | [Cisco Catalyst 9300 VLAN Configuration Guide, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
 | [Cisco Catalyst 9300 Layer 2 Configuration Guide, Configuring Optional Spanning-Tree Features, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/lyr2/b_1712_lyr2_9300_cg/configuring_optional_spanning_tree_features.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
 | [Cisco Catalyst 9300 Interface and Hardware Components Configuration Guide, Configuring Interface Characteristics, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/int_hw/b_1712_int_and_hw_9300_cg/configuring_interface_characteristics.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
@@ -235,12 +255,13 @@ canonical URL and its license.
 | [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring VLANs, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_vlans.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
 | [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring VLAN Trunks, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_vlan_trunks.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
 | [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring Private VLANs, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_private_vlans.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
-| [JSON Schema Specification](https://json-schema.org/) | 2020-12 | 2020-12 | 2026-11-20 | `stable` | BSD-style |
-| [NIST SP 800-145 The NIST Definition of Cloud Computing](https://csrc.nist.gov/pubs/sp/800/145/final) | Final | 2011 | 2026-11-20 | `stable` | Public Domain |
-| [NIST SP 800-190 Application Container Security Guide](https://csrc.nist.gov/pubs/sp/800/190/final) | 1 | 2017-09 | 2026-11-22 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [Supply-chain Levels for Software Artifacts (SLSA)](https://slsa.dev/spec/v1.0/) | v1.0 | 2023-04 | 2026-11-22 | `stable` | CC-BY-4.0 |
-| [Sigstore Documentation](https://docs.sigstore.dev/) | — | — | 2026-11-22 | `stable` | APACHE-2.0 |
-| [Falco Documentation](https://falco.org/docs/) | — | — | 2026-11-22 | `stable` | APACHE-2.0 |
+
+## Other registered sources
+
+| Source | Version | Published | Verified | Status | Licence |
+|---|---|---|---|---|---|
+| [NIST SP 800-90A Recommendation for Random Number Generation Using Deterministic Random Bit Generators](https://csrc.nist.gov/pubs/sp/800/90/a/r1/final) | Rev. 1 | 2015-06 | 2026-11-26 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-132 Recommendation for Password-Based Key Derivation](https://csrc.nist.gov/pubs/sp/800/132/final) | 1 | 2010-12 | 2026-11-26 | `stable` | US-GOV-PUBLIC-DOMAIN |
 
 ## Notes
 
@@ -254,4 +275,4 @@ canonical URL and its license.
 - CIS Benchmarks are product- and date-specific. No benchmark version number is asserted
   anywhere in this repository unless it was verified on the CIS site at authoring time.
 
-*181 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
+*192 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*

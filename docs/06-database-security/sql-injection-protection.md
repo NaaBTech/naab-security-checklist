@@ -1,16 +1,20 @@
 # Database SQL Injection Protection Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-SQLI
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-SQLI
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 SQL injection (SQLi) remains one of the most critical threats to enterprise data security. While application-layer input validation
 and Object-Relational Mapping (ORM) frameworks provide essential first-line defenses, defense-in-depth requires that the database engine,
@@ -20,9 +24,9 @@ This checklist establishes verifiable technical requirements for database-side S
 statements, prohibiting dynamic SQL concatenation within stored routines, restricting execution contexts to least privilege, enforcing
 strong data typing, disabling native command execution procedures, and deploying database activity firewalls.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Server-side prepared statement compilation and parameterized query enforcement across database engines.
 - Safe procedural coding standards prohibiting dynamic string concatenation in stored procedures, functions, packages, and triggers.
@@ -32,10 +36,14 @@ The scope of this checklist encompasses:
 - Disabling dangerous native database procedures (`xp_cmdshell`, `UTL_FILE`, `UTL_HTTP`, `sp_OACreate`).
 - Automated static code analysis (SAST) of database schema definitions, migrations, and PL/SQL / T-SQL / pgSQL routine scripts.
 
-*Out of Scope:* Web application layer input validation and output encoding are detailed in Domain 04 (`WEB-INPUT` and `WEB-SQLI`).
-API gateway input schema validation is governed in Domain 05 (`API-INPUT`).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Web application layer input validation and output encoding are detailed in Domain 04 (`WEB-INPUT` and `WEB-SQLI`).
+- API gateway input schema validation is governed in Domain 05 (`API-INPUT`).
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Database-side injection prevention relies on isolating query structure from untrusted parameter values:
 
@@ -50,7 +58,16 @@ Database-side injection prevention relies on isolating query structure from untr
 4. **Database Firewalling and Query Anomaly Detection:** Real-time database firewalls monitor SQL AST patterns, blocking queries that
    deviate from approved application baseline query profiles or exhibit SQLi signatures (e.g., `UNION SELECT`, `' OR 1=1 --`).
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 - Administrative query privileges on target databases to inspect stored routines, triggers, and configuration catalogs.
 - Access to database code repositories, migration scripts (Flyway, Liquibase), and schema DDL definitions.
@@ -58,9 +75,14 @@ Database-side injection prevention relies on isolating query structure from untr
 - Database activity monitoring (DAM) or database firewall configuration logs.
 - Test database environment configured for query execution trace capture.
 
----
+### Verification safety
 
-## 5. Security Controls
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-SQLI-001 Server-Side Prepared Statements and Parameterized Queries
 
@@ -175,9 +197,9 @@ Database-side injection prevention relies on isolating query structure from untr
 - **Evidence:** Table DDL scripts, parameter signature listings, and type constraint failure test logs.
 - **Remediation:** Alter table definitions to replace generic `VARCHAR` columns with specific types (`UUID`, `INT`, `DATE`), and add
   `CHECK` constraints on formatted text columns.
-- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  OWASP ASVS v5.0.0, V1.4.2 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS
+  Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; OWASP ASVS v5.0.0, V1.2.4, V2.2.1 —
+  <https://asvs.owasp.org/>
 
 ### DB-SQLI-005 Database-Level Firewall Rules and Anomaly Detection
 
@@ -262,30 +284,68 @@ Database-side injection prevention relies on isolating query structure from untr
   NIST SP 800-53 Rev. 5, SA-11, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V1.2.4 — <https://asvs.owasp.org/>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-SQLI-001` | Server-Side Prepared Statements and Parameterized Queries | Required | Draft | Automated |
-| `DB-SQLI-002` | Prohibition of Dynamic SQL Execution in Stored Procedures and Triggers | Required | Draft | Automated |
-| `DB-SQLI-003` | Principle of Least Privilege in Query Execution Contexts | Required | Draft | Automated |
-| `DB-SQLI-004` | Input Sanitization and Strong Typing in Database Stored Logic | Required | Draft | Automated |
-| `DB-SQLI-005` | Database-Level Firewall Rules and Anomaly Detection | Recommended | Draft | Automated |
-| `DB-SQLI-006` | Disabling Dangerous Database Extensions and Command Execution Procedures | Required | Draft | Automated |
-| `DB-SQLI-007` | Automated Static and Dynamic Analysis for Database Code Assets | Recommended | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-SQLI-001 | Server-Side Prepared Statements and Parameterized Queries | Required | NOT-TESTED | | | | |
+| DB-SQLI-002 | Prohibition of Dynamic SQL Execution in Stored Procedures and Triggers | Required | NOT-TESTED | | | | |
+| DB-SQLI-003 | Principle of Least Privilege in Query Execution Contexts | Required | NOT-TESTED | | | | |
+| DB-SQLI-004 | Input Sanitization and Strong Typing in Database Stored Logic | Required | NOT-TESTED | | | | |
+| DB-SQLI-005 | Database-Level Firewall Rules and Anomaly Detection | Recommended | NOT-TESTED | | | | |
+| DB-SQLI-006 | Disabling Dangerous Database Extensions and Command Execution Procedures | Required | NOT-TESTED | | | | |
+| DB-SQLI-007 | Automated Static and Dynamic Analysis for Database Code Assets | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 5 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- PostgreSQL Documentation (16 / 17) — <https://www.postgresql.org/docs/> — PostgreSQL License
+- Microsoft SQL Server Security Documentation (2022) —
+  <https://learn.microsoft.com/en-us/sql/relational-databases/security/> — Microsoft Documentation License
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+**Related checklists**
+
+- [web-input-validation.md](../04-web-application-security/web-input-validation.md) (`WEB-INPUT`)
+- [web-sql-injection-prevention.md](../04-web-application-security/web-sql-injection-prevention.md) (`WEB-SQLI`)
+- [input-validation.md](../05-api-web-services-security/input-validation.md) (`API-INPUT`)
+- [database-privilege-management.md](database-privilege-management.md) (`DB-PRIV`)
+- [`database-configuration-hardening.md`](database-configuration-hardening.md) (`DB-HARDENING`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/04-web-application-security/web-input-validation.md` (`WEB-INPUT`)
-- `docs/04-web-application-security/web-sql-injection-prevention.md` (`WEB-SQLI`)
-- `docs/05-api-web-services-security/input-validation.md` (`API-INPUT`)
-- `docs/06-database-security/database-privilege-management.md` (`DB-PRIV`)
-- [`database-configuration-hardening.md`](database-configuration-hardening.md) (`DB-HARDENING`)
-- Database auditing and logging controls (planned, DB-AUDIT)
-- NIST SP 800-53 Rev. 5: AC-6, CM-7, SA-11, SI-3, SI-4, SI-10
-- NIST SP 800-218: Secure Software Development Framework (SSDF)
-- OWASP ASVS v5.0.0: Chapters V1 (Encoding and Sanitization) and V14 (Data Protection)
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

@@ -191,6 +191,15 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Fixed
 
+- **Comprehensive repository-wide technical, structural, citation, and tooling audit.**
+  Normalized 78 checklists and technology profiles across Domains 05–09 to the canonical
+  template (`Metadata`, Sections `1`–`7`, `Verification safety`, `NOT-TESTED` summaries, LF
+  endings); hardened validation tooling and added regression tests (97 passed); differentiated
+  duplicate Kerberos controls (`WND-AD-005` vs. `WND-AUTH-002`); resolved vendor CLI, config,
+  and tier inaccuracies across Database, Cloud, Container, and DevSecOps domains; aligned OWASP
+  ASVS v5.0.0, OWASP Top 10:2025, IETF RFC 9846, CIS Benchmark names, and NIST SP 800-63B-4 /
+  SP 800-90A Rev. 1 / SP 800-132 references (`source-registry.csv` updated to 192 sources);
+  and backfilled 347 missing `checklist_id` cells in `control-registry.csv`.
 - **Standards mapping validator path resolution and relationship uniqueness.** `check_mappings`
   looked in `root / "mappings"` rather than `root / "docs" / "mappings"`, skipping validation
   of actual repository mapping files. Furthermore, mapping uniqueness was checked on

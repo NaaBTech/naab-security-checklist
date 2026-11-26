@@ -1,6 +1,6 @@
 # 03 · Server & OS Security
 
-**Status:** In Progress
+**Status:** Draft
 
 ## Scope
 

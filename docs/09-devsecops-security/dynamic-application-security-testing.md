@@ -1,12 +1,19 @@
 # Dynamic Application Security Testing (DAST) Checklist
 
-**Checklist ID:** DEV-DAST
-**Domain:** 09 · DevSecOps & Software Development Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** DEV-DAST
+- **Domain:** 09 · DevSecOps & Software Development Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** CI/CD pipelines, source repositories, build environments, and SDLC workflows
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Dynamic Application Security Testing (DAST) evaluates running software applications from an external, black-box perspective, analyzing
 HTTP/S request and response behaviors without requiring access to underlying source code. By testing deployed applications in staging,
@@ -26,7 +33,53 @@ DAST runs automatically in staging pipelines, authenticated sessions are maintai
 non-destructive test boundaries protect system state, quality gates block releases on verified flaws, test environments remain isolated
 from production systems, and findings are correlated with static analysis results.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Automated Staging Pipeline DAST Integration (`DEV-DAST-001`)
+- Authenticated Application and API Scanning (`DEV-DAST-002`)
+- OpenAPI and GraphQL Schema-Driven API Fuzzing (`DEV-DAST-003`)
+- Non-Destructive Scanning Boundaries (`DEV-DAST-004`)
+- DAST Quality Gate and Vulnerability SLAs (`DEV-DAST-005`)
+- Test Environment Isolation and Data Mocking (`DEV-DAST-006`)
+- Correlation with SAST and SCA Findings (`DEV-DAST-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 09 · DevSecOps & Software Development Security and
+  cross-cutting host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All web applications, APIs, and microservices with automated deployment pipelines.
+- All web applications and APIs requiring user or client authentication.
+- All RESTful APIs, microservice architectures, and GraphQL services.
+- All automated DAST workflows operating in continuous testing environments.
+- All software release pipelines subject to automated DAST scanning.
+- All test, staging, and pre-production environments subjected to automated or manual DAST fuzzing.
+- All enterprise software development organizations utilizing multi-scanner DevSecOps pipelines.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to SCM repository settings, branch protection rules, CI/CD
+  workflow YAML, SAST/SCA/DAST consoles, artifact registries, and SDLC policy artifacts.
+- **Permissions:** Repository/organization security auditor and pipeline configuration read permissions.
+- **Preparation:** Inventory in-scope repositories, CI runners, build pipelines, artifact feeds, and
+  deployment gates before inspection.
+- **Authorisation:** Verification must be performed with written authorization of engineering and
+  DevSecOps leads; active DAST/exploit validation must run exclusively in non-production environments.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DEV-DAST-001 Automated Staging Pipeline DAST Integration
 
@@ -184,9 +237,8 @@ from production systems, and findings are correlated with static analysis result
 - **Evidence:** Environment configuration manifests, database seed scripts confirming synthetic data usage, and network boundary diagrams.
 - **Remediation:** Reconfigure test and staging environments to use sandboxed third-party credentials and synthetic database seeding.
   Enforce network egress blocks preventing test environments from contacting production databases or live customer notification APIs.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, SC-7, CA-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.4.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  SC-7, CA-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DEV-DAST-007 Correlation with SAST and SCA Findings
 
@@ -213,3 +265,61 @@ from production systems, and findings are correlated with static analysis result
 - **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   NIST SP 800-53 Rev. 5, RA-5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OpenSSF Scorecard — <https://securityscorecards.dev/>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DEV-DAST-001 | Automated Staging Pipeline DAST Integration | Required | NOT-TESTED | | | | |
+| DEV-DAST-002 | Authenticated Application and API Scanning | Required | NOT-TESTED | | | | |
+| DEV-DAST-003 | OpenAPI and GraphQL Schema-Driven API Fuzzing | Required | NOT-TESTED | | | | |
+| DEV-DAST-004 | Non-Destructive Scanning Boundaries | Required | NOT-TESTED | | | | |
+| DEV-DAST-005 | DAST Quality Gate and Vulnerability SLAs | Required | NOT-TESTED | | | | |
+| DEV-DAST-006 | Test Environment Isolation and Data Mocking | Required | NOT-TESTED | | | | |
+| DEV-DAST-007 | Correlation with SAST and SCA Findings | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OWASP Web Security Testing Guide (v4.2) — <https://wstg.owasp.org/> — CC-BY-SA-4.0
+- OWASP Top 10 CI/CD Security Risks (2022) — <https://owasp.org/www-project-top-10-ci-cd-security-risks/> —
+  CC-BY-SA-4.0
+- OWASP API Security Top 10 (2023) — <https://api-security.owasp.org/> — CC-BY-SA-4.0
+- OpenSSF Scorecard (v5.0) — <https://securityscorecards.dev/> — Apache-2.0
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

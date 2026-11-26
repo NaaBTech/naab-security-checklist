@@ -216,7 +216,7 @@ that mirrors production.
 - **References:** OWASP ASVS v5.0.0, V2.3.3 — <https://asvs.owasp.org/> OWASP
   ASVS v5.0.0, V2.3.4 — <https://asvs.owasp.org/> NIST SP 800-53 Rev. 5, SC-5,
   Denial of Service Protection — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
-  OWASP Top 10:2025, A04 Insecure Design — <https://top10.owasp.org/2025/>
+  OWASP Top 10:2025, A06 Insecure Design — <https://top10.owasp.org/2025/>
 
 ### WEB-RACE-004 Resource Consumption Is Bounded by Explicit Limits
 
@@ -426,9 +426,9 @@ applications and accounts actually in scope, and those explicitly excluded.
 
 - OWASP ASVS v5.0.0, _Application Security Verification Standard_ —
   <https://asvs.owasp.org/> — OWASP Foundation
-- OWASP Cheat Sheet Series, _Race Condition Cheat Sheet_ —
+- OWASP Cheat Sheet Series, _Business Logic Security Cheat Sheet_ —
   <https://cheatsheetseries.owasp.org/cheatsheets/Business_Logic_Security_Cheat_Sheet.html>
-- OWASP Top 10:2025, _A04 Insecure Design_ — <https://top10.owasp.org/2025/>
+- OWASP Top 10:2025, _A06 Insecure Design_ — <https://top10.owasp.org/2025/>
 - NIST SP 800-53 Rev. 5, _Security and Privacy Controls for Information Systems and
   Organizations_ (Release 5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 - OWASP Web Security Testing Guide v4.2 —

@@ -1,16 +1,20 @@
 # Database Backup Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-BACKUP
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-BACKUP
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Database backups represent a complete, portable copy of an organization's most critical digital assets. If left unencrypted or weakly
 secured, backup archives become a primary target for data theft, completely bypassing database firewalls, access controls, and runtime
@@ -20,9 +24,9 @@ This checklist provides concrete, verifiable technical requirements for securing
 restoration lifecycles. It mandates strong encryption at rest, immutable write-once storage, separation of backup governance duties,
 automated restore drills, cryptographic integrity checks, and isolated cross-account replication.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Mandatory cryptographic encryption (AES-256) of full, differential, incremental, and transaction log backups.
 - Immutable, write-once-read-many (WORM) storage enforcement for database backup repositories.
@@ -32,10 +36,15 @@ The scope of this checklist encompasses:
 - Point-in-Time Recovery (PITR) write-ahead log (WAL) and binary log archive protection.
 - Isolated, air-gapped, or cross-account replication of backup archives for disaster recovery resilience.
 
-*Out of Scope:* General enterprise-wide disaster recovery planning is covered in Domain 14 (`BCDR`).
-Database-side runtime encryption at rest (TDE) is detailed in `encryption-at-rest.md`.
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Host-level backup hardening is covered in Domain 03 (`SRV-BACKUP`), and enterprise-wide disaster recovery planning is
+  covered in Domain 14 (`BDR`).
+- Database-side runtime encryption at rest (TDE) is detailed in `encryption-at-rest.md`.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Securing database backup architectures requires end-to-end cryptographic and access isolation:
 
@@ -51,7 +60,16 @@ Securing database backup architectures requires end-to-end cryptographic and acc
    nodes must pull backup snapshots, restore them into an isolated sandbox, execute integrity checks (`DBCC CHECKDB`, `pg_amcheck`),
    and measure total restore elapsed time.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 - Administrative query privileges on database systems and access to backup scheduling jobs.
 - Cloud storage or backup repository administrative console access (AWS S3, Azure Storage, Cohesity, Rubrik).
@@ -59,9 +77,14 @@ Securing database backup architectures requires end-to-end cryptographic and acc
 - Test backup files and transaction log archives to verify encryption metadata and checksums.
 - Execution logs from scheduled automated backup restoration test suites.
 
----
+### Verification safety
 
-## 5. Security Controls
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-BACKUP-001 Mandatory Native Encryption of All Database Backup Archives
 
@@ -251,28 +274,62 @@ Securing database backup architectures requires end-to-end cryptographic and acc
 - **References:** NIST SP 800-53 Rev. 5, CP-6, CP-7, CP-9 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-BACKUP-001` | Mandatory Native Encryption of All Database Backup Archives | Required | Draft | Automated |
-| `DB-BACKUP-002` | Immutable and Write-Once (WORM) Storage Enforcement | Required | Draft | Automated |
-| `DB-BACKUP-003` | Separation of Duties for Backup Governance and Storage Access | Required | Draft | Automated |
-| `DB-BACKUP-004` | Cryptographic Checksum Verification and Archive Integrity | Required | Draft | Automated |
-| `DB-BACKUP-005` | Automated Scheduled Restoration Testing and RTO/RPO Drills | Required | Draft | Automated |
-| `DB-BACKUP-006` | Continuous Transaction Log Archiving and Point-in-Time Recovery (PITR) | Required | Draft | Automated |
-| `DB-BACKUP-007` | Isolated Cross-Account and Cross-Region Backup Replication | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-BACKUP-001 | Mandatory Native Encryption of All Database Backup Archives | Required | NOT-TESTED | | | | |
+| DB-BACKUP-002 | Immutable and Write-Once (WORM) Storage Enforcement | Required | NOT-TESTED | | | | |
+| DB-BACKUP-003 | Separation of Duties for Backup Governance and Storage Access | Required | NOT-TESTED | | | | |
+| DB-BACKUP-004 | Cryptographic Checksum Verification and Archive Integrity | Required | NOT-TESTED | | | | |
+| DB-BACKUP-005 | Automated Scheduled Restoration Testing and RTO/RPO Drills | Required | NOT-TESTED | | | | |
+| DB-BACKUP-006 | Continuous Transaction Log Archiving and Point-in-Time Recovery (PITR) | Required | NOT-TESTED | | | | |
+| DB-BACKUP-007 | Isolated Cross-Account and Cross-Region Backup Replication | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+
+**Related checklists**
+
+- [database-access-control.md](database-access-control.md) (`DB-ACCESS`)
+- [encryption-at-rest.md](encryption-at-rest.md) (`DB-ENCREST`)
+- [`database-auditing.md`](database-auditing.md) (`DB-AUDIT`)
+- [`database-availability-resilience.md`](database-availability-resilience.md) (`DB-AVAIL`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/06-database-security/database-access-control.md` (`DB-ACCESS`)
-- `docs/06-database-security/encryption-at-rest.md` (`DB-ENCREST`)
-- [`database-auditing.md`](database-auditing.md) (`DB-AUDIT`)
-- [`database-availability-resilience.md`](database-availability-resilience.md) (`DB-AVAIL`)
-- NIST SP 800-53 Rev. 5: CP-4, CP-6, CP-7, CP-9, CP-10, SC-13, SC-28, SI-7, SI-12
-- CIS Benchmarks: Database Backup & Recovery Security
-- OWASP ASVS v5.0.0: Chapter V14 (Data Protection)
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

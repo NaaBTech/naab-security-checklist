@@ -40,13 +40,13 @@ application changes.
 **Out of scope**
 
 - General application performance monitoring — see
-  07 · Logging & Monitoring Security
+  [13 · Logging, Monitoring & SIEM](../13-logging-monitoring/index.md)
 - Infrastructure and host monitoring — see
   [03 · Server & OS Security](../03-server-os-security/index.md)
 - Network intrusion detection — see
   [02 · Network Security](../02-network-security/index.md)
 - Incident response process and playbooks — see
-  17 · Incident Response & Recovery
+  [15 · Incident Response](../15-incident-response/index.md)
 
 ## 3. Applicability
 
@@ -121,10 +121,10 @@ No control in this checklist generates traffic, sends payloads or modifies state
   system that is logically separate from the application. Where a platform
   provides the capability, configure it explicitly rather than relying on its
   default, and record the configuration.
-- **References:** OWASP ASVS v5.0.0, V16.1.1 — <https://asvs.owasp.org/> OWASP
-  ASVS v5.0.0, V16.4.3 — <https://asvs.owasp.org/> NIST SP 800-53 Rev. 5,
-  SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> OWASP Top 10
-  (2021), A09 — <https://top10.owasp.org/>
+- **References:** OWASP ASVS v5.0.0, V16.1.1 — <https://asvs.owasp.org/>; OWASP
+  ASVS v5.0.0, V16.4.3 — <https://asvs.owasp.org/>; NIST SP 800-53 Rev. 5,
+  SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP Top 10:2025,
+  A09 Security Logging and Alerting Failures — <https://top10.owasp.org/2025/>
 
 ### WEB-APPMON-002 Anomaly Detection Is Performed on Security Events
 
@@ -205,10 +205,10 @@ No control in this checklist generates traffic, sends payloads or modifies state
   set, assign an owner and a severity to each, configure routing and escalation in
   the monitoring platform, and record the false-positive rate and tune date for
   each alert. Review the catalogue on every significant application change.
-- **References:** OWASP ASVS v5.0.0, V16.3.1 — <https://asvs.owasp.org/> OWASP
-  ASVS v5.0.0, V16.3.2 — <https://asvs.owasp.org/> NIST SP 800-53 Rev. 5, IR-4
-  — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> OWASP Top 10 (2021),
-  A09 — <https://top10.owasp.org/>
+- **References:** OWASP ASVS v5.0.0, V16.3.1 — <https://asvs.owasp.org/>; OWASP
+  ASVS v5.0.0, V16.3.2 — <https://asvs.owasp.org/>; NIST SP 800-53 Rev. 5, IR-4
+  — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP Top 10:2025,
+  A09 Security Logging and Alerting Failures — <https://top10.owasp.org/2025/>
 
 ### WEB-APPMON-004 A Security Dashboard Is Maintained
 
@@ -373,8 +373,8 @@ applications and accounts actually in scope, and those explicitly excluded.
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
 - OWASP Cheat Sheet Series, _Logging_ —
   <https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html> — CC-BY-SA-4.0
-- OWASP Top 10 (2021), _A09 Security Logging and Monitoring Failures_ —
-  <https://top10.owasp.org/> — CC-BY-SA-4.0
+- OWASP Top 10:2025, _A09 Security Logging and Alerting Failures_ —
+  <https://top10.owasp.org/2025/> — CC-BY-SA-4.0
 
 ---
 

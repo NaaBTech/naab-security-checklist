@@ -39,11 +39,9 @@ Add the checklist to the domain index with its identifier and status.
   `WEB`, `API`, `DB`, `CLD`, `CTR`, `DEV`, `IAM`, `DPB`, `CRY`, `LOG`, `BDR`, `IR`, `EDM`,
   `END`, `MOB`, `PHY`, `AIS`.
 - `TOPIC-CODE` is two to fifteen uppercase letters or digits. Use the vendor name for
-  vendor-specific content: `DB-MYSQL-001`, `CLD-AWS-001`. The upper bound is eight
-  because the published checklist identifiers include `NET-REMOTE`, `NET-WIRELESS`,
-  `NET-IDSIPS` and `NET-EXPOSE`; the original rule of two to five was stated in the
-  same release that published those identifiers, and was corrected during Phase 2 when
-  the first document using one of them was authored.
+  vendor-specific content: `DB-MYSQL-001`, `CLD-AWS-001`. The original bound was expanded
+  during Phase 2 and Domain 04 for published identifiers such as `NET-REMOTE`, `NET-WIRELESS`,
+  `DB-ENCTRANSIT`, and `WEB-AUTHRECOVERY`.
 - `NNN` is the next free three-digit number within the domain code. **Never reuse a
   number.** If a control is withdrawn, mark it `Retired` in the registry and leave the
   number unused.
@@ -155,8 +153,9 @@ Use the fixed format so the validator can check it:
 Rules:
 
 - **Always include the version.** Identifiers are not stable across versions.
-- **ASVS uses the versioned form** `v5.0.0-Vx.y.z`. The validator checks the identifier
-  against the vendored requirement list and fails on an unknown one.
+- **ASVS uses verified 5.0.0 IDs** in the form `OWASP ASVS v5.0.0, Vx.y.z` (the validator
+  also recognises `v5.0.0-Vx.y.z`) and checks every identifier against the vendored list, failing
+  on an unknown one.
 - **Preserve the strength of the requirement.** If RFC 9700 says `MUST`, the control says
   `MUST`. Do not soften a normative requirement into a recommendation.
 - **Mark interpretation explicitly.** If the control expresses this project's reading

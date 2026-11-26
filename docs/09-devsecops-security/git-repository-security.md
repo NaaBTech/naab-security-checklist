@@ -1,12 +1,19 @@
 # Git Repository Security Checklist
 
-**Checklist ID:** DEV-GIT
-**Domain:** 09 · DevSecOps & Software Development Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** DEV-GIT
+- **Domain:** 09 · DevSecOps & Software Development Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** CI/CD pipelines, source repositories, build environments, and SDLC workflows
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Distributed version control systems—principally Git and managed platforms such as GitHub, GitLab, and Bitbucket—
 serve as the authoritative source of truth and the central orchestration hub for modern software development.
@@ -29,7 +36,53 @@ cryptographic commit signing guarantees non-repudiation, role-based access contr
 linear history prevents covert merge backdoors, personal access tokens are strictly fine-grained and time-bounded,
 repository audit logs stream to centralized SIEM systems, and fork workflows execute in isolated sandboxes.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Mandatory Branch Protection Rules on Default and Release Branches (`DEV-GIT-001`)
+- Cryptographically Enforced Commit and Tag Signing (`DEV-GIT-002`)
+- Least Privilege Repository Access and RBAC Administration (`DEV-GIT-003`)
+- Linear History Enforcement and Fast-Forward Merge Policies (`DEV-GIT-004`)
+- Scoped Personal Access Tokens (PATs) and Automated Credential Expiry (`DEV-GIT-005`)
+- Repository Audit Logging, Anomaly Detection, and SIEM Streaming (`DEV-GIT-006`)
+- Fork and Pull Request Execution Boundary Isolation (`DEV-GIT-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 09 · DevSecOps & Software Development Security and
+  cross-cutting host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All primary, production, and release branches across all repositories.
+- All commits and tags pushed to production repositories.
+- All enterprise repository management platforms and organizational accounts.
+- All primary and release branches in Git repositories.
+- All developer credentials, automation accounts, and API access tokens.
+- All enterprise version control platforms (GitHub Enterprise, GitLab, Bitbucket Server).
+- All public repositories, open-source projects, and multi-tenant enterprise repositories.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to SCM repository settings, branch protection rules, CI/CD
+  workflow YAML, SAST/SCA/DAST consoles, artifact registries, and SDLC policy artifacts.
+- **Permissions:** Repository/organization security auditor and pipeline configuration read permissions.
+- **Preparation:** Inventory in-scope repositories, CI runners, build pipelines, artifact feeds, and
+  deployment gates before inspection.
+- **Authorisation:** Verification must be performed with written authorization of engineering and
+  DevSecOps leads; active DAST/exploit validation must run exclusively in non-production environments.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DEV-GIT-001 Mandatory Branch Protection Rules on Default and Release Branches
 
@@ -233,3 +286,59 @@ repository audit logs stream to centralized SIEM systems, and fork workflows exe
   NIST SP 800-53 Rev. 5, AC-3, SC-7, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   GitHub Documentation — <https://docs.github.com/>;
   OpenSSF Scorecard — <https://securityscorecards.dev/>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DEV-GIT-001 | Mandatory Branch Protection Rules on Default and Release Branches | Required | NOT-TESTED | | | | |
+| DEV-GIT-002 | Cryptographically Enforced Commit and Tag Signing | Required | NOT-TESTED | | | | |
+| DEV-GIT-003 | Least Privilege Repository Access and RBAC Administration | Required | NOT-TESTED | | | | |
+| DEV-GIT-004 | Linear History Enforcement and Fast-Forward Merge Policies | Recommended | NOT-TESTED | | | | |
+| DEV-GIT-005 | Scoped Personal Access Tokens (PATs) and Automated Credential Expiry | Required | NOT-TESTED | | | | |
+| DEV-GIT-006 | Repository Audit Logging, Anomaly Detection, and SIEM Streaming | Required | NOT-TESTED | | | | |
+| DEV-GIT-007 | Fork and Pull Request Execution Boundary Isolation | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- GitHub Documentation — <https://docs.github.com/> — CC-BY-4.0
+- OpenSSF Scorecard (v5.0) — <https://securityscorecards.dev/> — Apache-2.0
+- Git Documentation — <https://git-scm.com/doc> — GPLv2
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

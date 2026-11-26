@@ -1,16 +1,19 @@
 # Cloud Network Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-NETWORK
-**Last Reviewed:** 2026-11-21
+## Metadata
 
----
+- **Checklist ID:** CLD-NETWORK
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-21
+- **Last Reviewed:** 2026-11-21
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Cloud networking provides the communications fabric interconnecting virtual compute, managed databases, storage buckets, and external
 clients. In flat or poorly segmented cloud environments, compromised perimeter assets can pivot laterally to backend data stores
@@ -21,9 +24,9 @@ cloud networks across AWS, Microsoft Azure, and Google Cloud Platform. It covers
 privilege, encrypted hybrid transit gateways, private endpoints for managed cloud services, centralized egress inspection, Web
 Application Firewall (WAF) shielding, and continuous VPC flow logging.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Virtual Private Cloud (VPC / VNet) network topologies, multi-tier subnet zoning, and private routing boundaries.
 - Stateful security groups, network security groups (NSGs), and stateless network access control lists (NACLs).
@@ -33,7 +36,9 @@ The scope of this checklist encompasses:
 - Distributed Denial-of-Service (DDoS) mitigation and Layer 7 Web Application Firewall (WAF) filtering.
 - Comprehensive network telemetry, VPC/VNet flow logging, and automated network anomaly detection.
 
-## 3. Key Concepts and Architecture
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Enterprise cloud network security enforces Zero Trust segmentation across four discrete layers:
 
@@ -47,7 +52,16 @@ Enterprise cloud network security enforces Zero Trust segmentation across four d
 4. **Centralized Inspection and Egress Filtering:** Outbound traffic from private subnets traverses a centralized transit hub equipped
    with Next-Generation Firewalls (NGFW) or stateful proxy appliances to enforce SNI/DNS domain filtering and prevent C2 communication.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Auditors and security engineers evaluating cloud network security MUST:
 
@@ -66,9 +80,14 @@ Auditors and security engineers evaluating cloud network security MUST:
 7. **Verify Flow Log Coverage:** Confirm that VPC/VNet flow logs are enabled across 100% of subnets and delivered to secure central
    storage for SIEM analysis.
 
----
+### Verification safety
 
-## 5. Security Controls and Verifiable Requirements
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-NETWORK-001 Virtual Private Cloud (VPC/VNet) Segmentation and Micro-segmentation Architecture
 
@@ -294,24 +313,58 @@ Auditors and security engineers evaluating cloud network security MUST:
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
   Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-NETWORK-001` | Virtual Private Cloud (VPC/VNet) Segmentation and Micro-segmentation Architecture | Required | Draft | Automated |
-| `CLD-NETWORK-002` | Stateful Security Groups and Network Access Control Lists (NACLs) Least Privilege | Required | Draft | Automated |
-| `CLD-NETWORK-003` | Secure Cloud Interconnects and Encrypted Transit Gateways | Required | Draft | Automated |
-| `CLD-NETWORK-004` | Private Endpoints and Cloud Service Virtual Network Integration | Required | Draft | Automated |
-| `CLD-NETWORK-005` | Centralized Cloud Egress Filtering and Next-Generation Firewall (NGFW) Inspection | Required | Draft | Automated |
-| `CLD-NETWORK-006` | Web Application Firewall (WAF) and Distributed Denial-of-Service (DDoS) Shielding | Required | Draft | Automated |
-| `CLD-NETWORK-007` | VPC Flow Logging and Network Traffic Analysis | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-NETWORK-001 | Virtual Private Cloud (VPC/VNet) Segmentation and Micro-segmentation Architecture | Required | NOT-TESTED | | | | |
+| CLD-NETWORK-002 | Stateful Security Groups and Network Access Control Lists (NACLs) Least Privilege | Required | NOT-TESTED | | | | |
+| CLD-NETWORK-003 | Secure Cloud Interconnects and Encrypted Transit Gateways | Required | NOT-TESTED | | | | |
+| CLD-NETWORK-004 | Private Endpoints and Cloud Service Virtual Network Integration | Required | NOT-TESTED | | | | |
+| CLD-NETWORK-005 | Centralized Cloud Egress Filtering and Next-Generation Firewall (NGFW) Inspection | Required | NOT-TESTED | | | | |
+| CLD-NETWORK-006 | Web Application Firewall (WAF) and Distributed Denial-of-Service (DDoS) Shielding | Required | NOT-TESTED | | | | |
+| CLD-NETWORK-007 | VPC Flow Logging and Network Traffic Analysis | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
+- Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
+  MICROSOFT-PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
 
 ---
 
-## 7. Change History
-
-| Date | Version | Author | Description |
-|---|---|---|---|
-| 2026-11-21 | 1.0.0 | Security Engineering | Initial release of Cloud Network Security Checklist. |
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

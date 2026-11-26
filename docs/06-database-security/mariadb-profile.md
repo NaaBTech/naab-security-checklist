@@ -1,16 +1,20 @@
 # MariaDB Database Security Hardening Profile
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-MARIADB
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-MARIADB
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 This profile provides concrete, verifiable technical security requirements and implementation procedures for MariaDB database
 server instances across active Long-Term Support releases (MariaDB 12.3 LTS, 11.8 LTS, 11.4 LTS, and 10.11 LTS). While originating
@@ -22,9 +26,9 @@ This profile establishes baseline configurations for securing MariaDB server dae
 mandatory TLS, data-at-rest encryption plugins, the MariaDB Audit plugin, file system boundary hardening, encrypted binary logging,
 and Galera Cluster State Snapshot Transfer (SST) encryption.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this profile encompasses:
+**In scope**
 
 - MariaDB 12.3 LTS, 11.8 LTS, 11.4 LTS, and 10.11 LTS deployments across Linux and Windows systems.
 - Password hashing and authentication plugin hardening via `ed25519`, `sha256_password`, and `unix_socket`.
@@ -34,6 +38,10 @@ The scope of this profile encompasses:
 - Client-side file access restrictions (`local_infile`) and `secure_file_priv` sandboxing.
 - Binary logging encryption, GTID consistency, and Point-in-Time Recovery (PITR) configuration.
 - Galera Cluster synchronous multi-master transport encryption and SST transfer security.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 ### Supported Version Classification (Source Verified: 2026-11-20)
 
@@ -50,8 +58,6 @@ The scope of this profile encompasses:
 *Out of Scope:* MySQL-specific components (e.g., MySQL Enterprise Audit) are detailed in [`mysql-profile.md`](mysql-profile.md).
 Universal database privilege governance is covered in `database-privilege-management.md`.
 
-## 3. Key Concepts and Architecture
-
 Securing MariaDB requires addressing its distinct security primitives, configuration parameters, and version lifecycles:
 
 1. **Ed25519 and Modern Authentication:** Unlike MySQL 8's SHA-2 caching approach, MariaDB developed the `ed25519` authentication
@@ -66,7 +72,16 @@ Securing MariaDB requires addressing its distinct security primitives, configura
    as `socat` or `mariabackup`. MariaDB 11.4+ and 12.3 LTS enforce SSL certificates for SST automatically when Galera provider
    options specify TLS parameters (`socket.ssl_cert`, `socket.ssl_key`).
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 - Administrative query privileges on target MariaDB instances (`SUPER` or `BINLOG ADMIN`, `RELOAD`, `PROCESS`).
 - Access to MariaDB configuration files (`server.cnf`, `/etc/my.cnf.d/server.cnf`, `/etc/mysql/mariadb.conf.d/`).
@@ -74,9 +89,14 @@ Securing MariaDB requires addressing its distinct security primitives, configura
 - Inspection of active server variables via `SHOW VARIABLES` and `SHOW STATUS` queries.
 - Inspection of the MariaDB data directory and encryption key files on the host file system.
 
----
+### Verification safety
 
-## 5. Security Controls
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-MARIADB-001 Native Authentication and ed25519 / sha256_password Plugin Hardening
 
@@ -84,8 +104,8 @@ Securing MariaDB requires addressing its distinct security primitives, configura
   application and administrative accounts, organizations MUST enforce `ed25519` (Elliptic Curve Digital Signature Algorithm) or
   `sha256_password`. For local system maintenance, the `unix_socket` authentication plugin SHOULD be enforced for the local root user.
   Legacy authentication (`mysql_native_password` / `old_password`) MUST be phased out and prohibited for new user provisioning.
-- **Security Objective:** Provide post-quantum-resilient elliptic curve or SHA-256 authentication verifiers, eliminating weak password
-  hashing vulnerabilities on user accounts.
+- **Security Objective:** Provide modern elliptic-curve (Ed25519) or SHA-256 challenge-response authentication verifiers,
+  eliminating weak password hashing vulnerabilities on user accounts.
 - **Risk:** Storing passwords with legacy single/double SHA-1 hashing allows attackers who obtain database dumps to crack passwords
   rapidly using commodity offline hardware.
 - **Applicability:** All MariaDB 10.11 and 11.4 user accounts.
@@ -282,30 +302,66 @@ Securing MariaDB requires addressing its distinct security primitives, configura
   NIST SP 800-53 Rev. 5, SC-8, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V12.3.5 — <https://asvs.owasp.org/>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-MARIADB-001` | Native Authentication and ed25519 / sha256_password Plugin Hardening | Required | Draft | Automated |
-| `DB-MARIADB-002` | TLS Encryption Enforcement and require_secure_transport Configuration | Required | Draft | Automated |
-| `DB-MARIADB-003` | Data-at-Rest Encryption via File Key Management and InnoDB Encryption | Required | Draft | Automated |
-| `DB-MARIADB-004` | MariaDB Audit Plugin Configuration and Forensic Logging | Required | Draft | Automated |
-| `DB-MARIADB-005` | Local Infile and System Variable Execution Safeguards | Required | Draft | Automated |
-| `DB-MARIADB-006` | Binary Logging, Cryptographic Integrity, and Replication Security | Required | Draft | Automated |
-| `DB-MARIADB-007` | Galera Cluster Inter-Node Encryption and State Snapshot Transfer (SST) Security | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-MARIADB-001 | Native Authentication and ed25519 / sha256_password Plugin Hardening | Required | NOT-TESTED | | | | |
+| DB-MARIADB-002 | TLS Encryption Enforcement and require_secure_transport Configuration | Required | NOT-TESTED | | | | |
+| DB-MARIADB-003 | Data-at-Rest Encryption via File Key Management and InnoDB Encryption | Required | NOT-TESTED | | | | |
+| DB-MARIADB-004 | MariaDB Audit Plugin Configuration and Forensic Logging | Required | NOT-TESTED | | | | |
+| DB-MARIADB-005 | Local Infile and System Variable Execution Safeguards | Required | NOT-TESTED | | | | |
+| DB-MARIADB-006 | Binary Logging, Cryptographic Integrity, and Replication Security | Required | NOT-TESTED | | | | |
+| DB-MARIADB-007 | Galera Cluster Inter-Node Encryption and State Snapshot Transfer (SST) Security | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** *To be completed during the assessment*
+**Assessment date:** *To be completed during the assessment*
+**Authorisation reference:** *To be completed during the assessment*
+**Scope boundaries:** *To be completed during the assessment* — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- MariaDB Documentation (11.4 LTS) — <https://mariadb.com/kb/en/documentation/> — GPLv2 / CC BY-SA 3.0
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- NIST SP 800-52 Guidelines for TLS Implementations (2) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final> —
+  US-GOV-PUBLIC-DOMAIN
+
+**Related checklists**
+
+- [database-access-control.md](database-access-control.md) (`DB-ACCESS`)
+- [database-authentication.md](database-authentication.md) (`DB-AUTH`)
+- [encryption-at-rest.md](encryption-at-rest.md) (`DB-ENCREST`)
+- [encryption-in-transit.md](encryption-in-transit.md) (`DB-ENCTRANSIT`)
+- [`mysql-profile.md`](mysql-profile.md) (`DB-MYSQL`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/06-database-security/database-access-control.md` (`DB-ACCESS`)
-- `docs/06-database-security/database-authentication.md` (`DB-AUTH`)
-- `docs/06-database-security/encryption-at-rest.md` (`DB-ENCREST`)
-- `docs/06-database-security/encryption-in-transit.md` (`DB-ENCTRANSIT`)
-- [`mysql-profile.md`](mysql-profile.md) (`DB-MYSQL`)
-- CIS Benchmarks: MariaDB Benchmark
-- MariaDB Knowledge Base: Security & Encryption Documentation
-- NIST SP 800-53 Rev. 5: AC-3, AC-6, AU-2, AU-3, CP-9, IA-5, SC-8, SC-13, SC-28
-- OWASP ASVS v5.0.0: Chapters V11, V12, V14, V16
+*Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements.*

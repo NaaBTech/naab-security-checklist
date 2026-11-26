@@ -134,8 +134,8 @@ gateways communicating via the gRPC protocol over HTTP/2.
 - **Expected Result:** Constraint violations are intercepted and rejected with status code `INVALID_ARGUMENT`.
 - **Evidence:** Proto definitions containing field rules and automated test execution reports.
 - **Remediation:** Add validation rules to `.proto` message definitions and register validation interceptors in the server pipeline.
-- **References:** OWASP ASVS v5.0.0, V4.1.1 — <https://asvs.owasp.org/>; NIST SP 800-53 Rev. 5,
-  SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V2.2.1 — <https://asvs.owasp.org/>
 
 ### API-GRPC-004 Standard gRPC Status Codes and Error Sanitization Are Enforced
 

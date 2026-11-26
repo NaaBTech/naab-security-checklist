@@ -1,18 +1,19 @@
 # Third-Party API Integration Security Checklist
 
-| Field | Value |
-|---|---|
-| **Document ID** | `API-THIRDPARTY` |
-| **Domain** | 05 — API & Web Services Security |
-| **Lifecycle State** | Draft |
-| **Review State** | Authoring Complete |
-| **Version** | 1.0.0 |
-| **Date** | 2026-11-20 |
-| **Target Audience** | Backend engineers, integration architects, security auditors, and DevSecOps practitioners |
+## Metadata
 
----
+- **Checklist ID:** API-THIRDPARTY
+- **Domain:** 05 · API & Web Services Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, partner, and internal APIs and web services
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Overview
+## 1. Purpose
 
 Modern enterprise applications depend heavily on external third-party software-as-a-service (SaaS) APIs for essential capabilities,
 including payment processing, identity verification, geospatial mapping, transactional messaging, and AI model inference. While these
@@ -26,13 +27,13 @@ providers are compromised or malicious payloads traverse the integration. Furthe
 internal service outages unless outbound calls are safeguarded by strict timeouts, circuit breakers, egress filtering, and isolated
 credential management.
 
-## 2. Purpose and Scope
-
 This checklist establishes technical and operational security controls for designing, managing, and securing outbound integrations with
 third-party APIs. It addresses threat vectors defined in OWASP API Security Top 10 (2023) API10:2023, OWASP ASVS v5.0.0, and
 NIST SP 800-161 (Cybersecurity Supply Chain Risk Management).
 
-The scope of this checklist encompasses:
+## 2. Scope
+
+**In scope**
 
 - Secure storage, lifecycle management, and isolation of third-party integration credentials.
 - Outbound network egress filtering and destination domain allowlisting.
@@ -41,11 +42,15 @@ The scope of this checklist encompasses:
 - Strict outbound TLS transport security, certificate chain validation, and cipher suite enforcement.
 - Vendor risk monitoring, SLA tracking, and incident response playbooks for third-party breaches.
 
-*Out of Scope:* Inbound webhook receiver verification for external dispatchers is covered in
-[`webhook-security.md`](webhook-security.md). Supply chain dependency vulnerability scanning (SCA/SBOM) is addressed in Domain 09
-(`DEV-SBOM`).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Inbound webhook receiver verification for external dispatchers is covered in
+- [`webhook-security.md`](webhook-security.md). Supply chain dependency vulnerability scanning (SCA/SBOM) is addressed in Domain 09
+- (`DEV-SBOM`).
+
+## 3. Applicability
+
+These requirements apply across all systems and service boundaries defined in Scope above.
 
 Securing third-party integrations requires treating all external APIs as untrusted external boundaries:
 
@@ -58,7 +63,15 @@ Securing third-party integrations requires treating all external APIs as untrust
 4. **Resiliency and Fault Tolerance:** Outbound HTTP clients must enforce explicit timeouts and circuit breakers, ensuring external vendor
    latency spikes do not exhaust internal connection pools or crash dependent microservices.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read access to API gateway definitions, service configuration,
+  authentication/validation middleware, and OpenAPI/GraphQL schemas.
+- **Permissions:** Read-only access to staging or test API endpoints and configuration repositories.
+- **Preparation:** Confirm endpoint inventory and coordinate test traffic windows with API service
+  owners.
+- **Authorisation:** Verification must be executed by, or with written authorization of, the API and
+  platform owners within agreed scope.
 
 Auditing third-party API integration security combines source code review, egress traffic analysis, and fault injection:
 
@@ -70,6 +83,13 @@ Auditing third-party API integration security combines source code review, egres
   strings) to verify that internal services validate and sanitize third-party data before persistence.
 - **Fault and Latency Injection:** Inject artificial network delays and timeouts into outbound third-party calls to confirm that clients
   fail fast, trip circuit breakers, and degrade gracefully without cascading failures.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
 
 ## 5. Security Checklist
 
@@ -177,8 +197,8 @@ Auditing third-party API integration security combines source code review, egres
 - **Evidence:** HTTP client configuration excerpts and automated chaos testing logs showing timeout enforcement and circuit tripping.
 - **Remediation:** Configure HTTP client connection pools with explicit connect and read timeouts (e.g., Axios `timeout`, OkHttp
   `connectTimeout`/`readTimeout`), and wrap calls in resilience libraries (e.g., Resilience4j, Polly).
-- **References:** OWASP ASVS v5.0.0, V17.3.1 — <https://asvs.owasp.org/>; NIST SP 800-53 Rev. 5,
-  SC-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SC-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V13.1.3, V16.5.2 — <https://asvs.owasp.org/>
 
 ### API-THIRDPARTY-005 Strict Outbound TLS Verification and Certificate Validation
 
@@ -268,6 +288,27 @@ and is independent of the assessment result.
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
-**Assessor:** *To be completed during the assessment*
-**Assessment Date:** *To be completed during the assessment*
-**Target System:** *To be completed during the assessment*
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OWASP API Security Top 10 (2023) — <https://api-security.owasp.org/> — CC-BY-SA-4.0
+- IETF TLS 1.3 (RFC 9846) — <https://www.rfc-editor.org/info/rfc9846> — IETF-TRUST-LEGAL
+- IETF Service Identity in TLS (RFC 9525) — <https://www.rfc-editor.org/info/rfc9525> — IETF-TRUST-LEGAL
+- Cybersecurity Supply Chain Risk Management Practices (1) — <https://csrc.nist.gov/pubs/sp/800/161/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-61 Incident Response Recommendations (3) — <https://csrc.nist.gov/pubs/sp/800/61/r3/final> —
+  US-GOV-PUBLIC-DOMAIN
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

@@ -1,16 +1,20 @@
 # MongoDB Database Security Hardening Profile
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-MONGODB
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-MONGODB
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 This profile provides concrete, verifiable technical security requirements and implementation procedures for MongoDB Community and
 Enterprise database deployments across supported major versions (MongoDB 9.0, 8.0, and 7.0) alongside lifecycle migration guidance
@@ -20,9 +24,9 @@ This profile establishes the baseline configuration for hardening `mongod` and `
 authentication, mandatory transport TLS, WiredTiger storage encryption at rest, native enterprise audit logging, Client-Side Field
 Level Encryption (CSFLE), Queryable Encryption (QE), network binding, and replica set cluster authorization.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this profile encompasses:
+**In scope**
 
 - MongoDB Community and Enterprise server editions (versions 9.0, 8.0, and 7.0) across Linux and container environments.
 - Supported version classification and sequential upgrade path requirements for legacy MongoDB 6.0 deployments.
@@ -33,6 +37,10 @@ The scope of this profile encompasses:
 - Client-Side Field Level Encryption (CSFLE) and Queryable Encryption (QE) implementation standards.
 - Surface area reduction: network interface binding, disabling server-side JavaScript execution, and removing sample databases.
 - High-availability cluster security: keyfile/X.509 cluster authentication and arbiter avoidance.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 ### Supported Version Classification (Source Verified: 2026-11-20)
 
@@ -46,8 +54,6 @@ The scope of this profile encompasses:
 
 *Out of Scope:* Relational SQL engine profiles (MySQL, PostgreSQL, MSSQL, Oracle) are governed in their dedicated technology profiles.
 General database access control principles are detailed in `database-access-control.md`.
-
-## 3. Key Concepts and Architecture
 
 Securing MongoDB requires understanding document database architectures and version-specific cryptographic advancements:
 
@@ -64,7 +70,16 @@ Securing MongoDB requires understanding document database architectures and vers
 4. **Intra-Cluster Authorization:** Replica set members and sharded cluster components (`mongod`, `mongos`, config servers) must
    authenticate to each other using internal membership credentials (cryptographic keyfiles or mutual X.509 certificates).
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 Security assessments for MongoDB instances must follow a structured procedure:
 
@@ -73,9 +88,14 @@ Security assessments for MongoDB instances must follow a structured procedure:
 3. **TLS and Cipher Verification:** Test client listener endpoints using `openssl s_client` and verification scripts.
 4. **Audit and Log Inspection:** Examine generated audit logs and destination syslog streams for mandatory security events.
 
----
+### Verification safety
 
-## 5. Security Controls and Verifiable Requirements
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-MONGODB-001 SCRAM-SHA-256 and X.509 Client Certificate Authentication
 
@@ -255,10 +275,9 @@ Security assessments for MongoDB instances must follow a structured procedure:
 - **Evidence:** `mongod.conf` network and security settings, `ss` network socket listing, and failed `$where` query output.
 - **Remediation:** Set `net.bindIp` to internal IP addresses only, add `security.javascriptEnabled: false` under `security` in
   `mongod.conf`, drop the `test` database, and restart the service.
-- **References:** CIS Benchmarks: MongoDB Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
-  MongoDB Security Documentation — <https://www.mongodb.com/docs/manual/security/>;
-  NIST SP 800-53 Rev. 5, CM-7, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
+- **References:** CIS Benchmarks: MongoDB Benchmark — <https://www.cisecurity.org/cis-benchmarks/>; MongoDB
+  Security Documentation — <https://www.mongodb.com/docs/manual/security/>; NIST SP 800-53 Rev. 5, CM-7,
+  SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DB-MONGODB-007 Replica Set Security, KeyFile Authentication, and Arbiter Governance
 
@@ -286,29 +305,63 @@ Security assessments for MongoDB instances must follow a structured procedure:
 - **Evidence:** `mongod.conf` cluster authentication directives, keyfile permission listing, and `rs.conf()` output.
 - **Remediation:** Generate a secure keyfile (`openssl rand -base64 756 > /etc/mongodb.key`), set permissions (`chmod 400 /etc/mongodb.key;`
   `chown mongodb:mongodb /etc/mongodb.key`), configure `security.keyFile` in `mongod.conf`, and replace arbiters with secondary nodes.
-- **References:** CIS Benchmarks: MongoDB Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
-  MongoDB Security Documentation — <https://www.mongodb.com/docs/manual/security/>;
-  NIST SP 800-53 Rev. 5, AC-3, IA-3, SC-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
-
----
+- **References:** CIS Benchmarks: MongoDB Benchmark — <https://www.cisecurity.org/cis-benchmarks/>; MongoDB
+  Security Documentation — <https://www.mongodb.com/docs/manual/security/>; NIST SP 800-53 Rev. 5, AC-3,
+  IA-3, SC-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-MONGODB-001` | SCRAM-SHA-256 and X.509 Client Certificate Authentication | Required | Draft | Automated |
-| `DB-MONGODB-002` | Mandatory Network TLS and Cluster Internal Transport Encryption | Required | Draft | Automated |
-| `DB-MONGODB-003` | WiredTiger Storage Engine Encryption at Rest via KMIP | Required | Draft | Automated |
-| `DB-MONGODB-004` | Native Audit Log Subsystem and Security Event Filtering | Required | Draft | Automated |
-| `DB-MONGODB-005` | Client-Side Field Level Encryption (CSFLE) and Queryable Encryption | Recommended | Draft | Manual |
-| `DB-MONGODB-006` | Network Interface Binding, JavaScript Engine, and Surface Area Hardening | Required | Draft | Automated |
-| `DB-MONGODB-007` | Replica Set Security, KeyFile Authentication, and Arbiter Governance | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-MONGODB-001 | SCRAM-SHA-256 and X.509 Client Certificate Authentication | Required | NOT-TESTED | | | | |
+| DB-MONGODB-002 | Mandatory Network TLS and Cluster Internal Transport Encryption | Required | NOT-TESTED | | | | |
+| DB-MONGODB-003 | WiredTiger Storage Engine Encryption at Rest via KMIP | Required | NOT-TESTED | | | | |
+| DB-MONGODB-004 | Native Audit Log Subsystem and Security Event Filtering | Required | NOT-TESTED | | | | |
+| DB-MONGODB-005 | Client-Side Field Level Encryption (CSFLE) and Queryable Encryption | Recommended | NOT-TESTED | | | | |
+| DB-MONGODB-006 | Network Interface Binding, JavaScript Engine, and Surface Area Hardening | Required | NOT-TESTED | | | | |
+| DB-MONGODB-007 | Replica Set Security, KeyFile Authentication, and Arbiter Governance | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** *To be completed during the assessment*
+**Assessment date:** *To be completed during the assessment*
+**Authorisation reference:** *To be completed during the assessment*
+**Scope boundaries:** *To be completed during the assessment* — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- MongoDB Security Documentation (8.0) — <https://www.mongodb.com/docs/manual/security/> — SSPL / CC BY-NC-SA
+  3.0
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- NIST SP 800-52 Guidelines for TLS Implementations (2) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final> —
+  US-GOV-PUBLIC-DOMAIN
 
 ---
 
-## 7. Change History
-
-| Date | Version | Author | Description |
-|---|---|---|---|
-| 2026-11-20 | 1.0.0 | Security Engineering | Initial release of MongoDB Database Security Hardening Profile. |
+*Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements.*

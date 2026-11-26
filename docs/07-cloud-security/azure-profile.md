@@ -1,16 +1,19 @@
 # Microsoft Azure Cloud Security Hardening Profile
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-AZURE
-**Last Reviewed:** 2026-11-21
+## Metadata
 
----
+- **Checklist ID:** CLD-AZURE
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-21
+- **Last Reviewed:** 2026-11-21
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 This profile provides concrete, verifiable technical security requirements and operational implementation procedures for Microsoft Azure
 cloud environments. Azure provides hyperscale cloud infrastructure, platform-as-a-service (PaaS) capabilities, and deep enterprise identity
@@ -22,9 +25,9 @@ This profile codifies Azure-specific hardening controls, detailing concrete asse
 (Azure CLI), centralized posture and threat management using Microsoft Defender for Cloud and Microsoft Sentinel, private connectivity
 isolation via Azure Bastion and Private Endpoints, and cryptographic protection using Azure Key Vault customer-managed keys (CMK).
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this profile encompasses:
+**In scope**
 
 - Azure Management Group hierarchy and subscription partitioning based on the Azure Landing Zone architecture.
 - Identity and access governance via Microsoft Entra ID Conditional Access and Privileged Identity Management (PIM).
@@ -33,6 +36,10 @@ The scope of this profile encompasses:
 - Zero-exposure administrative connectivity to Azure Virtual Machines via Azure Bastion and private PaaS isolation via Azure Private Link.
 - Cryptographic key management using Azure Key Vault with Customer-Managed Keys (CMK) and Disk Encryption Sets.
 - Centralized network topology and traffic inspection utilizing Azure Virtual WAN Secure Hubs and Azure Firewall Premium.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 ### Service Classification (Source Verified: 2026-11-21)
 
@@ -49,8 +56,6 @@ The scope of this profile encompasses:
 *Out of Scope:* Universal cloud security requirements are detailed in `cloud-architecture-security.md` and `cloud-iam.md`.
 Operating system host hardening within Azure Virtual Machines is covered in `03 · Server & OS Security`.
 
-## 3. Key Concepts and Architecture
-
 Securing Azure environments requires implementing Microsoft Azure Landing Zone (Enterprise-Scale) foundational patterns:
 
 1. **Management Group Structure:** Management groups provide a governance scope above subscriptions. Policies and RBAC role assignments
@@ -63,7 +68,16 @@ Securing Azure environments requires implementing Microsoft Azure Landing Zone (
    endpoints. Restricting PaaS access to Azure Private Endpoints using Private Link ensures traffic traverses the Azure backbone network
    exclusively, completely isolating backend resources from the public Internet.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Assessments must be conducted by an authorized security auditor with Reader or Security Reader permissions across the root Management
 Group:
@@ -72,9 +86,16 @@ Group:
    `az account show`
 2. **Management Group Scope:** To verify enterprise governance, commands must query at the management group scope using the
    `--management-group-name` flag where applicable.
-3. **Execution Safety:** All verification commands in this profile are non-destructive read-only queries (`show`, `list`).
 
-## 5. Security Controls
+### Verification safety
+
+- All verification commands in this profile are non-destructive read-only queries (`show`, `list`).
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-AZURE-001 Azure Management Group Hierarchy and Subscription Segmentation
 
@@ -196,7 +217,7 @@ Group:
   3. Verify workspace diagnostic settings and central Log Analytics integration:
      `az monitor diagnostic-settings list --resource <resource-id>`
   4. Inspect active high-severity security alerts in Defender:
-     `az security alert list --query "status=Active"`
+     `az security alert list --query "[].{name:name,status:status,severity:severity}"` (filter for `Active` status)
   5. Verify Microsoft Sentinel workspace onboarded status:
      `az sentinel alert-rule list --resource-group <rg-name> --workspace-name <workspace-name>`
 - **Expected Result:** Defender plans are active across all core resource types; logs stream to central Sentinel workspace;
@@ -204,10 +225,10 @@ Group:
 - **Evidence:** Azure CLI output from `az security pricing list` and `az sentinel alert-rule list`.
 - **Remediation:** Upgrade Defender for Cloud plans to Standard across all subscriptions via policy or ARM templates, and link subscriptions
   to the central Microsoft Sentinel Log Analytics workspace.
-- **References:** Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-53 Rev. 5, AU-6, CA-7, IR-4, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
+- **References:** Microsoft Azure Security Documentation —
+  <https://learn.microsoft.com/en-us/azure/security/>; CIS Benchmarks: Cloud Benchmarks —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-53 Rev. 5, AU-6, CA-7, IR-4, SI-4 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CLD-AZURE-005 Azure Bastion and Private Endpoints for Host and PaaS Isolation
 
@@ -225,15 +246,15 @@ Group:
 - **Verification Type:** Automated
 - **Verification Procedure:**
   1. Check for public IP addresses associated with VM network interfaces:
-     `az network nic list --query "ipConfigurations[].publicIpAddress"`
+     `az network nic list --query "[].{name:name,publicIp:ipConfigurations[].publicIPAddress.id}"`
   2. Verify that zero VM NICs possess public IP addresses.
   3. Inspect Network Security Groups for open port 22/3389 inbound rules:
      `az network nsg rule list --nsg-name <nsg-name> --resource-group <rg-name>`
   4. Verify Azure Bastion deployment status:
      `az network bastion list`
   5. Check public network access settings on Azure Storage Accounts and Key Vaults:
-     `az storage account list --query "publicNetworkAccess"`
-     `az keyvault list --query "properties.publicNetworkAccess"`
+     `az storage account list --query "[].{name:name,publicNetworkAccess:publicNetworkAccess}"`
+     `az keyvault list --query "[].{name:name,publicNetworkAccess:properties.publicNetworkAccess}"`
   6. Confirm that public network access is disabled and private endpoints are attached.
 - **Expected Result:** Zero VMs have public IPs; Bastion is deployed; PaaS public network access is disabled; Private Endpoints are active.
 - **Evidence:** Azure CLI JSON outputs showing empty public IP allocations and disabled PaaS public network access.
@@ -262,22 +283,22 @@ Group:
   1. Inspect Key Vault security properties for soft-delete, purge protection, and RBAC authorization:
      `az keyvault show --name <vault-name> --query "properties.enablePurgeProtection"`
      `az keyvault show --name <vault-name> --query "properties.enableRbacAuthorization"`
-  2. Verify that `enablePurgeProtection` and `enableRbacAuth` are both true.
+  2. Verify that `enablePurgeProtection` and `enableRbacAuthorization` are both true.
   3. Inspect Disk Encryption Sets across subscriptions:
      `az disk-encryption-set list`
   4. Verify that VM OS and data disks reference an active Disk Encryption Set:
-     `az disk list --query "encryption.diskEncryptionSetId"`
+     `az disk list --query "[].{name:name,diskEncryptionSetId:encryption.diskEncryptionSetId}"`
   5. Check key rotation policies on keys within Key Vault:
-     `az keyvault key show --vault-name <vault-name> --name <key-name> --query "rotationPolicy"`
+     `az keyvault key rotation-policy show --vault-name <vault-name> --name <key-name>`
 - **Expected Result:** Key Vaults have purge protection and RBAC enabled; VM disks use Disk Encryption Sets; key rotation
   policies are configured.
 - **Evidence:** Azure CLI JSON output from `az keyvault show` and `az disk-encryption-set list`.
 - **Remediation:** Enable purge protection on all Key Vaults (`az keyvault update --name <vault-name> --enable-purge-protection true`).
   Deploy Disk Encryption Sets referencing Key Vault CMKs, and migrate VM disks to use customer-managed encryption.
-- **References:** Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-53 Rev. 5, SC-12, SC-13, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
+- **References:** Microsoft Azure Security Documentation —
+  <https://learn.microsoft.com/en-us/azure/security/>; CIS Benchmarks: Cloud Benchmarks —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-53 Rev. 5, SC-12, SC-13, SC-28 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CLD-AZURE-007 Azure Virtual WAN Hub and Azure Firewall Premium Egress Inspection
 
@@ -296,11 +317,11 @@ Group:
 - **Verification Type:** Automated
 - **Verification Procedure:**
   1. Inspect Azure Firewall deployment and SKU:
-     `az network firewall list --query "sku.{name:name,tier:tier}"`
+     `az network firewall list --query "[].{name:name,sku:sku}"`
   2. Confirm that firewall tier is `Premium`.
   3. Inspect Azure Firewall Policy for TLS inspection and IDPS mode:
-     `az network firewall policy show --name <policy-name> --resource-group <rg-name> --query "properties.intrusionDetection.mode"`
-  4. Verify that `idpsMode` is set to `Deny` and transport security (TLS inspection) is configured.
+     `az network firewall policy show --name <policy-name> --resource-group <rg-name> --query "intrusionDetection.mode"`
+  4. Verify that `intrusionDetection.mode` is set to `Deny` and transport security (TLS inspection) is configured.
   5. Check route tables associated with spoke subnets:
      `az network route-table route list --route-table-name <rt-name> --resource-group <rg-name>`
   6. Confirm that route `0.0.0.0/0` points to VirtualAppliance with the Azure Firewall private IP address.
@@ -313,31 +334,67 @@ Group:
   NIST SP 800-53 Rev. 5, AC-4, CA-3, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST Cybersecurity Framework (CSF) 2.0 — <https://www.nist.gov/cyberframework>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-AZURE-001` | Azure Management Group Hierarchy and Subscription Segmentation | Required | Draft | Automated |
-| `CLD-AZURE-002` | Microsoft Entra ID Conditional Access and Privileged Identity Management (PIM) | Required | Draft | Automated |
-| `CLD-AZURE-003` | Azure Policy Initiatives and Management Group Scope Enforcement | Required | Draft | Automated |
-| `CLD-AZURE-004` | Microsoft Defender for Cloud and Microsoft Sentinel Centralized Ingestion | Required | Draft | Automated |
-| `CLD-AZURE-005` | Azure Bastion and Private Endpoints for Host and PaaS Isolation | Required | Draft | Automated |
-| `CLD-AZURE-006` | Azure Key Vault Customer-Managed Keys (BYOK) and Disk Encryption Sets | Required | Draft | Automated |
-| `CLD-AZURE-007` | Azure Virtual WAN Hub and Azure Firewall Premium Egress Inspection | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-AZURE-001 | Azure Management Group Hierarchy and Subscription Segmentation | Required | NOT-TESTED | | | | |
+| CLD-AZURE-002 | Microsoft Entra ID Conditional Access and Privileged Identity Management (PIM) | Required | NOT-TESTED | | | | |
+| CLD-AZURE-003 | Azure Policy Initiatives and Management Group Scope Enforcement | Required | NOT-TESTED | | | | |
+| CLD-AZURE-004 | Microsoft Defender for Cloud and Microsoft Sentinel Centralized Ingestion | Required | NOT-TESTED | | | | |
+| CLD-AZURE-005 | Azure Bastion and Private Endpoints for Host and PaaS Isolation | Required | NOT-TESTED | | | | |
+| CLD-AZURE-006 | Azure Key Vault Customer-Managed Keys (BYOK) and Disk Encryption Sets | Required | NOT-TESTED | | | | |
+| CLD-AZURE-007 | Azure Virtual WAN Hub and Azure Firewall Premium Egress Inspection | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** *To be completed during the assessment*
+**Assessment date:** *To be completed during the assessment*
+**Authorisation reference:** *To be completed during the assessment*
+**Scope boundaries:** *To be completed during the assessment* — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
+  MICROSOFT-PROPRIETARY
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- NIST Cybersecurity Framework (2.0) — <https://www.nist.gov/cyberframework> — US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-207 Zero Trust Architecture — <https://csrc.nist.gov/pubs/sp/800/207/final> —
+  US-GOV-PUBLIC-DOMAIN
+
+**Related checklists**
+
+- [cloud-architecture-security.md](cloud-architecture-security.md) (`CLD-ARCH`)
+- [cloud-iam.md](cloud-iam.md) (`CLD-IAM`)
+- [cloud-network-security.md](cloud-network-security.md) (`CLD-NETWORK`)
+- [cloud-encryption.md](cloud-encryption.md) (`CLD-ENCRYPTION`)
+- [cloud-logging-monitoring.md](cloud-logging-monitoring.md) (`CLD-LOGGING`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/07-cloud-security/cloud-architecture-security.md` (`CLD-ARCH`)
-- `docs/07-cloud-security/cloud-iam.md` (`CLD-IAM`)
-- `docs/07-cloud-security/cloud-network-security.md` (`CLD-NETWORK`)
-- `docs/07-cloud-security/cloud-encryption.md` (`CLD-ENCRYPTION`)
-- `docs/07-cloud-security/cloud-logging-monitoring.md` (`CLD-LOGGING`)
-- Microsoft Azure Security Documentation: Security Guidance — <https://learn.microsoft.com/en-us/azure/security/>
-- CIS Microsoft Azure Foundations Benchmark v2.1.0 — <https://www.cisecurity.org/cis-benchmarks/>
-- NIST SP 800-53 Rev. 5: AC-2, AC-3, AC-6, AC-17, AU-6, CM-7, IR-4, SC-7, SC-12, SC-13, SI-4
-- NIST SP 800-207: Zero Trust Architecture
-- OWASP ASVS v5.0.0: Chapters V11, V12, V14
+*Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements.*

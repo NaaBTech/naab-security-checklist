@@ -1,12 +1,19 @@
 # Container Registry Security Checklist
 
-**Checklist ID:** CTR-REGISTRY
-**Domain:** 08 · Container & Orchestration Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** CTR-REGISTRY
+- **Domain:** 08 · Container & Orchestration Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** Container hosts, OCI images, container registries, and Kubernetes clusters
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Container image registries represent the central distribution hub and trust anchor for containerised
 software artifacts. Registries store application images, base OS layers, configuration metadata, and
@@ -26,7 +33,54 @@ anonymous access is disabled, least-privilege RBAC is enforced, image tag immuta
 attacks, network ingress is restricted to private endpoints, automatic vulnerability scanning executes
 on push, audit logs capture distribution activities, and underlying storage is encrypted at rest.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Registry Authentication and Role-Based Access Control (`CTR-REGISTRY-001`)
+- Immutable Image Tags and Digest Preservation (`CTR-REGISTRY-002`)
+- Registry Private Network Isolation and Ingress Restriction (`CTR-REGISTRY-003`)
+- Automated Vulnerability and Malware Scanning on Push (`CTR-REGISTRY-004`)
+- Image Lifecycle Retention and Automated Garbage Collection (`CTR-REGISTRY-005`)
+- Comprehensive Registry Audit Logging and Monitoring (`CTR-REGISTRY-006`)
+- Storage Encryption at Rest with Customer-Managed Keys (`CTR-REGISTRY-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 08 · Container & Orchestration Security and cross-cutting
+  host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All enterprise container registries and image repositories.
+- All production and release container image repositories.
+- All corporate and enterprise container registries.
+- All container registries storing deployment artifacts.
+- All container registries.
+- All enterprise container registries.
+- All container registries storing proprietary or sensitive workload images.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to Docker daemon / container runtime configuration, OCI
+  registries, cluster `kubeconfig` (audit RBAC), and IaC/Helm/GitOps manifests.
+- **Permissions:** Cluster read-only RBAC permissions, registry metadata read access, and host runtime
+  inspection (`docker info`, `crictl info`).
+- **Preparation:** Identify target cluster versions, CNI plugins, admission policy engines, and exempt
+  system namespaces prior to assessment.
+- **Authorisation:** Verification must be executed with written authorization of platform engineering;
+  intrusive pod/admission probes must target staging or isolated test namespaces.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CTR-REGISTRY-001 Registry Authentication and Role-Based Access Control
 
@@ -53,9 +107,8 @@ on push, audit logs capture distribution activities, and underlying storage is e
 - **Remediation:** Disable anonymous access in registry settings (for example, setting 'public: false' in Harbor project settings
   or disabling anonymous pull in cloud registry policies). Restrict service account IAM roles to 'RepositoryReader' or 'read-
   only'.
-- **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5,
+  AC-3, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-REGISTRY-002 Immutable Image Tags and Digest Preservation
 
@@ -81,10 +134,9 @@ on push, audit logs capture distribution activities, and underlying storage is e
 - **Evidence:** CLI command output demonstrating immutable tag configuration and rejected overwrite push attempts.
 - **Remediation:** Enable tag immutability in the repository configuration (for example, setting 'imageTagMutability: IMMUTABLE'
   in AWS ECR, enabling Tag Immutability rules in Harbor, or setting write-once policies in ACR).
-- **References:** Docker Documentation — <https://docs.docker.com/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, CM-2, CM-3, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+- **References:** Docker Documentation — <https://docs.docker.com/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, CM-2, CM-3, SI-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-REGISTRY-003 Registry Private Network Isolation and Ingress Restriction
 
@@ -111,9 +163,8 @@ on push, audit logs capture distribution activities, and underlying storage is e
   probes.
 - **Remediation:** Configure private network endpoints for the registry service and set the public network access policy to
   'Disabled' or 'Deny'. Ensure Kubernetes worker nodes route registry traffic over internal private VPC gateways.
-- **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5,
+  AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-REGISTRY-004 Automated Vulnerability and Malware Scanning on Push
 
@@ -140,9 +191,8 @@ on push, audit logs capture distribution activities, and underlying storage is e
 - **Remediation:** Enable 'scan on push' in repository configuration (for example, setting 'scanOnPush: true' in AWS ECR or
   configuring automatic scan on push in Harbor project settings). Configure automated prevention policies to block pulling images
   with Critical CVEs.
-- **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, RA-5, SI-2, SI-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5,
+  RA-5, SI-2, SI-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-REGISTRY-005 Image Lifecycle Retention and Automated Garbage Collection
 
@@ -168,9 +218,8 @@ on push, audit logs capture distribution activities, and underlying storage is e
 - **Evidence:** Lifecycle policy JSON configuration documents and registry cleanup execution logs.
 - **Remediation:** Deploy automated lifecycle policies across all registry repositories to expire untagged image layers after a
   designated period (such as 7 to 14 days) and limit non-production feature-branch images to recent builds.
-- **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, CM-8, SI-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.3 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5,
+  CM-8, SI-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-REGISTRY-006 Comprehensive Registry Audit Logging and Monitoring
 
@@ -196,9 +245,8 @@ on push, audit logs capture distribution activities, and underlying storage is e
 - **Evidence:** Log analytics diagnostic configuration manifests and query output samples of captured registry audit events.
 - **Remediation:** Configure diagnostic log streaming to central log destinations (such as CloudWatch, Azure Log Analytics, or
   enterprise SIEM). Configure alerts for failed authentication spikes and unauthorized image pushes.
-- **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AU-2, AU-3, AU-6, AU-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5,
+  AU-2, AU-3, AU-6, AU-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-REGISTRY-007 Storage Encryption at Rest with Customer-Managed Keys
 
@@ -224,6 +272,59 @@ on push, audit logs capture distribution activities, and underlying storage is e
 - **Evidence:** Encryption configuration settings retrieved from registry API and KMS key rotation status output.
 - **Remediation:** Configure the registry repository to utilize customer-managed KMS keys upon creation. Enable automated key
   rotation on the associated KMS key in key management settings.
-- **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SC-12, SC-13, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V14.2.4 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5,
+  SC-12, SC-13, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CTR-REGISTRY-001 | Registry Authentication and Role-Based Access Control | Required | NOT-TESTED | | | | |
+| CTR-REGISTRY-002 | Immutable Image Tags and Digest Preservation | Required | NOT-TESTED | | | | |
+| CTR-REGISTRY-003 | Registry Private Network Isolation and Ingress Restriction | Required | NOT-TESTED | | | | |
+| CTR-REGISTRY-004 | Automated Vulnerability and Malware Scanning on Push | Required | NOT-TESTED | | | | |
+| CTR-REGISTRY-005 | Image Lifecycle Retention and Automated Garbage Collection | Recommended | NOT-TESTED | | | | |
+| CTR-REGISTRY-006 | Comprehensive Registry Audit Logging and Monitoring | Required | NOT-TESTED | | | | |
+| CTR-REGISTRY-007 | Storage Encryption at Rest with Customer-Managed Keys | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-190 Application Container Security Guide (1) — <https://csrc.nist.gov/pubs/sp/800/190/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- Docker Documentation — <https://docs.docker.com/> — APACHE-2.0
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

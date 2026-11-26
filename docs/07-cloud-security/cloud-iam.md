@@ -1,16 +1,19 @@
 # Cloud Identity and Access Management Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-IAM
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** CLD-IAM
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 In public cloud environments, Identity and Access Management (IAM) serves as the primary security perimeter. Traditional network
 boundaries are insufficient to protect cloud APIs, managed object storage, and serverless functions where access decisions are
@@ -21,9 +24,9 @@ This checklist provides concrete, verifiable technical security requirements and
 covers enterprise identity federation, phishing-resistant MFA, Workload Identity Federation for machine processes, least-privilege
 RBAC scoping, Just-in-Time (JIT) privilege elevation, inactive credential decommissioning, and cross-account trust boundaries.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Cloud identity governance across AWS (IAM, IAM Identity Center), Microsoft Azure (Microsoft Entra ID, Azure RBAC), and Google
   Cloud Platform (Cloud IAM, Workforce / Workload Identity Federation).
@@ -35,10 +38,14 @@ The scope of this checklist encompasses:
 - Automated dormant credential detection, key rotation, and account lifecycle management.
 - External tenant and third-party SaaS cross-account role trust policy hardening.
 
-*Out of Scope:* Host-level operating system user management is governed in Domain 03 (`SRV`).
-Application end-user authentication and session cookies are governed in Domain 04 (`WEB`) and Domain 05 (`API`).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Host-level operating system user management is governed in Domain 03 (`SRV`).
+- Application end-user authentication and session cookies are governed in Domain 04 (`WEB`) and Domain 05 (`API`).
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Securing cloud IAM requires mastering modern cloud identity primitives:
 
@@ -51,7 +58,16 @@ Securing cloud IAM requires mastering modern cloud identity primitives:
    customer resources. Enforcing `ExternalId` parameters and organization-level conditions (`aws:PrincipalOrgID`) prevents cross-tenant
    impersonation.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Evaluating cloud IAM posture requires querying identity metadata and evaluating effective permissions:
 
@@ -60,9 +76,14 @@ Evaluating cloud IAM posture requires querying identity metadata and evaluating 
 3. **Role Policy Analysis:** Inspect policy JSON documents for broad wildcards (`*`) and unconstrained `Resource: "*"` statements.
 4. **Inactive Credential Review:** Scan credential report dates and last-used timestamps across all active IAM entities.
 
----
+### Verification safety
 
-## 5. Security Controls and Verifiable Requirements
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-IAM-001 Centralized Identity Federation and Elimination of Static IAM Users
 
@@ -91,12 +112,11 @@ Evaluating cloud IAM posture requires querying identity metadata and evaluating 
 - **Evidence:** Credential report showing zero static users and IAM Identity Center directory integration status.
 - **Remediation:** Disable and delete all static IAM user passwords and access keys; configure enterprise SSO federation using SAML 2.0
   or OIDC, and map corporate groups to permission sets.
-- **References:** CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-53 Rev. 5, AC-2, IA-2, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
-  Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>;
-  OWASP ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
+- **References:** CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; NIST SP
+  800-53 Rev. 5, AC-2, IA-2, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; AWS Security
+  Documentation — <https://docs.aws.amazon.com/security/>; Microsoft Azure Security Documentation —
+  <https://learn.microsoft.com/en-us/azure/security/>; Google Cloud Security Documentation —
+  <https://cloud.google.com/security/docs>
 
 ### CLD-IAM-002 Phishing-Resistant Multi-Factor Authentication (MFA) for Administrative Access
 
@@ -125,12 +145,11 @@ Evaluating cloud IAM posture requires querying identity metadata and evaluating 
 - **Evidence:** IAM account summary outputs, Conditional Access policy export, and break-glass safe access audit logs.
 - **Remediation:** Enroll two physical FIDO2 security keys on the cloud root account, lock credentials in a secure safe, and enforce
   FIDO2 authentication strength in the enterprise IdP Conditional Access policy.
-- **References:** CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-53 Rev. 5, IA-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
-  Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>;
-  OWASP ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
+- **References:** CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; NIST SP
+  800-53 Rev. 5, IA-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; AWS Security Documentation —
+  <https://docs.aws.amazon.com/security/>; Microsoft Azure Security Documentation —
+  <https://learn.microsoft.com/en-us/azure/security/>; Google Cloud Security Documentation —
+  <https://cloud.google.com/security/docs>
 
 ### CLD-IAM-003 Workload Identity Federation for Machine and Service Credentials
 
@@ -162,12 +181,11 @@ Evaluating cloud IAM posture requires querying identity metadata and evaluating 
 - **Evidence:** OIDC provider configuration listings, IAM role trust policy JSON files, and secret scanner clean execution reports.
 - **Remediation:** Replace static access keys with OIDC workload identity federation in CI/CD pipelines, configure Managed Identities
   for VM/container workloads, and revoke all active static machine access keys.
-- **References:** CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-53 Rev. 5, AC-3, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
-  Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>;
-  OWASP ASVS v5.0.0, V14.2.4 — <https://asvs.owasp.org/>
+- **References:** CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; NIST SP
+  800-53 Rev. 5, AC-3, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; AWS Security
+  Documentation — <https://docs.aws.amazon.com/security/>; Microsoft Azure Security Documentation —
+  <https://learn.microsoft.com/en-us/azure/security/>; Google Cloud Security Documentation —
+  <https://cloud.google.com/security/docs>
 
 ### CLD-IAM-004 Principle of Least Privilege and Role-Based Access Control (RBAC)
 
@@ -305,24 +323,58 @@ Evaluating cloud IAM posture requires querying identity metadata and evaluating 
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
   Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-IAM-001` | Centralized Identity Federation and Elimination of Static IAM Users | Required | Draft | Automated |
-| `CLD-IAM-002` | Phishing-Resistant Multi-Factor Authentication (MFA) for Administrative Access | Required | Draft | Automated |
-| `CLD-IAM-003` | Workload Identity Federation for Machine and Service Credentials | Required | Draft | Automated |
-| `CLD-IAM-004` | Principle of Least Privilege and Role-Based Access Control (RBAC) | Required | Draft | Automated |
-| `CLD-IAM-005` | Just-in-Time (JIT) Privilege Elevation and Privileged Access Management (PAM) | Required | Draft | Automated |
-| `CLD-IAM-006` | Automated Inactive Credential Pruning and Access Key Lifecycle Management | Required | Draft | Automated |
-| `CLD-IAM-007` | Cross-Account and External Tenant Role Trust Boundary Enforcement | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-IAM-001 | Centralized Identity Federation and Elimination of Static IAM Users | Required | NOT-TESTED | | | | |
+| CLD-IAM-002 | Phishing-Resistant Multi-Factor Authentication (MFA) for Administrative Access | Required | NOT-TESTED | | | | |
+| CLD-IAM-003 | Workload Identity Federation for Machine and Service Credentials | Required | NOT-TESTED | | | | |
+| CLD-IAM-004 | Principle of Least Privilege and Role-Based Access Control (RBAC) | Required | NOT-TESTED | | | | |
+| CLD-IAM-005 | Just-in-Time (JIT) Privilege Elevation and Privileged Access Management (PAM) | Required | NOT-TESTED | | | | |
+| CLD-IAM-006 | Automated Inactive Credential Pruning and Access Key Lifecycle Management | Required | NOT-TESTED | | | | |
+| CLD-IAM-007 | Cross-Account and External Tenant Role Trust Boundary Enforcement | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
+- Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
+  MICROSOFT-PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
 
 ---
 
-## 7. Change History
-
-| Date | Version | Author | Description |
-|---|---|---|---|
-| 2026-11-20 | 1.0.0 | Security Engineering | Initial release of Cloud Identity and Access Management Security Checklist. |
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

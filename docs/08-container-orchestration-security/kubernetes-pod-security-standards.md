@@ -1,12 +1,19 @@
 # Kubernetes Pod Security Standards Checklist
 
-**Checklist ID:** CTR-PSS
-**Domain:** 08 · Container & Orchestration Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** CTR-PSS
+- **Domain:** 08 · Container & Orchestration Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** Container hosts, OCI images, container registries, and Kubernetes clusters
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Kubernetes Pod Security Standards (PSS) define three distinct security profiles (Privileged, Baseline,
 and Restricted) that govern the security configuration of pods running across cluster nodes. Enforced
@@ -32,7 +39,54 @@ system namespaces enforce at least Baseline, rootless container execution is req
 are systematically dropped, host namespaces are isolated, root filesystems operate read-only, exemptions
 are strictly scoped within PodSecurityConfiguration, and PSA version pinning maintains stability across upgrades.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Default Enforcement of Restricted Pod Security Standard in Application Namespaces (`CTR-PSS-001`)
+- Baseline Standard Enforcement and Scoped Admission Exemptions (`CTR-PSS-002`)
+- Rootless Container Workload Execution Enforcement via PSA (`CTR-PSS-003`)
+- Linux Capability Dropping and Privilege Escalation Disabling (`CTR-PSS-004`)
+- Host Namespace Isolation (HostPID, HostIPC, HostNetwork) (`CTR-PSS-005`)
+- Read-Only Root Filesystem Enforcement for Workload Containers (`CTR-PSS-006`)
+- Pod Security Admission Version Pinning, Audit, and Warn Modes (`CTR-PSS-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 08 · Container & Orchestration Security and cross-cutting
+  host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All application, tenant, and non-infrastructure Kubernetes namespaces.
+- All infrastructure, system, and monitoring namespaces.
+- All application containers and pods.
+- All application workloads across Kubernetes clusters.
+- All application and tenant pod specifications.
+- All application workloads in production Kubernetes clusters.
+- All Kubernetes namespaces enforcing Pod Security Standards.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to Docker daemon / container runtime configuration, OCI
+  registries, cluster `kubeconfig` (audit RBAC), and IaC/Helm/GitOps manifests.
+- **Permissions:** Cluster read-only RBAC permissions, registry metadata read access, and host runtime
+  inspection (`docker info`, `crictl info`).
+- **Preparation:** Identify target cluster versions, CNI plugins, admission policy engines, and exempt
+  system namespaces prior to assessment.
+- **Authorisation:** Verification must be executed with written authorization of platform engineering;
+  intrusive pod/admission probes must target staging or isolated test namespaces.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CTR-PSS-001 Default Enforcement of Restricted Pod Security Standard in Application Namespaces
 
@@ -56,11 +110,10 @@ are strictly scoped within PodSecurityConfiguration, and PSA version pinning mai
 - **Evidence:** Namespace resource listings showing pod-security admission labels across all cluster namespaces.
 - **Remediation:** Label application namespaces with the Restricted standard: 'kubectl label namespace <namespace-name> pod-
   security.kubernetes.io/enforce=restricted --overwrite'. Remediate workload security contexts to meet Restricted requirements.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, CM-6, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, CM-6, SC-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-PSS-002 Baseline Standard Enforcement and Scoped Admission Exemptions
 
@@ -92,11 +145,10 @@ are strictly scoped within PodSecurityConfiguration, and PSA version pinning mai
 - **Remediation:** Label infrastructure namespaces with the Baseline standard: 'kubectl label namespace <name> pod-
   security.kubernetes.io/enforce=baseline'. Restrict cluster-wide PodSecurityConfiguration exemptions strictly to essential system
   components. Restructure workloads to eliminate full privileged access requirements.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, CM-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-PSS-003 Rootless Container Workload Execution Enforcement via PSA
 
@@ -121,11 +173,10 @@ are strictly scoped within PodSecurityConfiguration, and PSA version pinning mai
 - **Evidence:** Kubectl JSON query output demonstrating runAsNonRoot compliance across all application pods.
 - **Remediation:** Update deployment manifests to add 'securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001
   }' to pod and container specs. Ensure container images define an unprivileged USER instruction in Dockerfiles.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-6, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-6, CM-6 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-PSS-004 Linux Capability Dropping and Privilege Escalation Disabling
 
@@ -153,11 +204,10 @@ are strictly scoped within PodSecurityConfiguration, and PSA version pinning mai
 - **Evidence:** Command output of cluster pod security context evaluations for capability dropping and privilege escalation flags.
 - **Remediation:** Add 'securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: ("ALL") } }' to container
   definitions in application Helm charts or deployment manifests.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-6, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-6, CM-6 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-PSS-005 Host Namespace Isolation (HostPID, HostIPC, HostNetwork)
 
@@ -184,11 +234,10 @@ are strictly scoped within PodSecurityConfiguration, and PSA version pinning mai
 - **Evidence:** JSON query transcripts of pod specifications evaluating hostPID, hostIPC, and hostPath fields.
 - **Remediation:** Remove 'hostPID: true', 'hostIPC: true', and hostPath volume mounts from application manifests. Replace
   hostPath storage with persistent volume claims (PVC) using standard CSI storage classes.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, SC-7, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, SC-7, SC-28 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-PSS-006 Read-Only Root Filesystem Enforcement for Workload Containers
 
@@ -214,11 +263,10 @@ are strictly scoped within PodSecurityConfiguration, and PSA version pinning mai
 - **Evidence:** JSON query output inspecting readOnlyRootFilesystem values across all tenant namespaces.
 - **Remediation:** Add 'securityContext.readOnlyRootFilesystem: true' to container specifications in deployment templates. Mount
   an 'emptyDir: {}' volume at '/tmp' and other required write locations.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, CM-6, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, CM-6, SI-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-PSS-007 Pod Security Admission Version Pinning, Audit, and Warn Modes
 
@@ -245,8 +293,62 @@ are strictly scoped within PodSecurityConfiguration, and PSA version pinning mai
 - **Evidence:** Namespace resource YAML manifests displaying enforce-version, warn, and audit label definitions.
 - **Remediation:** Label namespaces with version pinning: 'kubectl label namespace <name> pod-security.kubernetes.io/enforce-
   version=v1.30 pod-security.kubernetes.io/warn=restricted pod-security.kubernetes.io/audit=restricted'.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, CM-2, CM-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, CM-2, CM-3 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CTR-PSS-001 | Default Enforcement of Restricted Pod Security Standard in Application Namespaces | Required | NOT-TESTED | | | | |
+| CTR-PSS-002 | Baseline Standard Enforcement and Scoped Admission Exemptions | Required | NOT-TESTED | | | | |
+| CTR-PSS-003 | Rootless Container Workload Execution Enforcement via PSA | Required | NOT-TESTED | | | | |
+| CTR-PSS-004 | Linux Capability Dropping and Privilege Escalation Disabling | Required | NOT-TESTED | | | | |
+| CTR-PSS-005 | Host Namespace Isolation (HostPID, HostIPC, HostNetwork) | Required | NOT-TESTED | | | | |
+| CTR-PSS-006 | Read-Only Root Filesystem Enforcement for Workload Containers | Required | NOT-TESTED | | | | |
+| CTR-PSS-007 | Pod Security Admission Version Pinning, Audit, and Warn Modes | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Kubernetes Documentation — <https://kubernetes.io/docs/home/> — CC-BY-4.0
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-190 Application Container Security Guide (1) — <https://csrc.nist.gov/pubs/sp/800/190/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

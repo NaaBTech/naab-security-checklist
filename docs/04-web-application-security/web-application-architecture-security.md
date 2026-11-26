@@ -91,8 +91,7 @@ restarts a service.
 - **Remediation:** Refactor the application to enforce layer boundaries, and document
   the architecture. Where a full refactor is impractical, introduce an API layer that
   all presentation-layer access must pass through.
-- **References:** OWASP ASVS v5.0.0, V15.1.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-8, Security and Privacy Engineering Principles —
+- **References:** NIST SP 800-53 Rev. 5, SA-8, Security and Privacy Engineering Principles —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-ARCH-002 Security Controls Are Centralised, Not Scattered
@@ -124,8 +123,8 @@ restarts a service.
 - **Remediation:** Introduce centralised components for each security control, and
   refactor the features to use them. Where a feature cannot be refactored, add a
   test that verifies the control is applied.
-- **References:** OWASP ASVS v5.0.0, V15.1.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SA-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V2.2.2, V8.3.1 — <https://asvs.owasp.org/>
 
 ### WEB-ARCH-003 The Application's Attack Surface Is Minimised
 
@@ -151,8 +150,8 @@ restarts a service.
 - **Evidence:** The route table, the feature set, and the review record.
 - **Remediation:** Remove unused endpoints and debug routes, and add a review of the
   route table to the release process.
-- **References:** OWASP ASVS v5.0.0, V15.2.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V15.2.3 — <https://asvs.owasp.org/>
 
 ### WEB-ARCH-004 Secure Defaults Are Used Throughout the Application
 
@@ -177,8 +176,7 @@ restarts a service.
 - **Expected Result:** The application's defaults are secure.
 - **Evidence:** The default configuration and the documentation.
 - **Remediation:** Change the defaults to secure values, and document the change.
-- **References:** OWASP ASVS v5.0.0, V15.2.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-ARCH-005 Components Are Isolated From One Another
 
@@ -204,8 +202,8 @@ restarts a service.
 - **Evidence:** The deployment configuration and the network configuration.
 - **Remediation:** Isolate the components by runtime or network, and remove shared
   credentials and connections.
-- **References:** OWASP ASVS v5.0.0, V15.2.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
 
 ### WEB-ARCH-006 Trust Boundaries Are Defined in Code
 
@@ -232,8 +230,7 @@ restarts a service.
 - **Evidence:** The source code and the architecture documentation.
 - **Remediation:** Define the trust boundaries in the framework or middleware, and
   document them.
-- **References:** OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SA-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-ARCH-007 Dependencies Are Isolated and Pinned
 
@@ -261,8 +258,8 @@ restarts a service.
   configuration.
 - **Remediation:** Pin the dependencies, add the review process, and add the scan to
   the pipeline.
-- **References:** OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SA-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V15.1.2, V15.2.4 — <https://asvs.owasp.org/>
 
 ### WEB-ARCH-008 The Architecture Is Reviewed for Security
 
@@ -289,8 +286,7 @@ restarts a service.
 - **Evidence:** The review process and the review records.
 - **Remediation:** Introduce a security architecture review, and add it to the
   design process.
-- **References:** OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-ARCH-009 The Application Uses a Secure Development Lifecycle
 
@@ -313,8 +309,7 @@ restarts a service.
 - **Evidence:** The lifecycle documentation and the compliance records.
 - **Remediation:** Document the secure development lifecycle and integrate it into
   the development process.
-- **References:** OWASP ASVS v5.0.0, V15.3.1 — <https://asvs.owasp.org/>; NIST SP
-  800-218, Secure Software Development Framework —
+- **References:** NIST SP 800-218, Secure Software Development Framework —
   <https://csrc.nist.gov/pubs/sp/800/218/final>
 
 ## 6. Assessment Summary

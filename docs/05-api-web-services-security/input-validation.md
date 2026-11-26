@@ -1,18 +1,19 @@
 # API Input Validation Security Checklist
 
-| Field | Value |
-|---|---|
-| **Document ID** | `API-INPUT` |
-| **Domain** | 05 — API & Web Services Security |
-| **Lifecycle State** | Draft |
-| **Review State** | Authoring Complete |
-| **Version** | 1.0.0 |
-| **Date** | 2026-11-20 |
-| **Target Audience** | API engineers, backend developers, security auditors, and DevSecOps practitioners |
+## Metadata
 
----
+- **Checklist ID:** API-INPUT
+- **Domain:** 05 · API & Web Services Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, partner, and internal APIs and web services
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Overview
+## 1. Purpose
 
 Input validation is the foundational security defense for application programming interfaces, ensuring that all data received across
 untrusted network boundaries conforms strictly to expected syntactic, structural, and semantic requirements before application business
@@ -25,13 +26,13 @@ enforcing explicit constraints on media types, character encodings, payload size
 types. By rejecting non-conforming requests at the ingress gateway or framework middleware layer, organizations prevent memory
 exhaustion, algorithmic denial-of-service, buffer manipulation, parser confusion, and downstream injection flaws.
 
-## 2. Purpose and Scope
-
 This checklist defines mandatory and recommended security controls for validating, parsing, and constraining incoming API request
 data. It maps directly to OWASP API Security Top 10 (2023) API4:2023 (Unrestricted Resource Consumption) and API8:2023 (Security
 Misconfiguration), as well as OWASP ASVS v5.0.0 and OpenAPI Initiative specifications.
 
-The scope of this checklist encompasses:
+## 2. Scope
+
+**In scope**
 
 - Machine-readable contract enforcement using OpenAPI 3.x and JSON Schema specifications.
 - Content-Type and character set whitelisting and HTTP 415 rejection.
@@ -41,11 +42,15 @@ The scope of this checklist encompasses:
 - Structural recursion depth bounds and array collection size limits.
 - Secure deserialization parser hardening against injection and resource depletion.
 
-*Out of Scope:* Broken Object Property Level Authorization (BOPLA / Mass Assignment) and response output filtering are owned exclusively
-by [`output-filtering.md`](output-filtering.md). Injection mitigations for SQL, OS commands, and server-side templates are covered in
-Domain 04 (`WEB-SQLI`, `WEB-COMM`).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Broken Object Property Level Authorization (BOPLA / Mass Assignment) and response output filtering are owned exclusively
+- by [`output-filtering.md`](output-filtering.md). Injection mitigations for SQL, OS commands, and server-side templates are covered in
+- Domain 04 (`WEB-SQLI`, `WEB-CMDTEMPL`).
+
+## 3. Applicability
+
+These requirements apply across all systems and service boundaries defined in Scope above.
 
 API input validation requires a systematic, multi-stage inspection pipeline:
 
@@ -61,7 +66,15 @@ API input validation requires a systematic, multi-stage inspection pipeline:
 5. **Safe Deserialization:** Object deserializers are restricted to safe types, disabling dynamic polymorphic class instantiation and
    external entity resolution.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read access to API gateway definitions, service configuration,
+  authentication/validation middleware, and OpenAPI/GraphQL schemas.
+- **Permissions:** Read-only access to staging or test API endpoints and configuration repositories.
+- **Preparation:** Confirm endpoint inventory and coordinate test traffic windows with API service
+  owners.
+- **Authorisation:** Verification must be executed by, or with written authorization of, the API and
+  platform owners within agreed scope.
 
 Assessing API input validation requires automated fuzzing, contract auditing, and negative payload injection:
 
@@ -73,6 +86,13 @@ Assessing API input validation requires automated fuzzing, contract auditing, an
   gateway terminates the connection with HTTP `413 Content Too Large` without buffering the entire stream.
 - **Deep Nesting and DoS Probing:** Transmit payloads with 50+ levels of nested objects or million-item arrays to confirm that parser
   depth limits abort processing without CPU or memory spikes.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
 
 ## 5. Security Checklist
 
@@ -230,8 +250,8 @@ Assessing API input validation requires automated fuzzing, contract auditing, an
 - **Evidence:** Automated parser stress-test logs demonstrating safe rejection of deep structures without memory or thread degradation.
 - **Remediation:** Configure parser options with strict depth limits (e.g., Jackson `StreamReadConstraints.builder().maxNestingDepth(10)`
   or custom JSON parsing middleware with depth constraints).
-- **References:** OWASP ASVS v5.0.0, V1.4.3, V4.3.1 — <https://asvs.owasp.org/>; OWASP API Security
-  Top 10 (2023), API4:2023 — <https://api-security.owasp.org/>
+- **References:** OWASP API Security Top 10 (2023), API4:2023 — <https://api-security.owasp.org/>; OWASP
+  ASVS v5.0.0, V15.1.3, V15.2.2 — <https://asvs.owasp.org/>
 
 ### API-INPUT-007 Safe Deserialization and Parser Hardening
 
@@ -294,6 +314,27 @@ and is independent of the assessment result.
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
-**Assessor:** *To be completed during the assessment*
-**Assessment Date:** *To be completed during the assessment*
-**Target System:** *To be completed during the assessment*
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- OpenAPI Specification (3.1.0) — <https://spec.openapis.org/oas/v3.1.0> — Apache-2.0
+- JSON Schema Specification (2020-12) — <https://json-schema.org/> — BSD-style
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- IETF HTTP Semantics (RFC 9110) — <https://www.rfc-editor.org/info/rfc9110> — IETF-TRUST-LEGAL
+- IETF Additional HTTP Status Codes (RFC 6585) (RFC 6585) — <https://www.rfc-editor.org/info/rfc6585> — IETF
+  Trust Legal Provisions
+- IETF URI Generic Syntax (RFC 3986) — <https://www.rfc-editor.org/info/rfc3986> — IETF-TRUST-LEGAL
+- OWASP API Security Top 10 (2023) — <https://api-security.owasp.org/> — CC-BY-SA-4.0
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

@@ -66,6 +66,18 @@ def _yaml_quote(value: str) -> str:
     return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+def _yaml_title(value: str) -> str:
+    """Return a YAML-safe title scalar, quoting only when syntax requires it."""
+    if not value:
+        return '""'
+    needs_quote = (
+        ": " in value
+        or " #" in value
+        or value[0] in ("-", "?", "[", "]", "{", "}", "#", "&", "*", "!", "|", ">", "'", '"', "%", "@", "`")
+    )
+    return _yaml_quote(value) if needs_quote else value
+
+
 def _document_title(path: Path) -> str:
     """Return the level-one heading of a document, or a title derived from its name.
 
@@ -124,18 +136,18 @@ def build_nav_yaml(root: Path) -> str:
     for name in OVERVIEW_PAGES:
         target = root / "docs" / name
         if target.is_file():
-            lines.append(f"- {OVERVIEW_TITLES[name]}: {name}")
+            lines.append(f"- {_yaml_title(OVERVIEW_TITLES[name])}: {name}")
 
     lines.append("- Security Domains:")
     for domain in SECURITY_DOMAINS:
         title = DOMAIN_TITLES.get(domain, domain.replace("-", " ").title())
         entries = _collect(root, f"docs/{domain}")
-        lines.append(f"  - {title}:")
+        lines.append(f"  - {_yaml_title(title)}:")
         lines.append(f"      - Overview: {domain}/index.md")
         for entry_title, entry_path in entries:
             if entry_path.endswith("index.md"):
                 continue
-            lines.append(f"      - {entry_title}: {entry_path}")
+            lines.append(f"      - {_yaml_title(entry_title)}: {entry_path}")
 
     for directory, title in (
         ("docs/profiles", SECTION_TITLES["profiles"]),
@@ -145,12 +157,12 @@ def build_nav_yaml(root: Path) -> str:
         entries = _collect(root, directory)
         if not entries:
             continue
-        lines.append(f"- {title}:")
+        lines.append(f"- {_yaml_title(title)}:")
         for entry_title, entry_path in entries:
             if entry_path.endswith("index.md"):
                 lines.append(f"  - Overview: {entry_path}")
             else:
-                lines.append(f"  - {entry_title}: {entry_path}")
+                lines.append(f"  - {_yaml_title(entry_title)}: {entry_path}")
 
     return "\n".join(lines) + "\n"
 

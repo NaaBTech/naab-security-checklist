@@ -1,12 +1,19 @@
 # Kubernetes Security Checklist
 
-**Checklist ID:** CTR-K8S
-**Domain:** 08 · Container & Orchestration Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** CTR-K8S
+- **Domain:** 08 · Container & Orchestration Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** Container hosts, OCI images, container registries, and Kubernetes clusters
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Kubernetes is the leading open-source container orchestration platform, coordinating compute, networking,
 and storage resources across distributed clusters. Because Kubernetes controls the execution of all
@@ -26,7 +33,54 @@ kubelet authentication rejects anonymous requests, etcd enforces mutual TLS, wor
 are hardened, the NodeRestriction admission plugin limits node privilege escalation, and managed cluster
 responsibilities are audited.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Kubernetes API Server Network Access Restriction and Private Endpoint Isolation (`CTR-K8S-001`)
+- Kubelet API Authentication and Authorization Hardening (`CTR-K8S-002`)
+- etcd Datastore Cryptographic Protection and Mutual TLS Authentication (`CTR-K8S-003`)
+- Kubernetes Node Operating System Hardening and Kernel Parameter Configuration (`CTR-K8S-004`)
+- Node Authorization and NodeRestriction Admission Plugin Enforcement (`CTR-K8S-005`)
+- Managed Kubernetes Shared Responsibility Boundary Definition (EKS, AKS, GKE) (`CTR-K8S-006`)
+- Control Plane Component Communication Encryption and Token Isolation (`CTR-K8S-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 08 · Container & Orchestration Security and cross-cutting
+  host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All self-hosted and managed Kubernetes clusters (EKS, AKS, GKE).
+- All Kubernetes worker nodes across self-hosted and customer-managed node pools.
+- All Kubernetes control planes across self-hosted and cloud-managed environments.
+- All Kubernetes worker node operating systems.
+- All Kubernetes API server configurations across self-hosted and managed clusters.
+- All organizations utilizing managed Kubernetes platforms.
+- All Kubernetes control planes and cluster PKI deployments.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to Docker daemon / container runtime configuration, OCI
+  registries, cluster `kubeconfig` (audit RBAC), and IaC/Helm/GitOps manifests.
+- **Permissions:** Cluster read-only RBAC permissions, registry metadata read access, and host runtime
+  inspection (`docker info`, `crictl info`).
+- **Preparation:** Identify target cluster versions, CNI plugins, admission policy engines, and exempt
+  system namespaces prior to assessment.
+- **Authorisation:** Verification must be executed with written authorization of platform engineering;
+  intrusive pod/admission probes must target staging or isolated test namespaces.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CTR-K8S-001 Kubernetes API Server Network Access Restriction and Private Endpoint Isolation
 
@@ -53,11 +107,10 @@ responsibilities are audited.
 - **Evidence:** Cloud CLI cluster endpoint configuration outputs and firewall rule dump manifests.
 - **Remediation:** Disable public API server endpoint access in cluster settings (e.g. set endpointPublicAccess to false in EKS,
   or enable private cluster mode in AKS/GKE). Connect via corporate VPN or bastion host.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-4, SC-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-K8S-002 Kubelet API Authentication and Authorization Hardening
 
@@ -83,11 +136,10 @@ responsibilities are audited.
 - **Evidence:** JSON configuration extract from kubelet configz API endpoint for cluster worker nodes.
 - **Remediation:** Update /var/lib/kubelet/config.yaml or the node pool kubelet configuration to set
   'authentication.anonymous.enabled: false', 'authorization.mode: Webhook', and 'readOnlyPort: 0'. Restart the kubelet service.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, IA-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, IA-2 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-K8S-003 etcd Datastore Cryptographic Protection and Mutual TLS Authentication
 
@@ -114,11 +166,10 @@ responsibilities are audited.
 - **Evidence:** YAML manifest extract from etcd static pod definition or cloud CLI encryption configuration output.
 - **Remediation:** Enable '--client-cert-auth=true' and provide dedicated TLS certificate paths in etcd manifests. In managed
   clusters, enable envelope encryption with a customer-managed KMS key upon cluster creation.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SC-8, SC-13, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V14.2.4 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SC-8, SC-13, SC-28 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-K8S-004 Kubernetes Node Operating System Hardening and Kernel Parameter Configuration
 
@@ -146,11 +197,10 @@ responsibilities are audited.
 - **Evidence:** Kubectl node info output and sysctl verification command transcripts from cluster worker nodes.
 - **Remediation:** Deploy nodes using hardened container-optimized operating systems (e.g. AWS Bottlerocket or Azure Linux). Apply
   CIS kernel hardening profiles via node initialization scripts (cloud-init or daemonsets).
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, CM-6, CM-7, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.2 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, CM-6, CM-7, SI-4 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-K8S-005 Node Authorization and NodeRestriction Admission Plugin Enforcement
 
@@ -176,11 +226,10 @@ responsibilities are audited.
   report.
 - **Remediation:** Add 'NodeRestriction' to the '--enable-admission-plugins' argument and include 'Node' in '--authorization-mode'
   within the API server static pod manifest. Restart the API server.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, AC-6 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-K8S-006 Managed Kubernetes Shared Responsibility Boundary Definition (EKS, AKS, GKE)
 
@@ -207,11 +256,10 @@ responsibilities are audited.
 - **Evidence:** Shared responsibility matrix document and cluster node pool configuration audit reports.
 - **Remediation:** Draft and maintain an explicit Kubernetes shared responsibility matrix. Automate node group rolling updates to
   maintain alignment with current patched provider AMI/VHD releases.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, CM-2, SA-9 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, CM-2, SA-9 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-K8S-007 Control Plane Component Communication Encryption and Token Isolation
 
@@ -238,8 +286,62 @@ responsibilities are audited.
 - **Evidence:** API server manifest excerpts and PKI certificate inspection logs.
 - **Remediation:** Generate dedicated, distinct private keys for service account token signing (e.g. sa.key and sa.pub). Ensure
   kube-apiserver uses distinct flags for CA and service account signing.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, SC-8, SC-12, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SC-8, SC-12, SC-13 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CTR-K8S-001 | Kubernetes API Server Network Access Restriction and Private Endpoint Isolation | Required | NOT-TESTED | | | | |
+| CTR-K8S-002 | Kubelet API Authentication and Authorization Hardening | Required | NOT-TESTED | | | | |
+| CTR-K8S-003 | etcd Datastore Cryptographic Protection and Mutual TLS Authentication | Required | NOT-TESTED | | | | |
+| CTR-K8S-004 | Kubernetes Node Operating System Hardening and Kernel Parameter Configuration | Required | NOT-TESTED | | | | |
+| CTR-K8S-005 | Node Authorization and NodeRestriction Admission Plugin Enforcement | Required | NOT-TESTED | | | | |
+| CTR-K8S-006 | Managed Kubernetes Shared Responsibility Boundary Definition (EKS, AKS, GKE) | Required | NOT-TESTED | | | | |
+| CTR-K8S-007 | Control Plane Component Communication Encryption and Token Isolation | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Kubernetes Documentation — <https://kubernetes.io/docs/home/> — CC-BY-4.0
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-190 Application Container Security Guide (1) — <https://csrc.nist.gov/pubs/sp/800/190/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

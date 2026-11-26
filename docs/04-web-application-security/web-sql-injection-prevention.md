@@ -76,8 +76,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** All queries are parameterized.
 - **Evidence:** The source code.
 - **Remediation:** Replace concatenation with parameterized queries.
-- **References:** OWASP ASVS v5.0.0, V1.2.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.2.4 — <https://asvs.owasp.org/>
 
 ### WEB-SQLI-002 ORM Safety Is Verified
 
@@ -97,8 +97,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** ORM is used safely.
 - **Evidence:** The source code.
 - **Remediation:** Use the ORM's parameterized methods.
-- **References:** OWASP ASVS v5.0.0, V1.2.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.2.4 — <https://asvs.owasp.org/>
 
 ### WEB-SQLI-003 Input Is Validated Before Database Use
 
@@ -117,8 +117,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Input is validated before database use.
 - **Evidence:** The source code.
 - **Remediation:** Add validation before database use.
-- **References:** OWASP ASVS v5.0.0, V1.2.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.2.4, V2.2.1 — <https://asvs.owasp.org/>
 
 ### WEB-SQLI-004 Stored Procedures Are Used Safely
 
@@ -159,8 +159,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** NoSQL queries are safe.
 - **Evidence:** The source code.
 - **Remediation:** Use parameterized NoSQL queries.
-- **References:** OWASP ASVS v5.0.0, V1.2.5 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.2.4 — <https://asvs.owasp.org/>
 
 ### WEB-SQLI-006 LDAP Filters Are Safe
 
@@ -222,8 +222,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Database errors are not exposed.
 - **Evidence:** The test result and the log entries.
 - **Remediation:** Suppress database errors in responses.
-- **References:** OWASP ASVS v5.0.0, V1.2.8 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V16.5.1 — <https://asvs.owasp.org/>
 
 ### WEB-SQLI-009 Database Permissions Are Least Privilege
 
@@ -246,8 +246,8 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Database permissions are least privilege.
 - **Evidence:** The database permissions.
 - **Remediation:** Reduce the database account's permissions.
-- **References:** OWASP ASVS v5.0.0, V1.2.9 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V13.2.2 — <https://asvs.owasp.org/>
 
 ## 6. Assessment Summary
 

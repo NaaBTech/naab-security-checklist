@@ -29,7 +29,7 @@ the extension, the inspection of the content, the handling of the file name, the
 isolation of the storage location, the scanning of the content, and the
 authorisation of the act of uploading. The requirements are drawn from OWASP ASVS
 V5 File Handling and V14 Data Protection, with OWASP Top 10:2025 categories A01,
-A03, A04 and A08 providing the risk framing.
+A05, A06 and A08 providing the risk framing.
 
 ## 2. Scope
 

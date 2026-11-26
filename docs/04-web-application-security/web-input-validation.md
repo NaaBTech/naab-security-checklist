@@ -77,8 +77,8 @@ All controls are read-only.
 - **Expected Result:** Input validation is architectured.
 - **Evidence:** The strategy document and the source code.
 - **Remediation:** Define and implement the validation strategy.
-- **References:** OWASP ASVS v5.0.0, V1.1.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.1.1, V2.1.1 — <https://asvs.owasp.org/>
 
 ### WEB-INPUT-002 Allowlist Validation Is Used
 
@@ -98,8 +98,8 @@ All controls are read-only.
 - **Expected Result:** Allowlist validation is used.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Replace blocklists with allowlists.
-- **References:** OWASP ASVS v5.0.0, V1.1.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V2.2.1 — <https://asvs.owasp.org/>
 
 ### WEB-INPUT-003 Input Is Canonicalized Before Validation
 
@@ -120,8 +120,8 @@ All controls are read-only.
 - **Expected Result:** Input is canonicalized before validation.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Canonicalize before validating.
-- **References:** OWASP ASVS v5.0.0, V1.1.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.1.1 — <https://asvs.owasp.org/>
 
 ### WEB-INPUT-004 Validation Is Enforced Server-Side
 
@@ -141,8 +141,8 @@ All controls are read-only.
 - **Expected Result:** Validation is enforced server-side.
 - **Evidence:** The test result.
 - **Remediation:** Add server-side validation.
-- **References:** OWASP ASVS v5.0.0, V1.1.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V2.2.2 — <https://asvs.owasp.org/>
 
 ### WEB-INPUT-005 Input Length Limits Are Enforced
 
@@ -162,8 +162,8 @@ All controls are read-only.
 - **Expected Result:** Length limits are enforced.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Add length limits to all input fields.
-- **References:** OWASP ASVS v5.0.0, V1.1.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.3.3, V4.2.5 — <https://asvs.owasp.org/>
 
 ### WEB-INPUT-006 Input Type Is Validated
 
@@ -183,8 +183,8 @@ All controls are read-only.
 - **Expected Result:** Input type is validated.
 - **Evidence:** The test result.
 - **Remediation:** Add type validation.
-- **References:** OWASP ASVS v5.0.0, V1.1.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V2.2.1, V15.3.5 — <https://asvs.owasp.org/>
 
 ### WEB-INPUT-007 Input Encoding Is Validated
 
@@ -203,8 +203,8 @@ All controls are read-only.
 - **Expected Result:** Input encoding is validated.
 - **Evidence:** The test result.
 - **Remediation:** Add encoding validation.
-- **References:** OWASP ASVS v5.0.0, V1.1.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.1.1, V4.1.1 — <https://asvs.owasp.org/>
 
 ### WEB-INPUT-008 Validation Errors Are Handled Securely
 
@@ -224,8 +224,8 @@ All controls are read-only.
 - **Expected Result:** Validation errors are generic and logged.
 - **Evidence:** The test result and the log entries.
 - **Remediation:** Use generic error messages and add logging.
-- **References:** OWASP ASVS v5.0.0, V1.1.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V16.5.1, V16.5.3 — <https://asvs.owasp.org/>
 
 ## 6. Assessment Summary
 

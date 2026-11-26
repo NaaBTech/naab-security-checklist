@@ -1,16 +1,19 @@
 # Cloud Backup and Disaster Recovery Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-BACKUP
-**Last Reviewed:** 2026-11-21
+## Metadata
 
----
+- **Checklist ID:** CLD-BACKUP
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-21
+- **Last Reviewed:** 2026-11-21
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Cloud backup and disaster recovery architectures provide the ultimate operational safety net against catastrophic ransomware attacks,
 data corruption, malicious administrative sabotage, and regional cloud infrastructure outages. In cloud environments, backups are
@@ -22,9 +25,9 @@ cloud backup and disaster recovery across AWS, Azure, and Google Cloud Platform.
 isolated cross-account and cross-region backup vaults, Write Once Read Many (WORM) immutability, cryptographic key separation, automated
 non-disruptive restore validation, multi-party access approval (M-of-N), and Infrastructure as Code (IaC) failover orchestration.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Centralized cloud backup services: AWS Backup, Azure Backup, Google Cloud Backup and DR Service.
 - Protected data sources: Virtual machine block storage, relational databases (RDS, SQL Database, Cloud SQL), object storage,
@@ -36,7 +39,9 @@ The scope of this checklist encompasses:
 - Privileged access governance, separation of backup administrative duties, and multi-person authorization workflows.
 - Disaster recovery failover automation, pilot light / warm standby topologies, and declarative IaC environment reconstruction.
 
-## 3. Key Concepts and Architecture
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Enterprise cloud backup resilience requires four defense-in-depth isolation boundaries:
 
@@ -51,7 +56,16 @@ Enterprise cloud backup resilience requires four defense-in-depth isolation boun
 5. **Continuous Restore Drills:** Backups that are not validated cannot be relied upon. Automated CI/CD pipelines restore production
    snapshots into isolated sandbox environments periodically, verifying data integrity and verifying recovery time objectives (RTO).
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Auditors and security engineers evaluating cloud backup and disaster recovery MUST:
 
@@ -70,9 +84,14 @@ Auditors and security engineers evaluating cloud backup and disaster recovery MU
 7. **Evaluate Disaster Recovery Runbooks:** Test automated Infrastructure as Code (IaC) failover scripts to verify that secondary
    regions can be provisioned rapidly from cold or warm standby states.
 
----
+### Verification safety
 
-## 5. Security Controls and Verifiable Requirements
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-BACKUP-001 Centralized Cloud Backup Governance and Policy Automation
 
@@ -300,24 +319,58 @@ Auditors and security engineers evaluating cloud backup and disaster recovery MU
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
   Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-BACKUP-001` | Centralized Cloud Backup Governance and Policy Automation | Required | Draft | Automated |
-| `CLD-BACKUP-002` | Cross-Account and Cross-Region Backup Vault Isolation | Required | Draft | Automated |
-| `CLD-BACKUP-003` | Immutable Backups and WORM Protection Against Ransomware | Required | Draft | Automated |
-| `CLD-BACKUP-004` | Cryptographic Protection of Backup Archives Using Customer Managed Keys | Required | Draft | Automated |
-| `CLD-BACKUP-005` | Automated Backup Verification and Periodic Non-Disruptive Restore Testing | Required | Draft | Automated |
-| `CLD-BACKUP-006` | Backup Access Control, Separation of Duties, and Multi-Person Approval | Required | Draft | Automated |
-| `CLD-BACKUP-007` | Disaster Recovery Orchestration and Infrastructure-as-Code Failover Automation | Recommended | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-BACKUP-001 | Centralized Cloud Backup Governance and Policy Automation | Required | NOT-TESTED | | | | |
+| CLD-BACKUP-002 | Cross-Account and Cross-Region Backup Vault Isolation | Required | NOT-TESTED | | | | |
+| CLD-BACKUP-003 | Immutable Backups and WORM Protection Against Ransomware | Required | NOT-TESTED | | | | |
+| CLD-BACKUP-004 | Cryptographic Protection of Backup Archives Using Customer Managed Keys | Required | NOT-TESTED | | | | |
+| CLD-BACKUP-005 | Automated Backup Verification and Periodic Non-Disruptive Restore Testing | Required | NOT-TESTED | | | | |
+| CLD-BACKUP-006 | Backup Access Control, Separation of Duties, and Multi-Person Approval | Required | NOT-TESTED | | | | |
+| CLD-BACKUP-007 | Disaster Recovery Orchestration and Infrastructure-as-Code Failover Automation | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
+- Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
+  MICROSOFT-PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
 
 ---
 
-## 7. Change History
-
-| Date | Version | Author | Description |
-|---|---|---|---|
-| 2026-11-21 | 1.0.0 | Security Engineering | Initial release of Cloud Backup and Disaster Recovery Security Checklist. |
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

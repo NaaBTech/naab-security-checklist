@@ -1,16 +1,20 @@
 # Database Monitoring Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-MONITOR
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-MONITOR
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Continuous monitoring of database performance, resource utilization, and operational events is vital for maintaining high
 availability, detecting emerging security incidents, and diagnosing abnormal workload behavior. While security auditing tracks
@@ -20,9 +24,9 @@ This checklist provides concrete, verifiable technical requirements for database
 collection, connection threshold alerting, slow query profiling with parameter sanitization, deadlock detection, privileged event
 alerting, and seamless integration with Security Operations Centers (SOC) and incident response automation.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Real-time database engine telemetry, health metrics, and listener availability monitoring.
 - Connection pool utilization, active connection spikes, and starvation alerting.
@@ -32,10 +36,14 @@ The scope of this checklist encompasses:
 - Telemetry masking ensuring diagnostic schemas (`pg_stat_statements`, `performance_schema`) do not store plaintext secrets.
 - Integration with application performance monitoring (APM) and centralized security incident response systems.
 
-*Out of Scope:* Compliance and forensic audit logging is detailed in [`database-auditing.md`](database-auditing.md).
-Operating system CPU and memory threshold metrics are governed in Domain 03 (`LNX-MON` and `WIN-MON`).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Compliance and forensic audit logging is detailed in [`database-auditing.md`](database-auditing.md).
+- Operating system security auditing and telemetry collection are governed in Domain 03 (`SRV-AUDIT` and `WND-EVT`).
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Securing database monitoring requires balancing deep diagnostic visibility against data exposure risks:
 
@@ -50,7 +58,16 @@ Securing database monitoring requires balancing deep diagnostic visibility again
 4. **Anomalous Behavioral Alerts:** Beyond standard infrastructure metrics, monitoring systems must evaluate behavioral anomalies—such
    as an unexpected drop in transactions, queries scanning millions of rows, or mass data modifications during off-peak hours.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 - Administrative or monitoring query privileges (`pg_monitor`, `PROCESS`, `VIEW SERVER STATE`).
 - Access to database performance schema configurations (`postgresql.conf`, `my.cnf`, Query Store properties).
@@ -58,9 +75,14 @@ Securing database monitoring requires balancing deep diagnostic visibility again
 - Inspection of active alert rules, notification routing (PagerDuty, Slack), and escalation policies.
 - Query interface access to performance catalog views (`pg_stat_activity`, `sys.dm_exec_requests`).
 
----
+### Verification safety
 
-## 5. Security Controls
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-MONITOR-001 Real-Time Engine Telemetry and Listener Availability Probing
 
@@ -249,28 +271,62 @@ Securing database monitoring requires balancing deep diagnostic visibility again
 - **References:** NIST SP 800-53 Rev. 5, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-MONITOR-001` | Real-Time Engine Telemetry and Listener Availability Probing | Required | Draft | Automated |
-| `DB-MONITOR-002` | Connection Pool Saturation and Concurrency Alerting | Required | Draft | Automated |
-| `DB-MONITOR-003` | Slow Query Profiling and Query Performance Sanitization | Required | Draft | Automated |
-| `DB-MONITOR-004` | Automated Lock Contention, Blocked Query, and Deadlock Detection | Required | Draft | Automated |
-| `DB-MONITOR-005` | Immediate Alerting on High-Impact Administrative Operations | Required | Draft | Automated |
-| `DB-MONITOR-006` | Storage Capacity, Disk Growth, and Tablespace Headroom Monitoring | Required | Draft | Automated |
-| `DB-MONITOR-007` | Access Control and Principle of Least Privilege for Monitoring Agents | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-MONITOR-001 | Real-Time Engine Telemetry and Listener Availability Probing | Required | NOT-TESTED | | | | |
+| DB-MONITOR-002 | Connection Pool Saturation and Concurrency Alerting | Required | NOT-TESTED | | | | |
+| DB-MONITOR-003 | Slow Query Profiling and Query Performance Sanitization | Required | NOT-TESTED | | | | |
+| DB-MONITOR-004 | Automated Lock Contention, Blocked Query, and Deadlock Detection | Required | NOT-TESTED | | | | |
+| DB-MONITOR-005 | Immediate Alerting on High-Impact Administrative Operations | Required | NOT-TESTED | | | | |
+| DB-MONITOR-006 | Storage Capacity, Disk Growth, and Tablespace Headroom Monitoring | Required | NOT-TESTED | | | | |
+| DB-MONITOR-007 | Access Control and Principle of Least Privilege for Monitoring Agents | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+
+**Related checklists**
+
+- [database-access-control.md](database-access-control.md) (`DB-ACCESS`)
+- [database-privilege-management.md](database-privilege-management.md) (`DB-PRIV`)
+- [`database-auditing.md`](database-auditing.md) (`DB-AUDIT`)
+- [`database-availability-resilience.md`](database-availability-resilience.md) (`DB-AVAIL`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/06-database-security/database-access-control.md` (`DB-ACCESS`)
-- `docs/06-database-security/database-privilege-management.md` (`DB-PRIV`)
-- [`database-auditing.md`](database-auditing.md) (`DB-AUDIT`)
-- [`database-availability-resilience.md`](database-availability-resilience.md) (`DB-AVAIL`)
-- NIST SP 800-53 Rev. 5: AC-6, AU-3, AU-6, CP-2, SC-5, SI-4
-- CIS Benchmarks: Database Server Monitoring & Logging
-- OWASP ASVS v5.0.0: Chapter V16 (Security Logging and Error Handling)
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

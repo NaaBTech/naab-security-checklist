@@ -1,12 +1,19 @@
 # Kubernetes Audit Logging Checklist
 
-**Checklist ID:** CTR-AUDIT
-**Domain:** 08 · Container & Orchestration Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** CTR-AUDIT
+- **Domain:** 08 · Container & Orchestration Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** Container hosts, OCI images, container registries, and Kubernetes clusters
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Kubernetes API server audit logging provides a chronological, tamper-evident record of all operations
 executed against the cluster control plane. Audit logs document the identity of actors requesting actions,
@@ -27,7 +34,53 @@ stages, secrets data is masked at Metadata level, audit streams reach centralize
 fire on privilege escalations and exec calls, logs are retained immutably, and managed cloud control plane
 logging is activated.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- API Server Audit Logging Enablement and AuditPolicy Configuration (`CTR-AUDIT-001`)
+- Audit Stage and Level Granularity for Security-Critical Operations (`CTR-AUDIT-002`)
+- Sensitive Data Sanitization in Audit Records (`CTR-AUDIT-003`)
+- Tamper-Resistant Centralized Audit Log Streaming (`CTR-AUDIT-004`)
+- Real-Time Detection and Alerting on High-Risk API Operations (`CTR-AUDIT-005`)
+- Audit Log Retention and Immutability Governance (`CTR-AUDIT-006`)
+- Managed Kubernetes Audit Logging Architecture (EKS, AKS, GKE) (`CTR-AUDIT-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 08 · Container & Orchestration Security and cross-cutting
+  host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All Kubernetes control planes across self-hosted and cloud-managed environments.
+- All Kubernetes AuditPolicy configurations.
+- All Kubernetes clusters across self-hosted and cloud environments.
+- All security monitoring and SIEM integrations with Kubernetes audit streams.
+- All centralized audit log archives.
+- All managed cloud Kubernetes clusters (EKS, AKS, GKE).
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to Docker daemon / container runtime configuration, OCI
+  registries, cluster `kubeconfig` (audit RBAC), and IaC/Helm/GitOps manifests.
+- **Permissions:** Cluster read-only RBAC permissions, registry metadata read access, and host runtime
+  inspection (`docker info`, `crictl info`).
+- **Preparation:** Identify target cluster versions, CNI plugins, admission policy engines, and exempt
+  system namespaces prior to assessment.
+- **Authorisation:** Verification must be executed with written authorization of platform engineering;
+  intrusive pod/admission probes must target staging or isolated test namespaces.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CTR-AUDIT-001 API Server Audit Logging Enablement and AuditPolicy Configuration
 
@@ -52,11 +105,10 @@ logging is activated.
 - **Evidence:** API server manifest inspection transcript and audit policy YAML configuration document.
 - **Remediation:** Enable '--audit-policy-file=/etc/kubernetes/audit-policy.yaml' and '--audit-log-
   path=/var/log/kubernetes/audit.log' in the API server static pod manifest. Restart kube-apiserver.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AU-2, AU-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AU-2, AU-12 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-AUDIT-002 Audit Stage and Level Granularity for Security-Critical Operations
 
@@ -80,11 +132,10 @@ logging is activated.
 - **Evidence:** AuditPolicy YAML manifest excerpt demonstrating rule stratification by resource criticality.
 - **Remediation:** Update /etc/kubernetes/audit-policy.yaml to configure high-level audit rules for RBAC and exec resources, and
   Metadata/None rules for node status and health checks. Restart the API server.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AU-2, AU-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AU-2, AU-3 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-AUDIT-003 Sensitive Data Sanitization in Audit Records
 
@@ -109,11 +160,10 @@ logging is activated.
 - **Evidence:** AuditPolicy configuration extract and sample audit log entries confirming absent secret payloads.
 - **Remediation:** Add a rule to /etc/kubernetes/audit-policy.yaml specifying 'level: Metadata' for 'resources: ["secrets",
   "configmaps"]' prior to broader catch-all rules.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AU-3, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V14.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AU-3, SC-28 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-AUDIT-004 Tamper-Resistant Centralized Audit Log Streaming
 
@@ -139,11 +189,10 @@ logging is activated.
   transcripts.
 - **Remediation:** Configure '--audit-webhook-config-file' pointing to an external logging endpoint or deploy Fluent Bit as a
   DaemonSet to tail and ship /var/log/kubernetes/audit.log to the central SIEM.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AU-9, AU-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AU-9, AU-11 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-AUDIT-005 Real-Time Detection and Alerting on High-Risk API Operations
 
@@ -169,11 +218,10 @@ logging is activated.
 - **Evidence:** SIEM detection rule export manifests and alert notification transcripts from validation tests.
 - **Remediation:** Configure alert rules in the central SIEM or Falco/Prometheus for high-risk verbs (e.g., 'create' on
   'pods/exec', modifications to 'clusterrolebindings', and requests from 'system:anonymous').
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AU-6, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AU-6, SI-4 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-AUDIT-006 Audit Log Retention and Immutability Governance
 
@@ -197,11 +245,10 @@ logging is activated.
 - **Evidence:** Cloud storage bucket retention configuration documents and compliance archive audit records.
 - **Remediation:** Enable S3 Object Lock in Compliance mode or Azure Blob immutability on the central audit log bucket,
   configuring a default retention period of 365 days.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AU-9, AU-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AU-9, AU-11 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-AUDIT-007 Managed Kubernetes Audit Logging Architecture (EKS, AKS, GKE)
 
@@ -227,8 +274,62 @@ logging is activated.
 - **Evidence:** Cloud CLI command output demonstrating enabled cluster logging categories for the managed cluster.
 - **Remediation:** Enable control plane logging via cloud CLI: 'aws eks update-cluster-config --name <cluster> --logging
   file://cluster-logging.json' or enable AKS diagnostic settings streaming kube-audit logs.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AU-2, AU-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AU-2, AU-12 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CTR-AUDIT-001 | API Server Audit Logging Enablement and AuditPolicy Configuration | Required | NOT-TESTED | | | | |
+| CTR-AUDIT-002 | Audit Stage and Level Granularity for Security-Critical Operations | Required | NOT-TESTED | | | | |
+| CTR-AUDIT-003 | Sensitive Data Sanitization in Audit Records | Required | NOT-TESTED | | | | |
+| CTR-AUDIT-004 | Tamper-Resistant Centralized Audit Log Streaming | Required | NOT-TESTED | | | | |
+| CTR-AUDIT-005 | Real-Time Detection and Alerting on High-Risk API Operations | Required | NOT-TESTED | | | | |
+| CTR-AUDIT-006 | Audit Log Retention and Immutability Governance | Required | NOT-TESTED | | | | |
+| CTR-AUDIT-007 | Managed Kubernetes Audit Logging Architecture (EKS, AKS, GKE) | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Kubernetes Documentation — <https://kubernetes.io/docs/home/> — CC-BY-4.0
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-190 Application Container Security Guide (1) — <https://csrc.nist.gov/pubs/sp/800/190/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

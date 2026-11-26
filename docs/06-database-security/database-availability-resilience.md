@@ -1,16 +1,20 @@
 # Database Availability and Resilience Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-AVAIL
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-AVAIL
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Database availability is an essential pillar of information security, ensuring that authorized principals and business services
 maintain timely, reliable access to critical data assets. Threat actors routinely target database availability through distributed
@@ -21,9 +25,9 @@ This checklist establishes verifiable technical requirements for database availa
 multi-zone clustering with automated failover, connection pool resilience, split-brain protection, storage auto-growth bounds,
 cross-region disaster recovery readiness, and empirical RTO/RPO validation drills.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - High-availability (HA) database clustering across multiple availability zones or physical server racks.
 - Automated health probing, seamless primary failover orchestration, and standby promotion.
@@ -33,10 +37,14 @@ The scope of this checklist encompasses:
 - Cross-region disaster recovery (DR) standby architecture and warm standby synchronization.
 - Scheduled empirical failover drills validating Recovery Time Objectives (RTO) and Recovery Point Objectives (RPO).
 
-*Out of Scope:* Low-level binary replication protocol mechanics are detailed in `database-replication-security.md`.
-Enterprise-wide business continuity management is governed in Domain 14 (`BCDR`).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Low-level binary replication protocol mechanics are detailed in `database-replication-security.md`.
+- Enterprise-wide business continuity management is governed in Domain 14 (`BDR`).
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Architecting resilient database systems requires multi-layered availability safeguards:
 
@@ -53,7 +61,16 @@ Architecting resilient database systems requires multi-layered availability safe
    region, DR provides cross-region asynchronous replication to an independent geography, ensuring recovery if a regional catastrophic
    outage or cloud platform disruption occurs.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 - Administrative query privileges on database cluster nodes and high-availability orchestrators.
 - Access to cloud infrastructure console, VPC routing, and multi-AZ deployment configurations.
@@ -61,9 +78,14 @@ Architecting resilient database systems requires multi-layered availability safe
 - Historical failover event logs, maintenance logs, and disaster recovery exercise reports.
 - Execution of controlled simulated primary failover tests in staging environments.
 
----
+### Verification safety
 
-## 5. Security Controls
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-AVAIL-001 Multi-Availability Zone Redundant Architecture
 
@@ -243,28 +265,61 @@ Architecting resilient database systems requires multi-layered availability safe
 - **References:** NIST SP 800-53 Rev. 5, CP-4, CP-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-AVAIL-001` | Multi-Availability Zone Redundant Architecture | Required | Draft | Automated |
-| `DB-AVAIL-002` | Automated Health Probing and Unattended Failover Orchestration | Required | Draft | Automated |
-| `DB-AVAIL-003` | Connection Pool Resiliency, Fast Retry, and Seamless Reconnection | Required | Draft | Automated |
-| `DB-AVAIL-004` | Split-Brain Prevention, Quorum Voting, and Node Fencing Integration | Required | Draft | Automated |
-| `DB-AVAIL-005` | Storage Auto-Scaling, Tablespace Quotas, and Disk Exhaustion Safeguards | Required | Draft | Automated |
-| `DB-AVAIL-006` | Cross-Region Disaster Recovery Architecture and Warm Standby Synchronization | Recommended | Draft | Automated |
-| `DB-AVAIL-007` | Scheduled Empirical Disaster Recovery Drills and RTO/RPO Validation | Required | Draft | Manual |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-AVAIL-001 | Multi-Availability Zone Redundant Architecture | Required | NOT-TESTED | | | | |
+| DB-AVAIL-002 | Automated Health Probing and Unattended Failover Orchestration | Required | NOT-TESTED | | | | |
+| DB-AVAIL-003 | Connection Pool Resiliency, Fast Retry, and Seamless Reconnection | Required | NOT-TESTED | | | | |
+| DB-AVAIL-004 | Split-Brain Prevention, Quorum Voting, and Node Fencing Integration | Required | NOT-TESTED | | | | |
+| DB-AVAIL-005 | Storage Auto-Scaling, Tablespace Quotas, and Disk Exhaustion Safeguards | Required | NOT-TESTED | | | | |
+| DB-AVAIL-006 | Cross-Region Disaster Recovery Architecture and Warm Standby Synchronization | Recommended | NOT-TESTED | | | | |
+| DB-AVAIL-007 | Scheduled Empirical Disaster Recovery Drills and RTO/RPO Validation | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+
+**Related checklists**
+
+- [database-network-exposure.md](database-network-exposure.md) (`DB-NETWORK`)
+- [database-replication-security.md](database-replication-security.md) (`DB-REPLICATION`)
+- [database-backup-security.md](database-backup-security.md) (`DB-BACKUP`)
+- [`database-monitoring.md`](database-monitoring.md) (`DB-MONITOR`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/06-database-security/database-network-exposure.md` (`DB-NETWORK`)
-- `docs/06-database-security/database-replication-security.md` (`DB-REPLICATION`)
-- `docs/06-database-security/database-backup-security.md` (`DB-BACKUP`)
-- [`database-monitoring.md`](database-monitoring.md) (`DB-MONITOR`)
-- NIST SP 800-53 Rev. 5: CP-2, CP-4, CP-6, CP-7, CP-10, SC-5
-- CIS Benchmarks: Database High Availability and Fault Tolerance
-- OWASP ASVS v5.0.0: Chapter V15 (Secure Architecture)
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

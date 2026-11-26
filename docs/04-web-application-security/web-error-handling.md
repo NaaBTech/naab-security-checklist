@@ -358,9 +358,8 @@ performed against a test account only.
   or protect diagnostic endpoints, and serve source maps only from a private
   build artefact store. Make the production configuration explicit rather than
   derived from the development one.
-- **References:** OWASP ASVS v5.0.0, V13.1.1 —
-  <https://asvs.owasp.org/>; OWASP Top 10:2025, A02 —
-  <https://top10.owasp.org/>
+- **References:** OWASP Top 10:2025, A02 — <https://top10.owasp.org/>; OWASP ASVS v5.0.0, V13.4.2 —
+  <https://asvs.owasp.org/>
 
 ### WEB-ERRLOG-008 The Application Fails Secure (Fail-Closed) by Default
 

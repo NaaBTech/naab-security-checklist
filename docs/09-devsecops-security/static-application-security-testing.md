@@ -1,12 +1,19 @@
 # Static Application Security Testing (SAST) Checklist
 
-**Checklist ID:** DEV-SAST
-**Domain:** 09 · DevSecOps & Software Development Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** DEV-SAST
+- **Domain:** 09 · DevSecOps & Software Development Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** CI/CD pipelines, source repositories, build environments, and SDLC workflows
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Static Application Security Testing (SAST) is a foundational automated security analysis discipline that inspects source code,
 configuration manifests, and application dependencies for known vulnerability patterns, syntactic weaknesses, and insecure architectural
@@ -27,7 +34,54 @@ testing pipelines. Assessment procedures verify that SAST executes automatically
 unacceptable flaws, findings are reported via standardized SARIF schemas, custom queries cover proprietary frameworks, analysis spans all
 in-scope languages and layers, false positives are managed via audited baselines, and incremental diff scans provide rapid feedback.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Mandatory Automated Pipeline SAST Execution (`DEV-SAST-001`)
+- Quality Gate and Build Failure Thresholds (`DEV-SAST-002`)
+- Standardized SARIF Reporting and Integration (`DEV-SAST-003`)
+- Custom Organization Security Query Rules (`DEV-SAST-004`)
+- Comprehensive Language and Framework Coverage (`DEV-SAST-005`)
+- False Positive Triage and Cryptographic Baselines (`DEV-SAST-006`)
+- Incremental Diff Scanning and PR Feedback (`DEV-SAST-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 09 · DevSecOps & Software Development Security and
+  cross-cutting host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All software development repositories containing application source code.
+- All repositories with automated CI/CD security pipelines.
+- All SAST tooling deployed within CI/CD pipelines.
+- All organizations maintaining internal frameworks, shared service libraries, or custom authentication
+  components.
+- All multi-tier and multi-language software applications.
+- All repositories utilizing SAST pipelines.
+- All high-frequency pull request and continuous integration workflows.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to SCM repository settings, branch protection rules, CI/CD
+  workflow YAML, SAST/SCA/DAST consoles, artifact registries, and SDLC policy artifacts.
+- **Permissions:** Repository/organization security auditor and pipeline configuration read permissions.
+- **Preparation:** Inventory in-scope repositories, CI runners, build pipelines, artifact feeds, and
+  deployment gates before inspection.
+- **Authorisation:** Verification must be performed with written authorization of engineering and
+  DevSecOps leads; active DAST/exploit validation must run exclusively in non-production environments.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DEV-SAST-001 Mandatory Automated Pipeline SAST Execution
 
@@ -51,10 +105,9 @@ in-scope languages and layers, false positives are managed via audited baselines
 - **Evidence:** CI/CD workflow YAML files and repository branch protection API output listing SAST as a required check.
 - **Remediation:** Configure automated SAST workflows (such as CodeQL or Semgrep) in `.github/workflows/`. Register the resulting analysis
   job as a required status check in repository branch protection settings.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, SA-11, RA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.1.1 — <https://asvs.owasp.org/>;
-  OpenSSF Scorecard — <https://securityscorecards.dev/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  SA-11, RA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OpenSSF Scorecard —
+  <https://securityscorecards.dev/>
 
 ### DEV-SAST-002 Quality Gate and Build Failure Thresholds
 
@@ -78,10 +131,9 @@ in-scope languages and layers, false positives are managed via audited baselines
 - **Evidence:** Scanner configuration files and test pull request transcripts demonstrating blocked merge on introduced flaw.
 - **Remediation:** Configure SAST tools with strict exit thresholds (e.g., `semgrep ci --error` or CodeQL security-extended query suites).
   Ensure branch protection treats SAST failures as non-overrideable blockers.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, SA-11, CM-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.1.1 — <https://asvs.owasp.org/>;
-  OWASP Top 10 CI/CD Security Risks — <https://owasp.org/www-project-top-10-ci-cd-security-risks/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  SA-11, CM-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP Top 10 CI/CD Security Risks —
+  <https://owasp.org/www-project-top-10-ci-cd-security-risks/>
 
 ### DEV-SAST-003 Standardized SARIF Reporting and Integration
 
@@ -134,9 +186,8 @@ in-scope languages and layers, false positives are managed via audited baselines
   rulesets.
 - **Remediation:** Author Semgrep or CodeQL rules codifying internal secure coding guidelines (such as mandating internal sanitizer calls
   before database operations). Include custom rulesets in standard CI scanning commands.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, SA-11, PL-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.1.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  SA-11, PL-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DEV-SAST-005 Comprehensive Language and Framework Coverage
 
@@ -160,9 +211,8 @@ in-scope languages and layers, false positives are managed via audited baselines
 - **Evidence:** Repository language breakdown metrics and CI/CD workflow definitions demonstrating multi-language scanner configurations.
 - **Remediation:** Deploy multi-language scanning platforms (such as CodeQL multi-language matrices or Semgrep) or configure specialized
   linter and SAST tools for each language utilized in the repository.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, SA-11, RA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.1.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  SA-11, RA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DEV-SAST-006 False Positive Triage and Cryptographic Baselines
 
@@ -187,9 +237,8 @@ in-scope languages and layers, false positives are managed via audited baselines
   records.
 - **Remediation:** Enforce structured inline suppression formats (e.g., `# nosec: <RULE_ID> - Reason: <justification>`). Require AppSec
   review on pull requests modifying scanner ignore lists and conduct quarterly audits.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, SA-11, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.1.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  SA-11, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DEV-SAST-007 Incremental Diff Scanning and PR Feedback
 
@@ -217,3 +266,62 @@ in-scope languages and layers, false positives are managed via audited baselines
 - **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   NIST SP 800-53 Rev. 5, SA-11, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OpenSSF Scorecard — <https://securityscorecards.dev/>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DEV-SAST-001 | Mandatory Automated Pipeline SAST Execution | Required | NOT-TESTED | | | | |
+| DEV-SAST-002 | Quality Gate and Build Failure Thresholds | Required | NOT-TESTED | | | | |
+| DEV-SAST-003 | Standardized SARIF Reporting and Integration | Required | NOT-TESTED | | | | |
+| DEV-SAST-004 | Custom Organization Security Query Rules | Recommended | NOT-TESTED | | | | |
+| DEV-SAST-005 | Comprehensive Language and Framework Coverage | Required | NOT-TESTED | | | | |
+| DEV-SAST-006 | False Positive Triage and Cryptographic Baselines | Recommended | NOT-TESTED | | | | |
+| DEV-SAST-007 | Incremental Diff Scanning and PR Feedback | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 4 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 3 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OpenSSF Scorecard (v5.0) — <https://securityscorecards.dev/> — Apache-2.0
+- OWASP Top 10 CI/CD Security Risks (2022) — <https://owasp.org/www-project-top-10-ci-cd-security-risks/> —
+  CC-BY-SA-4.0
+- OASIS Static Analysis Results Interchange Format (SARIF) (2.1.0) —
+  <https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html> — OASIS IPR Policy
+- GitHub Documentation — <https://docs.github.com/> — CC-BY-4.0
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

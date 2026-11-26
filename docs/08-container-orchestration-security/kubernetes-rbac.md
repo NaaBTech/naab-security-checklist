@@ -1,12 +1,19 @@
 # Kubernetes RBAC Checklist
 
-**Checklist ID:** CTR-RBAC
-**Domain:** 08 · Container & Orchestration Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** CTR-RBAC
+- **Domain:** 08 · Container & Orchestration Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** Container hosts, OCI images, container registries, and Kubernetes clusters
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Kubernetes Role-Based Access Control (RBAC) regulates authorization decisions across the cluster,
 determining which users, automated service accounts, and system daemons are permitted to perform
@@ -26,7 +33,54 @@ to break-glass identities, privilege escalation verbs are blocked, automountServ
 false by default, secret access is scoped by resource name and namespace, and automated tooling audits
 permissions periodically for drift.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Least-Privilege Role-Based Access Control and Wildcard Prohibition (`CTR-RBAC-001`)
+- Restriction and Auditing of cluster-admin Role Bindings (`CTR-RBAC-002`)
+- Prevention of Dangerous RBAC Permissions and Privilege Escalation Verbs (`CTR-RBAC-003`)
+- Default Service Account Token Auto-Mount Disabling (`CTR-RBAC-004`)
+- Namespace-Scoped Role Bindings Over Cluster-Wide Bindings (`CTR-RBAC-005`)
+- Workload Secret Access Restriction Across Namespaces (`CTR-RBAC-006`)
+- Automated Periodic RBAC Permission Auditing and Stale Binding Removal (`CTR-RBAC-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 08 · Container & Orchestration Security and cross-cutting
+  host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All Kubernetes Roles, ClusterRoles, and authorization policies.
+- All Kubernetes ClusterRoleBindings across the environment.
+- All Kubernetes Roles, ClusterRoles, and admission policies.
+- All Kubernetes ServiceAccounts and pod specifications.
+- All non-infrastructure user access and application deployment authorizations.
+- All Kubernetes Roles and ClusterRoles referencing secrets resources.
+- All enterprise Kubernetes clusters.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to Docker daemon / container runtime configuration, OCI
+  registries, cluster `kubeconfig` (audit RBAC), and IaC/Helm/GitOps manifests.
+- **Permissions:** Cluster read-only RBAC permissions, registry metadata read access, and host runtime
+  inspection (`docker info`, `crictl info`).
+- **Preparation:** Identify target cluster versions, CNI plugins, admission policy engines, and exempt
+  system namespaces prior to assessment.
+- **Authorisation:** Verification must be executed with written authorization of platform engineering;
+  intrusive pod/admission probes must target staging or isolated test namespaces.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CTR-RBAC-001 Least-Privilege Role-Based Access Control and Wildcard Prohibition
 
@@ -50,11 +104,10 @@ permissions periodically for drift.
 - **Evidence:** JSON query output from cluster RBAC inspection scripts listing evaluated custom roles.
 - **Remediation:** Refactor Roles and ClusterRoles to explicitly specify the exact verbs (e.g. 'get', 'list', 'watch') and exact
   resources (e.g. 'deployments', 'services') required for workload functionality.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, AC-6 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-RBAC-002 Restriction and Auditing of cluster-admin Role Bindings
 
@@ -80,11 +133,10 @@ permissions periodically for drift.
 - **Evidence:** JSON dump of all clusterrolebindings referencing cluster-admin and their associated subjects.
 - **Remediation:** Delete unauthorized ClusterRoleBindings to cluster-admin. Replace with scoped Roles and RoleBindings granting
   strictly the permissions required for application deployment.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-2, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-2, AC-6 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-RBAC-003 Prevention of Dangerous RBAC Permissions and Privilege Escalation Verbs
 
@@ -111,11 +163,10 @@ permissions periodically for drift.
 - **Evidence:** Command output transcript from RBAC privilege escalation evaluation scripts.
 - **Remediation:** Remove 'bind', 'escalate', and 'impersonate' verbs from custom role definitions. Use Kubernetes admission
   policies (Kyverno or Gatekeeper) to block creation of roles containing escalation verbs.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, AC-6 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-RBAC-004 Default Service Account Token Auto-Mount Disabling
 
@@ -142,11 +193,10 @@ permissions periodically for drift.
 - **Evidence:** Command output of ServiceAccount and Pod manifest evaluations inspecting automountServiceAccountToken values.
 - **Remediation:** Patch default ServiceAccounts across all namespaces: 'kubectl patch serviceaccount default -p
   '{"automountServiceAccountToken": false}''. Set 'automountServiceAccountToken: false' in pod specifications.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-6, IA-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-6, IA-2 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-RBAC-005 Namespace-Scoped Role Bindings Over Cluster-Wide Bindings
 
@@ -171,11 +221,10 @@ permissions periodically for drift.
 - **Evidence:** JSON query transcripts of ClusterRoleBindings filtered by application service accounts.
 - **Remediation:** Replace ClusterRoleBindings with namespace-scoped RoleBindings within the target application namespace.
   ClusterRole definitions may be reused via RoleBinding references to maintain standardized role templates.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, AC-6 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-RBAC-006 Workload Secret Access Restriction Across Namespaces
 
@@ -202,11 +251,10 @@ permissions periodically for drift.
 - **Evidence:** RBAC policy rules JSON extract demonstrating resourceNames scoping on secrets resources.
 - **Remediation:** Refactor RBAC roles accessing secrets to include explicit 'resourceNames' scoping and restrict verbs to
   'get'. Avoid granting 'list' or 'watch' on secrets to workload service accounts.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-3, AC-6, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, AC-6, SC-28 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CTR-RBAC-007 Automated Periodic RBAC Permission Auditing and Stale Binding Removal
 
@@ -232,8 +280,62 @@ permissions periodically for drift.
 - **Evidence:** RBAC audit scan reports and change management records demonstrating pruning of stale bindings.
 - **Remediation:** Incorporate automated RBAC auditing into CI/CD pipelines or cluster security operations. Remove orphaned
   RoleBindings and decommission unused ServiceAccounts.
-- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
-  NIST SP 800-53 Rev. 5, AC-2, CA-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
+- **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
+  <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —
+  <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-2, CA-7 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CTR-RBAC-001 | Least-Privilege Role-Based Access Control and Wildcard Prohibition | Required | NOT-TESTED | | | | |
+| CTR-RBAC-002 | Restriction and Auditing of cluster-admin Role Bindings | Required | NOT-TESTED | | | | |
+| CTR-RBAC-003 | Prevention of Dangerous RBAC Permissions and Privilege Escalation Verbs | Required | NOT-TESTED | | | | |
+| CTR-RBAC-004 | Default Service Account Token Auto-Mount Disabling | Required | NOT-TESTED | | | | |
+| CTR-RBAC-005 | Namespace-Scoped Role Bindings Over Cluster-Wide Bindings | Required | NOT-TESTED | | | | |
+| CTR-RBAC-006 | Workload Secret Access Restriction Across Namespaces | Required | NOT-TESTED | | | | |
+| CTR-RBAC-007 | Automated Periodic RBAC Permission Auditing and Stale Binding Removal | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** *To be completed during the assessment*
+**Assessment date:** *To be completed during the assessment*
+**Authorisation reference:** *To be completed during the assessment*
+**Scope boundaries:** *To be completed during the assessment* — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Kubernetes Documentation — <https://kubernetes.io/docs/home/> — CC-BY-4.0
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-190 Application Container Security Guide (1) — <https://csrc.nist.gov/pubs/sp/800/190/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+---
+
+*Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements.*

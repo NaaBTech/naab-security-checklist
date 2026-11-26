@@ -168,12 +168,10 @@ data unless a production authorisation is on file.
   Establish a triage process with a defined owner and a defined interval.
   Where a finding cannot be remediated immediately, record it as an accepted
   risk with an expiry.
-- **References:** OWASP ASVS v5.0.0, V1.1.1 — <https://asvs.owasp.org/> OWASP
-  WSTG v4.2, _Information Gathering_ and _Configuration and Deployment
-  Management Testing_ —
-  <https://wstg.owasp.org/> NIST SP 800-53
-  Rev. 5, RA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> NIST SP
-  800-115 — <https://csrc.nist.gov/pubs/sp/800/115/final>
+- **References:** OWASP WSTG v4.2, _Information Gathering_ and _Configuration and Deployment Management
+  Testing_ — <https://wstg.owasp.org/> NIST SP 800-53 Rev. 5, RA-5 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> NIST SP 800-115 —
+  <https://csrc.nist.gov/pubs/sp/800/115/final>
 
 ### WEB-TESTING-003 Manual Penetration Testing
 
@@ -257,10 +255,8 @@ data unless a production authorisation is on file.
   client bundle, and map the test suite against it. Add tests for the uncovered
   endpoints, starting with the highest-risk. Where an ASVS requirement cannot
   be verified, record it as a gap with a justification.
-- **References:** OWASP ASVS v5.0.0, V8.1.1 — <https://asvs.owasp.org/> OWASP
-  WSTG v4.2 —
-  <https://wstg.owasp.org/> NIST SP 800-53
-  Rev. 5, CA-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** OWASP WSTG v4.2 — <https://wstg.owasp.org/> NIST SP 800-53 Rev. 5, CA-2 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-TESTING-005 Security Test Automation in CI/CD
 
@@ -296,8 +292,7 @@ data unless a production authorisation is on file.
   configure them as required checks. Retain the results as artefacts. Where a
   test is flaky, fix the test rather than bypassing it; where a bypass is
   unavoidable, record the authorisation and the expiry.
-- **References:** OWASP ASVS v5.0.0, V1.1.1 — <https://asvs.owasp.org/> NIST SP
-  800-218, _Secure Software Development Framework_ (SSDF) 1.1 —
+- **References:** NIST SP 800-218, _Secure Software Development Framework_ (SSDF) 1.1 —
   <https://csrc.nist.gov/pubs/sp/800/218/final> NIST SP 800-53 Rev. 5, SA-11 —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 

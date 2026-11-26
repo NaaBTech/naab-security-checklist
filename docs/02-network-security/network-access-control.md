@@ -261,8 +261,8 @@ configuration rather than by moving a device into it.
   configuration through central management, and ensure revocation is automated
   through the identity lifecycle rather than dependent on a manual list.
 - **References:** NIST SP 800-153, Section 4 —
-  <https://csrc.nist.gov/pubs/sp/800/153/final>; NIST SP 800-63-3, Section 4 —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+  <https://csrc.nist.gov/pubs/sp/800/153/final>; NIST SP 800-63B-4, Section 2 —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### NET-NAC-005 Posture Evaluation Fails Closed, and Its Failure Behaviour Is Defined
 
@@ -488,8 +488,8 @@ applications and accounts actually in scope, and those explicitly excluded.
 
 - NIST SP 800-41 Rev. 1, _Guidelines on Firewalls and Firewall Policy_ (2009) —
   <https://csrc.nist.gov/pubs/sp/800/41/r1/final> — US Government public domain
-- NIST SP 800-63-3, _Digital Identity Guidelines_ (2020) —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final> — US Government public domain
+- NIST SP 800-63B-4, _Digital Identity Guidelines: Authentication and Authenticator Management_ (July 2025) —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final> — US Government public domain
 - NIST SP 800-92, _Guide to Computer Security Log Management_ (2006) —
   <https://csrc.nist.gov/pubs/sp/800/92/final> — US Government public domain
 - NIST SP 800-115, _Technical Guide to Information Security Testing and Assessment_ (2008)

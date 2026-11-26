@@ -93,7 +93,7 @@ structure, with additional constraints from the licensing position recorded in
 | `relationship` is one of `Direct`, `Partial`, `Related` | error |
 | `notes` is non-empty for `Partial` and `Related` | error |
 | For ASVS only: `external_control_id` exists in the vendored 5.0.0 requirement list | error |
-| `internal_control_id` is not duplicated within the same file for the same standard | error |
+| `(internal_control_id, external_standard, external_control_id)` is not duplicated within the same file | error |
 
 Run the checks with:
 

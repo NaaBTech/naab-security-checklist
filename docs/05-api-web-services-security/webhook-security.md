@@ -120,8 +120,8 @@ or consume (receive) inbound webhook event payloads across production and stagin
 - **Evidence:** Automated test logs demonstrating rejection of expired and future-dated webhook timestamps.
 - **Remediation:** Bind the dispatch timestamp directly into the signed HMAC signature base string and configure receivers to enforce
   a 5-minute maximum timestamp variance against the receiver's clock.
-- **References:** OWASP ASVS v5.0.0, V7.4.1 — <https://asvs.owasp.org/>; IETF RFC 9110 —
-  <https://www.rfc-editor.org/info/rfc9110>
+- **References:** IETF RFC 9110 — <https://www.rfc-editor.org/info/rfc9110>; OWASP ASVS v5.0.0, V4.1.5 —
+  <https://asvs.owasp.org/>
 
 ### API-WEBHOOK-003 Delivery Identification and Idempotency Processing
 
@@ -147,8 +147,8 @@ or consume (receive) inbound webhook event payloads across production and stagin
 - **Evidence:** Database transaction logs and API request transcripts showing idempotency deduplication.
 - **Remediation:** Store processed `webhook_id` values in an atomic datastore (e.g., Redis `SETNX` or database unique constraint table)
   with a TTL matching the maximum retry window, skipping processing on duplicate keys.
-- **References:** OWASP ASVS v5.0.0, V15.3.7 — <https://asvs.owasp.org/>; NIST SP 800-53 Rev. 5,
-  SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V2.3.3, V2.3.4 — <https://asvs.owasp.org/>
 
 ### API-WEBHOOK-004 Outbound SSRF, DNS Rebinding, and Destination IP Validation
 
@@ -208,8 +208,8 @@ or consume (receive) inbound webhook event payloads across production and stagin
 - **Evidence:** Dispatcher HTTP client configuration and test logs confirming rejection of cleartext and redirect SSRF attempts.
 - **Remediation:** Configure HTTP client instances with `follow_redirects: false` (or strict redirect re-validation) and mandate HTTPS
   for all registered webhook destination URLs.
-- **References:** OWASP ASVS v5.0.0, V1.3.6, V14.2.1 — <https://asvs.owasp.org/>; NIST SP 800-52 Rev. 2 —
-  <https://csrc.nist.gov/pubs/sp/800/52/r2/final>
+- **References:** NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>; OWASP ASVS
+  v5.0.0, V12.1.3, V12.3.5, V15.3.2 — <https://asvs.owasp.org/>
 
 ### API-WEBHOOK-006 Reliable Delivery, Bounded Exponential Backoff, and Telemetry Masking
 

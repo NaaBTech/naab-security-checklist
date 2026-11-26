@@ -1,12 +1,19 @@
 # Build Environment Security Checklist
 
-**Checklist ID:** DEV-BUILD
-**Domain:** 09 · DevSecOps & Software Development Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** DEV-BUILD
+- **Domain:** 09 · DevSecOps & Software Development Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** CI/CD pipelines, source repositories, build environments, and SDLC workflows
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 The build environment serves as the critical bridge where untrusted source code and third-party dependencies are compiled, packaged, and
 transformed into deployable software artifacts. If an adversary compromises the build runner infrastructure, they can inject malicious
@@ -26,7 +33,54 @@ Assessment procedures verify that runners operate ephemerally, network egress is
 public repositories, compilation toolchains are hermetic and digest-pinned, build caches are protected against cross-branch poisoning, host
 operating systems are hardened, and workspace data is thoroughly sanitized between jobs.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Ephemeral Disposable Build Runners (`DEV-BUILD-001`)
+- Runner Network Egress and Metadata Isolation (`DEV-BUILD-002`)
+- Self-Hosted Runner Isolation and Scoping (`DEV-BUILD-003`)
+- Hermetic and Deterministic Build Toolchains (`DEV-BUILD-004`)
+- Build Cache Cryptographic Integrity and Isolation (`DEV-BUILD-005`)
+- Dedicated Runner Host Hardening (`DEV-BUILD-006`)
+- Workspace and Secret Sanitization (`DEV-BUILD-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 09 · DevSecOps & Software Development Security and
+  cross-cutting host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All CI/CD build, test, and release packaging jobs.
+- All self-hosted build runners and dedicated runner subnets.
+- All self-hosted build runners operating within corporate infrastructure.
+- All production software compilation and artifact packaging pipelines.
+- All CI/CD pipelines utilizing caching mechanisms (e.g., GitHub Actions cache, remote Bazel cache,
+  Docker buildx cache).
+- All self-hosted runner virtual machines, bare-metal servers, and containerized runner pods.
+- All build runner hosts and execution workspaces.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to SCM repository settings, branch protection rules, CI/CD
+  workflow YAML, SAST/SCA/DAST consoles, artifact registries, and SDLC policy artifacts.
+- **Permissions:** Repository/organization security auditor and pipeline configuration read permissions.
+- **Preparation:** Inventory in-scope repositories, CI runners, build pipelines, artifact feeds, and
+  deployment gates before inspection.
+- **Authorisation:** Verification must be performed with written authorization of engineering and
+  DevSecOps leads; active DAST/exploit validation must run exclusively in non-production environments.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DEV-BUILD-001 Ephemeral Disposable Build Runners
 
@@ -218,3 +272,63 @@ operating systems are hardened, and workspace data is thoroughly sanitized betwe
   NIST SP 800-53 Rev. 5, MP-6, SC-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>;
   OWASP Top 10 CI/CD Security Risks — <https://owasp.org/www-project-top-10-ci-cd-security-risks/>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DEV-BUILD-001 | Ephemeral Disposable Build Runners | Required | NOT-TESTED | | | | |
+| DEV-BUILD-002 | Runner Network Egress and Metadata Isolation | Required | NOT-TESTED | | | | |
+| DEV-BUILD-003 | Self-Hosted Runner Isolation and Scoping | Required | NOT-TESTED | | | | |
+| DEV-BUILD-004 | Hermetic and Deterministic Build Toolchains | Recommended | NOT-TESTED | | | | |
+| DEV-BUILD-005 | Build Cache Cryptographic Integrity and Isolation | Required | NOT-TESTED | | | | |
+| DEV-BUILD-006 | Dedicated Runner Host Hardening | Required | NOT-TESTED | | | | |
+| DEV-BUILD-007 | Workspace and Secret Sanitization | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- Supply-chain Levels for Software Artifacts (SLSA) (v1.0) — <https://slsa.dev/spec/v1.0/> — CC-BY-4.0
+- OWASP Top 10 CI/CD Security Risks (2022) — <https://owasp.org/www-project-top-10-ci-cd-security-risks/> —
+  CC-BY-SA-4.0
+- GitHub Documentation — <https://docs.github.com/> — CC-BY-4.0
+- OpenSSF Scorecard (v5.0) — <https://securityscorecards.dev/> — Apache-2.0
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

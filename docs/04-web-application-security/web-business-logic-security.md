@@ -123,10 +123,10 @@ without explicit approval.
   function, and remove any enforcement that exists only in the client. Add a
   test for each limit. Where a limit is environment or tier specific, record the
   value and the condition that selects it.
-- **References:** OWASP ASVS v5.0.0, V2.3.2 — <https://asvs.owasp.org/> OWASP
-  ASVS v5.0.0, V2.1.3 — <https://asvs.owasp.org/> NIST SP 800-53 Rev. 5, SI-10
-  — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> OWASP Top 10 (2021),
-  A04 — <https://top10.owasp.org/>
+- **References:** OWASP ASVS v5.0.0, V2.3.2 — <https://asvs.owasp.org/>; OWASP
+  ASVS v5.0.0, V2.1.3 — <https://asvs.owasp.org/>; NIST SP 800-53 Rev. 5, SI-10
+  — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP Top 10:2025,
+  A06 Insecure Design — <https://top10.owasp.org/2025/>
 
 ### WEB-BIZLOGIC-002 Workflow Bypass Is Prevented
 
@@ -242,7 +242,7 @@ without explicit approval.
 - **References:** OWASP ASVS v5.0.0, V2.2.1 — <https://asvs.owasp.org/> OWASP
   Cheat Sheet Series, _Mass Assignment_ —
   <https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html>
-  OWASP Top 10 (2021), A04 — <https://top10.owasp.org/>
+  OWASP Top 10:2025, A06 — <https://top10.owasp.org/>
 
   Example request that must not succeed:
 
@@ -290,7 +290,7 @@ without explicit approval.
   validate any client-supplied value against it, rejecting on mismatch. Log the
   mismatch as a security event. Apply the same validation to every entry point.
 - **References:** OWASP ASVS v5.0.0, V2.2.1 — <https://asvs.owasp.org/> OWASP
-  ASVS v5.0.0, V2.2.2 — <https://asvs.owasp.org/> OWASP Top 10 (2021), A04 —
+  ASVS v5.0.0, V2.2.2 — <https://asvs.owasp.org/> OWASP Top 10:2025, A06 —
   <https://top10.owasp.org/>
 
   Example request that must not succeed:
@@ -502,8 +502,8 @@ applications and accounts actually in scope, and those explicitly excluded.
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
 - OWASP Cheat Sheet Series, _Transaction Authorization_ and _Mass Assignment_ —
   <https://cheatsheetseries.owasp.org/> — CC-BY-SA-4.0
-- OWASP Top 10 (2021), _A04 Insecure Design_ —
-  <https://top10.owasp.org/> — CC-BY-SA-4.0
+- OWASP Top 10:2025, _A06 Insecure Design_ —
+  <https://top10.owasp.org/2025/> — CC-BY-SA-4.0
 
 ---
 

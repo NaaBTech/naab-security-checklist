@@ -1,18 +1,20 @@
 # Database Network Exposure Security Checklist
 
-| Field | Value |
-|---|---|
-| **Document ID** | `DB-NETWORK` |
-| **Domain** | 06 — Database Security |
-| **Lifecycle State** | Draft |
-| **Review State** | Authoring Complete |
-| **Version** | 1.0.0 |
-| **Date** | 2026-11-20 |
-| **Target Audience** | Network security engineers, cloud architects, database administrators, and firewall operators |
+## Metadata
 
----
+- **Checklist ID:** DB-NETWORK
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Overview
+## 1. Purpose
 
 Database network exposure governs the network-layer visibility, routing topology, listener interface binding, and firewall filtering
 applied to database server listeners. Because databases are backend storage repositories designed strictly for application-to-database
@@ -26,13 +28,13 @@ subnets, binds listeners strictly to internal IP addresses or Unix domain socket
 application tiers, brokers administrative connectivity through hardened bastions, and restricts outbound egress traffic to prevent
 data exfiltration.
 
-## 2. Purpose and Scope
-
 This checklist defines mandatory and recommended network security controls to eliminate unauthorized network access and minimize the
 exposure surface of database listeners. It aligns with OWASP Top 10 (2025) A02:2025 (Security Misconfiguration), OWASP ASVS v5.0.0,
 NIST SP 800-53 Rev. 5 System and Communications Protection (SC) family, and CIS Database Benchmarks.
 
-The scope of this checklist encompasses:
+## 2. Scope
+
+**In scope**
 
 - Eliminating public Internet routing, public IP assignment, and dual-homed database listeners.
 - Hardening database daemon listener interface binding (binding to specific private IPs or Unix sockets).
@@ -42,11 +44,15 @@ The scope of this checklist encompasses:
 - Inspecting native database protocol traffic via database-aware firewalls and activity monitors.
 - Restricting outbound egress traffic and blocking access to cloud instance metadata services.
 
-*Out of Scope:* Database encryption in transit (TLS cipher suites and certificates) is detailed in
-encryption in transit controls (planned, DB-ENCTRANSIT). Network-layer firewall baseline rules are governed in Domain 02
-(`NET-FW`).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Database encryption in transit (TLS cipher suites and certificates) is detailed in
+- encryption in transit controls (planned, DB-ENCTRANSIT). Network-layer firewall baseline rules are governed in Domain 02
+- (`NET-FW`).
+
+## 3. Applicability
+
+These requirements apply across all systems and service boundaries defined in Scope above.
 
 Securing database network exposure requires multi-layered network containment:
 
@@ -65,7 +71,16 @@ Securing database network exposure requires multi-layered network containment:
 5. **Egress Restriction:** Database servers have no legitimate business requirement to initiate outbound Internet connections. Outbound
    egress is blocked by default, neutralizing reverse-shell payloads and preventing exfiltration to attacker-controlled C2 servers.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 Evaluating database network exposure combines port scanning, routing table audits, and network configuration reviews:
 
@@ -77,6 +92,13 @@ Evaluating database network exposure combines port scanning, routing table audit
   `bind-address` or `listen_addresses` does not specify wildcard `0.0.0.0` or `*`.
 - **Egress Dropping Verification:** Initiate outbound connection probes (e.g., `curl` or `ping`) from database host operating systems to
   external Internet IP addresses and cloud metadata services (`169.254.169.254`) to confirm egress blocking.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
 
 ## 5. Security Checklist
 
@@ -105,8 +127,7 @@ Evaluating database network exposure combines port scanning, routing table audit
 - **Remediation:** Disable public accessibility on cloud databases, re-provision instances into private VPC subnets, and revoke public
   IP allocations from database network interfaces.
 - **References:** CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-53 Rev. 5,
-  AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP ASVS v5.0.0, V1.3.6 —
-  <https://asvs.owasp.org/>
+  AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DB-NETWORK-002 Specific IP Binding and Listener Address Hardening
 
@@ -184,9 +205,8 @@ Evaluating database network exposure combines port scanning, routing table audit
 - **Evidence:** Firewall rulesets, cloud security group definitions, and network port scanning test transcripts proving rejection.
 - **Remediation:** Restrict database security groups and firewall rules, removing overly broad subnet CIDRs (e.g., `/16` or `/8`) and
   specifying explicit application server security group references or `/32` IP addresses.
-- **References:** NIST SP 800-53 Rev. 5, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; OWASP ASVS v5.0.0, V1.3.6 —
-  <https://asvs.owasp.org/>
+- **References:** NIST SP 800-53 Rev. 5, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS
+  Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>
 
 ### DB-NETWORK-005 Database Bastion and Jump Host Security
 
@@ -265,9 +285,8 @@ Evaluating database network exposure combines port scanning, routing table audit
 - **Evidence:** Cloud security group egress rule exports and terminal transcripts demonstrating blocked outbound requests.
 - **Remediation:** Remove `0.0.0.0/0` outbound allow rules from database security groups, apply host-based firewall rules blocking
   `169.254.169.254`, and enforce IMDSv2 with hop-limit 1 in AWS environments.
-- **References:** NIST SP 800-53 Rev. 5, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; OWASP ASVS v5.0.0, V1.3.6 —
-  <https://asvs.owasp.org/>
+- **References:** NIST SP 800-53 Rev. 5, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS
+  Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>
 
 ## 6. Assessment Summary
 
@@ -303,6 +322,22 @@ and is independent of the assessment result.
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
-**Assessor:** *To be completed during the assessment*
-**Assessment Date:** *To be completed during the assessment*
-**Target System:** *To be completed during the assessment*
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- PostgreSQL Documentation (16 / 17) — <https://www.postgresql.org/docs/> — PostgreSQL License
+- MySQL Reference Manual (8.4 LTS) — <https://dev.mysql.com/doc/refman/8.4/en/> — GPLv2 / Commercial
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

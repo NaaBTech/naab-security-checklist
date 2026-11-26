@@ -79,8 +79,7 @@ All controls are read-only.
   code.
 - **Evidence:** The threat model document and its version history.
 - **Remediation:** Create a threat model and store it with the source code.
-- **References:** OWASP ASVS v5.0.0, V15.1.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-THREAT-002 Assets Are Identified
 
@@ -102,8 +101,7 @@ All controls are read-only.
 - **Expected Result:** Assets are identified with their values.
 - **Evidence:** The threat model.
 - **Remediation:** Identify the assets and their values.
-- **References:** OWASP ASVS v5.0.0, V15.1.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, RA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, RA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-THREAT-003 Threats Are Identified Using a Structured Methodology
 
@@ -125,8 +123,7 @@ All controls are read-only.
 - **Expected Result:** Threats are identified using a structured methodology.
 - **Evidence:** The threat model.
 - **Remediation:** Apply a structured methodology to identify threats.
-- **References:** OWASP ASVS v5.0.0, V15.1.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, RA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, RA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-THREAT-004 Attack Trees Are Analysed
 
@@ -148,8 +145,7 @@ All controls are read-only.
 - **Expected Result:** Attack trees exist for high-value assets.
 - **Evidence:** The threat model.
 - **Remediation:** Create attack trees for the high-value assets.
-- **References:** OWASP ASVS v5.0.0, V15.1.4 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, RA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, RA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-THREAT-005 Threats Are Mapped to Mitigations
 
@@ -169,8 +165,7 @@ All controls are read-only.
 - **Expected Result:** Every threat is mapped to a mitigation.
 - **Evidence:** The threat model.
 - **Remediation:** Map every threat to a mitigation.
-- **References:** OWASP ASVS v5.0.0, V15.1.5 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, RA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, RA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-THREAT-006 The Threat Model Is Maintained
 
@@ -192,8 +187,7 @@ All controls are read-only.
 - **Expected Result:** The threat model is maintained.
 - **Evidence:** The threat model version history.
 - **Remediation:** Update the threat model and add it to the change process.
-- **References:** OWASP ASVS v5.0.0, V15.1.5 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-THREAT-007 The Threat Model Is Reviewed
 
@@ -213,8 +207,7 @@ All controls are read-only.
 - **Expected Result:** The threat model is reviewed by an independent person.
 - **Evidence:** The review record.
 - **Remediation:** Perform an independent review of the threat model.
-- **References:** OWASP ASVS v5.0.0, V15.1.5 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ## 6. Assessment Summary
 

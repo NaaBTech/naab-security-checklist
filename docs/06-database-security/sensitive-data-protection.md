@@ -1,16 +1,20 @@
 # Database Sensitive Data Protection Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-DATA
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-DATA
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Enterprise databases store vast quantities of sensitive, confidential, and highly regulated data assets—such as Personally
 Identifiable Information (PII), Payment Card Industry data (PCI-DSS PAN), protected health information (ePHI), financial records,
@@ -20,9 +24,9 @@ This checklist provides verifiable technical requirements for database-level sen
 classification cataloging, Dynamic Data Masking (DDM), static data obfuscation for non-production environments, automated data
 retention purging, tokenization, Row-Level and Column-Level Security (RLS/CLS), and shadow data discovery.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Automated identification, tagging, and cataloging of sensitive database columns and document attributes.
 - Dynamic Data Masking (DDM) preventing unprivileged query users from viewing sensitive plaintext data.
@@ -32,10 +36,14 @@ The scope of this checklist encompasses:
 - Fine-grained Row-Level Security (RLS) and Column-Level Security (CLS) access controls.
 - Continuous discovery of unclassified sensitive data elements, shadow columns, and uncataloged test schemas.
 
-*Out of Scope:* Full volume and tablespace encryption at rest is detailed in [`encryption-at-rest.md`](encryption-at-rest.md).
-Application-layer field projection and mass assignment filtering are governed in Domain 05 (`API-OUTPUT`).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Full volume and tablespace encryption at rest is detailed in [`encryption-at-rest.md`](encryption-at-rest.md).
+- Application-layer field projection and mass assignment filtering are governed in Domain 05 (`API-OUTPUT`).
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Protecting sensitive database records requires implementing security directly at the data object and schema layers:
 
@@ -51,7 +59,16 @@ Protecting sensitive database records requires implementing security directly at
 4. **Row-Level Security (RLS):** RLS attaches security predicate functions directly to tables, dynamically filtering query result sets
    based on the executing session user's tenant ID, role, or geographical division, preventing unauthorized horizontal data access.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 - Administrative query privileges on database catalogs to inspect masking rules and security policies.
 - Access to data dictionary metadata views (`sys.masked_columns`, `ALL_REDACTION_POLICIES`, `information_schema`).
@@ -59,9 +76,14 @@ Protecting sensitive database records requires implementing security directly at
 - Access to database staging and QA environments to verify static masking and de-identification pipelines.
 - Execution of sample `SELECT` statements across sensitive tables to evaluate dynamic masking behavior.
 
----
+### Verification safety
 
-## 5. Security Controls
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-DATA-001 Automated Sensitive Data Discovery and Schema Classification Tagging
 
@@ -143,9 +165,10 @@ Protecting sensitive database records requires implementing security directly at
 - **Evidence:** Masking ETL job configurations and sample query results from test environments demonstrating obfuscation.
 - **Remediation:** Deploy automated static data masking tools in the database backup refresh pipeline; mandate that unmasked production
   dumps are blocked from entering non-production VPCs.
-- **References:** NIST SP 800-53 Rev. 5, SC-28, SI-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  OWASP ASVS v5.0.0, V14.2.3 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-53 Rev. 5, SC-28, SI-12 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS Benchmarks —
+  <https://www.cisecurity.org/cis-benchmarks/>; OWASP ASVS v5.0.0, V14.1.2, V14.2.4 —
+  <https://asvs.owasp.org/>
 
 ### DB-DATA-004 Automated Data Retention, Archiving, and Cryptographic Purging
 
@@ -199,9 +222,9 @@ Protecting sensitive database records requires implementing security directly at
 - **Evidence:** Schema DDL definitions, sample query results displaying tokenized attributes, and token vault network architecture diagrams.
 - **Remediation:** Integrate an external tokenization service (e.g., HashiCorp Vault FPE/Tokenization, Stripe tokenization) and replace
   sensitive column values with generated tokens.
-- **References:** NIST SP 800-53 Rev. 5, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  OWASP ASVS v5.0.0, V14.2.3 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-53 Rev. 5, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS
+  Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; OWASP ASVS v5.0.0, V14.1.2, V14.2.4 —
+  <https://asvs.owasp.org/>
 
 ### DB-DATA-006 Row-Level Security (RLS) and Column-Level Security (CLS) Enforcement
 
@@ -257,28 +280,62 @@ Protecting sensitive database records requires implementing security directly at
 - **References:** NIST SP 800-53 Rev. 5, CM-6, CM-8, SI-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-DATA-001` | Automated Sensitive Data Discovery and Schema Classification Tagging | Required | Draft | Automated |
-| `DB-DATA-002` | Dynamic Data Masking (DDM) for Unprivileged Query Access | Required | Draft | Automated |
-| `DB-DATA-003` | Static Data Masking and De-Identification for Non-Production Environments | Required | Draft | Automated |
-| `DB-DATA-004` | Automated Data Retention, Archiving, and Cryptographic Purging | Required | Draft | Automated |
-| `DB-DATA-005` | Tokenization and Surrogate Identifier Substitution | Recommended | Draft | Automated |
-| `DB-DATA-006` | Row-Level Security (RLS) and Column-Level Security (CLS) Enforcement | Required | Draft | Automated |
-| `DB-DATA-007` | Continuous Discovery of Shadow Columns and Uncataloged Schemas | Recommended | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-DATA-001 | Automated Sensitive Data Discovery and Schema Classification Tagging | Required | NOT-TESTED | | | | |
+| DB-DATA-002 | Dynamic Data Masking (DDM) for Unprivileged Query Access | Required | NOT-TESTED | | | | |
+| DB-DATA-003 | Static Data Masking and De-Identification for Non-Production Environments | Required | NOT-TESTED | | | | |
+| DB-DATA-004 | Automated Data Retention, Archiving, and Cryptographic Purging | Required | NOT-TESTED | | | | |
+| DB-DATA-005 | Tokenization and Surrogate Identifier Substitution | Recommended | NOT-TESTED | | | | |
+| DB-DATA-006 | Row-Level Security (RLS) and Column-Level Security (CLS) Enforcement | Required | NOT-TESTED | | | | |
+| DB-DATA-007 | Continuous Discovery of Shadow Columns and Uncataloged Schemas | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 5 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+
+**Related checklists**
+
+- [database-access-control.md](database-access-control.md) (`DB-ACCESS`)
+- [database-privilege-management.md](database-privilege-management.md) (`DB-PRIV`)
+- [encryption-at-rest.md](encryption-at-rest.md) (`DB-ENCREST`)
+- [`database-auditing.md`](database-auditing.md) (`DB-AUDIT`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/06-database-security/database-access-control.md` (`DB-ACCESS`)
-- `docs/06-database-security/database-privilege-management.md` (`DB-PRIV`)
-- `docs/06-database-security/encryption-at-rest.md` (`DB-ENCREST`)
-- [`database-auditing.md`](database-auditing.md) (`DB-AUDIT`)
-- NIST SP 800-53 Rev. 5: AC-3, AC-4, AC-6, CM-6, CM-8, RA-2, SC-28, SI-12
-- CIS Benchmarks: Database Data Protection & Privacy Controls
-- OWASP ASVS v5.0.0: Chapters V8 (Authorization) and V14 (Data Protection)
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

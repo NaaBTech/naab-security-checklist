@@ -1,16 +1,19 @@
 # Docker Security Hardening Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 08 — Container & Orchestration Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CTR-DOCKER
-**Last Reviewed:** 2026-11-22
+## Metadata
 
----
+- **Checklist ID:** CTR-DOCKER
+- **Domain:** 08 · Container & Orchestration Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** Container hosts, OCI images, container registries, and Kubernetes clusters
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 This checklist provides verifiable technical security requirements and assessment procedures for Docker Engine installations and host daemon
 configurations. Docker provides lightweight application containerization through Linux namespaces and control groups. However, default
@@ -21,9 +24,9 @@ This checklist establishes baseline security controls for securing the Docker da
 sockets, deploying Docker in rootless mode, restricting default bridge networking, configuring audit log forwarding, and hardening file
 permissions across host daemon configuration paths.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Docker Community Edition (CE) and Docker Enterprise / Mirantis Container Runtime daemons running on Linux hosts.
 - Docker daemon configuration files (`/etc/docker/daemon.json`) and systemd service unit files.
@@ -32,10 +35,14 @@ The scope of this checklist encompasses:
 - Inter-container network communication (ICC) and iptables integration on default bridge networks.
 - File system permissions across `/etc/docker`, `/var/run/docker.sock`, and TLS certificates.
 
-*Out of Scope:* Container image authoring best practices are covered in `container-image-security.md`.
-Kubernetes worker node container runtime configuration is covered in `container-runtime-security.md`.
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Container image authoring best practices are covered in `container-image-security.md`.
+- Kubernetes worker node container runtime configuration is covered in `container-runtime-security.md`.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Securing the Docker engine requires establishing rigid host-level boundaries around the container daemon:
 
@@ -47,16 +54,33 @@ Securing the Docker engine requires establishing rigid host-level boundaries aro
 3. **Rootless Daemon Execution:** Rootless Docker executes the `dockerd` daemon and containers entirely inside a user namespace without
    requiring host `root` privileges, mitigating host compromise risks from daemon or runtime breakout vulnerabilities.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only access to Docker daemon / container runtime configuration, OCI
+  registries, cluster `kubeconfig` (audit RBAC), and IaC/Helm/GitOps manifests.
+- **Permissions:** Cluster read-only RBAC permissions, registry metadata read access, and host runtime
+  inspection (`docker info`, `crictl info`).
+- **Preparation:** Identify target cluster versions, CNI plugins, admission policy engines, and exempt
+  system namespaces prior to assessment.
+- **Authorisation:** Verification must be executed with written authorization of platform engineering;
+  intrusive pod/admission probes must target staging or isolated test namespaces.
 
 Assessments require authorized administrative or audit access to the Docker host:
 
 1. **CLI Verification:** Verify administrative access to the Docker CLI:
    `docker info`
 2. **Daemon Configuration:** Inspect the active daemon configuration file `/etc/docker/daemon.json`.
-3. **Execution Safety:** All verification commands are non-destructive diagnostic queries (`docker info`, `docker version`, file stats).
 
-## 5. Security Controls
+### Verification safety
+
+- All verification commands are non-destructive diagnostic queries (`docker info`, `docker version`, file
+  stats).
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CTR-DOCKER-001 Docker Daemon TLS Mutual Authentication and TCP Socket Lockdown
 
@@ -84,7 +108,7 @@ Assessments require authorized administrative or audit access to the Docker host
 - **Remediation:** Remove `tcp://0.0.0.0:2375` from `daemon.json` and systemd unit files. Configure `tlsverify: true`, `tlscacert`,
   `tlscert`, and `tlskey` in `/etc/docker/daemon.json` for secure remote access.
 - **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Docker Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, SC-8, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -114,7 +138,7 @@ Assessments require authorized administrative or audit access to the Docker host
 - **Remediation:** Install and configure Docker rootless mode using the official `dockerd-rootless-setuptool.sh` script, disabling the
   system-wide root `dockerd` service. Ensure subordinate UIDs/GIDs are allocated in `/etc/subuid` and `/etc/subgid`.
 - **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Docker Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-6, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -142,7 +166,7 @@ Assessments require authorized administrative or audit access to the Docker host
 - **Remediation:** Add `export DOCKER_CONTENT_TRUST=1` to `/etc/profile.d/docker-content-trust.sh` and `/etc/environment` to enforce
   signature verification for all users.
 - **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Docker Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, SI-7, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -172,7 +196,7 @@ Assessments require authorized administrative or audit access to the Docker host
 - **Remediation:** Configure `log-driver`, `log-opts: {"max-size": "50m", "max-file": "5"}` in `/etc/docker/daemon.json` and reload the
   Docker daemon service (`systemctl reload docker`).
 - **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Docker Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AU-2, AU-3, AU-6, AU-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -200,7 +224,7 @@ Assessments require authorized administrative or audit access to the Docker host
 - **Remediation:** Set `"icc": false` in `/etc/docker/daemon.json`. Migrate existing containers to dedicated custom user-defined networks
   using `docker network create`.
 - **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Docker Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -230,7 +254,7 @@ Assessments require authorized administrative or audit access to the Docker host
 - **Remediation:** Execute `chown root:root /etc/docker/daemon.json && chmod 0644 /etc/docker/daemon.json`.
   Set `chmod 0660 /var/run/docker.sock` and `chown root:docker /var/run/docker.sock`.
 - **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Docker Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, MP-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -264,34 +288,68 @@ Assessments require authorized administrative or audit access to the Docker host
 - **Remediation:** Configure `"userns-remap": "default"` in `/etc/docker/daemon.json`, provision `/etc/subuid` and `/etc/subgid` entries
   for `dockremap`, and restart the Docker daemon.
 - **References:** Docker Documentation — <https://docs.docker.com/>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
+  CIS Docker Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-3, AC-6, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CTR-DOCKER-001` | Docker Daemon TLS Mutual Authentication and TCP Socket Lockdown | Required | Draft | Automated |
-| `CTR-DOCKER-002` | Docker Daemon Rootless Mode Execution and Daemon Privilege Minimization | Recommended | Draft | Automated |
-| `CTR-DOCKER-003` | Docker Content Trust (DCT) Image Enforcement and Verification | Required | Draft | Automated |
-| `CTR-DOCKER-004` | Docker Daemon Logging Driver Configuration and Audit Log Forwarding | Required | Draft | Automated |
-| `CTR-DOCKER-005` | Docker Default Bridge Network Restriction and Inter-Container Communication (ICC) | Required | Draft | Automated |
-| `CTR-DOCKER-006` | Docker Host File and Directory Permission Hardening | Required | Draft | Automated |
-| `CTR-DOCKER-007` | Docker User Namespace Mapping (userns-remap) and Host UID Isolation | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CTR-DOCKER-001 | Docker Daemon TLS Mutual Authentication and TCP Socket Lockdown | Required | NOT-TESTED | | | | |
+| CTR-DOCKER-002 | Docker Daemon Rootless Mode Execution and Daemon Privilege Minimization | Recommended | NOT-TESTED | | | | |
+| CTR-DOCKER-003 | Docker Content Trust (DCT) Image Enforcement and Verification | Required | NOT-TESTED | | | | |
+| CTR-DOCKER-004 | Docker Daemon Logging Driver Configuration and Audit Log Forwarding | Required | NOT-TESTED | | | | |
+| CTR-DOCKER-005 | Docker Default Bridge Network Restriction and Inter-Container Communication (ICC) | Required | NOT-TESTED | | | | |
+| CTR-DOCKER-006 | Docker Host File and Directory Permission Hardening | Required | NOT-TESTED | | | | |
+| CTR-DOCKER-007 | Docker User Namespace Mapping (userns-remap) and Host UID Isolation | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Docker Documentation — <https://docs.docker.com/> — APACHE-2.0
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-190 Application Container Security Guide (1) — <https://csrc.nist.gov/pubs/sp/800/190/final> —
+  US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+**Related checklists**
+
+- [container-image-security.md](container-image-security.md) (`CTR-IMAGE`)
+- [container-runtime-security.md](container-runtime-security.md) (`CTR-RUNTIME`)
+- [container-isolation.md](container-isolation.md) (`CTR-ISOLATION`)
+- [container-network-security.md](container-network-security.md) (`CTR-NETWORK`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/08-container-orchestration-security/container-image-security.md` (`CTR-IMAGE`)
-- `docs/08-container-orchestration-security/container-runtime-security.md` (`CTR-RUNTIME`)
-- `docs/08-container-orchestration-security/container-isolation.md` (`CTR-ISOLATION`)
-- `docs/08-container-orchestration-security/container-network-security.md` (`CTR-NETWORK`)
-- Docker Documentation: Security Best Practices — <https://docs.docker.com/>
-- CIS Docker Benchmark v1.6.0 — <https://www.cisecurity.org/cis-benchmarks/>
-- NIST SP 800-190: Application Container Security Guide — <https://csrc.nist.gov/pubs/sp/800/190/final>
-- NIST SP 800-53 Rev. 5: AC-3, AC-6, AU-2, AU-12, CM-7, MP-2, SA-10, SC-7, SC-8, SC-13, SI-7
-- OWASP ASVS v5.0.0: Chapters V13, V15
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

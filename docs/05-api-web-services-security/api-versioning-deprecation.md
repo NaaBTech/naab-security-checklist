@@ -1,18 +1,19 @@
 # API Versioning and Deprecation Security Checklist
 
-| Field | Value |
-|---|---|
-| **Document ID** | `API-VERSION` |
-| **Domain** | 05 — API & Web Services Security |
-| **Lifecycle State** | Draft |
-| **Review State** | Authoring Complete |
-| **Version** | 1.0.0 |
-| **Date** | 2026-11-20 |
-| **Target Audience** | API product managers, software architects, security engineers, and DevOps teams |
+## Metadata
 
----
+- **Checklist ID:** API-VERSION
+- **Domain:** 05 · API & Web Services Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, partner, and internal APIs and web services
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Overview
+## 1. Purpose
 
 APIs evolve continuously to meet changing business requirements, introduce security improvements, and deprecate vulnerable or
 inefficient patterns. However, uncontrolled or uncoordinated API updates introduce severe operational and security risks: breaking changes
@@ -26,13 +27,13 @@ clients that an endpoint is slated for retirement and advertise its precise deco
 contracts, clear consumer SLAs, automated backward compatibility checks, and clean HTTP 410 retirement, organizations maintain modern,
 defensible API ecosystems.
 
-## 2. Purpose and Scope
-
 This checklist establishes mandatory and recommended controls for designing, managing, deprecating, and retiring API versions. It aligns
 with OWASP API Security Top 10 (2023) API9:2023 (Improper Inventory Management), OWASP ASVS v5.0.0, and authoritative IETF standards
 including RFC 8594, RFC 9745, and RFC 9110.
 
-The scope of this checklist encompasses:
+## 2. Scope
+
+**In scope**
 
 - Selection and enforcement of an explicit, immutable API versioning scheme.
 - Machine-readable deprecation signaling using RFC 9745 `Deprecation` and `Link` headers.
@@ -41,10 +42,14 @@ The scope of this checklist encompasses:
 - Definitive decommissioning and routing retirement with HTTP `410 Gone`.
 - Automated backward compatibility testing and breaking change detection in CI/CD.
 
-*Out of Scope:* General API inventory management and shadow API discovery are addressed in
-[`api-inventory-exposure.md`](api-inventory-exposure.md).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- General API inventory management and shadow API discovery are addressed in
+- [`api-inventory-exposure.md`](api-inventory-exposure.md).
+
+## 3. Applicability
+
+These requirements apply across all systems and service boundaries defined in Scope above.
 
 A secure API versioning lifecycle consists of distinct architectural stages:
 
@@ -58,7 +63,15 @@ A secure API versioning lifecycle consists of distinct architectural stages:
 4. **Retirement and Decommissioning:** On the announced sunset date, traffic routing to the legacy backend is terminated.
    The gateway returns HTTP `410 Gone`, ensuring clients receive notice that the resource is permanently unavailable.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read access to API gateway definitions, service configuration,
+  authentication/validation middleware, and OpenAPI/GraphQL schemas.
+- **Permissions:** Read-only access to staging or test API endpoints and configuration repositories.
+- **Preparation:** Confirm endpoint inventory and coordinate test traffic windows with API service
+  owners.
+- **Authorisation:** Verification must be executed by, or with written authorization of, the API and
+  platform owners within agreed scope.
 
 Evaluating API versioning and deprecation controls combines static contract analysis and automated header verification:
 
@@ -70,6 +83,13 @@ Evaluating API versioning and deprecation controls combines static contract anal
   guidance.
 - **Retirement Probing:** Query retired endpoints to confirm they return HTTP `410 Gone` and that underlying backend containers or
   routes have been completely decommissioned.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
 
 ## 5. Security Checklist
 
@@ -96,8 +116,7 @@ Evaluating API versioning and deprecation controls combines static contract anal
 - **Evidence:** OpenAPI contract version diff logs and architectural API guidelines.
 - **Remediation:** Enforce URI path or content-negotiation versioning globally, and configure CI/CD contract linting to block any pull
   request that introduces breaking changes to existing version contracts.
-- **References:** OpenAPI Specification v3.1.0 — <https://spec.openapis.org/oas/v3.1.0>; OWASP ASVS v5.0.0,
-  V15.1.2 — <https://asvs.owasp.org/>
+- **References:** OpenAPI Specification v3.1.0 — <https://spec.openapis.org/oas/v3.1.0>
 
 ### API-VERSION-002 Standardized Deprecation Signaling via RFC 9745
 
@@ -172,8 +191,7 @@ Evaluating API versioning and deprecation controls combines static contract anal
 - **Evidence:** Published API lifecycle policy documents, consumer notification logs, and deprecation analytics dashboards.
 - **Remediation:** Establish and publish an API Deprecation SLA, and configure API gateway analytics to generate monthly reports on
   remaining active clients on deprecated endpoints.
-- **References:** OWASP ASVS v5.0.0, V15.1.2 — <https://asvs.owasp.org/>; NIST SP 800-161,
-  RA-3 — <https://csrc.nist.gov/pubs/sp/800/161/final>
+- **References:** NIST SP 800-161, RA-3 — <https://csrc.nist.gov/pubs/sp/800/161/final>
 
 ### API-VERSION-005 Definitive Retirement and HTTP 410 Gone Decommissioning
 
@@ -199,9 +217,8 @@ Evaluating API versioning and deprecation controls combines static contract anal
 - **Evidence:** HTTP response logs confirming HTTP 410 on retired endpoints, and infrastructure decommissioning change tickets.
 - **Remediation:** Remove obsolete routes from API gateway upstreams and configure an edge mock policy returning HTTP 410 with migration
   links, followed by decommissioning backend server instances.
-- **References:** IETF RFC 9110, Section 15.5.11 — <https://www.rfc-editor.org/info/rfc9110>;
-  OWASP API Security Top 10 (2023), API9:2023 — <https://api-security.owasp.org/>;
-  OWASP ASVS v5.0.0, V15.1.2 — <https://asvs.owasp.org/>
+- **References:** IETF RFC 9110, Section 15.5.11 — <https://www.rfc-editor.org/info/rfc9110>; OWASP API
+  Security Top 10 (2023), API9:2023 — <https://api-security.owasp.org/>
 
 ### API-VERSION-006 Automated Backward Compatibility and Contract Drift Verification
 
@@ -226,7 +243,7 @@ Evaluating API versioning and deprecation controls combines static contract anal
 - **Remediation:** Integrate OpenAPI diff tools (e.g., `oasdiff` or `@openapitools/openapi-diff`) into pull request verification jobs,
   configuring them to fail builds on any breaking change detected within an existing major version.
 - **References:** OpenAPI Specification v3.1.0 — <https://spec.openapis.org/oas/v3.1.0>; NIST SP 800-218,
-  PW.7 — <https://csrc.nist.gov/pubs/sp/800/218/final>; OWASP ASVS v5.0.0, V15.1.2 — <https://asvs.owasp.org/>
+  PW.7 — <https://csrc.nist.gov/pubs/sp/800/218/final>
 
 ## 6. Assessment Summary
 
@@ -261,6 +278,28 @@ and is independent of the assessment result.
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
-**Assessor:** *To be completed during the assessment*
-**Assessment Date:** *To be completed during the assessment*
-**Target System:** *To be completed during the assessment*
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- OpenAPI Specification (3.1.0) — <https://spec.openapis.org/oas/v3.1.0> — Apache-2.0
+- IETF The Deprecation HTTP Response Header Field (RFC 9745) (RFC 9745) —
+  <https://www.rfc-editor.org/info/rfc9745> — IETF-TRUST-LEGAL
+- IETF HTTP Semantics (RFC 9110) — <https://www.rfc-editor.org/info/rfc9110> — IETF-TRUST-LEGAL
+- IETF The Sunset HTTP Header Field (RFC 8594) (RFC 8594) — <https://www.rfc-editor.org/info/rfc8594> —
+  IETF-TRUST-LEGAL
+- Cybersecurity Supply Chain Risk Management Practices (1) — <https://csrc.nist.gov/pubs/sp/800/161/final> —
+  US-GOV-PUBLIC-DOMAIN
+- OWASP API Security Top 10 (2023) — <https://api-security.owasp.org/> — CC-BY-SA-4.0
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

@@ -178,9 +178,9 @@ associate with any access point.
   register every pre-shared key with its purpose, its rotation interval and its
   custodian. Rotate any key that is shared or whose storage is not controlled.
 - **References:** NIST SP 800-153, Section 4 —
-  <https://csrc.nist.gov/pubs/sp/800/153/final>; NIST SP 800-63-3, Digital Identity
+  <https://csrc.nist.gov/pubs/sp/800/153/final>; NIST SP 800-63B-4, Digital Identity
   Guidelines, Section 3 —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### NET-WIRELESS-003 The Management Frame Is Not Used to Carry User Traffic and Is Protected
 
@@ -455,8 +455,8 @@ associate with any access point.
   the configuration and backup export. Where a credential has already been exported,
   rotate it and remove it from the stored exports.
 - **References:** NIST SP 800-153, Section 4 —
-  <https://csrc.nist.gov/pubs/sp/800/153/final>; NIST SP 800-63-3, Section 4 —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+  <https://csrc.nist.gov/pubs/sp/800/153/final>; NIST SP 800-63B-4, Section 2 —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### NET-WIRELESS-009 Wireless Hardware and Firmware Are Current and Their Support Status Is Recorded
 
@@ -547,8 +547,8 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-61 Rev. 3, _Incident Response Recommendations and Considerations for
   Cybersecurity Risk Management_ (2025) —
   <https://csrc.nist.gov/pubs/sp/800/61/r3/final> — US Government public domain
-- NIST SP 800-63-3, _Digital Identity Guidelines_ (2020) —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final> — US Government public domain
+- NIST SP 800-63B-4, _Digital Identity Guidelines: Authentication and Authenticator Management_ (July 2025) —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final> — US Government public domain
 - NIST SP 800-115, _Technical Guide to Information Security Testing and Assessment_ (2008)
   — <https://csrc.nist.gov/pubs/sp/800/115/final> — US Government public domain
 - NIST SP 800-153, _Guidelines for Securing Wireless Local Area Networks_ (2012) —

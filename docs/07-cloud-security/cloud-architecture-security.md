@@ -1,16 +1,19 @@
 # Cloud Architecture Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-ARCH
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** CLD-ARCH
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Cloud security architecture defines the structural foundation upon which all enterprise cloud services, data stores, and applications
 operate. Deploying workloads into unstructured, flat cloud accounts lacking organizational hierarchy, guardrails, and segmentation
@@ -19,9 +22,9 @@ This checklist establishes technical security requirements for enterprise cloud 
 hierarchical policy guardrails, Infrastructure as Code (IaC) landing zones, high-availability zone distribution, centralized transit
 network topologies, continuous architecture posture validation, and vetted cloud service catalog governance.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Enterprise cloud architectural blueprints across AWS (Organizations, Control Tower), Azure (Management Groups, Landing Zones),
   and GCP (Resource Manager, Organization Hierarchy).
@@ -34,10 +37,14 @@ The scope of this checklist encompasses:
   (AWS Well-Architected, Microsoft Cloud Security Benchmark, GCP Architecture Framework).
 - Enterprise cloud service whitelisting and service enablement governance.
 
-*Out of Scope:* Host-level operating system configuration is detailed in Domain 03 (`SRV`).
-Container cluster architecture (Kubernetes) is governed in Domain 08 (`CTR`).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Host-level operating system configuration is detailed in Domain 03 (`SRV`).
+- Container cluster architecture (Kubernetes) is governed in Domain 08 (`CTR`).
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Architecting secure cloud environments relies on foundational separation-of-concerns paradigms:
 
@@ -50,7 +57,16 @@ Architecting secure cloud environments relies on foundational separation-of-conc
 3. **Hub-and-Spoke Transit Routing:** Centralizing internet egress and on-premises interconnectivity through dedicated network hubs
    allows organizations to enforce uniform Next-Generation Firewall (NGFW) inspection, intrusion prevention, and TLS decryption.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Auditing cloud architecture security requires evaluating organizational hierarchies and declarative baselines:
 
@@ -59,9 +75,14 @@ Auditing cloud architecture security requires evaluating organizational hierarch
 3. **Infrastructure as Code Review:** Review landing zone automation pipelines and repository commit histories for security controls.
 4. **Network Topology Verification:** Map transit gateway route tables and peering connections to verify absence of flat peering.
 
----
+### Verification safety
 
-## 5. Security Controls and Verifiable Requirements
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-ARCH-001 Multi-Account and Multi-Subscription Segmentation Architecture
 
@@ -134,10 +155,9 @@ Auditing cloud architecture security requires evaluating organizational hierarch
 
 - **Requirement:** All enterprise cloud accounts, virtual networks, and baseline security services MUST be provisioned exclusively
   through version-controlled Infrastructure as Code (IaC) templates (Terraform, OpenTofu, Bicep, or CloudFormation). Manual creation
-  of cloud resources via administrative web consoles in production environments MUST be prohibited. IaC pipelines MUST integrate
-  automated static security analysis tools (e.g., tfsec, Checkov, KICS) to scan configurations for compliance violations prior to
-  deployment. Landing zones MUST enforce standardized default security baselines across IAM, network, and logging before application
-  workloads are deployed.
+  deployment. IaC pipelines MUST integrate automated static security analysis tools (such as Trivy — which supersedes legacy tfsec —
+  Checkov, or KICS) to scan configurations for compliance violations prior to deployment. Landing zones MUST enforce standardized
+  default security baselines across IAM, network, and logging before application workloads are deployed.
 - **Security Objective:** Eliminate configuration drift, guarantee reproducible and audited infrastructure changes, and enforce automated
   security validation prior to cloud resource provisioning.
 - **Risk:** Manual console provisioning leads to undocumented configurations, permissive default firewall rules, missing audit logging,
@@ -156,9 +176,8 @@ Auditing cloud architecture security requires evaluating organizational hierarch
 - **Evidence:** CI/CD pipeline logs showing static IaC security scans and Git repository commit histories.
 - **Remediation:** Codify all manual infrastructure into Terraform or Bicep modules, enforce branch protection and required pull request
   reviews, and restrict console write access via IAM policies.
-- **References:** CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-53 Rev. 5, CM-2, CM-3, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V14.2.4 — <https://asvs.owasp.org/>
+- **References:** CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; NIST SP
+  800-53 Rev. 5, CM-2, CM-3, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CLD-ARCH-004 Multi-Region and Multi-Zone High Availability Architecture
 
@@ -247,7 +266,7 @@ Auditing cloud architecture security requires evaluating organizational hierarch
   3. In Azure, verify Microsoft Cloud Security Benchmark status:
      `az security regulatory-compliance-standards list`.
   4. In GCP, query Security Command Center findings:
-     `gcloud scc findings list <org-id> --filter="state=\"ACTIVE\" AND severity=\"HIGH\""`.
+     `gcloud scc findings list --organization=<org-id> --filter='state="ACTIVE" AND severity="HIGH"'`.
   5. Confirm that all critical findings have automated alerting or integration with Jira/ServiceNow ticketing.
 - **Expected Result:** CSPM tooling actively scans 100% of cloud accounts; critical findings are alerted and assigned within SLA.
 - **Evidence:** Security Hub / Defender for Cloud / SCC compliance score dashboards and active ticketing integration records.
@@ -293,24 +312,59 @@ Auditing cloud architecture security requires evaluating organizational hierarch
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
   Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-ARCH-001` | Multi-Account and Multi-Subscription Segmentation Architecture | Required | Draft | Automated |
-| `CLD-ARCH-002` | Centralized Service Control Policies and Guardrail Enforcement | Required | Draft | Automated |
-| `CLD-ARCH-003` | Secure Landing Zone and Infrastructure as Code Baseline | Required | Draft | Automated |
-| `CLD-ARCH-004` | Multi-Region and Multi-Zone High Availability Architecture | Required | Draft | Automated |
-| `CLD-ARCH-005` | Centralized Transit Networking and Hub-and-Spoke Topology | Required | Draft | Automated |
-| `CLD-ARCH-006` | Automated Architecture Posture Assessment and Well-Architected Framework | Required | Draft | Automated |
-| `CLD-ARCH-007` | Cloud Service Catalog and Whitelisted Services Governance | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-ARCH-001 | Multi-Account and Multi-Subscription Segmentation Architecture | Required | NOT-TESTED | | | | |
+| CLD-ARCH-002 | Centralized Service Control Policies and Guardrail Enforcement | Required | NOT-TESTED | | | | |
+| CLD-ARCH-003 | Secure Landing Zone and Infrastructure as Code Baseline | Required | NOT-TESTED | | | | |
+| CLD-ARCH-004 | Multi-Region and Multi-Zone High Availability Architecture | Required | NOT-TESTED | | | | |
+| CLD-ARCH-005 | Centralized Transit Networking and Hub-and-Spoke Topology | Required | NOT-TESTED | | | | |
+| CLD-ARCH-006 | Automated Architecture Posture Assessment and Well-Architected Framework | Required | NOT-TESTED | | | | |
+| CLD-ARCH-007 | Cloud Service Catalog and Whitelisted Services Governance | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
+- Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
+  MICROSOFT-PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- NIST Cybersecurity Framework (2.0) — <https://www.nist.gov/cyberframework> — US-GOV-PUBLIC-DOMAIN
 
 ---
 
-## 7. Change History
-
-| Date | Version | Author | Description |
-|---|---|---|---|
-| 2026-11-20 | 1.0.0 | Security Engineering | Initial release of Cloud Architecture Security Checklist. |
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

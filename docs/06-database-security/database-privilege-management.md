@@ -1,18 +1,20 @@
 # Database Privilege Management Security Checklist
 
-| Field | Value |
-|---|---|
-| **Document ID** | `DB-PRIV` |
-| **Domain** | 06 — Database Security |
-| **Lifecycle State** | Draft |
-| **Review State** | Authoring Complete |
-| **Version** | 1.0.0 |
-| **Date** | 2026-11-20 |
-| **Target Audience** | Database administrators, database security specialists, software architects, and internal auditors |
+## Metadata
 
----
+- **Checklist ID:** DB-PRIV
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Overview
+## 1. Purpose
 
 Database privilege management defines the granular permissions, administrative roles, and execution contexts granted to database
 principals, governing their ability to create, inspect, modify, and delete data structures and system configurations. In database security,
@@ -26,13 +28,13 @@ privilege management establishes strict boundaries: restricting application acco
 segregating administrative roles, disabling dangerous OS-interaction procedures, enforcing safe execution contexts for stored procedures,
 and continuously auditing permission entitlements.
 
-## 2. Purpose and Scope
-
 This checklist establishes mandatory and recommended technical controls for defining, managing, bounding, and auditing privileges and
 roles across database management systems. It aligns with OWASP Top 10 (2025) A01:2025 (Broken Access Control), OWASP ASVS v5.0.0,
 NIST SP 800-53 Rev. 5 Access Control (AC) family, and CIS Database Benchmarks.
 
-The scope of this checklist encompasses:
+## 2. Scope
+
+**In scope**
 
 - Enforcing least privilege on application workloads, restricting runtime pools strictly to DML.
 - Architecting role-based separation between database owners, system superusers, and operational roles.
@@ -42,11 +44,15 @@ The scope of this checklist encompasses:
 - Implementing time-bounded Just-In-Time (JIT) administrative privilege elevation workflows.
 - Executing continuous privilege entitlement audits, role reconciliation, and excess grant revocation.
 
-*Out of Scope:* Host-based IP connection rules and default account lockdown are governed in
-[`database-access-control.md`](database-access-control.md). Database audit logging configuration is governed in
-database auditing controls (planned, `DB-AUDIT`).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Host-based IP connection rules and default account lockdown are governed in
+- [`database-access-control.md`](database-access-control.md). Database audit logging configuration is governed in
+- database auditing controls (planned, `DB-AUDIT`).
+
+## 3. Applicability
+
+These requirements apply across all systems and service boundaries defined in Scope above.
 
 Effective privilege governance is structured around three core architectural tenets:
 
@@ -60,7 +66,16 @@ Effective privilege governance is structured around three core architectural ten
    (e.g., PostgreSQL `public` schema object creation or SQL Server `guest` user access). Removing these implicit grants prevents
    unprivileged accounts from exploring or polluting system schemas.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 Auditing database privileges combines catalog querying, privilege mapping, and active permission testing:
 
@@ -72,6 +87,13 @@ Auditing database privileges combines catalog querying, privilege mapping, and a
   `COPY ... FROM PROGRAM`) are disabled or restricted strictly to system administrators.
 - **Routine Execution Context Auditing:** Inspect stored procedure DDL definitions to confirm procedures are created with `SECURITY INVOKER`
   unless an explicit, audited business exception mandates `SECURITY DEFINER`.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
 
 ## 5. Security Checklist
 
@@ -301,6 +323,25 @@ and is independent of the assessment result.
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
-**Assessor:** *To be completed during the assessment*
-**Assessment Date:** *To be completed during the assessment*
-**Target System:** *To be completed during the assessment*
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- Microsoft SQL Server Security Documentation (2022) —
+  <https://learn.microsoft.com/en-us/sql/relational-databases/security/> — Microsoft Documentation License
+- PostgreSQL Documentation (16 / 17) — <https://www.postgresql.org/docs/> — PostgreSQL License
+- MySQL Reference Manual (8.4 LTS) — <https://dev.mysql.com/doc/refman/8.4/en/> — GPLv2 / Commercial
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

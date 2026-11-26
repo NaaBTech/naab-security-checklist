@@ -77,8 +77,8 @@ All controls are read-only.
 - **Expected Result:** CSRF tokens are used and validated.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Add CSRF tokens to state-changing requests.
-- **References:** OWASP ASVS v5.0.0, V3.3.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.5.1 — <https://asvs.owasp.org/>
 
 ### WEB-CSRF-002 CSRF Tokens Are Validated Correctly
 
@@ -100,8 +100,8 @@ All controls are read-only.
 - **Expected Result:** CSRF tokens are validated correctly.
 - **Evidence:** The test result.
 - **Remediation:** Validate CSRF tokens correctly.
-- **References:** OWASP ASVS v5.0.0, V3.3.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.5.1 — <https://asvs.owasp.org/>
 
 ### WEB-CSRF-003 SameSite Cookies Are Configured
 
@@ -120,8 +120,8 @@ All controls are read-only.
 - **Expected Result:** SameSite is configured.
 - **Evidence:** The Set-Cookie headers.
 - **Remediation:** Set SameSite on session cookies.
-- **References:** OWASP ASVS v5.0.0, V3.3.3 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.3.2 — <https://asvs.owasp.org/>
 
 ### WEB-CSRF-004 Origin and Referer Are Validated
 
@@ -141,8 +141,8 @@ All controls are read-only.
 - **Expected Result:** Origin and referer are validated.
 - **Evidence:** The test result.
 - **Remediation:** Validate Origin and Referer.
-- **References:** OWASP ASVS v5.0.0, V3.3.4 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.5.1, V3.5.2, V3.5.3 — <https://asvs.owasp.org/>
 
 ### WEB-CSRF-005 Sensitive Operations Have CSRF Protection
 
@@ -162,8 +162,8 @@ All controls are read-only.
 - **Expected Result:** Sensitive operations have CSRF protection.
 - **Evidence:** The test result.
 - **Remediation:** Add CSRF protection to sensitive operations.
-- **References:** OWASP ASVS v5.0.0, V3.3.5 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.5.1, V3.5.3 — <https://asvs.owasp.org/>
 
 ### WEB-CSRF-006 Login CSRF Is Prevented
 
@@ -182,8 +182,8 @@ All controls are read-only.
 - **Expected Result:** Login CSRF is prevented.
 - **Evidence:** The test result.
 - **Remediation:** Add CSRF protection to the login form.
-- **References:** OWASP ASVS v5.0.0, V3.3.5 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.5.1, V7.6.2 — <https://asvs.owasp.org/>
 
 ### WEB-CSRF-007 CSRF Is Tested
 
@@ -203,8 +203,8 @@ All controls are read-only.
 - **Expected Result:** CSRF is tested in the pipeline.
 - **Evidence:** The test suite and the pipeline configuration.
 - **Remediation:** Add CSRF tests to the pipeline.
-- **References:** OWASP ASVS v5.0.0, V3.3.5 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.5.1 — <https://asvs.owasp.org/>
 
 ### WEB-CSRF-008 Double-Submit Cookie Is Used Where Appropriate
 
@@ -225,8 +225,8 @@ All controls are read-only.
 - **Expected Result:** Double-submit cookie is used correctly.
 - **Evidence:** The source code.
 - **Remediation:** Implement double-submit correctly.
-- **References:** OWASP ASVS v5.0.0, V3.3.5 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.5.1 — <https://asvs.owasp.org/>
 
 ### WEB-CSRF-009 Custom Header Validation Is Used
 
@@ -245,8 +245,8 @@ All controls are read-only.
 - **Expected Result:** Custom header validation is used.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Validate a custom header.
-- **References:** OWASP ASVS v5.0.0, V3.3.5 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V3.5.1, V3.5.2 — <https://asvs.owasp.org/>
 
 ## 6. Assessment Summary
 

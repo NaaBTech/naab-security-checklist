@@ -1,18 +1,19 @@
 # API Output Filtering and BOPLA Security Checklist
 
-| Field | Value |
-|---|---|
-| **Document ID** | `API-OUTPUT` |
-| **Domain** | 05 — API & Web Services Security |
-| **Lifecycle State** | Draft |
-| **Review State** | Authoring Complete |
-| **Version** | 1.0.0 |
-| **Date** | 2026-11-20 |
-| **Target Audience** | Backend developers, API architects, security auditors, and compliance officers |
+## Metadata
 
----
+- **Checklist ID:** API-OUTPUT
+- **Domain:** 05 · API & Web Services Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, partner, and internal APIs and web services
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Overview
+## 1. Purpose
 
 API output filtering and property-level authorization constitute a critical defensive barrier against unauthorized data exposure
 and unauthorized state manipulation. In modern microservice and single-page application architectures, backends frequently rely on
@@ -26,14 +27,14 @@ whitelisting (Mass Assignment), attackers can append unauthorized properties (e.
 to elevate privileges or alter sensitive application state. Together, these two flaws comprise Broken Object Property Level
 Authorization (BOPLA), categorized as OWASP API Security Top 10 (2023) API3:2023.
 
-## 2. Purpose and Scope
-
 This checklist provides verifiable technical requirements to prevent Broken Object Property Level Authorization (BOPLA) in both
 directions: unauthorized property disclosure in API responses (excessive data exposure) and unauthorized property modification in
 incoming API requests (mass assignment). It also establishes controls for error sanitization, sensitive data masking, and transport
 anti-caching headers.
 
-The scope of this checklist encompasses:
+## 2. Scope
+
+**In scope**
 
 - Exclusive ownership of Broken Object Property Level Authorization (BOPLA / OWASP API3:2023).
 - Strict separation between persistence models and public APIs using Data Transfer Objects (DTOs).
@@ -44,10 +45,14 @@ The scope of this checklist encompasses:
 - Anti-caching HTTP response header management for sensitive API endpoints.
 - Automated CI/CD scanning for response schema drift and secret leakage.
 
-*Out of Scope:* Syntactic and structural request schema validation is addressed in [`input-validation.md`](input-validation.md).
-Object-level authorization (BOLA / IDOR) is covered in [`broken-object-level-authorization.md`](broken-object-level-authorization.md).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Syntactic and structural request schema validation is addressed in [`input-validation.md`](input-validation.md).
+- Object-level authorization (BOLA / IDOR) is covered in [`broken-object-level-authorization.md`](broken-object-level-authorization.md).
+
+## 3. Applicability
+
+These requirements apply across all systems and service boundaries defined in Scope above.
 
 Enforcing property-level security requires strict architectural decoupling between internal domain models and external API schemas:
 
@@ -62,7 +67,15 @@ Enforcing property-level security requires strict architectural decoupling betwe
 4. **Data Sanitization and Masking:** Sensitive data required in partial form (e.g., credit card last 4 digits) is masked at the
    application layer before serialization, preventing raw identifiers from traversing networks.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read access to API gateway definitions, service configuration,
+  authentication/validation middleware, and OpenAPI/GraphQL schemas.
+- **Permissions:** Read-only access to staging or test API endpoints and configuration repositories.
+- **Preparation:** Confirm endpoint inventory and coordinate test traffic windows with API service
+  owners.
+- **Authorisation:** Verification must be executed by, or with written authorization of, the API and
+  platform owners within agreed scope.
 
 Auditing property-level authorization vulnerabilities combines source code review, response analysis, and active parameter tampering:
 
@@ -74,6 +87,13 @@ Auditing property-level authorization vulnerabilities combines source code revie
   `?fields=salary,password_hash`) to verify that the server refuses unauthorized projections.
 - **Error Response Inspection:** Trigger intentional application faults (e.g., invalid types, foreign key violations) to verify that
   responses return generic sanitized errors without revealing database schemas or stack traces.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
 
 ## 5. Security Checklist
 
@@ -99,8 +119,8 @@ Auditing property-level authorization vulnerabilities combines source code revie
 - **Evidence:** Automated contract test reports, DTO class definitions, and raw HTTP response transcripts.
 - **Remediation:** Refactor API controllers to map database entities to specific response DTO classes (e.g., using AutoMapper, MapStruct,
   or custom transformation functions) before returning data.
-- **References:** OWASP ASVS v5.0.0, V14.2.3, V14.2.6 — <https://asvs.owasp.org/>; OWASP API Security
-  Top 10 (2023), API3:2023 — <https://api-security.owasp.org/>
+- **References:** OWASP API Security Top 10 (2023), API3:2023 — <https://api-security.owasp.org/>; OWASP
+  ASVS v5.0.0, V14.2.6, V15.3.1 — <https://asvs.owasp.org/>
 
 ### API-OUTPUT-002 Request Mass Assignment Prevention and Property Whitelisting
 
@@ -151,8 +171,8 @@ Auditing property-level authorization vulnerabilities combines source code revie
 - **Evidence:** HTTP request and response transcripts demonstrating rejection or suppression of restricted projection fields.
 - **Remediation:** Implement server-side projection allowlists that filter requested field names against the caller's role before
   executing database queries or serializing responses.
-- **References:** OWASP ASVS v5.0.0, V14.2.3, V8.1.1 — <https://asvs.owasp.org/>; OWASP API Security
-  Top 10 (2023), API3:2023 — <https://api-security.owasp.org/>
+- **References:** OWASP API Security Top 10 (2023), API3:2023 — <https://api-security.owasp.org/>; OWASP
+  ASVS v5.0.0, V8.2.3, V15.3.1 — <https://asvs.owasp.org/>
 
 ### API-OUTPUT-004 Sensitive Data Masking, Truncation, and Redaction
 
@@ -204,8 +224,8 @@ Auditing property-level authorization vulnerabilities combines source code revie
 - **Evidence:** Automated error-handling test transcripts and global exception filter code excerpts.
 - **Remediation:** Implement global exception handling middleware that catches all unhandled exceptions, logs the details securely,
   and returns a sanitized RFC 9457 Problem Details object with a unique correlation ID.
-- **References:** OWASP ASVS v5.0.0, V16.2.1, V16.2.2 — <https://asvs.owasp.org/>; IETF RFC 9110,
-  Section 15 — <https://www.rfc-editor.org/info/rfc9110>
+- **References:** IETF RFC 9110, Section 15 — <https://www.rfc-editor.org/info/rfc9110>; OWASP ASVS v5.0.0,
+  V16.5.1 — <https://asvs.owasp.org/>
 
 ### API-OUTPUT-006 Anti-Caching and Transport Privacy Controls
 
@@ -255,8 +275,8 @@ Auditing property-level authorization vulnerabilities combines source code revie
 - **Evidence:** CI/CD build execution logs showing automated contract schema validation and secret-scanning passes.
 - **Remediation:** Integrate OpenAPI contract assertion libraries into automated end-to-end test suites, enforcing strict schema
   adherence and preventing deployment of endpoints with leaking fields.
-- **References:** OWASP ASVS v5.0.0, V14.2.3, V15.1.2 — <https://asvs.owasp.org/>; NIST SP 800-218,
-  PW.7 — <https://csrc.nist.gov/pubs/sp/800/218/final>
+- **References:** NIST SP 800-218, PW.7 — <https://csrc.nist.gov/pubs/sp/800/218/final>; OWASP ASVS v5.0.0,
+  V13.3.1, V13.4.5 — <https://asvs.owasp.org/>
 
 ## 6. Assessment Summary
 
@@ -292,6 +312,24 @@ and is independent of the assessment result.
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
-**Assessor:** *To be completed during the assessment*
-**Assessment Date:** *To be completed during the assessment*
-**Target System:** *To be completed during the assessment*
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- OWASP API Security Top 10 (2023) — <https://api-security.owasp.org/> — CC-BY-SA-4.0
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- IETF HTTP Semantics (RFC 9110) — <https://www.rfc-editor.org/info/rfc9110> — IETF-TRUST-LEGAL
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

@@ -1,16 +1,20 @@
 # PostgreSQL Database Security Hardening Profile
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-PGSQL
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-PGSQL
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 This profile provides concrete, verifiable technical security requirements and implementation procedures for PostgreSQL database
 server clusters across all supported versions under the PostgreSQL Global Development Group (PGDG) 5-year lifecycle policy
@@ -22,9 +26,9 @@ authentication enforcement, `pg_hba.conf` host-based access control, mandatory T
 auditing via `pgaudit`, public schema grant isolation, untrusted extension restrictions, and physical/logical streaming replication wire
 encryption.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this profile encompasses:
+**In scope**
 
 - PostgreSQL 19, 18, 17, 16, and 15 server deployments across Linux and containerized environments.
 - Password hashing verifier configuration and migration from legacy `md5` to `scram-sha-256`.
@@ -34,6 +38,10 @@ The scope of this profile encompasses:
 - Revocation of default `PUBLIC` schema create grants and fixed `search_path` enforcement for `SECURITY DEFINER` functions.
 - Extension governance and elimination of untrusted procedural languages (`plpythonu`, `plperlu`).
 - Physical streaming replication and logical replication slot transport security.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 ### Supported Version Classification (Source Verified: 2026-11-20)
 
@@ -50,8 +58,6 @@ The scope of this profile encompasses:
 *Out of Scope:* General database configuration hardening is detailed in `database-configuration-hardening.md`.
 SQL injection prevention in stored routines is covered in `sql-injection-protection.md`.
 
-## 3. Key Concepts and Architecture
-
 Hardening PostgreSQL requires addressing its distinct authentication, authorization, and version-specific transitions:
 
 1. **SCRAM-SHA-256 Authentication:** PostgreSQL introduced RFC 5802 SCRAM-SHA-256 authentication, which uses PBKDF2 with SHA-256
@@ -66,7 +72,16 @@ Hardening PostgreSQL requires addressing its distinct authentication, authorizat
 4. **The pgaudit Extension:** Core PostgreSQL lacks granular audit logging. The official `pgaudit` extension provides structured session
    and object audit records, logging DDL, role modifications, and read/write operations with full session context.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 - Administrative query privileges on target PostgreSQL clusters (`SUPERUSER` role, e.g., `postgres`).
 - Access to cluster configuration files (`postgresql.conf`, `pg_hba.conf`, `pg_ident.conf`).
@@ -74,9 +89,14 @@ Hardening PostgreSQL requires addressing its distinct authentication, authorizat
 - Inspection of active server parameters via `SHOW` queries and `pg_settings` catalog views.
 - Inspection of the PostgreSQL data directory file system permissions on the host operating system.
 
----
+### Verification safety
 
-## 5. Security Controls
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-PGSQL-001 Native Password Authentication and scram-sha-256 Enforcement
 
@@ -282,30 +302,66 @@ Hardening PostgreSQL requires addressing its distinct authentication, authorizat
   NIST SP 800-53 Rev. 5, CP-9, SC-8, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V12.3.5 — <https://asvs.owasp.org/>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-PGSQL-001` | Native Password Authentication and scram-sha-256 Enforcement | Required | Draft | Automated |
-| `DB-PGSQL-002` | Host-Based Access Control and pg_hba.conf Security Architecture | Required | Draft | Automated |
-| `DB-PGSQL-003` | Mandatory TLS Wire Encryption and Client Certificate Verification | Required | Draft | Automated |
-| `DB-PGSQL-004` | Enterprise Auditing via pgaudit Extension | Required | Draft | Automated |
-| `DB-PGSQL-005` | Public Schema Grant Isolation and Search Path Hijacking Prevention | Required | Draft | Automated |
-| `DB-PGSQL-006` | Untrusted Procedural Language and Extension Sandboxing | Required | Draft | Automated |
-| `DB-PGSQL-007` | Physical and Logical Streaming Replication Transport Security | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-PGSQL-001 | Native Password Authentication and scram-sha-256 Enforcement | Required | NOT-TESTED | | | | |
+| DB-PGSQL-002 | Host-Based Access Control and pg_hba.conf Security Architecture | Required | NOT-TESTED | | | | |
+| DB-PGSQL-003 | Mandatory TLS Wire Encryption and Client Certificate Verification | Required | NOT-TESTED | | | | |
+| DB-PGSQL-004 | Enterprise Auditing via pgaudit Extension | Required | NOT-TESTED | | | | |
+| DB-PGSQL-005 | Public Schema Grant Isolation and Search Path Hijacking Prevention | Required | NOT-TESTED | | | | |
+| DB-PGSQL-006 | Untrusted Procedural Language and Extension Sandboxing | Required | NOT-TESTED | | | | |
+| DB-PGSQL-007 | Physical and Logical Streaming Replication Transport Security | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** *To be completed during the assessment*
+**Assessment date:** *To be completed during the assessment*
+**Authorisation reference:** *To be completed during the assessment*
+**Scope boundaries:** *To be completed during the assessment* — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- PostgreSQL Documentation (16 / 17) — <https://www.postgresql.org/docs/> — PostgreSQL License
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- NIST SP 800-52 Guidelines for TLS Implementations (2) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final> —
+  US-GOV-PUBLIC-DOMAIN
+
+**Related checklists**
+
+- [database-access-control.md](database-access-control.md) (`DB-ACCESS`)
+- [database-authentication.md](database-authentication.md) (`DB-AUTH`)
+- [database-privilege-management.md](database-privilege-management.md) (`DB-PRIV`)
+- [encryption-at-rest.md](encryption-at-rest.md) (`DB-ENCREST`)
+- [encryption-in-transit.md](encryption-in-transit.md) (`DB-ENCTRANSIT`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/06-database-security/database-access-control.md` (`DB-ACCESS`)
-- `docs/06-database-security/database-authentication.md` (`DB-AUTH`)
-- `docs/06-database-security/database-privilege-management.md` (`DB-PRIV`)
-- `docs/06-database-security/encryption-at-rest.md` (`DB-ENCREST`)
-- `docs/06-database-security/encryption-in-transit.md` (`DB-ENCTRANSIT`)
-- CIS Benchmarks: PostgreSQL 16 & 17 Benchmark
-- PostgreSQL Official Documentation: Security Guide
-- NIST SP 800-53 Rev. 5: AC-3, AC-6, AU-2, AU-3, CM-7, IA-5, SC-8, SC-13, SI-3
-- OWASP ASVS v5.0.0: Chapters V11, V12, V14, V16
+*Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements.*

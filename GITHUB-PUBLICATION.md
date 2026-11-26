@@ -4,7 +4,7 @@
 
 - **Repository name:** `naab-security-checklist`
 - **Default branch:** `main`
-- **Current HEAD:** `784a5b4`
+- **Origin remote:** configured (`https://github.com/NaaBTech/naab-security-checklist.git`)
 
 ## 1. Create an Empty GitHub Repository
 
@@ -54,7 +54,7 @@ Replace `<OWNER>` with your GitHub username or organization.
 
 ## Important Notes
 
-- No remote is currently configured. Do not force push.
+- Remote `origin` is configured for `https://github.com/NaaBTech/naab-security-checklist.git`. Do not force push.
 - Do not create a public repository without an explicit visibility decision.
 - All commit history must be preserved.
 - The `.invalid` email in Git author identity may affect GitHub attribution.

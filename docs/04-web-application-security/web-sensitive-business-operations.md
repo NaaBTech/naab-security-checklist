@@ -158,9 +158,9 @@ environment.
   on failure, and ensure that no intermediate state is committed or returned to
   the user. Where the transaction spans an external system, use a saga or an
   outbox pattern with compensating actions and a reconciliation job.
-- **References:** OWASP ASVS v5.0.0, V2.3.3 — <https://asvs.owasp.org/> NIST SP
+- **References:** OWASP ASVS v5.0.0, V2.3.3 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AU-9, Protection of Audit Information —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> OWASP Top 10:2025, A04
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP Top 10:2025, A06
   Insecure Design — <https://top10.owasp.org/2025/>
 
 ### WEB-SENSBIZOP-003 Double-Spend and Duplicate Redemption Are Prevented
@@ -279,9 +279,9 @@ environment.
   process both through the same code path, and replace sequential identifiers
   with unguessable values. Where a redirect or download is involved, return the
   same redirect target or error for both.
-- **References:** OWASP ASVS v5.0.0, V4.1.1 — <https://asvs.owasp.org/> OWASP
-  ASVS v5.0.0, V2.2.1 — <https://asvs.owasp.org/> NIST SP 800-53 Rev. 5, AC-3,
-  Access Enforcement — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-3, Access Enforcement —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP ASVS v5.0.0, V6.3.8, V8.2.2 —
+  <https://asvs.owasp.org/>
 
 ### WEB-SENSBIZOP-006 Every Sensitive Operation Is Authorised at the Point of Execution
 
@@ -318,10 +318,9 @@ environment.
   write, evaluate it against the specific resource and context, and fail the
   operation with a defined error if it does not pass. Do not cache an
   authorisation decision across requests.
-- **References:** OWASP ASVS v5.0.0, V4.1.3 — <https://asvs.owasp.org/> NIST SP
-  800-53 Rev. 5, AC-3, Access Enforcement —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> OWASP Top 10:2025, A01
-  Broken Access Control — <https://top10.owasp.org/2025/>
+- **References:** NIST SP 800-53 Rev. 5, AC-3, Access Enforcement —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> OWASP Top 10:2025, A01 Broken Access Control —
+  <https://top10.owasp.org/2025/>; OWASP ASVS v5.0.0, V7.5.3, V8.3.1 — <https://asvs.owasp.org/>
 
 ### WEB-SENSBIZOP-007 Every Sensitive Operation Is Recorded in an Audit Log
 
@@ -356,11 +355,10 @@ environment.
   fields, write to a separate append-only store, and restrict the application's
   credentials to insert only. Where the store cannot be made append-only,
   forward the record to a separate system of record.
-- **References:** OWASP ASVS v5.0.0, V2.3.5 — <https://asvs.owasp.org/> NIST SP
-  800-53 Rev. 5, AU-2, Event Logging —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> NIST SP 800-53 Rev. 5,
-  AU-9, Protection of Audit Information —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AU-2, Event Logging —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> NIST SP 800-53 Rev. 5, AU-9, Protection of Audit
+  Information — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP ASVS v5.0.0, V16.3.2, V16.3.3 —
+  <https://asvs.owasp.org/>
 
 ### WEB-SENSBIZOP-008 Sensitive Operations Are Monitored for Abuse
 

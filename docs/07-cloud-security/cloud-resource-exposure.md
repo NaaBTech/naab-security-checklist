@@ -1,16 +1,19 @@
 # Cloud Resource Exposure and Attack Surface Management Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-EXPOSURE
-**Last Reviewed:** 2026-11-21
+## Metadata
 
----
+- **Checklist ID:** CLD-EXPOSURE
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-21
+- **Last Reviewed:** 2026-11-21
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 In dynamic cloud environments, resources can be provisioned and exposed to the public internet within seconds via APIs, automated
 Infrastructure as Code (IaC) runs, or developer experimentation. Unintended public exposure—including unattached Elastic IP addresses,
@@ -23,9 +26,9 @@ management (EASM) and exposure prevention across AWS, Azure, and Google Cloud Pl
 DNS and subdomain takeover prevention, strict public IP governance, continuous public bucket detection, administrative port shielding,
 machine image sharing restrictions, and automated rapid quarantine SLAs.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - External attack surface management (EASM) and continuous asset discovery across AWS, Azure, and GCP.
 - Cloud DNS zone governance (Route 53, Azure DNS, Cloud DNS) and dangling CNAME / subdomain takeover remediation.
@@ -35,7 +38,9 @@ The scope of this checklist encompasses:
 - Public sharing configurations for virtual machine images (AMIs), compute snapshots, and database manual backups.
 - Automated exposure detection, event-driven policy enforcement, and Security Operations Center (SOC) triage SLAs.
 
-## 3. Key Concepts and Architecture
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Cloud attack surface management enforces zero unauthorized public exposure across four operational dimensions:
 
@@ -50,7 +55,16 @@ Cloud attack surface management enforces zero unauthorized public exposure acros
 5. **Event-Driven Auto-Quarantine:** The creation of an unauthorized public ingress rule or public bucket triggers automated serverless
    remediation that immediately reverts the change and dispatches a high-priority incident alert to the SOC.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Auditors and security engineers evaluating cloud resource exposure MUST:
 
@@ -67,9 +81,14 @@ Auditors and security engineers evaluating cloud resource exposure MUST:
 6. **Evaluate Exposure Remediation SLAs:** Review incident tickets for simulated exposure events to verify that automated remediation
    and SOC triage occur within documented time objectives (< 15 minutes).
 
----
+### Verification safety
 
-## 5. Security Controls and Verifiable Requirements
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-EXPOSURE-001 Continuous Internet-Facing Asset Discovery and External Attack Surface Management (EASM)
 
@@ -186,7 +205,8 @@ Auditors and security engineers evaluating cloud resource exposure MUST:
      `aws configservice get-compliance-details-by-config-rule --config-rule-name s3-bucket-public-read-prohibited`.
   2. Verify that 100% of S3 buckets are marked `COMPLIANT`.
   3. In Azure, verify compliance for storage account public access policies: `az policy state summarize`.
-  4. In GCP, query Security Command Center findings: `gcloud scc findings list <org-id> --filter="category="PUBLIC_BUCKET_ACL""`.
+  4. In GCP, query Security Command Center findings:
+     `gcloud scc findings list --organization=<org-id> --filter='category="PUBLIC_BUCKET_ACL"'`.
   5. Perform an authorized sandbox test: create a test bucket with public read ACL; confirm automated remediation applies Block Public
      Access within 60 seconds.
 - **Expected Result:** Zero publicly accessible buckets exist; automated remediation immediately blocks public access upon detection.
@@ -296,24 +316,58 @@ Auditors and security engineers evaluating cloud resource exposure MUST:
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
   Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-EXPOSURE-001` | Continuous Internet-Facing Asset Discovery and EASM | Required | Draft | Automated |
-| `CLD-EXPOSURE-002` | Prevention of Subdomain Takeover and Dangling Cloud DNS Records | Required | Draft | Automated |
-| `CLD-EXPOSURE-003` | Public IP Address Governance and Elastic IP Elimination | Required | Draft | Automated |
-| `CLD-EXPOSURE-004` | Unauthenticated Object Storage and Public Bucket Discovery | Required | Draft | Automated |
-| `CLD-EXPOSURE-005` | Management Interface Exposure and Administrative Port Shielding | Required | Draft | Automated |
-| `CLD-EXPOSURE-006` | Cloud Snapshot and Machine Image Exposure Prevention | Required | Draft | Automated |
-| `CLD-EXPOSURE-007` | Automated Public Exposure Notification and Rapid Triage SLA | Recommended | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-EXPOSURE-001 | Continuous Internet-Facing Asset Discovery and External Attack Surface Management (EASM) | Required | NOT-TESTED | | | | |
+| CLD-EXPOSURE-002 | Prevention of Subdomain Takeover and Dangling Cloud DNS Records | Required | NOT-TESTED | | | | |
+| CLD-EXPOSURE-003 | Public IP Address Governance and Elastic IP Elimination | Required | NOT-TESTED | | | | |
+| CLD-EXPOSURE-004 | Unauthenticated Object Storage and Public Bucket Discovery | Required | NOT-TESTED | | | | |
+| CLD-EXPOSURE-005 | Management Interface Exposure and Administrative Port Shielding | Required | NOT-TESTED | | | | |
+| CLD-EXPOSURE-006 | Cloud Snapshot and Machine Image Exposure Prevention | Required | NOT-TESTED | | | | |
+| CLD-EXPOSURE-007 | Automated Public Exposure Notification and Rapid Triage SLA | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
+- Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
+  MICROSOFT-PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
 
 ---
 
-## 7. Change History
-
-| Date | Version | Author | Description |
-|---|---|---|---|
-| 2026-11-21 | 1.0.0 | Security Engineering | Initial release of Cloud Resource Exposure and Attack Surface Management Checklist. |
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

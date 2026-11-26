@@ -1,18 +1,20 @@
 # Database Authentication Security Checklist
 
-| Field | Value |
-|---|---|
-| **Document ID** | `DB-AUTH` |
-| **Domain** | 06 — Database Security |
-| **Lifecycle State** | Draft |
-| **Review State** | Authoring Complete |
-| **Version** | 1.0.0 |
-| **Date** | 2026-11-20 |
-| **Target Audience** | Database administrators, security engineers, DevOps architects, and identity management teams |
+## Metadata
 
----
+- **Checklist ID:** DB-AUTH
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Overview
+## 1. Purpose
 
 Database authentication verifies the cryptographic and identity credentials of clients—both human administrators and automated software
 workloads—before establishing a database connection session. Because database systems are the definitive custodians of enterprise
@@ -26,13 +28,13 @@ access with centralized enterprise identity providers (Active Directory, Kerbero
 certificates for machine-to-machine authentication, dynamically provisions short-lived credentials via secrets vaults, and defends
 connection listeners against brute-force attacks.
 
-## 2. Purpose and Scope
-
 This checklist defines technical controls for establishing, managing, and hardening authentication mechanisms across database
-management systems. It aligns with OWASP Top 10 (2025) A07:2025 (Identification and Authentication Failures), OWASP ASVS v5.0.0,
+management systems. It aligns with OWASP Top 10 (2025) A07:2025 (Authentication Failures), OWASP ASVS v5.0.0,
 NIST SP 800-53 Rev. 5 Identification and Authentication (IA) family, and CIS Database Benchmarks.
 
-The scope of this checklist encompasses:
+## 2. Scope
+
+**In scope**
 
 - Enforcement of modern cryptographic password hashing and authentication verifier algorithms.
 - Centralized enterprise identity provider integration (Active Directory, LDAP, Kerberos) for human DBAs.
@@ -42,11 +44,15 @@ The scope of this checklist encompasses:
 - Brute-force authentication mitigation, connection rate limiting, and failed login backoff delays.
 - Secure connection pool management and cross-tenant session identity preservation.
 
-*Out of Scope:* Granular SQL object-level grants and role-based access control are governed in
-[`database-privilege-management.md`](database-privilege-management.md). Transport TLS cipher suite configuration is detailed in
-[`database-network-exposure.md`](database-network-exposure.md).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Granular SQL object-level grants and role-based access control are governed in
+- [`database-privilege-management.md`](database-privilege-management.md). Transport TLS cipher suite configuration is detailed in
+- [`database-network-exposure.md`](database-network-exposure.md).
+
+## 3. Applicability
+
+These requirements apply across all systems and service boundaries defined in Scope above.
 
 A defense-in-depth database authentication model combines cryptographic strength with automated credential lifecycle governance:
 
@@ -60,7 +66,16 @@ A defense-in-depth database authentication model combines cryptographic strength
 4. **Dynamic Secret Management:** Secret vaults (e.g., HashiCorp Vault) authenticate application pods and dynamically generate unique,
    short-lived database credentials (TTL of hours or days) that automatically expire, eliminating immortal static database passwords.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 Evaluating database authentication involves configuration inspection, credential auditing, and authentication negative testing:
 
@@ -73,14 +88,22 @@ Evaluating database authentication involves configuration inspection, credential
 - **Brute-Force Lockout Testing:** Inject repeated failed login attempts from a test host to confirm that account lockout rules or
   progressive connection delays engage automatically.
 
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
 ## 5. Security Checklist
 
 ### DB-AUTH-001 Strong Password Hashing and Native Verifier Algorithms
 
 - **Requirement:** Database engines MUST enforce modern, cryptographically robust password hashing algorithms and challenge-response
   protocols for all native accounts. In PostgreSQL, `password_encryption` MUST be set to `scram-sha-256`; legacy `md5` hashing MUST NOT
-  be permitted. In MySQL and MariaDB, the default authentication plugin MUST be configured to `caching_sha2_password` (or `ed25519`);
-  legacy `mysql_native_password` MUST be disabled. In Microsoft SQL Server, Windows Authentication or SHA-512 logins MUST be enforced.
+  be permitted. In MySQL 8.4+, `authentication_policy` MUST default to `caching_sha2_password` (and legacy `mysql_native_password`
+  MUST remain disabled). In MariaDB, modern authentication plugins such as `ed25519`, `sha256_password`, or `unix_socket` MUST be
+  enforced instead of `mysql_native_password`. In Microsoft SQL Server, Windows Authentication or SHA-512 logins MUST be enforced.
 - **Security Objective:** Protect stored database credentials against offline cracking, rainbow tables, and pass-the-hash attacks if
   database backup files or system privilege tables (`mysql.user`, `pg_authid`) are compromised.
 - **Risk:** Weak hashing algorithms (such as MD5 or single-pass SHA-1) can be cracked in seconds using consumer graphics hardware,
@@ -91,8 +114,10 @@ Evaluating database authentication involves configuration inspection, credential
 - **Verification Procedure:**
   1. In PostgreSQL, connect as an administrator and execute `SHOW password_encryption;`. Confirm value is `scram-sha-256`.
   2. In PostgreSQL, query `SELECT rolname, rolpassword FROM pg_authid;` and verify all hashes start with `SCRAM-SHA-256$`.
-  3. In MySQL/MariaDB, execute `SHOW VARIABLES LIKE 'default_authentication_plugin';` and verify it is `caching_sha2_password`.
-  4. In MySQL, query `SELECT user, plugin FROM mysql.user;` and verify no active accounts use `mysql_native_password`.
+  3. In MySQL 8.4+, execute `SHOW VARIABLES LIKE 'authentication_policy';` and verify `caching_sha2_password` (check
+     `default_authentication_plugin` only on legacy MySQL 8.0); in MariaDB, inspect active plugins with
+     `SELECT plugin_name, plugin_status FROM information_schema.plugins WHERE plugin_name = 'ed25519';`.
+  4. In MySQL and MariaDB, query `SELECT user, plugin FROM mysql.user;` and verify no active accounts use `mysql_native_password`.
   5. In SQL Server, inspect login authentication types and confirm legacy password encryption is not permitted.
 - **Expected Result:** Database uses modern, salted challenge-response hashing algorithms; legacy MD5 and SHA-1 verifiers are absent.
 - **Evidence:** SQL query output transcripts showing active password encryption parameters and user plugin assignments.
@@ -238,8 +263,8 @@ Evaluating database authentication involves configuration inspection, credential
 - **Evidence:** Automated test logs showing connection delays or account lockout errors, and database audit log entries.
 - **Remediation:** Enable connection control plugins (e.g., `INSTALL PLUGIN connection_control SONAME 'connection_control.so';` in MySQL),
   configure failed attempt thresholds, and integrate with OS or proxy account lockout mechanisms.
-- **References:** CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-53 Rev. 5,
-  AC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP ASVS v5.0.0, V6.6.3 —
+- **References:** CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-53 Rev. 5, AC-7
+  — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP ASVS v5.0.0, V6.3.1 —
   <https://asvs.owasp.org/>
 
 ### DB-AUTH-007 Secure Connection Pooling and Identity Preservation
@@ -304,6 +329,24 @@ and is independent of the assessment result.
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
-**Assessor:** *To be completed during the assessment*
-**Assessment Date:** *To be completed during the assessment*
-**Target System:** *To be completed during the assessment*
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- PostgreSQL Documentation (16 / 17) — <https://www.postgresql.org/docs/> — PostgreSQL License
+- MySQL Reference Manual (8.4 LTS) — <https://dev.mysql.com/doc/refman/8.4/en/> — GPLv2 / Commercial
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- IETF TLS 1.3 (RFC 9846) — <https://www.rfc-editor.org/info/rfc9846> — IETF-TRUST-LEGAL
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

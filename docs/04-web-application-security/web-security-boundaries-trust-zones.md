@@ -78,8 +78,8 @@ All controls are read-only.
 - **Expected Result:** Trust zones are defined and documented.
 - **Evidence:** The architecture documentation.
 - **Remediation:** Define the trust zones and document them.
-- **References:** OWASP ASVS v5.0.0, V15.1.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SA-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
 
 ### WEB-BOUNDARY-002 Data Crossing a Trust Boundary Is Validated
 
@@ -102,8 +102,8 @@ All controls are read-only.
 - **Expected Result:** Every trust boundary validates the data that crosses it.
 - **Evidence:** The source code and the validation configuration.
 - **Remediation:** Add validation at each trust boundary.
-- **References:** OWASP ASVS v5.0.0, V1.1.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.1.1, V2.2.2 — <https://asvs.owasp.org/>
 
 ### WEB-BOUNDARY-003 Untrusted Input Is Identified at the Point of Entry
 
@@ -124,8 +124,8 @@ All controls are read-only.
 - **Expected Result:** Untrusted input is identified and marked at entry.
 - **Evidence:** The source code.
 - **Remediation:** Mark untrusted input at entry and preserve the marking.
-- **References:** OWASP ASVS v5.0.0, V1.1.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V2.1.1, V2.2.1 — <https://asvs.owasp.org/>
 
 ### WEB-BOUNDARY-004 Deserialization Boundaries Are Enforced
 
@@ -150,8 +150,8 @@ All controls are read-only.
 - **Evidence:** The source code and the deserializer configuration.
 - **Remediation:** Restrict deserialization to trusted sources and validate the
   result.
-- **References:** OWASP ASVS v5.0.0, V1.5.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V1.5.1, V1.5.2 — <https://asvs.owasp.org/>
 
 ### WEB-BOUNDARY-005 The API Gateway Enforces the Trust Boundary
 
@@ -176,8 +176,8 @@ All controls are read-only.
 - **Evidence:** The gateway configuration and the network configuration.
 - **Remediation:** Configure the gateway to enforce the boundary, and restrict
   direct access to the application.
-- **References:** OWASP ASVS v5.0.0, V15.2.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V4.1.3, V8.3.1, V15.3.4 — <https://asvs.owasp.org/>
 
 ### WEB-BOUNDARY-006 Cross-Zone Data Flow Is Minimised
 
@@ -201,8 +201,8 @@ All controls are read-only.
 - **Expected Result:** Data flows are minimised and validated.
 - **Evidence:** The data flow map and the review record.
 - **Remediation:** Reduce the data flows and add validation at each boundary.
-- **References:** OWASP ASVS v5.0.0, V15.2.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V13.2.4, V14.2.3 — <https://asvs.owasp.org/>
 
 ### WEB-BOUNDARY-007 Boundary Crossings Are Logged
 
@@ -247,8 +247,7 @@ All controls are read-only.
 - **Expected Result:** The trust boundary model is reviewed on change.
 - **Evidence:** The change process and the review records.
 - **Remediation:** Add the trust boundary review to the change process.
-- **References:** OWASP ASVS v5.0.0, V15.3.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ## 6. Assessment Summary
 

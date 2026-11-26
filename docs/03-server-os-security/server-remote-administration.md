@@ -162,8 +162,8 @@ value or restarts a service.
   factor will be locked out.
 - **References:** NIST SP 800-53 Rev. 5, IA-2, Identification and Authentication
   (Organizational Users) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST
-  SP 800-63-3, Digital Identity Guidelines, Section 3 —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+  SP 800-63B-4, Section 3 —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### SRV-REMOTE-004 Remote Administration Is Restricted to the Management Network
 
@@ -381,8 +381,8 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-61 Rev. 3, _Incident Response Recommendations and Considerations for
   Cybersecurity Risk Management_ (2025) —
   <https://csrc.nist.gov/pubs/sp/800/61/r3/final> — US Government public domain
-- NIST SP 800-63-3, _Digital Identity Guidelines_ (2020) —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final> — US Government public domain
+- NIST SP 800-63B-4, _Digital Identity Guidelines: Authentication and Authenticator Management_ (July 2025) —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final> — US Government public domain
 - IETF RFC 4253, _The Secure Shell (SSH) Transport Layer Protocol_ (2006) —
   <https://www.rfc-editor.org/info/rfc4253> — IETF Trust legal provisions
 - IETF RFC 6242, _Using the NETCONF Protocol over Secure Shell (SSH)_ (2011) —

@@ -85,7 +85,7 @@ All controls are read-only.
 - **Evidence:** The requirements document and the implementation.
 - **Remediation:** Define the authentication requirements.
 - **References:** OWASP ASVS v5.0.0, V6.1.1 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 4 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+  800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### WEB-AUTH-002 Credentials Are Stored Securely
 
@@ -110,8 +110,8 @@ All controls are read-only.
 - **Expected Result:** Credentials are stored securely.
 - **Evidence:** The storage configuration and the source code.
 - **Remediation:** Migrate credentials to secure storage.
-- **References:** OWASP ASVS v5.0.0, V6.2.1 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 5.1.1 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 3.1.1 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
 
 ### WEB-AUTH-003 Authentication Factors Are Selected Appropriately
 
@@ -133,8 +133,8 @@ All controls are read-only.
 - **Expected Result:** Authentication factors match operation risk.
 - **Evidence:** The requirements document and the implementation.
 - **Remediation:** Align the factors with the risk levels.
-- **References:** OWASP ASVS v5.0.0, V6.1.2 — <https://asvs.owasp.org/>; NIST SP
-  800-63-3, Section 4.3 — <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+- **References:** NIST SP 800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
+  ASVS v5.0.0, V6.3.3, V6.3.6 — <https://asvs.owasp.org/>
 
 ### WEB-AUTH-004 Authentication Events Are Logged
 
@@ -180,8 +180,8 @@ All controls are read-only.
 - **Expected Result:** No protected resource is accessible without authentication.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Fix the authentication bypass.
-- **References:** OWASP ASVS v5.0.0, V6.3.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V6.3.1, V6.3.4 — <https://asvs.owasp.org/>
 
 ### WEB-AUTH-006 Authentication State Is Managed Securely
 
@@ -225,8 +225,8 @@ All controls are read-only.
 - **Expected Result:** Authentication errors are uniform and logged.
 - **Evidence:** The test result and the log entries.
 - **Remediation:** Unify the error messages and add logging.
-- **References:** OWASP ASVS v5.0.0, V6.3.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
+  ASVS v5.0.0, V6.3.8 — <https://asvs.owasp.org/>
 
 ### WEB-AUTH-008 Authentication Is Tested
 
@@ -247,8 +247,7 @@ All controls are read-only.
 - **Expected Result:** Authentication is tested in the pipeline.
 - **Evidence:** The test suite and the pipeline configuration.
 - **Remediation:** Add authentication tests to the pipeline.
-- **References:** OWASP ASVS v5.0.0, V6.4.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-AUTH-009 Authentication Is Monitored
 
@@ -316,8 +315,8 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-53 Rev. 5, _Security and Privacy Controls for Information Systems and
   Organizations_ (Release 5.2.0) —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
-- NIST SP 800-63-3, _Digital Identity Guidelines_ (2020) —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final> — US Government public domain
+- NIST SP 800-63B-4, _Digital Identity Guidelines: Authentication and Authenticator Management_ (July 2025) —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final> — US Government public domain
 - OWASP ASVS v5.0.0 — <https://asvs.owasp.org/> — CC BY-SA 4.0
 - OWASP Top 10:2025 — <https://top10.owasp.org/> — CC BY-SA 4.0
 

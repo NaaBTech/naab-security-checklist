@@ -1,16 +1,19 @@
 # Cloud Workload Protection Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-WORKLOAD
-**Last Reviewed:** 2026-11-21
+## Metadata
 
----
+- **Checklist ID:** CLD-WORKLOAD
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-21
+- **Last Reviewed:** 2026-11-21
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Cloud workloads—spanning virtual machines, managed Kubernetes clusters (AWS EKS, Azure AKS, Google Cloud GKE), standalone containers,
 and serverless microservices—constitute the core execution engines of enterprise cloud applications. Traditional perimeter defenses
@@ -23,9 +26,9 @@ This checklist provides verifiable technical security requirements and assessmen
 container base images, container registry vulnerability scanning, cryptographic image signing (Cosign/Sigstore), service mesh network
 micro-segmentation, host-level File Integrity Monitoring (FIM), automated quarantine responses, and software supply chain security.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Cloud Workload Protection Platforms (CWPP) across virtual machines, managed container clusters (EKS, AKS, GKE), and serverless.
 - Container runtime isolation, Linux security profiles (seccomp, AppArmor), capabilities dropping, and non-root execution.
@@ -36,7 +39,9 @@ The scope of this checklist encompasses:
 - Automated event-driven workload isolation, forensic memory capture, and rapid quarantine automation.
 - Application dependency vulnerability management and Software Bill of Materials (SBOM) generation.
 
-## 3. Key Concepts and Architecture
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Effective cloud workload protection combines continuous runtime behavioral monitoring with preventative admission guardrails:
 
@@ -55,7 +60,16 @@ Effective cloud workload protection combines continuous runtime behavioral monit
 5. **Automated Forensic Containment:** High-severity runtime threat detections trigger automated event-driven workflows that detach
    network interfaces, apply quarantine security groups, preserve memory dumps for forensic analysis, and terminate suspect containers.
 
-## 4. Assessment Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Auditors and security engineers evaluating cloud workload protection MUST:
 
@@ -74,9 +88,14 @@ Auditors and security engineers evaluating cloud workload protection MUST:
 7. **Audit SBOM and Dependency Ingestion Gates:** Confirm that CI/CD pipelines generate SBOMs for every build artifact and enforce
    automated blocking of high-severity vulnerabilities.
 
----
+### Verification safety
 
-## 5. Security Controls and Verifiable Requirements
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-WORKLOAD-001 Cloud Workload Protection Platform (CWPP) Runtime Threat Detection
 
@@ -102,8 +121,8 @@ Auditors and security engineers evaluating cloud workload protection MUST:
   5. Inspect central SIEM integration; verify that high-severity CWPP alerts trigger immediate SOC notifications within 5 minutes.
 - **Expected Result:** CWPP runtime threat detection is active across 100% of compute assets and container clusters.
 - **Evidence:** CWPP detector configuration exports, sensor daemonset status reports, and active threat alert integration logs.
-- **Remediation:** Enable AWS GuardDuty Runtime Monitoring, Microsoft Defender for Containers, or GCP SCC Enterprise organization-wide;
-  automate sensor installation via cluster provisioning templates.
+- **Remediation:** Enable AWS GuardDuty Runtime Monitoring, Microsoft Defender for Containers, or GCP SCC Premium organization-wide
+  (planning migration away from the deprecated SCC Enterprise tier ahead of its May 21, 2027 shutdown); automate sensor installation
 - **References:** CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-53 Rev. 5, SI-4, IR-4, RA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
@@ -305,24 +324,58 @@ Auditors and security engineers evaluating cloud workload protection MUST:
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
   Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-WORKLOAD-001` | Cloud Workload Protection Platform (CWPP) Runtime Threat Detection | Required | Draft | Automated |
-| `CLD-WORKLOAD-002` | Container Workload Security and Minimal Base Image Governance | Required | Draft | Automated |
-| `CLD-WORKLOAD-003` | Container Registry Vulnerability Scanning and Cryptographic Image Signing | Required | Draft | Automated |
-| `CLD-WORKLOAD-004` | Workload Network Micro-segmentation and Service Mesh Security | Required | Draft | Automated |
-| `CLD-WORKLOAD-005` | File Integrity Monitoring (FIM) and System Binary Protection | Required | Draft | Automated |
-| `CLD-WORKLOAD-006` | Automated Threat Remediation and Workload Quarantine Workflows | Recommended | Draft | Automated |
-| `CLD-WORKLOAD-007` | Serverless Workload Integrity and Dependency Supply Chain Governance | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-WORKLOAD-001 | Cloud Workload Protection Platform (CWPP) Runtime Threat Detection | Required | NOT-TESTED | | | | |
+| CLD-WORKLOAD-002 | Container Workload Security and Minimal Base Image Governance | Required | NOT-TESTED | | | | |
+| CLD-WORKLOAD-003 | Container Registry Vulnerability Scanning and Cryptographic Image Signing | Required | NOT-TESTED | | | | |
+| CLD-WORKLOAD-004 | Workload Network Micro-segmentation and Service Mesh Security | Required | NOT-TESTED | | | | |
+| CLD-WORKLOAD-005 | File Integrity Monitoring (FIM) and System Binary Protection | Required | NOT-TESTED | | | | |
+| CLD-WORKLOAD-006 | Automated Threat Remediation and Workload Quarantine Workflows | Recommended | NOT-TESTED | | | | |
+| CLD-WORKLOAD-007 | Serverless Workload Integrity and Dependency Supply Chain Governance | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
+- Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
+  MICROSOFT-PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
 
 ---
 
-## 7. Change History
-
-| Date | Version | Author | Description |
-|---|---|---|---|
-| 2026-11-21 | 1.0.0 | Security Engineering | Initial release of Cloud Workload Protection Checklist. |
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

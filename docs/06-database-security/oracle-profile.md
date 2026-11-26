@@ -1,16 +1,20 @@
 # Oracle Database Security Hardening Profile
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-ORACLE
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-ORACLE
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 This profile provides concrete, verifiable technical security requirements and implementation procedures for Oracle Database enterprise
 installations, covering current Long-Term Support releases (Oracle AI Database 26ai / Oracle Database 23ai and Oracle Database 19c).
@@ -23,9 +27,9 @@ This profile establishes baseline configurations for securing Oracle database in
 TCPS transport encryption, TDE tablespace encryption, Unified Auditing enforcement, revocation of dangerous `PUBLIC` packages,
 Database Vault privilege separation, and Data Guard redo transport security.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this profile encompasses:
+**In scope**
 
 - Oracle AI Database 26ai, 23ai, and 19c Enterprise Edition installations on Linux and Oracle Solaris platforms.
 - Default database account locking, password profile parameters, and strong verifier enforcement.
@@ -35,6 +39,10 @@ The scope of this profile encompasses:
 - Restricting dangerous native procedural packages (`UTL_FILE`, `UTL_HTTP`, `UTL_TCP`, `DBMS_JAVA`) from `PUBLIC`.
 - Oracle Database Vault realms protecting application schemas from privileged DBAs.
 - Oracle Data Guard redo transport encryption, broker authentication, and RMAN backup encryption.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 ### Supported Version Classification (Source Verified: 2026-11-20)
 
@@ -48,8 +56,6 @@ The scope of this profile encompasses:
 
 *Out of Scope:* Oracle Cloud Infrastructure (OCI) tenancy and IAM management are governed in Domain 07 (`CLD`).
 General database access control and least-privilege principles are covered in `database-access-control.md`.
-
-## 3. Key Concepts and Architecture
 
 Hardening Oracle Database requires configuring its multi-layered enterprise security subsystems and managing version transitions:
 
@@ -66,7 +72,16 @@ Hardening Oracle Database requires configuring its multi-layered enterprise secu
 4. **Transparent Data Encryption (TDE) & Keystores:** Oracle TDE encrypts tablespaces and redo logs using hardware or software keystores
    (Oracle Wallet). The keystore must be backed by Oracle Key Vault or external PKCS#11 HSMs to decouple key custody from DBAs.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 - Administrative query privileges on Oracle Database instances (`SYSDBA`, `SYSOPER`, or `AUDIT_ADMIN`).
 - Access to Oracle Net configuration files (`sqlnet.ora`, `listener.ora`, `tnsnames.ora`).
@@ -74,9 +89,14 @@ Hardening Oracle Database requires configuring its multi-layered enterprise secu
 - Inspection of data dictionary views (`DBA_USERS`, `V$ENCRYPTION_WALLET`, `UNIFIED_AUDIT_TRAIL`, `DBA_TAB_PRIVS`).
 - Access to Oracle Wallet / Oracle Key Vault management consoles.
 
----
+### Verification safety
 
-## 5. Security Controls
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-ORACLE-001 Default User Account Lockdown and Password Profile Enforcement
 
@@ -110,8 +130,7 @@ Hardening Oracle Database requires configuring its multi-layered enterprise secu
   `PASSWORD_VERIFY_FUNCTION ora12c_strong_verify_function;`).
 - **References:** CIS Benchmarks: Oracle Database Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/23/dbseg/>;
-  NIST SP 800-53 Rev. 5, IA-2, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
+  NIST SP 800-53 Rev. 5, IA-2, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DB-ORACLE-002 Native Network Encryption (NNE) and TLS TCPS Listener Configuration
 
@@ -303,30 +322,67 @@ Hardening Oracle Database requires configuring its multi-layered enterprise secu
   NIST SP 800-53 Rev. 5, CP-9, SC-8, SC-13, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V12.3.5, V14.2.4 — <https://asvs.owasp.org/>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-ORACLE-001` | Default User Account Lockdown and Password Profile Enforcement | Required | Draft | Automated |
-| `DB-ORACLE-002` | Native Network Encryption (NNE) and TLS TCPS Listener Configuration | Required | Draft | Automated |
-| `DB-ORACLE-003` | Transparent Data Encryption (TDE) with Oracle Key Vault / Software Keystore | Required | Draft | Automated |
-| `DB-ORACLE-004` | Oracle Unified Auditing Architecture and Mixed Mode Migration | Required | Draft | Automated |
-| `DB-ORACLE-005` | Revocation of Dangerous PUBLIC Package Execution Privileges | Required | Draft | Automated |
-| `DB-ORACLE-006` | Oracle Database Vault and Separation of Administrative Duties | Recommended | Draft | Automated |
-| `DB-ORACLE-007` | Oracle Data Guard Redo Transport Security and RMAN Backup Encryption | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-ORACLE-001 | Default User Account Lockdown and Password Profile Enforcement | Required | NOT-TESTED | | | | |
+| DB-ORACLE-002 | Native Network Encryption (NNE) and TLS TCPS Listener Configuration | Required | NOT-TESTED | | | | |
+| DB-ORACLE-003 | Transparent Data Encryption (TDE) with Oracle Key Vault / Software Keystore | Required | NOT-TESTED | | | | |
+| DB-ORACLE-004 | Oracle Unified Auditing Architecture and Mixed Mode Migration | Required | NOT-TESTED | | | | |
+| DB-ORACLE-005 | Revocation of Dangerous PUBLIC Package Execution Privileges | Required | NOT-TESTED | | | | |
+| DB-ORACLE-006 | Oracle Database Vault and Separation of Administrative Duties | Recommended | NOT-TESTED | | | | |
+| DB-ORACLE-007 | Oracle Data Guard Redo Transport Security and RMAN Backup Encryption | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** *To be completed during the assessment*
+**Assessment date:** *To be completed during the assessment*
+**Authorisation reference:** *To be completed during the assessment*
+**Scope boundaries:** *To be completed during the assessment* — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- Oracle Database Security Guide (23ai) —
+  <https://docs.oracle.com/en/database/oracle/oracle-database/23/dbseg/> — Oracle License
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- NIST SP 800-52 Guidelines for TLS Implementations (2) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final> —
+  US-GOV-PUBLIC-DOMAIN
+
+**Related checklists**
+
+- [database-access-control.md](database-access-control.md) (`DB-ACCESS`)
+- [database-authentication.md](database-authentication.md) (`DB-AUTH`)
+- [encryption-at-rest.md](encryption-at-rest.md) (`DB-ENCREST`)
+- [encryption-in-transit.md](encryption-in-transit.md) (`DB-ENCTRANSIT`)
+- [`database-auditing.md`](database-auditing.md) (`DB-AUDIT`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/06-database-security/database-access-control.md` (`DB-ACCESS`)
-- `docs/06-database-security/database-authentication.md` (`DB-AUTH`)
-- `docs/06-database-security/encryption-at-rest.md` (`DB-ENCREST`)
-- `docs/06-database-security/encryption-in-transit.md` (`DB-ENCTRANSIT`)
-- [`database-auditing.md`](database-auditing.md) (`DB-AUDIT`)
-- CIS Benchmarks: Oracle Database 19c Benchmark
-- Oracle Database 23ai Security Guide
-- NIST SP 800-53 Rev. 5: AC-3, AC-6, AU-2, AU-3, CM-7, IA-2, IA-5, SC-8, SC-13, SC-28, SI-3
-- OWASP ASVS v5.0.0: Chapters V11, V12, V14, V16
+*Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements.*

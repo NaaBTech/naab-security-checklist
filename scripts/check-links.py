@@ -33,6 +33,22 @@ from naabcheck.report import load_documents  # noqa: E402
 USER_AGENT = "naab-security-checklist-link-checker/0.1 (+https://example.invalid)"
 
 
+def _external_urls(documents: dict) -> set[str]:
+    """Collect every unique external HTTP(S) URL across bare, inline, and ref links."""
+    urls: set[str] = set()
+    for doc in documents.values():
+        for url, _line in doc.bare_urls:
+            if url.startswith(("http://", "https://")):
+                urls.add(url)
+        for target, _line in doc.links:
+            if target.startswith(("http://", "https://")):
+                urls.add(target)
+        for _label, target in doc.reference_links.items():
+            if target.startswith(("http://", "https://")):
+                urls.add(target)
+    return urls
+
+
 def check_internal(root: Path, documents: dict) -> list[str]:
     """Return a list of human-readable internal link problems."""
     problems: list[str] = []
@@ -42,6 +58,13 @@ def check_internal(root: Path, documents: dict) -> list[str]:
                 continue
             if _resolve_link(root, doc.path, target) is None:
                 problems.append(f"{relative}:{line}: unresolved internal link -> {target}")
+        for label, target in sorted(doc.reference_links.items()):
+            if _is_external(target):
+                continue
+            if _resolve_link(root, doc.path, target) is None:
+                problems.append(
+                    f"{relative}: unresolved internal reference link [{label}] -> {target}"
+                )
     return problems
 
 
@@ -77,14 +100,7 @@ def _probe(url: str, timeout: int, attempts: int = 3) -> tuple[str, str | None]:
 
 def check_external(documents: dict, timeout: int, workers: int) -> list[str]:
     """Return a list of human-readable external link problems."""
-    urls: set[str] = set()
-    for doc in documents.values():
-        for url, _line in doc.bare_urls:
-            if url.startswith(("http://", "https://")):
-                urls.add(url)
-        for target, _line in doc.links:
-            if target.startswith(("http://", "https://")):
-                urls.add(target)
+    urls = _external_urls(documents)
 
     problems: list[str] = []
     with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -119,18 +135,16 @@ def main(argv: list[str] | None = None) -> int:
         for doc in documents.values()
         for target, _ in doc.links
         if not _is_external(target)
+    ) + sum(
+        1
+        for doc in documents.values()
+        for target in doc.reference_links.values()
+        if not _is_external(target)
     )
 
     print(f"Internal links checked: {internal_count}")
     if args.external:
-        external_count = len(
-            {
-                url
-                for doc in documents.values()
-                for url, _ in doc.bare_urls
-                if url.startswith(("http://", "https://"))
-            }
-        )
+        external_count = len(_external_urls(documents))
         print(f"External URLs probed:    {external_count}")
         problems.extend(check_external(documents, args.timeout, args.workers))
 

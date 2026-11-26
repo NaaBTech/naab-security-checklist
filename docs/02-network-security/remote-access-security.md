@@ -146,8 +146,8 @@ team.
   requires administrative reach, assign the privileged role in the identity provider
   rather than widening the remote access policy.
 - **References:** NIST SP 800-207, Section 3 —
-  <https://csrc.nist.gov/pubs/sp/800/207/final>; NIST SP 800-63-3 —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+  <https://csrc.nist.gov/pubs/sp/800/207/final>; NIST SP 800-63B-4 —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### NET-REMOTE-003 Remote Access Requires Multi-Factor Authentication and a Managed Endpoint
 
@@ -183,8 +183,8 @@ team.
   requirement permits personal devices, confine them to a remediation environment and
   require a managed device for any access to production.
 - **References:** NIST SP 800-207, Section 3 —
-  <https://csrc.nist.gov/pubs/sp/800/207/final>; NIST SP 800-63-3 —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+  <https://csrc.nist.gov/pubs/sp/800/207/final>; NIST SP 800-63B-4 —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### NET-REMOTE-004 Vendor and Contractor Remote Access Is Time-Bounded and Session-Recorded
 
@@ -287,8 +287,8 @@ team.
   align them with the organisation's session policy. Record the policy reference so the
   values can be re-derived when the policy changes.
 - **References:** NIST SP 800-207, Section 3 —
-  <https://csrc.nist.gov/pubs/sp/800/207/final>; NIST SP 800-63-3 —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final>
+  <https://csrc.nist.gov/pubs/sp/800/207/final>; NIST SP 800-63B-4 —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### NET-REMOTE-007 Remote Administrative Sessions Are Recorded and Reviewed
 
@@ -402,8 +402,8 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-61 Rev. 3, _Incident Response Recommendations and Considerations for
   Cybersecurity Risk Management_ (2025) —
   <https://csrc.nist.gov/pubs/sp/800/61/r3/final> — US Government public domain
-- NIST SP 800-63-3, _Digital Identity Guidelines_ (2020) —
-  <https://csrc.nist.gov/pubs/sp/800/63/3/final> — US Government public domain
+- NIST SP 800-63B-4, _Digital Identity Guidelines: Authentication and Authenticator Management_ (July 2025) —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final> — US Government public domain
 - NIST SP 800-92, _Guide to Computer Security Log Management_ (2006) —
   <https://csrc.nist.gov/pubs/sp/800/92/final> — US Government public domain
 - NIST SP 800-115, _Technical Guide to Information Security Testing and Assessment_ (2008)

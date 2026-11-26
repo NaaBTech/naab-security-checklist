@@ -1,12 +1,19 @@
 # Secrets Scanning Checklist
 
-**Checklist ID:** DEV-SECRETS
-**Domain:** 09 · DevSecOps & Software Development Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** DEV-SECRETS
+- **Domain:** 09 · DevSecOps & Software Development Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** CI/CD pipelines, source repositories, build environments, and SDLC workflows
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Hardcoded credentials, cryptographic private keys, cloud access tokens, database passwords, and API keys embedded in version-controlled
 repositories constitute one of the most critical and pervasive attack vectors in modern software engineering. Once committed to a Git
@@ -25,7 +32,54 @@ that client-side pre-commit hooks intercept local secrets, server-side push prot
 undergo periodic deep analysis, detected leaks trigger automated revocation and alerting, custom regexes detect proprietary token formats,
 compromised secrets are safely purged from Git history, and allowlisted baselines undergo periodic security review.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Client-Side Pre-Commit Secret Scanning (`DEV-SECRETS-001`)
+- Server-Side Push Protection (`DEV-SECRETS-002`)
+- Historical Repository and Reflog Scanning (`DEV-SECRETS-003`)
+- Automated Secret Revocation and Alerting (`DEV-SECRETS-004`)
+- Custom Token Patterns and High-Entropy Rules (`DEV-SECRETS-005`)
+- Safe Historical Secret Purging (`DEV-SECRETS-006`)
+- Structured Allowlisting and Baseline Management (`DEV-SECRETS-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 09 · DevSecOps & Software Development Security and
+  cross-cutting host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All developer workstations and local development repositories.
+- All organizational repositories hosted on managed or self-hosted VCS platforms.
+- All repositories, particularly those with long development histories or transitioning from private to
+  public visibility.
+- All production secrets, cloud provider IAM credentials, and third-party SaaS tokens.
+- All organizations maintaining proprietary token formats or internal authentication services.
+- All incident responses involving secrets committed to version control.
+- All repositories utilizing automated secrets scanning pipelines.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to SCM repository settings, branch protection rules, CI/CD
+  workflow YAML, SAST/SCA/DAST consoles, artifact registries, and SDLC policy artifacts.
+- **Permissions:** Repository/organization security auditor and pipeline configuration read permissions.
+- **Preparation:** Inventory in-scope repositories, CI runners, build pipelines, artifact feeds, and
+  deployment gates before inspection.
+- **Authorisation:** Verification must be performed with written authorization of engineering and
+  DevSecOps leads; active DAST/exploit validation must run exclusively in non-production environments.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DEV-SECRETS-001 Client-Side Pre-Commit Secret Scanning
 
@@ -215,3 +269,62 @@ compromised secrets are safely purged from Git history, and allowlisted baseline
   NIST SP 800-53 Rev. 5, SI-4, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OpenSSF Scorecard — <https://securityscorecards.dev/>;
   OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DEV-SECRETS-001 | Client-Side Pre-Commit Secret Scanning | Required | NOT-TESTED | | | | |
+| DEV-SECRETS-002 | Server-Side Push Protection | Required | NOT-TESTED | | | | |
+| DEV-SECRETS-003 | Historical Repository and Reflog Scanning | Required | NOT-TESTED | | | | |
+| DEV-SECRETS-004 | Automated Secret Revocation and Alerting | Required | NOT-TESTED | | | | |
+| DEV-SECRETS-005 | Custom Token Patterns and High-Entropy Rules | Recommended | NOT-TESTED | | | | |
+| DEV-SECRETS-006 | Safe Historical Secret Purging | Required | NOT-TESTED | | | | |
+| DEV-SECRETS-007 | Structured Allowlisting and Baseline Management | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 5 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+- OWASP Top 10 CI/CD Security Risks (2022) — <https://owasp.org/www-project-top-10-ci-cd-security-risks/> —
+  CC-BY-SA-4.0
+- GitHub Documentation — <https://docs.github.com/> — CC-BY-4.0
+- Git Documentation — <https://git-scm.com/doc> — GPLv2
+- OpenSSF Scorecard (v5.0) — <https://securityscorecards.dev/> — Apache-2.0
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

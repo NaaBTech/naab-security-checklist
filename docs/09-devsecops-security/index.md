@@ -23,25 +23,26 @@ requirements of the resulting artefact are specified in
 
 ## Planned Checklists
 
-| Checklist | Checklist ID | Status |
-|---|---|---|
-| [Secure Software Development Lifecycle (SSDLC)](secure-software-development-lifecycle.md) | `DEV-SDLC` | Draft / Authoring Complete |
-| [Secure Coding](secure-coding.md) | `DEV-CODING` | Draft / Authoring Complete |
-| [Source Code Security](source-code-security.md) | `DEV-SOURCE` | Draft / Authoring Complete |
-| [Git Repository Security](git-repository-security.md) | `DEV-GIT` | Draft / Authoring Complete |
-| [Code Review Security](code-review-security.md) | `DEV-REVIEW` | Draft / Authoring Complete |
-| [Secrets Scanning](secrets-scanning.md) | `DEV-SECRETS` | Draft / Authoring Complete |
-| [CI/CD Pipeline Security](ci-cd-pipeline-security.md) | `DEV-CICD` | Draft / Authoring Complete |
-| [Build Environment Security](build-environment-security.md) | `DEV-BUILD` | Draft / Authoring Complete |
-| [Infrastructure as Code Security](infrastructure-as-code-security.md) | `DEV-IAC` | Draft / Authoring Complete |
-| [Static Application Security Testing (SAST)](static-application-security-testing.md) | `DEV-SAST` | Draft / Authoring Complete |
-| [Dynamic Application Security Testing (DAST)](dynamic-application-security-testing.md) | `DEV-DAST` | Draft / Authoring Complete |
-| [Software Composition Analysis (SCA)](software-composition-analysis.md) | `DEV-SCA` | Draft / Authoring Complete |
-| [Dependency Security](dependency-security.md) | `DEV-DEPS` | Draft / Authoring Complete |
-| [Software Bill of Materials (SBOM)](software-bill-of-materials.md) | `DEV-SBOM` | Draft / Authoring Complete |
-| [Artifact Integrity](artifact-integrity.md) | `DEV-ARTIFACT` | Draft / Authoring Complete |
-| [Release and Deployment Security](release-deployment-security.md) | `DEV-RELEASE` | Draft / Authoring Complete |
-| [Software Supply Chain Security](software-supply-chain-security.md) | `DEV-SUPPLY` | Draft / Authoring Complete |
+| Checklist | Checklist ID | Status | Review state | Controls | Document |
+|---|---|---|---|---|---|
+| Secure Software Development Lifecycle (SSDLC) | `DEV-SDLC` | Draft | Authoring Complete | 7 | [View](secure-software-development-lifecycle.md) |
+| Secure Coding | `DEV-CODING` | Draft | Authoring Complete | 7 | [View](secure-coding.md) |
+| Source Code Security | `DEV-SOURCE` | Draft | Authoring Complete | 7 | [View](source-code-security.md) |
+| Git Repository Security | `DEV-GIT` | Draft | Authoring Complete | 7 | [View](git-repository-security.md) |
+| Code Review Security | `DEV-REVIEW` | Draft | Authoring Complete | 7 | [View](code-review-security.md) |
+| Secrets Scanning | `DEV-SECRETS` | Draft | Authoring Complete | 7 | [View](secrets-scanning.md) |
+| CI/CD Pipeline Security | `DEV-CICD` | Draft | Authoring Complete | 7 | [View](ci-cd-pipeline-security.md) |
+| Build Environment Security | `DEV-BUILD` | Draft | Authoring Complete | 7 | [View](build-environment-security.md) |
+| Infrastructure as Code Security | `DEV-IAC` | Draft | Authoring Complete | 7 | [View](infrastructure-as-code-security.md) |
+| Static Application Security Testing (SAST) | `DEV-SAST` | Draft | Authoring Complete | 7 | [View](static-application-security-testing.md) |
+| Dynamic Application Security Testing (DAST) | `DEV-DAST` | Draft | Authoring Complete | 7 | [View](dynamic-application-security-testing.md) |
+| Software Composition Analysis (SCA) | `DEV-SCA` | Draft | Authoring Complete | 7 | [View](software-composition-analysis.md) |
+| Dependency Security | `DEV-DEPS` | Draft | Authoring Complete | 7 | [View](dependency-security.md) |
+| Software Bill of Materials (SBOM) | `DEV-SBOM` | Draft | Authoring Complete | 7 | [View](software-bill-of-materials.md) |
+| Artifact Integrity | `DEV-ARTIFACT` | Draft | Authoring Complete | 7 | [View](artifact-integrity.md) |
+| Release and Deployment Security | `DEV-RELEASE` | Draft | Authoring Complete | 7 | [View](release-deployment-security.md) |
+| Software Supply Chain Security | `DEV-SUPPLY` | Draft | Authoring Complete | 7 | [View](software-supply-chain-security.md) |
+| **Total** | | | | **119** | |
 
 ## Relevant Standards
 

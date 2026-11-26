@@ -1,12 +1,19 @@
 # Artifact Integrity Checklist
 
-**Checklist ID:** DEV-ARTIFACT
-**Domain:** 09 · DevSecOps & Software Development Security
-**Review State:** Draft / Authoring Complete
-**Generated:** 2026-11-22
-**Status:** Active
+## Metadata
 
-## Overview
+- **Checklist ID:** DEV-ARTIFACT
+- **Domain:** 09 · DevSecOps & Software Development Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-22
+- **Last Reviewed:** 2026-11-22
+- **Review Frequency:** Annual
+- **Applicable Environments:** CI/CD pipelines, source repositories, build environments, and SDLC workflows
+- **Maintainer:** NaaB Security Checklist Maintainers
+
+## 1. Purpose
 
 Software release artifacts—including compiled binaries, container images, virtual machine images, package archives, and installation
 installers—represent the culmination of the software engineering lifecycle and the actual code executed in production and customer
@@ -26,7 +33,53 @@ Assessment procedures verify that artifact repositories enforce immutability pol
 checksums are verifiable and tamper-evident, repository access enforces least privilege, build metadata binds artifacts to source origins,
 quarantine scanning inspects published assets, and decommissioning policies govern artifact deprecation.
 
-## Controls
+## 2. Scope
+
+**In scope**
+
+- Immutable Artifact Repository Storage (`DEV-ARTIFACT-001`)
+- Cryptographic Binary and Package Signing (`DEV-ARTIFACT-002`)
+- Tamper-Evident Checksum Verification (`DEV-ARTIFACT-003`)
+- Granular Artifact Repository Access Control (`DEV-ARTIFACT-004`)
+- Artifact Provenance and Build Metadata Attachment (`DEV-ARTIFACT-005`)
+- Quarantine and Automated Malware Scanning on Ingestion (`DEV-ARTIFACT-006`)
+- Artifact Lifecycle and Decommissioning Governance (`DEV-ARTIFACT-007`)
+
+**Out of scope**
+
+- Adjacent controls in other checklists within 09 · DevSecOps & Software Development Security and
+  cross-cutting host, identity, or logging requirements (see [domain overview](index.md)).
+
+## 3. Applicability
+
+Applicability binds per requirement across the target environment:
+
+- All production artifact repositories, container registries, and software distribution channels.
+- All software releases, packages, and container images distributed to production or external customers.
+- All downloadable binary files, installers, firmware images, and package archives.
+- All enterprise artifact repositories, OCI registries, and package distribution servers.
+- All production releases, software packages, and container images.
+- All artifact ingestion gateways, third-party package mirrors, and binary release staging repositories.
+- All artifact repositories, package registries, and storage archives across the enterprise.
+
+## 4. Prerequisites
+
+- **Access required:** Read-only access to SCM repository settings, branch protection rules, CI/CD
+  workflow YAML, SAST/SCA/DAST consoles, artifact registries, and SDLC policy artifacts.
+- **Permissions:** Repository/organization security auditor and pipeline configuration read permissions.
+- **Preparation:** Inventory in-scope repositories, CI runners, build pipelines, artifact feeds, and
+  deployment gates before inspection.
+- **Authorisation:** Verification must be performed with written authorization of engineering and
+  DevSecOps leads; active DAST/exploit validation must run exclusively in non-production environments.
+
+### Verification safety
+
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DEV-ARTIFACT-001 Immutable Artifact Repository Storage
 
@@ -219,6 +272,64 @@ quarantine scanning inspects published assets, and decommissioning policies gove
 - **Evidence:** Repository cleanup policy rules, artifact lifecycle documentation, and revocation status demonstration records.
 - **Remediation:** Configure automated lifecycle management rules in artifact repositories to purge ephemeral build artifacts after 30 days.
   Establish a documented process for deprecating and tombstoning compromised release versions.
-- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  NIST SP 800-53 Rev. 5, SI-2, CM-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V13.4.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>; NIST SP 800-53 Rev. 5,
+  SI-2, CM-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+
+## 6. Assessment Summary
+
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DEV-ARTIFACT-001 | Immutable Artifact Repository Storage | Required | NOT-TESTED | | | | |
+| DEV-ARTIFACT-002 | Cryptographic Binary and Package Signing | Required | NOT-TESTED | | | | |
+| DEV-ARTIFACT-003 | Tamper-Evident Checksum Verification | Required | NOT-TESTED | | | | |
+| DEV-ARTIFACT-004 | Granular Artifact Repository Access Control | Required | NOT-TESTED | | | | |
+| DEV-ARTIFACT-005 | Artifact Provenance and Build Metadata Attachment | Required | NOT-TESTED | | | | |
+| DEV-ARTIFACT-006 | Quarantine and Automated Malware Scanning on Ingestion | Recommended | NOT-TESTED | | | | |
+| DEV-ARTIFACT-007 | Artifact Lifecycle and Decommissioning Governance | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 5 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-218 Secure Software Development Framework (1.1) — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  — US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- Supply-chain Levels for Software Artifacts (SLSA) (v1.0) — <https://slsa.dev/spec/v1.0/> — CC-BY-4.0
+- OWASP Top 10 CI/CD Security Risks (2022) — <https://owasp.org/www-project-top-10-ci-cd-security-risks/> —
+  CC-BY-SA-4.0
+- Sigstore Documentation — <https://docs.sigstore.dev/> — APACHE-2.0
+- OpenSSF Scorecard (v5.0) — <https://securityscorecards.dev/> — Apache-2.0
+- in-toto Supply Chain Security Framework (1.0) — <https://in-toto.io/> — Apache-2.0
+
+---
+
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

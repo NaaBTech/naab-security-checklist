@@ -1,16 +1,20 @@
 # Database Configuration Hardening Security Checklist
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 06 — Database Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** DB-HARDENING
-**Last Reviewed:** 2026-11-20
+## Metadata
 
----
+- **Checklist ID:** DB-HARDENING
+- **Domain:** 06 · Database Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-20
+- **Last Reviewed:** 2026-11-20
+- **Review Frequency:** Annual
+- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
+  cloud-managed)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 Database daemons are complex software platforms that interact directly with low-level operating system APIs, file systems, network
 interfaces, and shared memory segments. Default database installations frequently prioritize convenience, enabling legacy debugging
@@ -19,9 +23,9 @@ This checklist provides concrete, verifiable technical requirements for hardenin
 environments, ensuring that database processes run with minimal operating system privileges, restrictive umasks, disabled external
 extensions, bound resource allocations, and sanitized error disclosures.
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this checklist encompasses:
+**In scope**
 
 - Running database daemons under dedicated, unprivileged operating system service accounts.
 - File system access control, configuration file permissions, data directory security, and process umask hardening.
@@ -31,10 +35,14 @@ The scope of this checklist encompasses:
 - Sanitizing database error messages and suppressing internal stack traces, schema details, and file paths.
 - Operating system sandboxing, Linux kernel capabilities, seccomp filters, and core dump memory sanitization.
 
-*Out of Scope:* Database network exposure and firewall controls are detailed in `database-network-exposure.md`.
-Operating system-level host hardening is governed in Domain 03 (`LNX-HARD` and `WIN-HARD`).
+**Out of scope**
 
-## 3. Key Concepts and Architecture
+- Database network exposure and firewall controls are detailed in `database-network-exposure.md`.
+- Operating system-level host hardening is governed in Domain 03 (`LNX-HARDEN` and `WND-HARDEN`).
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 Hardening the database daemon forms the core defense against host privilege escalation and lateral movement:
 
@@ -51,7 +59,16 @@ Hardening the database daemon forms the core defense against host privilege esca
    file descriptors, and RAM, crashing the database engine. Enforcing statement timeouts, max connections, and query memory bounds
    protects cluster availability.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
+  files, and vendor management consoles.
+- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
+  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
+  instances rather than live production.
+- **Authorisation:** Verification must be performed with written authorization of the database and
+  application owners.
 
 - Operating system command shell access with administrative privileges (`sudo` on Linux, Administrator on Windows).
 - Database administrative query interface access (`psql`, `mysql`, `sqlcmd`, `mongosh`).
@@ -59,9 +76,14 @@ Hardening the database daemon forms the core defense against host privilege esca
 - Operating system process inspection utilities (`ps`, `systemctl`, `Get-Process`, `Get-Service`).
 - Inspection of operating system permission bits and access control lists on database directories.
 
----
+### Verification safety
 
-## 5. Security Controls
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### DB-HARDENING-001 Dedicated Unprivileged Service Account Execution
 
@@ -230,9 +252,9 @@ Hardening the database daemon forms the core defense against host privilege esca
 - **Evidence:** Client error output transcripts, database server logging configuration files, and log file permissions.
 - **Remediation:** Set `client_min_messages = error` in PostgreSQL, configure application frameworks to sanitize database exception
   strings, and restrict database log permissions to `0640` or `0600`.
-- **References:** NIST SP 800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  OWASP ASVS v5.0.0, V16.1.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS
+  Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; OWASP ASVS v5.0.0, V16.5.1 —
+  <https://asvs.owasp.org/>
 
 ### DB-HARDENING-007 Operating System Kernel and Memory Protection for Database Daemons
 
@@ -263,31 +285,67 @@ Hardening the database daemon forms the core defense against host privilege esca
 - **References:** NIST SP 800-53 Rev. 5, CM-7, SC-39, SI-16 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `DB-HARDENING-001` | Dedicated Unprivileged Service Account Execution | Required | Draft | Automated |
-| `DB-HARDENING-002` | Restrictive File System Permissions and Process Umask | Required | Draft | Automated |
-| `DB-HARDENING-003` | Disabling Remote Administrative Interfaces and Unnecessary Features | Required | Draft | Automated |
-| `DB-HARDENING-004` | Untrusted User-Defined Functions (UDFs) and External Extension Restrictions | Required | Draft | Automated |
-| `DB-HARDENING-005` | Resource Consumption Bounds and DoS Mitigation | Required | Draft | Automated |
-| `DB-HARDENING-006` | Error Message Masking and Diagnostic Information Sanitization | Required | Draft | Automated |
-| `DB-HARDENING-007` | Operating System Kernel and Memory Protection for Database Daemons | Recommended | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| DB-HARDENING-001 | Dedicated Unprivileged Service Account Execution | Required | NOT-TESTED | | | | |
+| DB-HARDENING-002 | Restrictive File System Permissions and Process Umask | Required | NOT-TESTED | | | | |
+| DB-HARDENING-003 | Disabling Remote Administrative Interfaces and Unnecessary Features | Required | NOT-TESTED | | | | |
+| DB-HARDENING-004 | Untrusted User-Defined Functions (UDFs) and External Extension Restrictions | Required | NOT-TESTED | | | | |
+| DB-HARDENING-005 | Resource Consumption Bounds and DoS Mitigation | Required | NOT-TESTED | | | | |
+| DB-HARDENING-006 | Error Message Masking and Diagnostic Information Sanitization | Required | NOT-TESTED | | | | |
+| DB-HARDENING-007 | Operating System Kernel and Memory Protection for Database Daemons | Recommended | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** _To be completed during the assessment_
+**Assessment date:** _To be completed during the assessment_
+**Authorisation reference:** _To be completed during the assessment_
+**Scope boundaries:** _To be completed during the assessment_ — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- PostgreSQL Documentation (16 / 17) — <https://www.postgresql.org/docs/> — PostgreSQL License
+- MySQL Reference Manual (8.4 LTS) — <https://dev.mysql.com/doc/refman/8.4/en/> — GPLv2 / Commercial
+- Microsoft SQL Server Security Documentation (2022) —
+  <https://learn.microsoft.com/en-us/sql/relational-databases/security/> — Microsoft Documentation License
+- OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
+
+**Related checklists**
+
+- [database-access-control.md](database-access-control.md) (`DB-ACCESS`)
+- [database-privilege-management.md](database-privilege-management.md) (`DB-PRIV`)
+- [database-network-exposure.md](database-network-exposure.md) (`DB-NETWORK`)
+- [`encryption-at-rest.md`](encryption-at-rest.md) (`DB-ENCREST`)
+- [`encryption-in-transit.md`](encryption-in-transit.md) (`DB-ENCTRANSIT`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/06-database-security/database-access-control.md` (`DB-ACCESS`)
-- `docs/06-database-security/database-privilege-management.md` (`DB-PRIV`)
-- `docs/06-database-security/database-network-exposure.md` (`DB-NETWORK`)
-- [`encryption-at-rest.md`](encryption-at-rest.md) (`DB-ENCREST`)
-- [`encryption-in-transit.md`](encryption-in-transit.md) (`DB-ENCTRANSIT`)
-- SQL injection protection controls (DB-SQLI)
-- Linux Server Hardening Checklist (`LNX-HARD`)
-- Windows Server Hardening Checklist (`WIN-HARD`)
-- NIST SP 800-53 Rev. 5: AC-3, AC-6, CM-6, CM-7, SC-5, SC-39, SI-3, SI-11
-- CIS Benchmarks: Database Server Benchmarks
+_Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements._

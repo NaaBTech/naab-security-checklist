@@ -1,16 +1,19 @@
 # Google Cloud Platform Security Hardening Profile
 
-**Status:** Draft / Authoring Complete
-**Version:** 1.0.0
-**Domain:** 07 — Cloud Security
-**Review State:** Technical Review
-**Owner:** Security Engineering
-**Checklist ID:** CLD-GCP
-**Last Reviewed:** 2026-11-21
+## Metadata
 
----
+- **Checklist ID:** CLD-GCP
+- **Domain:** 07 · Cloud Security
+- **Version:** 1.0.0
+- **Status:** Draft
+- **Review State:** Authoring Complete
+- **Created:** 2026-11-21
+- **Last Reviewed:** 2026-11-21
+- **Review Frequency:** Annual
+- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Maintainer:** NaaB Security Checklist Maintainers
 
-## 1. Introduction and Purpose
+## 1. Purpose
 
 This profile provides concrete, verifiable technical security requirements and operational implementation procedures for Google Cloud
 Platform (GCP) enterprise environments. Google Cloud provides high-performance global network infrastructure, container-optimized compute,
@@ -22,9 +25,9 @@ This profile codifies Google Cloud-specific hardening controls, detailing concre
 centralized threat detection through Security Command Center (SCC) Enterprise, identity-aware administrative access via Identity-Aware
 Proxy (IAP), and cryptographic protection using Cloud Key Management Service (Cloud KMS) customer-managed encryption keys (CMEK).
 
-## 2. Scope and Applicability
+## 2. Scope
 
-The scope of this profile encompasses:
+**In scope**
 
 - Google Cloud Resource Manager hierarchy, including Organization, Folders, and Project partitioning.
 - Identity and Access Management (IAM) governance, Workload Identity Federation, and service account key elimination.
@@ -33,6 +36,10 @@ The scope of this profile encompasses:
 - Zero-exposure administrative connectivity to Compute Engine VMs via Identity-Aware Proxy (IAP) and Private Service Connect.
 - Cryptographic key management using Cloud KMS Customer-Managed Encryption Keys (CMEK) and automated rotation.
 - Perimeter security and data exfiltration defense using Google Cloud Next-Generation Firewall (Cloud NGFW) and VPC Service Controls.
+
+## 3. Applicability
+
+Requirements bind according to platform, service tier, and capability prerequisites specified in each control.
 
 ### Service Classification (Source Verified: 2026-11-21)
 
@@ -49,8 +56,6 @@ The scope of this profile encompasses:
 *Out of Scope:* Universal cloud security requirements are detailed in `cloud-architecture-security.md` and `cloud-iam.md`.
 Operating system host hardening within Google Compute Engine virtual machines is covered in `03 · Server & OS Security`.
 
-## 3. Key Concepts and Architecture
-
 Securing Google Cloud estates requires implementing Google Cloud Architecture Framework security foundational patterns:
 
 1. **Resource Manager Hierarchy:** In Google Cloud, all resources belong to Projects, which reside within Folders under a single root
@@ -63,16 +68,32 @@ Securing Google Cloud estates requires implementing Google Cloud Architecture Fr
    Storage or BigQuery. VPC Service Controls establishes security perimeters around Google-managed service APIs, preventing data theft even
    if an attacker obtains valid IAM credentials.
 
-## 4. Assessment Prerequisites and Methodology
+## 4. Prerequisites
+
+- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
+  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
+- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
+  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
+- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
+  and active compliance standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
+  designated accounts and regions.
 
 Assessments must be conducted by an authorized security auditor with Organization Viewer or Security Reviewer roles at the root:
 
 1. **Authentication Configuration:** Configure the Google Cloud CLI with authorized administrative credentials:
    `gcloud auth list`
 2. **Organization Scope:** To inspect organization-wide policies and posture, commands must pass the `--organization=<org-id>` flag.
-3. **Execution Safety:** All verification commands in this profile are non-destructive read-only queries (`describe`, `list`).
 
-## 5. Security Controls
+### Verification safety
+
+- All verification commands in this profile are non-destructive read-only queries (`describe`, `list`).
+- Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
+  approved assessment windows.
+- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
+  run exclusively in staging or non-production environments.
+
+## 5. Security Checklist
 
 ### CLD-GCP-001 Google Cloud Resource Manager Organization, Folders, and Project Hierarchy
 
@@ -194,27 +215,26 @@ Assessments must be conducted by an authorized security auditor with Organizatio
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. Inspect Security Command Center settings at the organization level:
-     `gcloud scc settings describe --organization=<org-id>`
-  2. Verify that active tier is `PREMIUM`. If `ENTERPRISE` is reported, verify a documented migration roadmap to Premium prior to
-     May 21, 2027.
+  1. Inspect Security Command Center managed services at the organization level:
+     `gcloud scc manage services list --organization=<org-id>`
+  2. Verify that the active tier is `PREMIUM` (for legacy `ENTERPRISE` deployments, verify a documented migration roadmap to
+     SCC Premium prior to the May 21, 2027 Enterprise shutdown).
   3. Verify that Event Threat Detection and VM Threat Detection services are enabled:
-     `gcloud scc services describe --service=event-threat-detection --organization=<org-id>`
-     `gcloud scc services describe --service=virtual-machine-threat-detection --organization=<org-id>`
+     `gcloud scc manage services describe event-threat-detection --organization=<org-id>`
+     `gcloud scc manage services describe virtual-machine-threat-detection --organization=<org-id>`
   4. Query for active high and critical findings:
-     `gcloud scc findings list --organization=<org-id> --filter="state="ACTIVE" AND severity="CRITICAL""`
+     `gcloud scc findings list --organization=<org-id> --filter='state="ACTIVE" AND severity="CRITICAL"'`
   5. Verify export notification sinks:
      `gcloud scc notification-configs list --organization=<org-id>`
 - **Expected Result:** SCC Premium is enabled organization-wide (or migration plan documented for legacy Enterprise); all core threat
   detection modules are active; Pub/Sub export is configured.
-- **Evidence:** Settings outputs from `gcloud scc settings describe` and active notification config listings.
+- **Evidence:** Output from `gcloud scc manage services list` / `describe` and active notification config listings.
 - **Remediation:** Activate Security Command Center Premium at the organization root, enable all core threat detection services, and
   configure a Cloud Pub/Sub notification sink for real-time SIEM alerting. If currently on Enterprise, execute migration to Premium
   ahead of May 21, 2027.
-- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/docs>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-53 Rev. 5, AU-6, CA-7, IR-4, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
+- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/docs>; CIS
+  Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-53 Rev. 5, AU-6,
+  CA-7, IR-4, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CLD-GCP-005 Google Cloud Identity-Aware Proxy (IAP) and Private Service Connect Integration
 
@@ -281,10 +301,9 @@ Assessments must be conducted by an authorized security auditor with Organizatio
 - **Evidence:** CLI output from `gcloud kms keys describe` and storage bucket encryption property listings.
 - **Remediation:** Provision Cloud KMS keys with 90-day rotation schedules. Configure Cloud Storage default CMEK keys and specify CMEK
   during persistent disk and BigQuery dataset provisioning.
-- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/docs>;
-  CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
-  NIST SP 800-53 Rev. 5, SC-12, SC-13, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
-  OWASP ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
+- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/docs>; CIS
+  Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-53 Rev. 5, SC-12,
+  SC-13, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CLD-GCP-007 Google Cloud NGFW and VPC Service Controls (VPC-SC) Perimeter Security
 
@@ -322,31 +341,66 @@ Assessments must be conducted by an authorized security auditor with Organizatio
   NIST SP 800-53 Rev. 5, AC-4, CA-3, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST Cybersecurity Framework (CSF) 2.0 — <https://www.nist.gov/cyberframework>
 
----
-
 ## 6. Assessment Summary
 
-| Control ID | Title | Priority | Status | Verification Type |
-|---|---|---|---|---|
-| `CLD-GCP-001` | Google Cloud Resource Manager Organization, Folders, and Project Hierarchy | Required | Draft | Automated |
-| `CLD-GCP-002` | Google Cloud IAM Workload Identity Federation and Service Account Hardening | Required | Draft | Automated |
-| `CLD-GCP-003` | Google Cloud Organization Policy Constraints and Preventative Guardrails | Required | Draft | Automated |
-| `CLD-GCP-004` | Google Cloud Security Command Center (SCC) Premium and Event Threat Detection | Required | Draft | Automated |
-| `CLD-GCP-005` | Google Cloud Identity-Aware Proxy (IAP) and Private Service Connect Integration | Required | Draft | Automated |
-| `CLD-GCP-006` | Google Cloud KMS Customer Managed Encryption Keys (CMEK) and Key Rings | Required | Draft | Automated |
-| `CLD-GCP-007` | Google Cloud NGFW and VPC Service Controls (VPC-SC) Perimeter Security | Required | Draft | Automated |
+Record the outcome of assessing this checklist. Priority is the implementation expectation
+and is independent of the assessment result.
+
+| Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
+|---|---|---|---|---|---|---|---|
+| CLD-GCP-001 | Google Cloud Resource Manager Organization, Folders, and Project Hierarchy | Required | NOT-TESTED | | | | |
+| CLD-GCP-002 | Google Cloud IAM Workload Identity Federation and Service Account Hardening | Required | NOT-TESTED | | | | |
+| CLD-GCP-003 | Google Cloud Organization Policy Constraints and Preventative Guardrails | Required | NOT-TESTED | | | | |
+| CLD-GCP-004 | Google Cloud Security Command Center (SCC) Premium and Event Threat Detection | Required | NOT-TESTED | | | | |
+| CLD-GCP-005 | Google Cloud Identity-Aware Proxy (IAP) and Private Service Connect Integration | Required | NOT-TESTED | | | | |
+| CLD-GCP-006 | Google Cloud KMS Customer Managed Encryption Keys (CMEK) and Key Rings | Required | NOT-TESTED | | | | |
+| CLD-GCP-007 | Google Cloud NGFW and VPC Service Controls (VPC-SC) Perimeter Security | Required | NOT-TESTED | | | | |
+
+**Status definitions**
+
+| Status | Meaning |
+|---|---|
+| `PASS` | Requirement is implemented and was verified. |
+| `FAIL` | Requirement is not satisfied. |
+| `PARTIAL` | Requirement is partially satisfied. |
+| `NOT-TESTED` | Requirement has not been assessed. |
+| `N/A` | Requirement does not apply. **A written justification is mandatory.** |
+
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 7 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
+**Assessor:** *To be completed during the assessment*
+**Assessment date:** *To be completed during the assessment*
+**Authorisation reference:** *To be completed during the assessment*
+**Scope boundaries:** *To be completed during the assessment* — the systems, networks,
+platforms, and accounts actually in scope, and those explicitly excluded.
+
+## 7. References
+
+- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
+- NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  — US-GOV-PUBLIC-DOMAIN
+- NIST Cybersecurity Framework (2.0) — <https://www.nist.gov/cyberframework> — US-GOV-PUBLIC-DOMAIN
+- NIST SP 800-207 Zero Trust Architecture — <https://csrc.nist.gov/pubs/sp/800/207/final> —
+  US-GOV-PUBLIC-DOMAIN
+
+**Related checklists**
+
+- [cloud-architecture-security.md](cloud-architecture-security.md) (`CLD-ARCH`)
+- [cloud-iam.md](cloud-iam.md) (`CLD-IAM`)
+- [cloud-network-security.md](cloud-network-security.md) (`CLD-NETWORK`)
+- [cloud-encryption.md](cloud-encryption.md) (`CLD-ENCRYPTION`)
+- [cloud-logging-monitoring.md](cloud-logging-monitoring.md) (`CLD-LOGGING`)
 
 ---
 
-## 7. Related Checklists and Standards
-
-- `docs/07-cloud-security/cloud-architecture-security.md` (`CLD-ARCH`)
-- `docs/07-cloud-security/cloud-iam.md` (`CLD-IAM`)
-- `docs/07-cloud-security/cloud-network-security.md` (`CLD-NETWORK`)
-- `docs/07-cloud-security/cloud-encryption.md` (`CLD-ENCRYPTION`)
-- `docs/07-cloud-security/cloud-logging-monitoring.md` (`CLD-LOGGING`)
-- Google Cloud Security Documentation: Architecture & Best Practices — <https://cloud.google.com/security/docs>
-- CIS Google Cloud Computing Platform Benchmark v3.0.0 — <https://www.cisecurity.org/cis-benchmarks/>
-- NIST SP 800-53 Rev. 5: AC-2, AC-3, AC-6, AC-17, AU-6, CM-7, IR-4, SC-7, SC-12, SC-13, SI-4
-- NIST SP 800-207: Zero Trust Architecture
-- OWASP ASVS v5.0.0: Chapters V11, V12, V14
+*Contributions to this checklist are welcome. See
+[`docs/00-overview/contributing-checklist.md`](../00-overview/contributing-checklist.md)
+for the authoring standards, the control identifier rules and the validation requirements.*
