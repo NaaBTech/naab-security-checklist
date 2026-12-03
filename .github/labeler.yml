@@ -1,0 +1,25 @@
+# Configuration for actions/labeler.
+# Maps labels to changed file paths in pull requests.
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**/*.md'
+          - 'docs/**'
+          - '.markdownlint-cli2.yaml'
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'requirements*.txt'
+          - '.github/dependabot.yml'
+          - '.github/workflows/**'
+
+security:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'SECURITY.md'
+          - '.gitleaks.toml'
+          - '.github/workflows/security.yml'
+          - '.github/workflows/codeql.yml'
+          - '.github/workflows/scorecard.yml'

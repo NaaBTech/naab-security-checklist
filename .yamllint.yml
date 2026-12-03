@@ -1,0 +1,20 @@
+extends: default
+
+ignore: |
+  .git/
+  .venv/
+  venv/
+  site/
+  mkdocs.yml
+  .markdownlint-cli2.yaml
+  .github/ISSUE_TEMPLATE/config.yml
+
+rules:
+  line-length:
+    max: 200
+    allow-non-breakable-words: true
+    allow-non-breakable-inline-mappings: true
+  document-start:
+    present: false
+  truthy:
+    check-keys: false
