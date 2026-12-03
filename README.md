@@ -1,5 +1,23 @@
 # NaaB Security Checklist
 
+<p>
+  <a href="https://github.com/NaaBTech/naab-security-checklist/actions/workflows/validate.yml"><img
+    src="https://github.com/NaaBTech/naab-security-checklist/actions/workflows/validate.yml/badge.svg?branch=main"
+    alt="Validate"></a>
+  <a href="https://github.com/NaaBTech/naab-security-checklist/actions/workflows/lint-markdown.yml"><img
+    src="https://github.com/NaaBTech/naab-security-checklist/actions/workflows/lint-markdown.yml/badge.svg?branch=main"
+    alt="Lint Markdown"></a>
+  <a href="https://github.com/NaaBTech/naab-security-checklist/actions/workflows/security.yml"><img
+    src="https://github.com/NaaBTech/naab-security-checklist/actions/workflows/security.yml/badge.svg?branch=main"
+    alt="Security"></a>
+  <a href="https://github.com/NaaBTech/naab-security-checklist/actions/workflows/docs-build.yml"><img
+    src="https://github.com/NaaBTech/naab-security-checklist/actions/workflows/docs-build.yml/badge.svg?branch=main"
+    alt="Documentation"></a>
+  <a href="LICENSE"><img
+    src="https://img.shields.io/badge/License-CC_BY--SA_4.0_%26_Apache_2.0-blue.svg"
+    alt="License: CC BY-SA 4.0 and Apache-2.0"></a>
+</p>
+
 **A research-backed, verifiable cybersecurity checklist knowledge base.**
 
 Twenty security domains, technology and environment profiles, cross-standard mappings, and
