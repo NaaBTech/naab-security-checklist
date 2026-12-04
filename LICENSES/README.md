@@ -16,14 +16,14 @@ Complete, unmodified licence texts for every licence used by this repository.
   (`[yyyy] [name of copyright owner]`) because it is the unapplied template published by
   the Apache Software Foundation. The licence grants themselves are unaffected by the
   placeholders; the actual copyright line for this project is stated in
-  [`NOTICE`](NOTICE) and in the source file headers.
+  [`../NOTICE`](../NOTICE) and in the source file headers.
 
 ## Third-party licences
 
 No third-party licence text is stored in this directory. The only redistributed third-party
 artefact is the OWASP ASVS 5.0.0 requirement export, which is distributed under the upstream
 **CC BY-SA 4.0** terms whose full text is already present here as `CC-BY-SA-4.0.txt`. See
-[`../references/vendor/README.md`](../references/vendor/README.md) for its attribution and
+[`../docs/references/vendor/README.md`](../docs/references/vendor/README.md) for its attribution and
 redistribution terms.
 
 ---
