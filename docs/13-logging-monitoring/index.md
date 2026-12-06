@@ -40,7 +40,7 @@ it does **not** cover the incident response process that consumes the detections
 | Source | Version | Relevance |
 |---|---|---|
 | NIST SP 800-61 Rev. 3 | Apr 2025 | Incident response recommendations as a CSF 2.0 Community Profile — the detection, analysis and logging expectations. |
-| NIST SP 800-92 | Rev. 1 | Guide to Computer Security Log Management — the foundational log lifecycle reference. |
+| NIST SP 800-92 | Sep 2006 | Guide to Computer Security Log Management — the foundational log lifecycle reference (Rev. 1 *Cybersecurity Log Management Planning Guide* is an initial public draft). |
 | NIST SP 800-53 Rev. 5 | Release 5.2.0 | AU (Audit and Accountability) family, including AU-2 Event Logging, AU-6 Audit Record Review, AU-9 Protection of Audit Information. |
 | NIST CSF 2.0 | — | The Detect function and the outcome categories that detections map onto. |
 | OWASP ASVS | v5.0.0 | V16 Security Logging and Error Handling (17 requirements), including V16.4 Log Protection. |

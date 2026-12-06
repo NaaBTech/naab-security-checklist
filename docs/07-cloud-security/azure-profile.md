@@ -10,7 +10,7 @@
 - **Created:** 2026-11-21
 - **Last Reviewed:** 2026-11-21
 - **Review Frequency:** Annual
-- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Applicable Environments:** Microsoft Azure and Microsoft Entra ID cloud environments
 - **Maintainer:** NaaB Security Checklist Maintainers
 
 ## 1. Purpose
@@ -70,14 +70,14 @@ Securing Azure environments requires implementing Microsoft Azure Landing Zone (
 
 ## 4. Prerequisites
 
-- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
-  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
-- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
-  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
-- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
-  and active compliance standards before querying.
-- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
-  designated accounts and regions.
+- **Access required:** Read-only Reader / Security Reader role across target Azure management
+  groups, subscriptions, and Microsoft Entra ID tenant (`az account show`).
+- **Permissions:** Azure RBAC `Reader` / `Security Reader` and Microsoft Entra ID read-only
+  directory roles (`Security Reader` / `Global Reader`).
+- **Preparation:** Confirm target management groups, subscription scope, and active security
+  initiatives before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and
+  scoped to designated subscriptions and tenants.
 
 Assessments must be conducted by an authorized security auditor with Reader or Security Reader permissions across the root Management
 Group:
@@ -92,8 +92,8 @@ Group:
 - All verification commands in this profile are non-destructive read-only queries (`show`, `list`).
 - Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
   approved assessment windows.
-- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
-  run exclusively in staging or non-production environments.
+- Active negative tests (such as policy enforcement or access-rejection probes) MUST run exclusively
+  in staging or non-production subscriptions.
 
 ## 5. Security Checklist
 
@@ -143,18 +143,19 @@ Group:
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. Inspect permanent role assignments for high-privilege directory roles using the Azure CLI:
-     `az rest --method get --uri "/v1.0/roleManagement/directory/roleAssignments"`
+  1. Inspect permanent active role assignments for high-privilege directory roles via Microsoft Graph PowerShell:
+     `Get-MgRoleManagementDirectoryRoleAssignment -All`
   2. Verify that zero permanent active assignments exist for privileged administrator roles.
-  3. Inspect PIM eligible role assignment policies:
-     `az rest --method get --uri "/v1.0/roleManagement/directory/roleAssignmentScheduleRequests"`
+  3. Inspect PIM eligible role assignments and activation policy rules:
+     `Get-MgRoleManagementDirectoryRoleEligibilityScheduleInstance -All`
+     `Get-MgPolicyRoleManagementPolicyAssignment -Filter "scopeId eq '/' and scopeType eq 'Directory'"`
   4. Verify that activation rules mandate MFA and maximum duration under 8 hours.
   5. Inspect Conditional Access policies:
-     `az rest --method get --uri "/v1.0/identity/conditionalAccess/policies"`
+     `Get-MgIdentityConditionalAccessPolicy -All`
   6. Confirm policies enforce MFA and block legacy authentication.
 - **Expected Result:** High-privilege roles use eligible PIM assignments exclusively; Conditional Access enforces MFA and
   blocks legacy authentication.
-- **Evidence:** JSON responses from Microsoft Graph API via Azure CLI `az rest`.
+- **Evidence:** JSON/CSV exports from Microsoft Graph PowerShell (`Microsoft.Graph`) queries.
 - **Remediation:** Remove permanent role assignments for administrative users. Configure Entra ID PIM eligible assignments with mandatory
   MFA and justification. Enable baseline Conditional Access policies.
 - **References:** Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;

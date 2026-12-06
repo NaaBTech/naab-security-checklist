@@ -29,7 +29,7 @@ exclude_docs: |
   00-overview/decisions/adr-006-validation-architecture.md
   00-overview/decisions/adr-007-publication-lifecycle.md
 
-repo_url: ""
+repo_url: "https://github.com/NaaBTech/naab-security-checklist"
 edit_uri: ""
 
 theme:
@@ -73,10 +73,10 @@ extra:
   # this with:
   #   version:
   #     provider: mike
-  version: "0.1.0"
+  version: "0.9.0"
   social:
     - icon: fontawesome/brands/github
-      link: ""
+      link: "https://github.com/NaaBTech/naab-security-checklist"
   generator: false
 
 extra_css:

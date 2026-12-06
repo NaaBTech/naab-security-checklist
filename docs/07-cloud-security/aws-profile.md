@@ -10,7 +10,7 @@
 - **Created:** 2026-11-21
 - **Last Reviewed:** 2026-11-21
 - **Review Frequency:** Annual
-- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Applicable Environments:** Amazon Web Services (AWS) cloud environments
 - **Maintainer:** NaaB Security Checklist Maintainers
 
 ## 1. Purpose
@@ -69,14 +69,14 @@ Securing AWS estates requires implementing foundational architectural patterns d
 
 ## 4. Prerequisites
 
-- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
-  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
-- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
-  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
-- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
-  and active compliance standards before querying.
-- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
-  designated accounts and regions.
+- **Access required:** Read-only IAM/Security Auditor role across target AWS Organizations
+  management, delegated administrator, and member accounts (`aws sts get-caller-identity`).
+- **Permissions:** AWS IAM read-only posture roles (`SecurityAudit` / `ReadOnlyAccess`) across
+  target accounts and regions.
+- **Preparation:** Confirm target account IDs, delegated administrator accounts, and active
+  security standards before querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and
+  scoped to designated accounts and regions.
 
 Assessments must be conducted by an authorized security auditor equipped with read-only administrative credentials across the AWS
 Organization or the delegated administrator security account:
@@ -92,8 +92,8 @@ Organization or the delegated administrator security account:
   `list`).
 - Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
   approved assessment windows.
-- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
-  run exclusively in staging or non-production environments.
+- Active negative tests (such as policy enforcement or access-rejection probes) MUST run exclusively
+  in staging or non-production accounts.
 
 ## 5. Security Checklist
 
@@ -220,8 +220,9 @@ Organization or the delegated administrator security account:
   3. Verify AWS Security Hub enablement and standards subscriptions:
      `aws securityhub describe-hub`
      `aws securityhub get-enabled-standards`
-  4. Query for critical unresolved findings across the estate:
-     `aws securityhub get-findings --filters SeverityLabel=CRITICAL`
+  4. Query for critical unresolved findings across the estate using a JSON filter matching `SeverityLabel`
+     (`Value`: `CRITICAL`, `Comparison`: `EQUALS`):
+     `aws securityhub get-findings --filters file://critical-findings-filter.json`
 - **Expected Result:** GuardDuty and Security Hub are enabled across 100% of member accounts and regions; organization auto-enablement is
   true; threat protection plans are active.
 - **Evidence:** AWS CLI output from `get-detector`, `describe-organization-configuration`, and `get-enabled-standards`.

@@ -75,7 +75,7 @@ repository that was wrong on the day it was published.
 
 | Source | Current version | Notes verified |
 |---|---|---|
-| OWASP Application Security Verification Standard | **5.0.0** (30 May 2025) | Stable. Ships PDF/DOCX/CSV/JSON/XML. Requirement IDs in the 5.0.0 CSV export are **V-prefixed** (`V1.1.1` … `V17.3.3`) — 17 chapters, 62 sections, **345 requirements**. New chapters vs. 4.x: **V17 WebRTC**; restructured chapters include V9 Self-contained Tokens and V17. |
+| OWASP Application Security Verification Standard | **5.0.0** (30 May 2025) | Stable. Ships PDF/DOCX/CSV/JSON/XML. Requirement IDs in the 5.0.0 CSV export are **V-prefixed** (`V1.1.1` … `V17.3.2`) — 17 chapters, 62 sections, **345 requirements**. New chapters vs. 4.x: **V17 WebRTC**; restructured chapters include V9 Self-contained Tokens and V17. |
 | OWASP Top 10 | **2025** | A01 Broken Access Control · A02 Security Misconfiguration · A03 Software Supply Chain Failures · A04 Cryptographic Failures · A05 Injection · A06 Insecure Design · A07 Authentication Failures · A08 Software or Data Integrity Failures · A09 Security Logging and Alerting Failures · A10 Mishandling of Exceptional Conditions. Licensed CC BY 3.0. |
 | OWASP API Security Top 10 | **2023** | API1 BOLA · API2 Broken Authentication · API3 Broken Object Property Level Authorization · API4 Unrestricted Resource Consumption · API5 BFLA · API6 Unrestricted Access to Sensitive Business Flows · API7 SSRF · API8 Security Misconfiguration · API9 Improper Inventory Management · API10 Unsafe Consumption of APIs. |
 | OWASP Web Security Testing Guide | **v4.2** (canonical for citation) | IDs `WSTG-<category>-<number>`; versioned citation form `WSTG-v42-<category>-<number>`. Versioned links `https://wstg.owasp.org/v4.2/...` are the recommended citation target. Dev branch targets 5.0. |
@@ -151,7 +151,7 @@ becomes a CI failure rather than a silent error.
 | Element | Rule |
 |---|---|
 | `DOMAIN-CODE` | 2–5 uppercase letters. Maps to exactly one directory under `docs/`. A directory may define more than one code when it is naturally subdivided (domain 03 → `SRV`, `LNX`, `WND`). Never reused or reassigned. |
-| `TOPIC-CODE` | 2–8 uppercase letters or digits. The subject area within the domain. Vendor-specific subjects use the vendor as the topic code (`DB-MYSQL-001`, `CLD-AWS-001`) so that one database vendor's configuration guidance is never presented as another's. **Amended in Phase 2** from 2–5: the checklist identifiers published in the Phase 1 domain indexes (`NET-REMOTE`, `NET-WIRELESS`, `NET-IDSIPS`, `NET-EXPOSE`) use topic codes of six to eight characters. The original rule was inconsistent with those published identifiers, and the inconsistency was discovered when the first document using one of them was authored — the validator rejected the identifier and parsed the document as containing no controls at all. The identifiers are retained because the scheme is append-only; the rule is widened instead. |
+| `TOPIC-CODE` | 2–15 uppercase letters or digits. The subject area within the domain. Vendor-specific subjects use the vendor as the topic code (`DB-MYSQL-001`, `CLD-AWS-001`) so that one database vendor's configuration guidance is never presented as another's. **Amended in Phase 2** from 2–5: widened to 8 for Phase 1 identifiers (`NET-REMOTE`, `NET-WIRELESS`, `NET-IDSIPS`, `NET-EXPOSE`) and subsequently widened to 15 for descriptive Domain 04–09 identifiers (`WEB-AUTHRECOVERY`, `WEB-TENANTAUTHZ`, `DB-ENCTRANSIT`). The identifiers are retained because the scheme is append-only; the rule is widened instead. |
 | `NNN` | Three digits, monotonically increasing within the domain code, never reused. |
 
 **Registered domain codes**
@@ -252,7 +252,7 @@ internal_control_id,external_standard,external_control_id,external_version,relat
 | Priority values | Enum check (`Required`/`Recommended`/`Advanced`) | **error** |
 | Verification type values | Enum check (`Manual`/`Automated`/`Hybrid`) | **error** |
 | Assessment status values | Enum check (5 values) | **error** |
-| Metadata completeness | All 11 metadata keys present | **error** |
+| Metadata completeness | All 10 metadata keys present | **error** |
 | Internal link validity | Parse every Markdown link; resolve relative paths against the file system; detect anchors | **error** |
 | Internal control reference validity | Every `XXX-YYY-001` style token referenced in prose/profiles/mappings must exist | **error** |
 | ASVS requirement authenticity | Every `ASVS v5.0.0-Vx.y.z` citation checked against the authoritative CSV | **error** |

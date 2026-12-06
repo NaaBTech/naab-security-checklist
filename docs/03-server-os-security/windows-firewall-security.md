@@ -93,7 +93,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Set the default inbound action to block for all three profiles, and
   apply the change through Group Policy or the local firewall policy.
 - **References:** NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy —
-  <https://csrc.nist.gov/pubs/sp/800/41/r1/final;> CIS Benchmarks, Microsoft Windows
+  <https://csrc.nist.gov/pubs/sp/800/41/r1/final>; CIS Benchmarks, Microsoft Windows
   Server, Windows Firewall — <https://www.cisecurity.org/cis-benchmarks>
 
 ### WND-FW-002 The Firewall Is Enabled on All Profiles
@@ -122,7 +122,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Enable the firewall on the disabled profile, and apply the change
   through Group Policy or the local firewall policy.
 - **References:** NIST SP 800-53 Rev. 5, SC-7, Boundary Protection —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> CIS Benchmarks, Microsoft Windows
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS Benchmarks, Microsoft Windows
   Server, Windows Firewall — <https://www.cisecurity.org/cis-benchmarks>
 
 ### WND-FW-003 Inbound and Outbound Rules Are Reviewed and Justified
@@ -157,7 +157,7 @@ All controls are passive. No control changes a configuration value or restarts a
   change through Group Policy or the local firewall policy. Apply the change with a
   tested rollback.
 - **References:** NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy —
-  <https://csrc.nist.gov/pubs/sp/800/41/r1/final;> CIS Benchmarks, Microsoft Windows
+  <https://csrc.nist.gov/pubs/sp/800/41/r1/final>; CIS Benchmarks, Microsoft Windows
   Server, Windows Firewall — <https://www.cisecurity.org/cis-benchmarks>
 
 ### WND-FW-004 Firewall Logging Is Enabled and Reviewed
@@ -187,7 +187,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Enable logging on the profiles where it is disabled, and adjust the
   log size and location. Schedule the review with a named owner.
 - **References:** NIST SP 800-53 Rev. 5, AU-2, Event Logging —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-92, Guide to
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-92, Guide to
   Computer Security Log Management —
   <https://csrc.nist.gov/pubs/sp/800/92/final>
 
@@ -220,8 +220,8 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Create or modify the connection security rules to require
   authentication and encryption, and apply them through Group Policy.
 - **References:** NIST SP 800-53 Rev. 5, SC-8, Transmission Confidentiality and
-  Integrity — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-77,
-  Guide to IPsec VPNs — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  Integrity — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-77 Rev. 1,
+  Guide to IPsec VPNs — <https://csrc.nist.gov/pubs/sp/800/77/r1/final>
 
 ### WND-FW-006 IPsec Policy Is Configured and Consistent
 
@@ -249,8 +249,8 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Evidence:** The IPsec policy listing and the comparison result.
 - **Remediation:** Configure the IPsec policy to meet the cryptographic standard, and
   ensure consistency across the hosts. Apply the change through Group Policy.
-- **References:** NIST SP 800-77, Guide to IPsec VPNs —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> RFC 4301, Security Architecture for the
+- **References:** NIST SP 800-77 Rev. 1, Guide to IPsec VPNs —
+  <https://csrc.nist.gov/pubs/sp/800/77/r1/final>; RFC 4301, Security Architecture for the
   Internet Protocol — <https://www.rfc-editor.org/info/rfc4301>
 
 ### WND-FW-007 Firewall Configuration and Activity Are Monitored
@@ -279,7 +279,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Implement the missing monitoring rules, and add a review of the
   monitoring coverage to the change procedure for the firewall.
 - **References:** NIST SP 800-53 Rev. 5, SI-4, System Monitoring —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-61 Rev. 3, Incident
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-61 Rev. 3, Incident
   Response Recommendations and Considerations for Cybersecurity Risk Management —
   <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
 
@@ -330,8 +330,8 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-61 Rev. 3, _Incident Response Recommendations and Considerations for
   Cybersecurity Risk Management_ (2025) —
   <https://csrc.nist.gov/pubs/sp/800/61/r3/final> — US Government public domain
-- NIST SP 800-77, _Guide to IPsec VPNs_ (2005) —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
+- NIST SP 800-77 Rev. 1, _Guide to IPsec VPNs_ (2020) —
+  <https://csrc.nist.gov/pubs/sp/800/77/r1/final> — US Government public domain
 - NIST SP 800-92, _Guide to Computer Security Log Management_ (2006) —
   <https://csrc.nist.gov/pubs/sp/800/92/final> — US Government public domain
 - CIS Benchmarks, _Microsoft Windows Server_ —

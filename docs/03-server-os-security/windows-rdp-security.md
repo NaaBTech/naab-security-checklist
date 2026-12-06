@@ -97,7 +97,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Enable Network Level Authentication through Group Policy, and record
   the change.
 - **References:** NIST SP 800-53 Rev. 5, AC-17, Remote Access —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> CIS Benchmarks, Microsoft Windows
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS Benchmarks, Microsoft Windows
   Server, Remote Desktop Services — <https://www.cisecurity.org/cis-benchmarks>
 
 ### WND-RDP-002 RDP Uses TLS for Encryption
@@ -126,7 +126,7 @@ All controls are passive. No control changes a configuration value or restarts a
   valid certificate. Apply the change with a tested rollback.
 - **References:** NIST SP 800-52 Rev. 2, Guidelines for the Selection, Configuration,
   and Use of Transport Layer Security (TLS) Implementations —
-  <https://csrc.nist.gov/pubs/sp/800/52/r2/final;> NIST SP 800-53 Rev. 5, SC-8,
+  <https://csrc.nist.gov/pubs/sp/800/52/r2/final>; NIST SP 800-53 Rev. 5, SC-8,
   Transmission Confidentiality and Integrity —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -156,7 +156,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Restrict the port through the host firewall, and change the port
   where the policy requires it. Apply the change with a tested rollback.
 - **References:** NIST SP 800-53 Rev. 5, SC-7, Boundary Protection —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-41 Rev. 1,
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-41 Rev. 1,
   Guidelines on Firewalls and Firewall Policy —
   <https://csrc.nist.gov/pubs/sp/800/41/r1/final>
 
@@ -186,7 +186,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Evidence:** The session limit configuration and the organisation's session policy.
 - **Remediation:** Set the session limits through Group Policy, and record the change.
 - **References:** NIST SP 800-53 Rev. 5, AC-12, Session Termination —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-53 Rev. 5, SC-10,
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-53 Rev. 5, SC-10,
   Network Disconnect — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WND-RDP-005 RDP Gateway Is Used for External Access
@@ -217,7 +217,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Configure an RDP gateway and restrict the direct port to the
   management network. Apply the change with a tested rollback.
 - **References:** NIST SP 800-53 Rev. 5, AC-17, Remote Access —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> Microsoft Windows Security
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; Microsoft Windows Security
   Documentation, Remote Desktop Gateway —
   <https://learn.microsoft.com/en-us/windows/security/>
 
@@ -249,7 +249,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Enforce multi-factor authentication on RDP, and remove any
   exemption that is not recorded and time-bounded.
 - **References:** NIST SP 800-53 Rev. 5, IA-2, Identification and Authentication
-  (Organizational Users) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST
+  (Organizational Users) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST
   SP 800-63B-4, Digital Identity Guidelines —
   <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
@@ -278,7 +278,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Implement the missing monitoring rules, and add a review of the
   monitoring coverage to the change procedure for RDP.
 - **References:** NIST SP 800-53 Rev. 5, SI-4, System Monitoring —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-61 Rev. 3, Incident
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-61 Rev. 3, Incident
   Response Recommendations and Considerations for Cybersecurity Risk Management —
   <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
 
@@ -310,7 +310,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Set the hardening values through Group Policy, and record the
   change. Apply the change with a tested rollback.
 - **References:** NIST SP 800-53 Rev. 5, SC-28, Protection of Information at Rest —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> CIS Benchmarks, Microsoft Windows
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS Benchmarks, Microsoft Windows
   Server, Remote Desktop Services — <https://www.cisecurity.org/cis-benchmarks>
 
 ## 6. Assessment Summary

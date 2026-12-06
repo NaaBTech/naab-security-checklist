@@ -10,10 +10,11 @@ Checklists must go through a review process before publication.
 
 ## Decision
 
-Lifecycle states: Draft → Authoring Complete → Technical Review → Published.
-Passing automated validation does not promote a checklist. Independent technical
-review is required before publication. All current checklists are at
-Draft/Authoring Complete.
+Checklist release `Status` (`Draft` → `Review` → `Published` → `Retired`) is paired
+with `Review State` (`Authoring In Progress` → `Authoring Complete` → `Technical Review`
+→ `Published`). Passing automated validation does not promote a checklist. Independent
+technical review is required before publication. All current checklists are at `Status: Draft`
+and `Review State: Authoring Complete`.
 
 ## Consequences
 

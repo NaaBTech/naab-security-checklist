@@ -10,11 +10,13 @@ Checklists need a consistent way to record assessment results.
 
 ## Decision
 
-Four axes: Priority (Required/Recommended/Advanced), Status
-(PASS/FAIL/PARTIAL/NOT-TESTED/N/A), Verification Type (Manual/Automated), and
-Review State (Authoring In Progress/Authoring Complete/Technical Review/Published).
-Status and Review State are distinct: a checklist's release state (Status) is
-separate from a control's lifecycle state (Review State).
+Four-axis assessment model: Priority (`Required` / `Recommended` / `Advanced`),
+Risk (free text), Applicability (free text), and Assessment Status (`PASS` / `FAIL` /
+`PARTIAL` / `NOT-TESTED` / `N/A`), alongside Verification Type (`Manual` / `Automated` /
+`Hybrid`). Checklist document release `Status` (`Draft` / `Review` / `Published` /
+`Retired`) and `Review State` (`Authoring In Progress` / `Authoring Complete` /
+`Technical Review` / `Published`) are kept distinct from assessment outcomes and from
+per-control registry status (`Reserved` / `Draft` / `Published` / `Retired`).
 
 ## Consequences
 

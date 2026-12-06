@@ -137,8 +137,8 @@ Evaluating cloud IAM posture requires querying identity metadata and evaluating 
      `aws iam get-account-summary --query "SummaryMap.AccountMFAEnabled"` and verify value is `1`.
   2. Inspect virtual MFA devices on root: `aws iam list-virtual-mfa-devices`; confirm root uses a physical hardware device, not virtual.
   3. In AWS IAM Identity Center or Entra ID, verify Authentication Methods policy mandates FIDO2 / WebAuthn for administrative groups.
-  4. In Azure, verify Conditional Access policies:
-     `az rest --method get --uri "/v1.0/identity/conditionalAccess/policies"`
+  4. In Azure, verify Conditional Access policies via Microsoft Graph PowerShell:
+     `Get-MgIdentityConditionalAccessPolicy -All`
      and confirm policies enforce authentication strength requiring FIDO2 security keys for administrative portals.
   5. In GCP, verify 2-Step Verification policy in Google Workspace Admin Console; confirm enforcement is `Security Key only`.
 - **Expected Result:** Root accounts and administrative roles mandate physical FIDO2/WebAuthn hardware security keys.
@@ -238,9 +238,11 @@ Evaluating cloud IAM posture requires querying identity metadata and evaluating 
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. In Azure, query Entra ID Privileged Identity Management (PIM) for active role assignments:
-     `az rest --method get --uri "/v1.0/identityGovernance/privilegedAccess/azureResources/roleAssignments"`.
-  2. Verify that administrative roles (e.g., `Contributor`, `User Access Administrator`) are configured as `Eligible` rather than `Active`.
+  1. In Azure, query Entra ID Privileged Identity Management (PIM) for active role assignments via Microsoft Graph PowerShell:
+     `Get-MgRoleManagementDirectoryRoleAssignmentScheduleInstance -All`
+  2. Verify that administrative roles (e.g., `Contributor`, `User Access Administrator`, `Global Administrator`) are configured as
+     `Eligible` rather than `Active` (checking ARM `roleEligibilityScheduleInstances` for Azure RBAC and Graph
+     `Get-MgRoleManagementDirectoryRoleEligibilityScheduleInstance` for Entra ID).
   3. In AWS IAM Identity Center, inspect permission set assignments; confirm that administrative access is assigned via
      time-bound JIT automation.
   4. In GCP, verify Privileged Access Manager entitlements:

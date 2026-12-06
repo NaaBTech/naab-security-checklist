@@ -17,8 +17,8 @@ not a claim of equivalence.
 | File | External standard | Version | Rows | State |
 |---|---|---|---|---|
 | [`owasp-asvs.csv`](owasp-asvs.csv) | OWASP Application Security Verification Standard | v5.0.0 | 7 | Domain 02 |
-| [`nist-csf.csv`](nist-csf.csv) | NIST Cybersecurity Framework | 2.0 | 50 | Domain 02 |
-| [`nist-sp-800-53.csv`](nist-sp-800-53.csv) | NIST SP 800-53 | Rev. 5, Release 5.2.0 | 87 | Domain 02 |
+| [`nist-csf.csv`](nist-csf.csv) | NIST Cybersecurity Framework | 2.0 | 58 | Domain 02 |
+| [`nist-sp-800-53.csv`](nist-sp-800-53.csv) | NIST SP 800-53 | Rev. 5, Release 5.2.0 | 99 | Domain 02 |
 | `owasp-top10.csv` | OWASP Top 10 | 2025 | — | Planned |
 | `owasp-api-top10.csv` | OWASP API Security Top 10 | 2023 | — | Planned |
 | `owasp-wstg.csv` | OWASP Web Security Testing Guide | v4.2 | — | Planned |

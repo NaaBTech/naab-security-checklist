@@ -54,7 +54,7 @@ which are [09 · DevSecOps & Software Development Security](../09-devsecops-secu
 | NIST AI RMF | 1.0 | Govern, Map, Measure, Manage. **Status: under revision** as part of the White House AI Action Plan (confirmed on the publisher page). |
 | NIST AI 600-1 | Jul 2024 | Generative AI Profile — the 12 risk categories and suggested actions used for governance. |
 | NIST SP 800-218 (SSDF) | 1.1 | Secure development of AI-enabled systems. |
-| NIST SP 800-218A | Rev. 1 | SSDF practices specifically for cyber-AI enabled development. |
+| NIST SP 800-218A | Jul 2024 | SSDF practices specifically for generative AI and dual-use foundation models. |
 | OWASP Cheat Sheet Series | — | LLM, vector and embedding, and AI security cheat sheets where available. |
 | MITRE ATLAS | current | Adversarial threat landscape for AI systems — used for the red teaming checklist. |
 | CIS Controls | v8.1 | Data and model protection controls where they apply. |

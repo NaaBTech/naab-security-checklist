@@ -208,8 +208,8 @@ Applicability binds per requirement across the target environment:
 - **Verification Type:** Automated
 - **Verification Procedure:**
   1. Inspect the release artifact or container image for attached SLSA provenance attestations.
-  2. For container images, verify the provenance attestation using Cosign or SLSA verifier tools:
-     `cosign verify-attestation --type slsaprovenance <image-digest>`
+  2. For container images, verify the SLSA v1.0 provenance attestation using Cosign or SLSA verifier tools:
+     `cosign verify-attestation --type slsaprovenance1 <image-digest>`
   3. Inspect the attestation payload JSON; confirm that `externalParameters.source` matches the official repository and commit SHA.
   4. Verify that the builder identity corresponds to the authorized CI/CD orchestrator runner.
 - **Expected Result:** Provenance attestation is cryptographically bound to the artifact; metadata accurately reflects the authorized

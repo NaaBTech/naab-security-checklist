@@ -34,6 +34,7 @@ from naabcheck.checks import (  # noqa: E402
     check_internal_links,
     check_markdown_hygiene,
     check_mappings,
+    check_orphaned_documents,
     check_source_registry,
 )
 from naabcheck.model import (  # noqa: E402
@@ -1348,3 +1349,122 @@ def test_fixtures_exercise_the_expected_check(name: str, expected_code: str | No
         assert "CONTROL-INVALID-PRIORITY" not in codes(report)
     else:
         assert expected_code in codes(report)
+
+
+def _sample_checklist_doc(summary_row: str) -> str:
+    """Return a minimal valid-structure checklist containing one control."""
+    return (
+        "# Test Checklist\n\n"
+        "## Metadata\n\n"
+        "- **Checklist ID:** NET-SAMPLE\n"
+        "- **Domain:** Domain 02 — Network Security\n"
+        "- **Category:** Sample\n"
+        "- **Version:** 0.1.0\n"
+        "- **Last Updated:** 2026-12-06\n"
+        "- **Status:** Draft\n"
+        "- **Review State:** Authoring In Progress\n"
+        "- **Owner:** Maintainer\n"
+        "- **Target Audience:** Engineers\n"
+        "- **Applicable Environments:** Enterprise\n\n"
+        "## 1. Overview\n\nOverview.\n\n"
+        "## 2. Scope\n\nScope.\n\n"
+        "## 3. Applicability\n\nApplicability.\n\n"
+        "## 4. Prerequisites\n\nPrerequisites.\n\n"
+        "## 5. Security Checklist\n\n"
+        "### NET-SAMPLE-001 Enforce TLS\n\n"
+        "- **Requirement:** Enforce TLS 1.3.\n"
+        "- **Security Objective:** Protect traffic.\n"
+        "- **Risk:** Interception.\n"
+        "- **Applicability:** Production.\n"
+        "- **Priority:** Required\n"
+        "- **Verification Type:** Manual\n"
+        "- **Verification Procedure:**\n"
+        "  1. Inspect configuration.\n"
+        "- **Expected Result:** TLS 1.3 enabled.\n"
+        "- **Evidence:** Config output.\n"
+        "- **Remediation:** Enable TLS 1.3.\n"
+        "- **References:** [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446)\n\n"
+        "## 6. Assessment Summary\n\n"
+        "| Control ID | Control Title | Priority | Status |\n"
+        "| --- | --- | --- | --- |\n"
+        f"{summary_row}\n\n"
+        "## 7. References\n\n- <https://www.rfc-editor.org/rfc/rfc8446>\n\n"
+        "## 8. Revision History\n\n| Version | Date | Author | Summary |\n"
+        "| --- | --- | --- | --- |\n"
+        "| 0.1.0 | 2026-12-06 | Author | Draft |\n"
+    )
+
+
+def test_assessment_summary_detects_title_and_priority_mismatch(tmp_path: Path) -> None:
+    """Assessment summary rows must match the control heading title and priority."""
+    matching = parse(
+        tmp_path,
+        "docs/02-network-security/sample.md",
+        _sample_checklist_doc("| NET-SAMPLE-001 | Enforce TLS | Required | `NOT-TESTED` |"),
+    )
+    ok_report = Report()
+    check_checklist_structure(tmp_path, {matching.rel_path: matching}, ok_report)
+    assert "CHECKLIST-SUMMARY-TITLE-MISMATCH" not in codes(ok_report)
+    assert "CHECKLIST-SUMMARY-PRIORITY-MISMATCH" not in codes(ok_report)
+
+    mismatched = parse(
+        tmp_path,
+        "docs/02-network-security/sample-bad.md",
+        _sample_checklist_doc("| NET-SAMPLE-001 | Wrong Title | Advanced | `NOT-TESTED` |"),
+    )
+    bad_report = Report()
+    check_checklist_structure(tmp_path, {mismatched.rel_path: mismatched}, bad_report)
+    assert "CHECKLIST-SUMMARY-TITLE-MISMATCH" in codes(bad_report)
+    assert "CHECKLIST-SUMMARY-PRIORITY-MISMATCH" in codes(bad_report)
+
+
+def test_assessment_summary_detects_unbackticked_invalid_status(tmp_path: Path) -> None:
+    """Unbackticked invalid statuses in assessment summary rows are rejected."""
+    doc = parse(
+        tmp_path,
+        "docs/02-network-security/sample-status.md",
+        _sample_checklist_doc("| NET-SAMPLE-001 | Enforce TLS | Required | PENDING |"),
+    )
+    report = Report()
+    check_checklist_structure(tmp_path, {doc.rel_path: doc}, report)
+    assert "INVALID-STATUS-VALUE" in codes(report)
+
+
+def test_markdown_hygiene_flags_malformed_autolink_only(tmp_path: Path) -> None:
+    """Trailing punctuation inside an autolink is an error; outside or in code is valid."""
+    bad = parse(
+        tmp_path,
+        "docs/bad.md",
+        "# Bad\n\nSee <https://example.org/spec;> and `<https://example.org/code;>`.\n",
+    )
+    bad_report = Report()
+    check_markdown_hygiene(tmp_path, {bad.rel_path: bad}, bad_report)
+    assert "MALFORMED-AUTOLINK" in codes(bad_report)
+    assert len([f for f in bad_report.findings if f.code == "MALFORMED-AUTOLINK"]) == 1
+
+    good = parse(
+        tmp_path,
+        "docs/good.md",
+        "# Good\n\nSee <https://example.org/spec>;\n",
+    )
+    good_report = Report()
+    check_markdown_hygiene(tmp_path, {good.rel_path: good}, good_report)
+    assert "MALFORMED-AUTOLINK" not in codes(good_report)
+
+
+def test_orphaned_documents_counts_reference_links(tmp_path: Path) -> None:
+    """A document referenced only via a reference-link definition is not orphaned."""
+    index_doc = parse(
+        tmp_path,
+        "docs/index.md",
+        "# Docs\n\nSee [Guide][guide].\n\n[guide]: ./guide.md\n",
+    )
+    guide_doc = parse(
+        tmp_path,
+        "docs/guide.md",
+        "# Guide\n\nBack to [Docs](index.md).\n",
+    )
+    docs = {index_doc.rel_path: index_doc, guide_doc.rel_path: guide_doc}
+    report = Report()
+    check_orphaned_documents(tmp_path, docs, report)
+    assert "ORPHAN-DOCUMENT" not in codes(report)

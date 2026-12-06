@@ -19,8 +19,9 @@ The Secure Software Development Lifecycle (SSDLC) integrates verifiable security
 and assurance activities throughout every phase of the software engineering process. Built upon the National
 Institute of Standards and Technology Secure Software Development Framework (NIST SP 800-218, SSDF v1.1),
 an SSDLC transitions security from a late-stage audit blocker into an automated, continuous discipline across
-four fundamental practice families: Prepare the Organization (PO), Protect the Software (PW), Produce
-Well-Secured Software (PS), and Respond to Vulnerabilities (RV).
+an SSDLC transitions security from a late-stage audit blocker into an automated, continuous discipline across
+four practice groups: Prepare the Organization (PO), Protect the Software (PS), Produce Well-Secured Software (PW),
+and Respond to Vulnerabilities (RV).
 
 Without a structured lifecycle, software development teams inadvertently introduce architectural flaws,
 unvalidated third-party dependencies, and preventable coding vulnerabilities into production releases.

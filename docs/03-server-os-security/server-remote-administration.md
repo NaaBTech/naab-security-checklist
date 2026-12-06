@@ -161,7 +161,7 @@ value or restarts a service.
   change with a rollback, because administrators who have not enrolled a second
   factor will be locked out.
 - **References:** NIST SP 800-53 Rev. 5, IA-2, Identification and Authentication
-  (Organizational Users) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST
+  (Organizational Users) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST
   SP 800-63B-4, Section 3 —
   <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 

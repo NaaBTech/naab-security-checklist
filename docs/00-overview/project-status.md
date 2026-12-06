@@ -3,8 +3,8 @@
 ## Current State
 
 - **Branch:** `main`
-- **Last updated:** 2026-11-26
-- **Working tree:** audit remediation pass ready for verification and commit
+- **Last updated:** 2026-12-06
+- **Working tree:** audit remediation pass verified and clean on `main`
 
 ## Domain Completion
 
@@ -32,15 +32,15 @@ technical review is required before publication.
 - Duplicate IDs: 0
 - Retired IDs: 0
 
-## Validation Status (last run: 2026-11-26)
+## Validation Status (last run: 2026-12-06)
 
 | Check | Result |
 |---|---|
 | `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings) |
-| `pytest` | 97 passed |
+| `pytest` | 101 passed |
 | Markdown lint | 0 issues (233 applicable files) |
 | Internal links | 1140 resolve |
-| Registry consistency | 1350 defined / 1351 registered, consistent; 192 sources synced |
+| Registry consistency | 1350 defined / 1351 registered, consistent; 193 sources synced |
 | Navigation | 218 documents consistent |
 | Workflows | valid |
 | `mkdocs build --strict` | built successfully |
@@ -55,13 +55,13 @@ technical review is required before publication.
 
 ## Recommended Next Task
 
-Phase 5: Domain 10 — Identity & Access Management (IAM core architecture, MFA, SSO,
+Phase 3 (continued): Domain 10 — Identity & Access Management (IAM core architecture, MFA, SSO,
 password policy, PAM, RBAC, ABAC, user lifecycle, service accounts, machine identities,
 access reviews, account recovery).
 
 ## Key Files
 
 - `AGENTS.md` — Agent instructions
-- `docs/00-overview/PROJECT-HANDOVER.md` — Handover document
+- `docs/00-overview/project-handover.md` — Handover document
 - `docs/00-overview/registry-reconciliation.md` — Control count reconciliation
 - `docs/00-overview/contributing-checklist.md` — Authoring standards

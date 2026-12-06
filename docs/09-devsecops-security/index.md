@@ -12,9 +12,9 @@ software bill of materials, artefact integrity, build environment security, rele
 deployment controls, and the software supply chain as a whole.
 
 It is written against **NIST SP 800-218 (SSDF v1.1)** as the primary source, which gives a
-versioned, verifiable practice set across the four practice families — Prepare the
-Organization (PO), Protect the Software (PW), Produce Well-Secured Software (PS) and Provide
-Responses (PP) — plus the Respond to Vulnerabilities (RV) family for disclosure handling.
+versioned, verifiable practice set across the four practice groups — Prepare the
+Organization (PO), Protect the Software (PS), Produce Well-Secured Software (PW) and
+Respond to Vulnerabilities (RV).
 
 This domain describes the *process* that produces secure software. The security
 requirements of the resulting artefact are specified in
@@ -48,8 +48,8 @@ requirements of the resulting artefact are specified in
 
 | Source | Version | Relevance |
 |---|---|---|
-| NIST SP 800-218 (SSDF) | 1.1 | PO, PW, PS, PP and RV practice families — the organising structure for this domain. |
-| NIST SP 800-218A | Rev. 1 | SSDF practices for cyber-AI enabled development. |
+| NIST SP 800-218 (SSDF) | 1.1 | PO, PS, PW and RV practice groups — the organising structure for this domain. |
+| NIST SP 800-218A | Jul 2024 | SSDF practices for generative AI and dual-use foundation models. |
 | NIST SP 800-161 | Rev. 1 | Cybersecurity supply chain risk management practices. |
 | NIST SP 800-53 Rev. 5 | Release 5.2.0 | SA, SR, CM, SI and RA families as applied to development and build environments. |
 | OWASP ASVS | v5.0.0 | V15 Secure Coding and Architecture; V13 Configuration. |

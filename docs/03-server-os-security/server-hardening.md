@@ -118,7 +118,7 @@ host requires a change window and a tested rollback.
   decommissioned or they may be running under a different name. A server that cannot
   be reconciled is a finding and is treated as such until it is explained.
 - **References:** NIST SP 800-53 Rev. 5, CM-8, System Component Inventory —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-123, Guide to
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-123, Guide to
   General Server Security, Section 4 — <https://csrc.nist.gov/pubs/sp/800/123/final>
 
 ### SRV-HARDEN-002 Unnecessary Services, Packages and Features Are Disabled or Removed
@@ -157,7 +157,7 @@ host requires a change window and a tested rollback.
   removing it, because removal cannot be reversed without reinstalling, and confirm
   that no other service depends on it.
 - **References:** NIST SP 800-123, Guide to General Server Security, Section 3.1 —
-  <https://csrc.nist.gov/pubs/sp/800/123/final;> NIST SP 800-53 Rev. 5, CM-7, Least
+  <https://csrc.nist.gov/pubs/sp/800/123/final>; NIST SP 800-53 Rev. 5, CM-7, Least
   Functionality — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### SRV-HARDEN-003 A Security Baseline Is Applied and Verified Against the Running State
@@ -194,7 +194,7 @@ host requires a change window and a tested rollback.
   deliberate — a change that the baseline does not cover — update the baseline and
   record the reason, rather than leaving the drift undocumented.
 - **References:** NIST SP 800-53 Rev. 5, CM-6, Configuration Settings —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-123, Section 2.2 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-123, Section 2.2 —
   <https://csrc.nist.gov/pubs/sp/800/123/final>
 
 ### SRV-HARDEN-004 The Operating System and Its Components Are Within Their Support Period
@@ -233,7 +233,7 @@ host requires a change window and a tested rollback.
   Where an upgrade is blocked by a dependency, record the dependency and the plan to
   remove it.
 - **References:** NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning
-  — <https://csrc.nist.gov/pubs/sp/800/40/r4/final;> NIST SP 800-53 Rev. 5, SI-2,
+  — <https://csrc.nist.gov/pubs/sp/800/40/r4/final>; NIST SP 800-53 Rev. 5, SI-2,
   Flaw Remediation — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### SRV-HARDEN-005 Credentials on the Host Are Unique, Rotated and Protected
@@ -272,7 +272,7 @@ host requires a change window and a tested rollback.
   readable location, and record the rotation. Where a credential cannot be rotated
   without a service interruption, plan the rotation as a change with a rollback.
 - **References:** NIST SP 800-53 Rev. 5, IA-5, Authenticator Management —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-57 Part 1 Rev. 5,
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-57 Part 1 Rev. 5,
   Recommendation for Key Management: Part 1 —
   <https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final>
 
@@ -308,7 +308,7 @@ host requires a change window and a tested rollback.
   and document the identity scheme. Where a host's identity has changed, update the
   inventory and the DNS record together.
 - **References:** NIST SP 800-53 Rev. 5, CM-8, System Component Inventory —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> IETF RFC 8499, DNS
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; IETF RFC 8499, DNS
   Terminology — <https://www.rfc-editor.org/info/rfc8499>
 
 ### SRV-HARDEN-007 Hardening Is Verified by Test and by Inspection
@@ -342,7 +342,7 @@ host requires a change window and a tested rollback.
   verification with an independent person or tool. Where the verification reveals a
   failure, record it and remediate before re-verifying.
 - **References:** NIST SP 800-115, Technical Guide to Information Security Testing and
-  Assessment, Section 4 — <https://csrc.nist.gov/pubs/sp/800/115/final;> NIST SP 800-53
+  Assessment, Section 4 — <https://csrc.nist.gov/pubs/sp/800/115/final>; NIST SP 800-53
   Rev. 5, CA-7, Continuous Monitoring —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -378,7 +378,7 @@ host requires a change window and a tested rollback.
   define the recipient and the action on divergence. Where a tool cannot be deployed,
   perform a manual review at a shorter interval and record the reason.
 - **References:** NIST SP 800-53 Rev. 5, CM-6, Configuration Settings —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-123, Section 2.2 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-123, Section 2.2 —
   <https://csrc.nist.gov/pubs/sp/800/123/final>
 
 ### SRV-HARDEN-009 Changes to the Host Are Authorised, Attributable and Reversible
@@ -413,7 +413,7 @@ host requires a change window and a tested rollback.
   source. Where a change is made during an incident, record it retrospectively with
   the reason and the approver.
 - **References:** NIST SP 800-53 Rev. 5, CM-3, Configuration Change Control —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-123, Section 2.2
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-123, Section 2.2
   — <https://csrc.nist.gov/pubs/sp/800/123/final>
 
 ## 6. Assessment Summary
@@ -466,7 +466,7 @@ applications and accounts actually in scope, and those explicitly excluded.
   <https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final> — US Government public domain
 - NIST SP 800-115, _Technical Guide to Information Security Testing and Assessment_ (2008)
   — <https://csrc.nist.gov/pubs/sp/800/115/final> — US Government public domain
-- NIST SP 800-123, _Guide to General Server Security_ (2017) —
+- NIST SP 800-123, _Guide to General Server Security_ (2008) —
   <https://csrc.nist.gov/pubs/sp/800/123/final> — US Government public domain
 - IETF RFC 8499, _DNS Terminology_ (2018) —
   <https://www.rfc-editor.org/info/rfc8499> — IETF Trust legal provisions

@@ -66,12 +66,13 @@ canonical URL and its license.
 | [NIST SP 800-153 Guidelines for Securing Wireless Local Area Networks](https://csrc.nist.gov/pubs/sp/800/153/final) | — | 2012-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-115 Technical Guide to Information Security Testing and Assessment](https://csrc.nist.gov/pubs/sp/800/115/final) | — | 2008-10 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-30 Guide for Conducting Risk Assessments](https://csrc.nist.gov/pubs/sp/800/30/r1/final) | Rev. 1 | 2012-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [NIST SP 800-123 Guide to General Server Security](https://csrc.nist.gov/pubs/sp/800/123/final) | — | 2017-06 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-123 Guide to General Server Security](https://csrc.nist.gov/pubs/sp/800/123/final) | — | 2008-07 | 2026-12-06 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-34 Contingency Planning Guide for Federal Information Systems](https://csrc.nist.gov/pubs/sp/800/34/r1/final) | Rev. 1 | 2010-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-40 Guide to Enterprise Patch Management Planning](https://csrc.nist.gov/pubs/sp/800/40/r4/final) | Rev. 4 | 2022-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-92 Guide to Computer Security Log Management](https://csrc.nist.gov/pubs/sp/800/92/final) | — | 2006-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-145 The NIST Definition of Cloud Computing](https://csrc.nist.gov/pubs/sp/800/145/final) | Final | 2011 | 2026-11-20 | `stable` | Public Domain |
 | [NIST SP 800-190 Application Container Security Guide](https://csrc.nist.gov/pubs/sp/800/190/final) | 1 | 2017-09 | 2026-11-22 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-77 Guide to IPsec VPNs](https://csrc.nist.gov/pubs/sp/800/77/r1/final) | Rev. 1 | 2020-06 | 2026-12-06 | `stable` | US-GOV-PUBLIC-DOMAIN |
 
 ## Center for Internet Security (CIS)
 
@@ -100,7 +101,7 @@ canonical URL and its license.
 | [IETF JWT Access Token Profile (RFC 9068)](https://www.rfc-editor.org/info/rfc9068) | — | 2021-10 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF Rich Authorization Requests (RFC 9396)](https://www.rfc-editor.org/info/rfc9396) | — | 2022-10 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF Resource Indicators (RFC 8707)](https://www.rfc-editor.org/info/rfc8707) | — | 2020-02 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
-| [IETF HTTP/3 (RFC 9101)](https://www.rfc-editor.org/info/rfc9101) | — | 2022-02 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF HTTP/3 (RFC 9114)](https://www.rfc-editor.org/info/rfc9114) | — | 2022-06 | 2026-12-06 | `stable` | IETF-TRUST-LEGAL |
 | [IETF HTTP Semantics (RFC 9110)](https://www.rfc-editor.org/info/rfc9110) | — | 2022-06 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF The Sunset HTTP Header Field (RFC 8594)](https://www.rfc-editor.org/info/rfc8594) | RFC 8594 | 2019-05 | 2026-11-19 | `stable` | IETF-TRUST-LEGAL |
 | [IETF The Deprecation HTTP Response Header Field (RFC 9745)](https://www.rfc-editor.org/info/rfc9745) | RFC 9745 | 2025-02 | 2026-11-19 | `stable` | IETF-TRUST-LEGAL |
@@ -275,4 +276,4 @@ canonical URL and its license.
 - CIS Benchmarks are product- and date-specific. No benchmark version number is asserted
   anywhere in this repository unless it was verified on the CIS site at authoring time.
 
-*192 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
+*193 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*

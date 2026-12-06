@@ -99,7 +99,7 @@ Auditors and security engineers evaluating cloud storage security MUST:
   On AWS, S3 Block Public Access MUST be enabled at the account level (`BlockPublicAcls`, `IgnorePublicAcls`, `BlockPublicPolicy`,
   `RestrictPublicBuckets`) and enforced via Organization Service Control Policies. On Azure, storage accounts MUST enforce
   `allowBlobPublicAccess: false`. On Google Cloud Platform, all Cloud Storage buckets MUST enforce Public Access Prevention
-  (`enforcePublicAccessPrevention: true`) and Uniform Bucket-Level Access (`uniformBucketLevelAccess: true`).
+  (`publicAccessPrevention: "enforced"`) and Uniform Bucket-Level Access (`uniformBucketLevelAccess.enabled: true`).
 - **Security Objective:** Guarantee that cloud storage buckets cannot be made accessible to the public internet, regardless of individual
   bucket policy misconfigurations or permissive object ACLs.
 - **Risk:** Omitting account-level public access blocks allows developers or automated scripts to create publicly readable buckets,
@@ -114,7 +114,7 @@ Auditors and security engineers evaluating cloud storage security MUST:
   3. In Azure, verify public access configuration on all storage accounts:
      `az storage account list` and verify `allowBlobPublicAccess` is `false`.
   4. In GCP, verify organization public access prevention constraint:
-     `gcloud resource-manager org-policies describe storage.publicAccessPrevention --organization=<org-id>`.
+     `gcloud resource-manager org-policies describe constraints/storage.publicAccessPrevention --organization=<org-id>`.
   5. Confirm that organization guardrails deny any API attempt to disable public access block settings.
 - **Expected Result:** Account-level and bucket-level public access blocks are enabled across 100% of cloud accounts and storage assets.
 - **Evidence:** S3 Public Access Block configuration JSON, Azure storage account property exports, and GCP org-policy manifests.

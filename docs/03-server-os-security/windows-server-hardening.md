@@ -427,7 +427,7 @@ applications and accounts actually in scope, and those explicitly excluded.
   <https://csrc.nist.gov/pubs/sp/800/63/b/4/final> — US Government public domain
 - NIST SP 800-115, _Technical Guide to Information Security Testing and Assessment_ (2008)
   — <https://csrc.nist.gov/pubs/sp/800/115/final> — US Government public domain
-- NIST SP 800-123, _Guide to General Server Security_ (2017) —
+- NIST SP 800-123, _Guide to General Server Security_ (2008) —
   <https://csrc.nist.gov/pubs/sp/800/123/final> — US Government public domain
 - SRC-CIS-BENCHMARKS, _CIS Benchmarks_ — <https://www.cisecurity.org/cis-benchmarks> —
   proprietary, member-gated

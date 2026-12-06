@@ -274,7 +274,7 @@ endpoints must satisfy all Required controls.
 - **Verification Procedure:**
   1. Send malformed requests (e.g., malformed JSON syntax, invalid data types, non-existent endpoints, out-of-range parameters).
   2. Trigger intentional database constraint errors or internal exceptions in a staging environment.
-  3. Inspect the response payload to verify that it conforms to a structured schema (e.g., RFC 7807 problem details or standard
+  3. Inspect the response payload to verify that it conforms to a structured schema (e.g., RFC 9457 problem details or standard
      `error` / `message` object).
   4. Confirm the complete absence of stack traces, internal file paths, framework names, and database error messages.
 - **Expected Result:** Error responses contain clean, generic error codes and user-safe messages without technical stack traces.

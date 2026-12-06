@@ -253,7 +253,7 @@ Auditors and security engineers evaluating cloud resource exposure MUST:
 
 ### CLD-EXPOSURE-006 Cloud Snapshot and Machine Image Exposure Prevention
 
-- **Requirement:** Organizations MUST enforce non-bypassable guardrails preventing the public sharing of virtual machine machine images
+- **Requirement:** Organizations MUST enforce non-bypassable guardrails preventing the public sharing of virtual machine images
   (AWS AMIs, Azure Compute Gallery Images, GCP Compute Images), storage volume snapshots (EBS snapshots, Managed Disk snapshots), and
   database snapshots (RDS, Azure SQL, Cloud SQL). Cloud accounts MUST enable account-level public snapshot sharing blocking (e.g., AWS
   EBS Block Public Access for Snapshots `BlockPublicAccess: enabled`). Organization guardrails (SCPs or Azure Policy) MUST explicitly

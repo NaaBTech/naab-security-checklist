@@ -29,8 +29,8 @@ is [10 · Identity & Access Management](../10-identity-access-security/index.md)
 
 ## Planned Checklists
 
-Thirty checklists cover this domain: five general server controls, eleven Linux-specific
-controls and fourteen Windows-specific controls. Every control carries all eleven required
+Thirty checklists cover this domain: five general server checklists, eleven Linux-specific
+checklists and fourteen Windows-specific checklists. Every control carries all eleven required
 fields, and every control identifier is registered in the append-only
 [control registry](../references/control-registry.csv).
 
@@ -99,7 +99,7 @@ happened yet. Passing the automated validation does not promote a checklist.
 | Source | Version | Relevance |
 |---|---|---|
 | NIST SP 800-53 Rev. 5 | Release 5.2.0 | Access control, audit and accountability, configuration management, identification and authentication, maintenance, system and information integrity, and media protection control families. |
-| NIST SP 800-123 | Rev. 1 | Guide to general security hardening of standard operating systems. |
+| NIST SP 800-123 | Jul 2008 | Guide to general security hardening of standard operating systems. |
 | NIST SP 800-190 | — | Application container security guidance; relevant to the container isolation requirements that apply to hosts. |
 | NIST SP 800-61 Rev. 3 | Apr 2025 | Host-level incident response and evidence handling, referenced by the EDR and configuration auditing checklists. |
 | CIS Benchmarks | per product | Configuration hardening baselines for the specific distribution or operating system version under assessment. Referenced as **alignment** only; benchmark text is member-gated and is not reproduced. |

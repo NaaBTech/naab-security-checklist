@@ -20,7 +20,7 @@ serve as the authoritative source of truth and the central orchestration hub for
 Securing Git repositories requires establishing rigid administrative governance, fine-grained access control,
 strict branch protections, non-repudiable cryptographic commit verification, automated token lifecycle
 management, and boundary isolation between trusted internal repositories and external pull request forks.
-Aligned with NIST SP 800-218 (SSDF v1.1, Practice PW.1.2) and OpenSSF Scorecard recommendations, repository
+Aligned with NIST SP 800-218 (SSDF v1.1, Practice PS.1.1) and OpenSSF Scorecard recommendations, repository
 hardening protects the integrity of the code origin against insider threats, credential compromises, and
 unauthorized code tampering.
 

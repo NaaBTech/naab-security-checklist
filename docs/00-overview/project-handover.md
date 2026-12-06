@@ -77,9 +77,9 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 - Reserved identifiers: 1
 - Total registered identifiers: 1351
 - Retired identifiers: 0
-- References: 192
+- References: 193
 - Mapping rows: 7 (ASVS, Domain 02 only)
-- Automated tests: 97
+- Automated tests: 101
 - Control registry: 1351 rows (1350 defined + 1 reserved)
 
 ## F. Known Limitations
@@ -94,7 +94,7 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 ## G. Next Development Steps
 
 1. Independent technical review of Domains 02–09.
-2. Phase 5: Domain 10 — Identity & Access Management (IAM).
+2. Phase 3 (continued): Domain 10 — Identity & Access Management (IAM).
 3. Populate ASVS mapping CSV for Domains 03–09.
 
 ## H. How to Start With a New Agent
@@ -105,7 +105,7 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 4. Run the full validation suite.
 5. Read `docs/00-overview/registry-reconciliation.md` for historical Domain 02–04 reconciliation details.
 6. Read `docs/00-overview/contributing-checklist.md` for authoring standards.
-7. Proceed to Domain 10 (`10-identity-access-security/`) for Phase 5 development.
+7. Proceed to Domain 10 (`10-identity-access-security/`) for continued Phase 3 development.
 
 ## Key Files
 

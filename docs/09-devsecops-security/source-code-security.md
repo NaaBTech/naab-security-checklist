@@ -19,7 +19,7 @@ Source code represents an organization's core intellectual property and the foun
 deployed systems. Source code security encompasses repository hygiene, the systematic exclusion of sensitive
 credentials, the prevention of binary bloat, the sanitization of debug comments, compliance with open-source
 licensing terms, and the cryptographic verification of repository integrity. In alignment with NIST SP 800-218
-(SSDF v1.1, Practice Family PW: Protect the Software) and OWASP ASVS v5.0.0, securing source code ensures that
+(SSDF v1.1, Practice Group PS: Protect the Software) and OWASP ASVS v5.0.0, securing source code ensures that
 the development environment does not become a conduit for data leakage or supply chain subversion.
 
 Neglected source trees frequently accumulate accidental commits of private keys, hardcoded API tokens, internal

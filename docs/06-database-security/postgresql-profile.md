@@ -10,8 +10,7 @@
 - **Created:** 2026-11-20
 - **Last Reviewed:** 2026-11-20
 - **Review Frequency:** Annual
-- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
-  cloud-managed)
+- **Applicable Environments:** PostgreSQL database servers and clusters (on-premises and cloud-managed)
 - **Maintainer:** NaaB Security Checklist Maintainers
 
 ## 1. Purpose
@@ -76,8 +75,8 @@ Hardening PostgreSQL requires addressing its distinct authentication, authorizat
 
 - **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
   files, and vendor management consoles.
-- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
-  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Permissions:** PostgreSQL catalog and parameter inspection privileges (`pg_read_all_settings`,
+  `pg_read_all_stats`, or `SUPERUSER` where catalog views such as `pg_authid` require it).
 - **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
   instances rather than live production.
 - **Authorisation:** Verification must be performed with written authorization of the database and
@@ -93,8 +92,8 @@ Hardening PostgreSQL requires addressing its distinct authentication, authorizat
 
 - Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
   approved assessment windows.
-- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
-  run exclusively in staging or non-production environments.
+- Active negative tests (such as unencrypted-connection or rejected-IP probes) MUST run
+  exclusively in staging or non-production environments.
 
 ## 5. Security Checklist
 

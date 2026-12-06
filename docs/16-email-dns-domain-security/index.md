@@ -42,17 +42,16 @@ configuration surface, which is [12 · Cryptography & Secrets Management](../12-
 
 | Source | Version | Relevance |
 |---|---|---|
-| IETF RFC 6376 | Sep 2011 | Sender Policy Framework (SPF) record syntax and evaluation. |
+| IETF RFC 7208 | Apr 2014 | Sender Policy Framework (SPF) record syntax and evaluation. |
+| IETF RFC 6376 / RFC 8301 | 2011 / 2018 | DomainKeys Identified Mail (DKIM) signatures and cryptographic algorithm/key usage update. |
 | IETF RFC 7489 | Mar 2015 | DMARC record format and policy evaluation. **Confirm the successor RFC status at authoring time.** |
-| IETF RFC 6376 / RFC 8301 | 2011 / 2018 | SPF record syntax and the Sender Rewriting Scheme used by SRS. |
-| IETF RFC 8301 | 2018 | SRS for forwarding and mailing lists. |
 | IETF RFC 4033 / RFC 4034 | 2005 | DNSSEC protocol and resource records. |
 | IETF RFC 4035 | 2005 | DNSSEC operational requirements, including the protocol and algorithm registries. |
-| IETF RFC 7208 | Apr 2014 | DANE — DNSSEC-based authentication of named entities. |
+| IETF RFC 7671 | Sep 2015 | DANE — DNSSEC-based authentication of named entities (updates RFC 6698). |
 | IETF RFC 6962 | Jun 2013 | Certificate Transparency — the base for log monitoring and the SCT requirement. |
 | IETF RFC 6962-bis / CT policy | current | Certificate Transparency evolution — **confirm the current status at authoring time**. |
 | IETF RFC 5321 / RFC 5322 | 2008 / 2009 | SMTP and message format specifications. |
-| IETF RFC 821 / RFC 1034 / RFC 1035 | 1983 / 1987 | SMTP, DNS protocol and DNS implementation specifications. |
+| IETF RFC 1034 / RFC 1035 | 1987 | DNS domain names concepts and implementation specifications. |
 | OWASP ASVS | v5.0.0 | V12.2 HTTPS Communication with External Facing Services. |
 | OWASP Cheat Sheet Series | — | DNS Security, Email Security, and Authentication cheat sheets. |
 | M3AAWG | current | Messaging security best practices, where referenced. |

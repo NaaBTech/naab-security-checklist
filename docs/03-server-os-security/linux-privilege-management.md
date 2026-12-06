@@ -354,7 +354,7 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-53 Rev. 5, _Security and Privacy Controls for Information Systems and
   Organizations_ (Release 5.2.0) —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
-- NIST SP 800-123, _Guide to General Server Security_ (2017) —
+- NIST SP 800-123, _Guide to General Server Security_ (2008) —
   <https://csrc.nist.gov/pubs/sp/800/123/final> — US Government public domain
 - Linux kernel documentation, _Capabilities_ —
   <https://www.kernel.org/doc/html/latest/> — various licence

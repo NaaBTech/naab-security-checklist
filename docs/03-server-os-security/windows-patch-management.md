@@ -118,7 +118,7 @@ production host requires a change window and a tested rollback.
   Policy or the configuration management system, and remove any host that is
   not covered. Apply the change with a tested rollback.
 - **References:** NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management
-  Planning — <https://csrc.nist.gov/pubs/sp/800/40/r4/final;> NIST SP 800-53
+  Planning — <https://csrc.nist.gov/pubs/sp/800/40/r4/final>; NIST SP 800-53
   Rev. 5, SI-2, Flaw Remediation —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; Microsoft Windows
   Security Documentation — <https://learn.microsoft.com/en-us/windows/security/>
@@ -159,7 +159,7 @@ production host requires a change window and a tested rollback.
   schedule and an approval process, and assign each host to the correct group.
   Where WSUS is not in use, record the direct source in the update policy.
 - **References:** NIST SP 800-40 Rev. 4 —
-  <https://csrc.nist.gov/pubs/sp/800/40/r4/final;> Microsoft Windows Security
+  <https://csrc.nist.gov/pubs/sp/800/40/r4/final>; Microsoft Windows Security
   Documentation — <https://learn.microsoft.com/en-us/windows/security/>
 
 ### WND-PATCH-003 Patches Are Tested Before Deployment
@@ -196,7 +196,7 @@ production host requires a change window and a tested rollback.
   production deployment on a passing test. Where a patch must be deployed
   without testing, record the reason and the rollback procedure.
 - **References:** NIST SP 800-40 Rev. 4 —
-  <https://csrc.nist.gov/pubs/sp/800/40/r4/final;> NIST SP 800-53 Rev. 5,
+  <https://csrc.nist.gov/pubs/sp/800/40/r4/final>; NIST SP 800-53 Rev. 5,
   SI-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WND-PATCH-004 Patches Are Deployed Within the Defined Window
@@ -230,7 +230,7 @@ production host requires a change window and a tested rollback.
   the missed window. Where a host cannot be patched within the window, record
   the reason and the compensating control.
 - **References:** NIST SP 800-40 Rev. 4 —
-  <https://csrc.nist.gov/pubs/sp/800/40/r4/final;> NIST SP 800-53 Rev. 5,
+  <https://csrc.nist.gov/pubs/sp/800/40/r4/final>; NIST SP 800-53 Rev. 5,
   SI-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WND-PATCH-005 Patch Application Is Verified
@@ -265,7 +265,7 @@ production host requires a change window and a tested rollback.
   the failed installation. Where a patch cannot be installed, record the reason
   and the compensating control.
 - **References:** NIST SP 800-40 Rev. 4 —
-  <https://csrc.nist.gov/pubs/sp/800/40/r4/final;> NIST SP 800-53 Rev. 5,
+  <https://csrc.nist.gov/pubs/sp/800/40/r4/final>; NIST SP 800-53 Rev. 5,
   SI-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WND-PATCH-006 Third-Party Applications Are Patched
@@ -301,7 +301,7 @@ production host requires a change window and a tested rollback.
   remove or isolate any application that cannot be patched. Where an
   application is end of life, record the residual risk and a review date.
 - **References:** NIST SP 800-40 Rev. 4 —
-  <https://csrc.nist.gov/pubs/sp/800/40/r4/final;> NIST SP 800-53 Rev. 5,
+  <https://csrc.nist.gov/pubs/sp/800/40/r4/final>; NIST SP 800-53 Rev. 5,
   SI-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS Controls
   v8.1 — <https://www.cisecurity.org/controls>
 
@@ -338,7 +338,7 @@ production host requires a change window and a tested rollback.
   recipient and the action on a finding. Where monitoring cannot be deployed,
   perform a manual review at a shorter interval and record the reason.
 - **References:** NIST SP 800-40 Rev. 4 —
-  <https://csrc.nist.gov/pubs/sp/800/40/r4/final;> NIST SP 800-53 Rev. 5,
+  <https://csrc.nist.gov/pubs/sp/800/40/r4/final>; NIST SP 800-53 Rev. 5,
   SI-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ## 6. Assessment Summary

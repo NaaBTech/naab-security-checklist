@@ -99,7 +99,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Set the execution policy through Group Policy, and record the
   change. Apply the change with a tested rollback.
 - **References:** NIST SP 800-53 Rev. 5, CM-7, Least Functionality —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> CIS Benchmarks, Microsoft Windows
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS Benchmarks, Microsoft Windows
   Server, PowerShell — <https://www.cisecurity.org/cis-benchmarks>
 
 ### WND-PS-002 Constrained Language Mode Is Enabled
@@ -130,7 +130,7 @@ All controls are passive. No control changes a configuration value or restarts a
   environment variable, and record the change. Apply the change with a tested rollback,
   because some legitimate scripts may not run in constrained language mode.
 - **References:** NIST SP 800-53 Rev. 5, CM-7, Least Functionality —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> Microsoft Windows Security
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; Microsoft Windows Security
   Documentation, PowerShell Constrained Language Mode —
   <https://learn.microsoft.com/en-us/windows/security/>
 
@@ -160,7 +160,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Enable script block logging through Group Policy, and adjust the
   log retention.
 - **References:** NIST SP 800-53 Rev. 5, AU-2, Event Logging —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-92, Guide to
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-92, Guide to
   Computer Security Log Management —
   <https://csrc.nist.gov/pubs/sp/800/92/final>
 
@@ -187,7 +187,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Enable module logging through Group Policy, and add the modules
   identified in the baseline.
 - **References:** NIST SP 800-53 Rev. 5, AU-2, Event Logging —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> Microsoft Windows Security
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; Microsoft Windows Security
   Documentation, PowerShell Logging —
   <https://learn.microsoft.com/en-us/windows/security/>
 
@@ -216,7 +216,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Enable transcription through Group Policy, and set the output path to
   a protected location.
 - **References:** NIST SP 800-53 Rev. 5, AU-14, Session Audit —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-92, Guide to
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-92, Guide to
   Computer Security Log Management —
   <https://csrc.nist.gov/pubs/sp/800/92/final>
 
@@ -245,7 +245,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Enable AMSI through Group Policy, and remove any bypass or
   disablement.
 - **References:** NIST SP 800-53 Rev. 5, SI-3, Malicious Code Protection —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> Microsoft Windows Security
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; Microsoft Windows Security
   Documentation, AMSI —
   <https://learn.microsoft.com/en-us/windows/security/>
 
@@ -278,7 +278,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Create the JEA endpoints for the delegated roles, and register
   them through the session configuration. Apply the change with a tested rollback.
 - **References:** NIST SP 800-53 Rev. 5, AC-6, Least Privilege —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> Microsoft Windows Security
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; Microsoft Windows Security
   Documentation, Just Enough Administration —
   <https://learn.microsoft.com/en-us/windows/security/>
 
@@ -311,7 +311,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Disable remoting where it is not required, and restrict the
   endpoints to the designated sources. Apply the change with a tested rollback.
 - **References:** NIST SP 800-53 Rev. 5, AC-17, Remote Access —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-41 Rev. 1,
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-41 Rev. 1,
   Guidelines on Firewalls and Firewall Policy —
   <https://csrc.nist.gov/pubs/sp/800/41/r1/final>
 

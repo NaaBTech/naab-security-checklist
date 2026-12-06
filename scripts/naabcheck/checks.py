@@ -358,6 +358,7 @@ def _check_checklist_sections(doc: Document, report: Report) -> None:
             len(doc.lines),
         )
         summary_block = "\n".join(doc.lines[start_line:end_line])
+        controls_by_id = {control.control_id: control for control in doc.controls}
         for control in doc.controls:
             if control.control_id not in summary_block:
                 report.error(
@@ -366,6 +367,56 @@ def _check_checklist_sections(doc: Document, report: Report) -> None:
                     relative,
                     control.line,
                 )
+
+        for offset, line in enumerate(doc.lines[start_line:end_line]):
+            stripped = line.strip()
+            if not stripped.startswith("|"):
+                continue
+            raw_cells = re.split(r"(?<!\\)\|", stripped.strip("|"))
+            cells = [cell.replace(r"\|", "|").strip() for cell in raw_cells]
+            if not cells:
+                continue
+            first_cell = cells[0].strip("`").strip()
+            if not CONTROL_ID_RE.fullmatch(first_cell):
+                continue
+            line_no = start_line + offset + 1
+            control = controls_by_id.get(first_cell)
+            if control is None:
+                report.error(
+                    "CHECKLIST-SUMMARY-UNKNOWN-CONTROL",
+                    f"checklist assessment summary references undefined control '{first_cell}'",
+                    relative,
+                    line_no,
+                )
+                continue
+            if len(cells) >= 2 and cells[1] != control.title:
+                report.error(
+                    "CHECKLIST-SUMMARY-TITLE-MISMATCH",
+                    f"assessment summary title for '{first_cell}' does not match control heading",
+                    relative,
+                    line_no,
+                )
+            if len(cells) >= 3:
+                priority_field = control.field("Priority")
+                expected_priority = priority_field.value.strip() if priority_field else ""
+                if expected_priority and cells[2] != expected_priority:
+                    report.error(
+                        "CHECKLIST-SUMMARY-PRIORITY-MISMATCH",
+                        f"assessment summary priority '{cells[2]}' for '{first_cell}' "
+                        f"does not match '{expected_priority}'",
+                        relative,
+                        line_no,
+                    )
+            if len(cells) >= 4:
+                status_cell = cells[3].strip("`").strip()
+                if status_cell and status_cell not in ALLOWED_ASSESSMENT_STATUSES:
+                    report.error(
+                        "INVALID-STATUS-VALUE",
+                        f"invalid assessment status '{status_cell}'",
+                        relative,
+                        line_no,
+                        hint="allowed values: " + ", ".join(ALLOWED_ASSESSMENT_STATUSES),
+                    )
 
 
 def _check_control_fields(doc: Document, control: Control, report: Report) -> None:
@@ -1084,6 +1135,8 @@ def _load_sources(root: Path) -> list[SourceRecord]:
 #: line that carries nothing but a URL is exempt from the line-length rule in
 #: the same way that a table row and a fenced code block are.
 _URL_ONLY_LINE_RE = re.compile(r'^\s*<?https?://\S+>?\s*$')
+_INLINE_CODE_SPAN_RE = re.compile(r"`+[^`]*`+")
+_MALFORMED_AUTOLINK_RE = re.compile(r"<(?P<url>https?://[^>\s]+[;,.:])>")
 
 
 def check_markdown_hygiene(root: Path, documents: dict[str, Document], report: Report) -> None:
@@ -1129,6 +1182,17 @@ def check_markdown_hygiene(root: Path, documents: dict[str, Document], report: R
                     relative,
                     number,
                 )
+            if stripped:
+                for match in _MALFORMED_AUTOLINK_RE.finditer(
+                    _INLINE_CODE_SPAN_RE.sub("", stripped)
+                ):
+                    report.error(
+                        "MALFORMED-AUTOLINK",
+                        f"malformed autolink includes trailing punctuation: <{match.group('url')}>",
+                        relative,
+                        number,
+                        hint="move trailing punctuation outside the closing '>'",
+                    )
 
         _check_placeholders(doc, prose, report)
 
@@ -1234,7 +1298,9 @@ def check_orphaned_documents(
     """Report documents that are not referenced from any other document."""
     linked: set[str] = set()
     for relative, doc in documents.items():
-        for target, _line in doc.links:
+        targets = [target for target, _line in doc.links]
+        targets.extend(doc.reference_links.values())
+        for target in targets:
             if _is_external(target):
                 continue
             resolved = _resolve_link(root, doc.path, target)

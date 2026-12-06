@@ -63,6 +63,7 @@ PUBLISHER_GROUPS = (
             "NIST SP 800-92 Guide to Computer Security Log Management",
             "NIST SP 800-145 The NIST Definition of Cloud Computing",
             "NIST SP 800-190 Application Container Security Guide",
+            "NIST SP 800-77 Guide to IPsec VPNs",
         ),
     ),
     (
@@ -91,7 +92,7 @@ PUBLISHER_GROUPS = (
             "IETF JWT Access Token Profile (RFC 9068)",
             "IETF Rich Authorization Requests (RFC 9396)",
             "IETF Resource Indicators (RFC 8707)",
-            "IETF HTTP/3 (RFC 9101)",
+            "IETF HTTP/3 (RFC 9114)",
             "IETF HTTP Semantics (RFC 9110)",
             "IETF The Sunset HTTP Header Field (RFC 8594)",
             "IETF The Deprecation HTTP Response Header Field (RFC 9745)",

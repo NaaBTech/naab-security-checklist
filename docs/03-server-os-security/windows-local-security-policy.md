@@ -107,7 +107,7 @@ All controls are passive. No control changes a configuration value or restarts a
   with a tested rollback, because removing a right that a service depends on will stop
   the service.
 - **References:** NIST SP 800-53 Rev. 5, AC-6, Least Privilege —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> CIS Benchmarks, Microsoft Windows
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS Benchmarks, Microsoft Windows
   Server, User Rights Assignment — <https://www.cisecurity.org/cis-benchmarks>
 
 ### WND-LSP-002 Security Options Reflect the Organisation's Hardening Baseline
@@ -139,7 +139,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Set the options to the baseline values through Group Policy or the
   local security policy, and record the change. Apply the change with a tested rollback.
 - **References:** NIST SP 800-53 Rev. 5, CM-6, Configuration Settings —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> CIS Benchmarks, Microsoft Windows
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS Benchmarks, Microsoft Windows
   Server, Security Options — <https://www.cisecurity.org/cis-benchmarks>
 
 ### WND-LSP-003 The Audit Policy Records Security-Relevant Events
@@ -171,7 +171,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Enable the missing categories and adjust the retention, and apply the
   change through Group Policy or the local security policy.
 - **References:** NIST SP 800-53 Rev. 5, AU-2, Event Logging —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-92, Guide to
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-92, Guide to
   Computer Security Log Management —
   <https://csrc.nist.gov/pubs/sp/800/92/final>
 
@@ -202,7 +202,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Set the policy values through Group Policy or the local security
   policy, and record the change.
 - **References:** NIST SP 800-53 Rev. 5, IA-5, Authenticator Management —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> CIS Benchmarks, Microsoft Windows
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS Benchmarks, Microsoft Windows
   Server, Password Policy — <https://www.cisecurity.org/cis-benchmarks>
 
 ### WND-LSP-005 The Account Lockout Policy Limits Brute Force
@@ -233,7 +233,7 @@ All controls are passive. No control changes a configuration value or restarts a
   policy, and record the change. Apply the change with a tested rollback, because a
   threshold that is too low will lock out legitimate users.
 - **References:** NIST SP 800-53 Rev. 5, AC-7, Unsuccessful Logon Attempts —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> CIS Benchmarks, Microsoft Windows
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS Benchmarks, Microsoft Windows
   Server, Account Lockout Policy — <https://www.cisecurity.org/cis-benchmarks>
 
 ### WND-LSP-006 Restricted Groups Control Membership of Privileged Groups
@@ -263,7 +263,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Add the missing members to the policy or remove them from the group,
   and apply the change through Group Policy. Apply the change with a tested rollback.
 - **References:** NIST SP 800-53 Rev. 5, AC-2, Account Management —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> CIS Benchmarks, Microsoft Windows
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS Benchmarks, Microsoft Windows
   Server, Restricted Groups — <https://www.cisecurity.org/cis-benchmarks>
 
 ### WND-LSP-007 The Local Security Authority Is Protected
@@ -298,7 +298,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Remediation:** Enable the protections through Group Policy, and record the
   hardware dependency for credential guard where it cannot be enabled.
 - **References:** NIST SP 800-53 Rev. 5, SC-28, Protection of Information at Rest —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> Microsoft Windows Security
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; Microsoft Windows Security
   Documentation, Credential Guard —
   <https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/>
 

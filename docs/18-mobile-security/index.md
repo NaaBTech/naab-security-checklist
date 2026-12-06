@@ -53,7 +53,7 @@ developer's direct control.
 | Android Security documentation | current API level | Android platform permissions, Keystore, network security configuration, Verified Boot, app signing. |
 | Apple Platform Security | current OS version | iOS data protection classes, keychain, Secure Enclave, ATS, App Attest. |
 | NIST SP 800-124 Rev. 2 | — | Enterprise mobile device management guidance. |
-| NIST SP 800-63 | current revision | Authentication factor requirements applied to mobile authentication. |
+| NIST SP 800-63-4 / SP 800-63B-4 | Jul 2025 | Digital identity and authentication factor requirements applied to mobile authentication (supersedes Rev. 3). |
 | IETF RFC 9846 | Jul 2026 | TLS 1.3 for mobile network communication. |
 
 ## Development Notes

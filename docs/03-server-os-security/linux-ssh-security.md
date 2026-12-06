@@ -145,7 +145,7 @@ configuration.
   confirm that a second administrator can still connect before removing the
   previous method.
 - **References:** IETF RFC 4252, The Secure Shell (SSH) Authentication Protocol,
-  Section 4 — <https://www.rfc-editor.org/info/rfc4252;> NIST SP 800-53 Rev. 5, IA-2,
+  Section 4 — <https://www.rfc-editor.org/info/rfc4252>; NIST SP 800-53 Rev. 5, IA-2,
   Identification and Authentication (Organizational Users) —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-53 Rev. 5, AC-6,
   Least Privilege — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
@@ -219,7 +219,7 @@ configuration.
   the effective configuration to confirm the change. Where a feature is required,
   record the requirement and the compensating control.
 - **References:** IETF RFC 4254, The Secure Shell (SSH) Connection Protocol,
-  Section 7 — <https://www.rfc-editor.org/info/rfc4254;> NIST SP 800-53 Rev. 5, SC-7,
+  Section 7 — <https://www.rfc-editor.org/info/rfc4254>; NIST SP 800-53 Rev. 5, SC-7,
   Boundary Protection — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### LNX-SSH-005 SSH Host Keys Are Protected and Rotated
@@ -252,7 +252,7 @@ configuration.
   where they are shared or weak. Regenerating the host keys causes clients that have
   cached the old key to warn, so plan the rotation with the affected users.
 - **References:** IETF RFC 4253, The Secure Shell (SSH) Transport Layer Protocol,
-  Section 4 — <https://www.rfc-editor.org/info/rfc4253;> NIST SP 800-57 Part 1 Rev. 5,
+  Section 4 — <https://www.rfc-editor.org/info/rfc4253>; NIST SP 800-57 Part 1 Rev. 5,
   Recommendation for Key Management: Part 1 —
   <https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final>
 
@@ -356,7 +356,7 @@ configuration.
   rollback, because a misconfiguration of the client can prevent the host from
   reaching its dependencies.
 - **References:** IETF RFC 4253, The Secure Shell (SSH) Transport Layer Protocol,
-  Section 7 — <https://www.rfc-editor.org/info/rfc4253;> IETF RFC 8332, Use of RSA Keys
+  Section 7 — <https://www.rfc-editor.org/info/rfc4253>; IETF RFC 8332, Use of RSA Keys
   with SHA-256 and SHA-512 in the Secure Shell (SSH) Protocol —
   <https://www.rfc-editor.org/info/rfc8332>
 
@@ -450,7 +450,7 @@ applications and accounts actually in scope, and those explicitly excluded.
   <https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final> — US Government public domain
 - NIST SP 800-92, _Guide to Computer Security Log Management_ (2006) —
   <https://csrc.nist.gov/pubs/sp/800/92/final> — US Government public domain
-- NIST SP 800-123, _Guide to General Server Security_ (2017) —
+- NIST SP 800-123, _Guide to General Server Security_ (2008) —
   <https://csrc.nist.gov/pubs/sp/800/123/final> — US Government public domain
 - NIST SP 800-131A Rev. 2, _Transitioning Cryptographic Technologies_ (2018) —
   <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final> — US Government public domain

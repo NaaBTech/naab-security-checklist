@@ -168,8 +168,8 @@ Auditors and security engineers evaluating SaaS security MUST:
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. In Microsoft Entra ID, inspect user consent settings:
-     `az rest --method get --uri "/v1.0/policies/authorizationPolicy"`.
+  1. In Microsoft Entra ID, inspect user consent settings via Microsoft Graph PowerShell:
+     `Get-MgPolicyAuthorizationPolicy`.
   2. Verify that `permissionGrantPolicyIdsAssignedToDefaultUserRole` blocks user consent for third-party apps.
   3. Verify that Admin Consent Request workflow is enabled: `az ad sp list` and check pending consent requests.
   4. In Google Workspace, verify API controls: inspect `App Access Control` and confirm third-party app access is restricted.
@@ -234,11 +234,11 @@ Auditors and security engineers evaluating SaaS security MUST:
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. In Microsoft Entra ID Protection, inspect risk detection policies:
-     `az rest --method get --uri "/v1.0/identityProtection/riskDetections"`.
+  1. In Microsoft Entra ID Protection, inspect risk detections via Microsoft Graph PowerShell:
+     `Get-MgRiskDetection -Filter "RiskLevel eq 'high'"`.
   2. Verify that User Risk and Sign-in Risk conditional access policies enforce MFA or session revocation on Medium and High risk.
   3. In Microsoft 365 Exchange Online, audit mailbox forwarding rules:
-     `Get-Mailbox | Get-InboxRule` and flag any rule forwarding emails to external external domains.
+     `Get-Mailbox | Get-InboxRule` and flag any rule forwarding emails to external domains.
   4. In Google Workspace, inspect suspicious login and alert rules in the Admin Console Security Center.
   5. Verify that high-risk user detection alerts route directly to the 24/7 SOC with automated incident ticket generation.
 - **Expected Result:** Behavioral analytics detects anomalous sign-ins; automated remediation revokes sessions upon high risk; external

@@ -34,7 +34,7 @@ files carrying a mixed or ambiguous licence.
 When reusing project-authored content, credit:
 
 > "NaaB Security Checklist" contributors, licensed under CC BY-SA 4.0.
-> Source: <insert the canonical repository URL once published>.
+> Source: <https://github.com/NaaBTech/naab-security-checklist>.
 
 When reusing the vendored OWASP artefact, credit OWASP and observe the ShareAlike condition —
 see [`docs/references/vendor/README.md`](docs/references/vendor/README.md).

@@ -474,7 +474,7 @@ applications and accounts actually in scope, and those explicitly excluded.
   — <https://csrc.nist.gov/pubs/sp/800/115/final> — US Government public domain
 - NIST SP 800-119, _Guidelines for the Secure Deployment of IPv6_ (2011) —
   <https://csrc.nist.gov/pubs/sp/800/119/final> — US Government public domain
-- NIST SP 800-123, _Guide to General Server Security_ (2017) —
+- NIST SP 800-123, _Guide to General Server Security_ (2008) —
   <https://csrc.nist.gov/pubs/sp/800/123/final> — US Government public domain
 - NIST SP 800-153, _Guidelines for Securing Wireless Local Area Networks_ (2012) —
   <https://csrc.nist.gov/pubs/sp/800/153/final> — US Government public domain

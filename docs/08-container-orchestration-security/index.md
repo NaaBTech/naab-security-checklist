@@ -64,7 +64,7 @@ process that produces the images, which is
   `CTR-ADMISSION`) are assessed against different threats and use different primitives. A
   cluster-level network policy does nothing for a container on a standalone Docker host.
 - **Privilege and capability are separated.** Running as root *inside* a container, running
-  with `privileged: true`, and running with host namespaces are three distinct and distinct
+  with `privileged: true`, and running with host namespaces are three distinct
   requirements with distinct remediations.
 - **Admission control is where prevention happens.** The `CTR-ADMISSION` checklist covers
   policy engines and the failure mode that matters most in practice — an admission webhook

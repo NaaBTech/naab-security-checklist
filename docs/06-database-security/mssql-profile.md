@@ -10,8 +10,7 @@
 - **Created:** 2026-11-20
 - **Last Reviewed:** 2026-11-20
 - **Review Frequency:** Annual
-- **Applicable Environments:** Relational, document, and NoSQL database servers (on-premises and
-  cloud-managed)
+- **Applicable Environments:** Microsoft SQL Server database instances (Windows Server, Linux, and cloud-managed)
 - **Maintainer:** NaaB Security Checklist Maintainers
 
 ## 1. Purpose
@@ -80,8 +79,8 @@ Securing Microsoft SQL Server requires configuring its distinct security feature
 
 - **Access required:** Read-only DBA / audit metadata access to database system catalogs, configuration
   files, and vendor management consoles.
-- **Permissions:** Catalog and parameter inspection privileges (`VIEW SERVER STATE`,
-  `pg_read_all_settings`, `SHOW VARIABLES`, or equivalent read-only audit roles).
+- **Permissions:** SQL Server metadata inspection privileges (`VIEW SERVER STATE`, `VIEW ANY DEFINITION`,
+  or `sysadmin` / `CONTROL SERVER` where server properties and audits require it).
 - **Preparation:** Coordinate active negative connection or privilege-escalation probes against staging
   instances rather than live production.
 - **Authorisation:** Verification must be performed with written authorization of the database and
@@ -97,8 +96,8 @@ Securing Microsoft SQL Server requires configuring its distinct security feature
 
 - Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
   approved assessment windows.
-- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
-  run exclusively in staging or non-production environments.
+- Active negative tests (such as unencrypted-connection or disabled-login probes) MUST run
+  exclusively in staging or non-production environments.
 
 ## 5. Security Checklist
 

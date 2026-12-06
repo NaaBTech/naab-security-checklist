@@ -144,7 +144,7 @@ restarts the service.
   verify the authentication before relying on it. Where a source cannot support it,
   restrict it to the management network and record the residual risk.
 - **References:** IETF RFC 8915, Network Time Security for the Network Time Protocol,
-  Section 3 — <https://www.rfc-editor.org/info/rfc8915;> NIST SP 800-53 Rev. 5,
+  Section 3 — <https://www.rfc-editor.org/info/rfc8915>; NIST SP 800-53 Rev. 5,
   SC-23, Session Authenticity —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -254,7 +254,7 @@ restarts the service.
   record the tolerance. Where the clock cannot be corrected immediately, record the
   residual risk and the review date.
 - **References:** NIST SP 800-53 Rev. 5, SC-12, Cryptographic Key Establishment and
-  Management — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> IETF RFC 5905,
+  Management — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; IETF RFC 5905,
   Section 4 — <https://www.rfc-editor.org/info/rfc5905>
 
 ### SRV-TIME-006 The Timestamps in the Audit Record Are Integrity-Protected

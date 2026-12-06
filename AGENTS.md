@@ -34,13 +34,12 @@ docs/           Documentation and checklists
   mappings/     Standards mapping CSVs (NIST SP 800-53, NIST CSF, OWASP ASVS)
   profiles/     Technology-specific implementation profiles
   references/   Control registry, source registry, vendor ASVS data
-  templates/    Checklist and document templates
-profiles/       (reserved for future use)
+templates/      Checklist and document templates
 scripts/        Validation and build tools
 tests/          Automated tests
 .github/        GitHub Actions workflows
 LICENSES/       License files
-```text
+```
 
 ## Mandatory Development Rules
 
@@ -50,8 +49,10 @@ LICENSES/       License files
 3. **Checklist document ID:** Domain and topic code without numeric suffix
    (e.g., `WEB-AUTH`).
 4. **Four-axis assessment model:** Priority (Required/Recommended/Advanced),
-   Status (PASS/FAIL/PARTIAL/NOT-TESTED/N/A), Verification Type (Manual/Automated),
-   Review State (Authoring In Progress/Authoring Complete/Technical Review/Published).
+   Risk (free text), Applicability (free text), and Assessment Status
+   (PASS/FAIL/PARTIAL/NOT-TESTED/N/A), with Verification Type
+   (Manual/Automated/Hybrid) and Review State (Authoring In Progress/Authoring
+   Complete/Technical Review/Published).
 5. **Reference verification:** Every URL cited must be registered in
    `docs/references/source-registry.csv`. ASVS citations are verified against
    the vendored requirement list.
@@ -78,7 +79,7 @@ py -3 scripts/check-links.py
 py -3 scripts/build-registry.py --check
 py -3 scripts/build-nav.py --check
 py -3 scripts/check-workflows.py
-```text
+```
 
 ### Linux / macOS
 
@@ -91,7 +92,7 @@ python3 scripts/check-links.py
 python3 scripts/build-registry.py --check
 python3 scripts/build-nav.py --check
 python3 scripts/check-workflows.py
-```text
+```
 
 ### Dependencies
 
@@ -123,4 +124,4 @@ python3 scripts/check-workflows.py
 - **Total security documents:** 178 (168 checklists + 10 technology profiles)
 - **Total controls:** 1350 defined (1351 registered in append-only registry)
 - **Reserved identifiers:** 1 (`IAM-MFA-001`)
-- **Next task:** Phase 5 — Domain 10: Identity & Access Management
+- **Next task:** Phase 3 (continued) — Domain 10: Identity & Access Management

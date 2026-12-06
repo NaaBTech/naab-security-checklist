@@ -204,35 +204,41 @@ All controls are read-only. No control restarts a service or changes a configura
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-123, Section 3.2
   — <https://csrc.nist.gov/pubs/sp/800/123/final>
 
-### LNX-HARDEN-005 Kernel Parameters Are Set to Secure Values
+### LNX-HARDEN-005 Baseline Sysctl Configuration Is Persisted and Protected From Tampering
 
-- **Requirement:** The kernel parameters that affect the security of the host are set
-  to the values the baseline requires, and the parameters are applied at boot and
-  cannot be changed by an unprivileged user.
-- **Security Objective:** The kernel's security-relevant behaviour is set
-  deliberately rather than by default.
-- **Risk:** The kernel's default parameters are optimised for compatibility, and
-  several of them permit behaviour that a production host should not allow: source
-  routing, ICMP redirects, and the ability to read kernel memory.
+- **Requirement:** A baseline `sysctl` configuration profile is deployed persistently in
+  `/etc/sysctl.d/` (or `/etc/sysctl.conf`), applied cleanly at boot without conflicting
+  drop-in overrides, and protected by `root:root` ownership and non-world/group-writable
+  permissions; specific kernel security parameter values and runtime protections are
+  assessed separately under `LNX-KERNEL-002`.
+- **Security Objective:** Ensure the server's sysctl hardening baseline survives reboots,
+  cannot be silently overridden by lower-precedence drop-in files, and cannot be modified
+  by non-root accounts.
+- **Risk:** Ad-hoc `sysctl -w` changes are lost on reboot, and poorly ordered or writable
+  `/etc/sysctl.d/` drop-in files allow configuration drift or tampering to revert kernel
+  hardening silently.
 - **Applicability:** Applies to every Linux server.
 - **Priority:** Required
 - **Verification Type:** Manual
 - **Verification Procedure:**
-  1. Confirm the effective values of the security-relevant parameters. `sysctl -a`
-     reports all parameters and their values; `sysctl <name>` reports a single
-     parameter. Both require no administrative privilege to read.
-  2. Compare the values against the baseline, and record the parameters that differ.
-  3. Confirm that the parameters are set at boot, in `/etc/sysctl.conf` or in a file
-     under `/etc/sysctl.d/`, and that the files are not writable by an unprivileged
-     user.
-  4. Confirm that the parameters cannot be changed by an unprivileged user, and that
-     the change is audited.
-- **Expected Result:** The security-relevant kernel parameters match the baseline,
-  are applied at boot, and cannot be changed unprivileged.
-- **Evidence:** The parameter listing, the baseline, and the boot-time configuration.
-- **Remediation:** Set the parameters in the baseline file and apply them with
-  `sysctl --system` or a reboot, and confirm the effective values. Apply the change
-  in a maintenance window, because some parameter changes affect network behaviour.
+  1. List all active configuration files in precedence order using `sysctl --system` (as
+     root in dry-run/inspection or by reviewing `/etc/sysctl.conf`, `/etc/sysctl.d/*.conf`,
+     `/run/sysctl.d/*.conf`, and `/usr/lib/sysctl.d/*.conf`) and confirm no higher-priority
+     drop-in overrides the hardening baseline.
+  2. Verify ownership and permissions of `/etc/sysctl.conf` and `/etc/sysctl.d/*.conf`
+     (`stat -c '%a %U:%G %n' /etc/sysctl.conf /etc/sysctl.d/*.conf`): all files are owned
+     by `root:root` with mode `0644` or stricter.
+  3. Confirm that running `sysctl` values match the persisted baseline rather than relying
+     on ephemeral runtime `sysctl -w` edits (cross-reference `LNX-KERNEL-002` for parameter
+     values).
+- **Expected Result:** The sysctl hardening baseline is persisted in root-owned,
+  non-writable drop-in files without conflicting overrides and matches effective runtime
+  state.
+- **Evidence:** File permission listing, `sysctl --system` precedence review, and baseline
+  diff output.
+- **Remediation:** Consolidate baseline settings into a numbered drop-in file such as
+  `/etc/sysctl.d/99-hardening.conf` owned by `root:root` (`chmod 0644`), remove
+  conflicting overrides, and apply with `sysctl --system` in a maintenance window.
 - **References:** NIST SP 800-53 Rev. 5, CM-6, Configuration Settings —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-123, Section 3.3
   — <https://csrc.nist.gov/pubs/sp/800/123/final>
@@ -373,7 +379,7 @@ All controls are read-only. No control restarts a service or changes a configura
 | LNX-HARDEN-002 | The Bootloader Is Protected | Required | NOT-TESTED | | | | |
 | LNX-HARDEN-003 | Unnecessary Services and Units Are Disabled | Required | NOT-TESTED | | | | |
 | LNX-HARDEN-004 | Mandatory Access Control Is Enabled and Enforcing | Required | NOT-TESTED | | | | |
-| LNX-HARDEN-005 | Kernel Parameters Are Set to Secure Values | Required | NOT-TESTED | | | | |
+| LNX-HARDEN-005 | Baseline Sysctl Configuration Is Persisted and Protected From Tampering | Required | NOT-TESTED | | | | |
 | LNX-HARDEN-006 | Filesystem Mount Options Are Set to Secure Values | Required | NOT-TESTED | | | | |
 | LNX-HARDEN-007 | Time Synchronisation Is Configured and Verified | Required | NOT-TESTED | | | | |
 | LNX-HARDEN-008 | The Host's Configuration Is Monitored for Change | Required | NOT-TESTED | | | | |
@@ -409,7 +415,7 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-53 Rev. 5, _Security and Privacy Controls for Information Systems and
   Organizations_ (Release 5.2.0) —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
-- NIST SP 800-123, _Guide to General Server Security_ (2017) —
+- NIST SP 800-123, _Guide to General Server Security_ (2008) —
   <https://csrc.nist.gov/pubs/sp/800/123/final> — US Government public domain
 - IETF RFC 5905, _Network Time Protocol Version 4: Protocol and Algorithms
   Specification_ (2010) — <https://www.rfc-editor.org/info/rfc5905> — IETF Trust legal

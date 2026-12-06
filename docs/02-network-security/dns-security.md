@@ -534,7 +534,7 @@ has no effect beyond populating a cache entry that any normal client would popul
 | NET-DNS-001 | Authoritative and Recursive Roles Are Separated and Recursion Is Disabled Where It Is Not Required | Required | NOT-TESTED | | | | |
 | NET-DNS-002 | Recursive Resolution Is Available Only to Authorised Clients | Required | NOT-TESTED | | | | |
 | NET-DNS-003 | Resolution Does Not Become a Route Around the Segmentation Policy | Required | NOT-TESTED | | | | |
-| NET-DNS-004 | DNSSEC Validation Is Performed by the Resolvers That Serve the Environment | Recommended | NOT-TESTED | | | | |
+| NET-DNS-004 | DNSSEC Validation Is Performed by the Resolvers That Serve the Environment, and Validation Failures Are Handled Deliberately | Recommended | NOT-TESTED | | | | |
 | NET-DNS-005 | Zone Transfers Are Restricted, Authenticated and Logged | Required | NOT-TESTED | | | | |
 | NET-DNS-006 | Resolution Traffic Is Protected in Transit Where the Environment Controls the Path | Recommended | NOT-TESTED | | | | |
 | NET-DNS-007 | Zone Data, Signing Keys and Zone Changes Are Protected and Attributable | Required | NOT-TESTED | | | | |

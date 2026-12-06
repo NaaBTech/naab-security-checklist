@@ -99,7 +99,6 @@ neither was ever published.
 | IETF RFC 9525 | Nov 2023 | Service identity in TLS — certificate name validation rules. |
 | IETF RFC 4033 / RFC 4034 / RFC 4035 | 2005 | DNSSEC protocol and resource records. |
 | IETF RFC 7671 | Sep 2015 | DANE — DNS-based authentication of named entities. |
-| IETF RFC 7208 | Apr 2014 | SPF record syntax and evaluation. **Not** DANE; see RFC 7671. |
 | IETF RFC 4253 / RFC 8332 | 2006 / 2018 | SSH transport layer and the `rsa-sha2` algorithm family. |
 | IETF RFC 3414 / RFC 7860 | 2002 / 2015 | SNMPv3 user-based security model and its current authentication protocols. |
 | IETF RFC 3415 | Dec 2002 | SNMPv3 view-based access control. |

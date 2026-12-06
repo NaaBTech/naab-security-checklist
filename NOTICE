@@ -21,7 +21,8 @@ This NOTICE applies to the original tooling authored for this project, namely th
 scripts under scripts/ and the automated tests under tests/, which are licensed under the
 Apache License, Version 2.0.
 
-The project-authored documentation under docs/, profiles/, mappings/, templates/ and the
+The project-authored documentation under docs/ (including docs/profiles/, docs/mappings/,
+and docs/references/ excluding docs/references/vendor/), templates/, and the
 repository-root Markdown files is licensed under the Creative Commons Attribution-ShareAlike
 4.0 International Public License (CC BY-SA 4.0). The complete text of that licence is
 included in LICENSES/CC-BY-SA-4.0.txt.
@@ -31,7 +32,7 @@ THIRD-PARTY MATERIAL
 --------------------------------------------------------------------------------
 This project redistributes one third-party artefact:
 
-  references/vendor/asvs-5.0.0-requirements.csv
+  docs/references/vendor/asvs-5.0.0-requirements.csv
   OWASP Application Security Verification Standard 5.0.0 requirement export
   Copyright the OWASP Foundation, Inc.
   Licensed under CC BY-SA 4.0.

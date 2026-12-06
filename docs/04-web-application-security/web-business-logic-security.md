@@ -414,7 +414,7 @@ without explicit approval.
   ones, run them in the pipeline, and gate deployment on their result. Record
   and review the coverage of the business logic layer.
 - **References:** OWASP ASVS v5.0.0, V2.1.1 — <https://asvs.owasp.org/> OWASP
-  ASVS v5.0.0, V2.4.1 — <https://asvs.owasp.org/> NIST SP 800-218 Rev. 1.1,
+  ASVS v5.0.0, V2.4.1 — <https://asvs.owasp.org/>; NIST SP 800-218 (SSDF v1.1),
   PW.7 — <https://csrc.nist.gov/pubs/sp/800/218/final>
 
 ### WEB-BIZLOGIC-009 Business Logic Is Monitored

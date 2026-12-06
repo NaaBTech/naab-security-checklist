@@ -112,7 +112,7 @@ production host requires a change window and a tested rollback.
 - **Remediation:** Disable WinRM on hosts that do not need it, and configure a
   defined listener on those that do. Apply the change with a tested rollback.
 - **References:** NIST SP 800-53 Rev. 5, AC-17, Remote Access —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> Microsoft Windows
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; Microsoft Windows
   Security Documentation — <https://learn.microsoft.com/en-us/windows/security/>
 
 ### WND-WRM-002 PSRemoting Is Restricted to the Management Network
@@ -148,7 +148,7 @@ production host requires a change window and a tested rollback.
 - **Remediation:** Restrict the permitted sources to the management network, and
   enforce the restriction on the host. Apply the change with a tested rollback.
 - **References:** NIST SP 800-53 Rev. 5, AC-17 —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-41 Rev. 1,
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-41 Rev. 1,
   Section 4 — <https://csrc.nist.gov/pubs/sp/800/41/r1/final>
 
 ### WND-WRM-003 Credential Delegation Is Minimised and Controlled
@@ -184,7 +184,7 @@ production host requires a change window and a tested rollback.
   to the specific hosts and protocols where it is. Apply the change with a tested
   rollback.
 - **References:** NIST SP 800-53 Rev. 5, AC-4, Information Flow Enforcement —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> Microsoft Windows
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; Microsoft Windows
   Security Documentation — <https://learn.microsoft.com/en-us/windows/security/>
 
 ### WND-WRM-004 Just Enough Administration Is Used for Privileged Tasks
@@ -223,7 +223,7 @@ production host requires a change window and a tested rollback.
   roles, and migrate privileged activity off full sessions. Apply the change with
   a tested rollback.
 - **References:** NIST SP 800-53 Rev. 5, AC-6, Least Privilege —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> Microsoft Windows
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; Microsoft Windows
   Security Documentation — <https://learn.microsoft.com/en-us/windows/security/>
 
 ### WND-WRM-005 Remote Management Is Monitored
@@ -258,7 +258,7 @@ production host requires a change window and a tested rollback.
   the monitoring coverage to the change procedure for the remote management
   protocol.
 - **References:** NIST SP 800-53 Rev. 5, SI-4, System Monitoring —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-61 Rev. 3,
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-61 Rev. 3,
   Incident Response Recommendations and Considerations for Cybersecurity Risk
   Management — <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
 
@@ -293,7 +293,7 @@ production host requires a change window and a tested rollback.
 - **Remediation:** Disable unencrypted traffic and basic authentication, and set
   the session limits. Apply the change with a tested rollback.
 - **References:** NIST SP 800-53 Rev. 5, SC-8, Transmission Confidentiality and
-  Integrity — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST
+  Integrity — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST
   SP 800-53 Rev. 5, AC-10, Concurrent Session Control —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; Microsoft Windows
   Security Documentation — <https://learn.microsoft.com/en-us/windows/security/>
@@ -331,7 +331,7 @@ production host requires a change window and a tested rollback.
 - **Remediation:** Move access under role-based groups, schedule the review, and
   remove access that is not justified. Apply the change with a tested rollback.
 - **References:** NIST SP 800-53 Rev. 5, AC-2, Account Management —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final;> NIST SP 800-53 Rev. 5,
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-53 Rev. 5,
   AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ## 6. Assessment Summary

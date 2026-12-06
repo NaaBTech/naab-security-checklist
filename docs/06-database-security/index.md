@@ -74,8 +74,8 @@ totaling 21 security documents and 147 controls:
 | NIST SP 800-53 Rev. 5 | Release 5.2.0 | AC, IA, SC, AU and CP families applied to database systems. |
 | NIST SP 800-52 Rev. 2 | Aug 2019 | TLS configuration for database connections. **Status: under review.** |
 | IETF RFC 9846 | Jul 2026 | TLS 1.3 for in-transit encryption. |
-| CIS Benchmarks | per product | MySQL, MariaDB, PostgreSQL, Microsoft SQL Server and MongoDB configuration baselines. Referenced as **alignment** only — the benchmark text is member-gated and is not reproduced. |
-| Vendor documentation | per product | Oracle, Microsoft, PostgreSQL, MySQL and MongoDB official security and configuration guides. |
+| CIS Benchmarks | per product | MySQL, MariaDB, PostgreSQL, Microsoft SQL Server, Oracle Database and MongoDB configuration baselines. Referenced as **alignment** only — the benchmark text is member-gated and is not reproduced. |
+| Vendor documentation | per product | Oracle, Microsoft, PostgreSQL, MySQL, MariaDB and MongoDB official security and configuration guides. |
 
 ## Development Notes
 

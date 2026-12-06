@@ -166,13 +166,14 @@ obligation is not altered.
 | RFC 9068 | JWT Access Token Profile | Current. |
 | RFC 9396 | Rich Authorization Requests | Current. |
 | RFC 8707 | Resource Indicators | Current. |
-| RFC 9101 | HTTP/3 | Current. |
+| RFC 9114 | HTTP/3 | Current. |
 | RFC 9110 | HTTP Semantics | Current. |
 | RFC 6962 | Certificate Transparency | Current. |
 | RFC 4033 / RFC 4034 | DNSSEC Protocol / Resource Records | Current. |
-| RFC 6376 | SPF | Current. |
+| RFC 6376 | DomainKeys Identified Mail (DKIM) Signatures | Current. |
 | RFC 7489 | DMARC | Current; successor status to be confirmed at authoring time. |
-| RFC 7208 | DANE | Current. |
+| RFC 7208 | Sender Policy Framework (SPF) | Current. |
+| RFC 7671 | The DNS-Based Authentication of Named Entities (DANE) Protocol | Current. |
 | RFC 3986 | URI Generic Syntax | Current. |
 | RFC 2119 / RFC 8174 | BCP 14 requirement keywords | Current. |
 | RFC 8446 | TLS 1.3 | **Obsolete** — cited for historical context only. |
@@ -203,7 +204,7 @@ requirements are:
 
 > "NaaB Security Checklist" contributors, licensed under
 > [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt).
-> Source: <repository URL> — please insert the canonical repository URL when published.
+> Source: <https://github.com/NaaBTech/naab-security-checklist>.
 
 External standards remain under their own licences and must be cited directly. A mapping in
 `docs/mappings/` is **not** a substitute for the standard it points to, and is not a claim of

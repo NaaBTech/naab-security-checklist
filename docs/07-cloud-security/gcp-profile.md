@@ -10,7 +10,7 @@
 - **Created:** 2026-11-21
 - **Last Reviewed:** 2026-11-21
 - **Review Frequency:** Annual
-- **Applicable Environments:** Public, private, and hybrid cloud environments (AWS, Azure, GCP, and SaaS)
+- **Applicable Environments:** Google Cloud Platform (GCP) organizations, folders, and projects
 - **Maintainer:** NaaB Security Checklist Maintainers
 
 ## 1. Purpose
@@ -70,14 +70,14 @@ Securing Google Cloud estates requires implementing Google Cloud Architecture Fr
 
 ## 4. Prerequisites
 
-- **Access required:** Read-only IAM/Security Auditor role across target cloud organizations, accounts,
-  subscriptions, and projects (`aws sts get-caller-identity`, `az account show`, `gcloud auth list`).
-- **Permissions:** Cloud posture read-only roles (e.g., AWS `SecurityAudit`/`ReadOnlyAccess`, Azure
-  `Reader`/`Security Reader`, GCP `roles/iam.securityReviewer`).
-- **Preparation:** Confirm target account/subscription/project scope, delegated administrator accounts,
-  and active compliance standards before querying.
-- **Authorisation:** Verification must be authorized in writing by cloud platform owners and scoped to
-  designated accounts and regions.
+- **Access required:** Read-only Organization Viewer / Security Reviewer role across target GCP
+  organization, folders, and projects (`gcloud auth list`).
+- **Permissions:** GCP IAM read-only posture roles (e.g., `roles/iam.securityReviewer`,
+  `roles/browser`, `roles/orgpolicy.policyViewer`).
+- **Preparation:** Confirm target organization ID, folder hierarchy, and project scope before
+  querying.
+- **Authorisation:** Verification must be authorized in writing by cloud platform owners and
+  scoped to designated organizations and projects.
 
 Assessments must be conducted by an authorized security auditor with Organization Viewer or Security Reviewer roles at the root:
 
@@ -90,8 +90,8 @@ Assessments must be conducted by an authorized security auditor with Organizatio
 - All verification commands in this profile are non-destructive read-only queries (`describe`, `list`).
 - Configuration file inspection, catalog queries, and read-only CLI checks are passive and safe during
   approved assessment windows.
-- Active negative tests (connection or webhook rejection probes, DAST scans, or secret-push tests) MUST
-  run exclusively in staging or non-production environments.
+- Active negative tests (such as policy enforcement or access-rejection probes) MUST run exclusively
+  in staging or non-production projects.
 
 ## 5. Security Checklist
 
@@ -166,10 +166,9 @@ Assessments must be conducted by an authorized security auditor with Organizatio
 
 - **Requirement:** Google Cloud Organizations MUST implement preventive guardrails using Organization Policy constraints enforced at the
   organization root node. Mandatory constraints MUST include: (1) `constraints/iam.disableServiceAccountKeyCreation` to block user-managed
-  key creation, (2) `constraints/compute.restrictPublicIp` to deny external IP addresses on compute instances, (3)
+  key creation, (2) `constraints/compute.vmExternalIpAccess` to deny external IP addresses on Compute Engine VM instances, (3)
   `constraints/storage.uniformBucketLevelAccess` to enforce IAM-only storage access, (4) `constraints/compute.requireOsLogin` to mandate
-  centralized SSH access, and (5) `constraints/gcp.restrictNonCompliantResourceLocations` to limit data deployment to authorized geographic
-  regions.
+  centralized SSH access, and (5) `constraints/gcp.resourceLocations` to limit data deployment to authorized geographic regions.
 - **Security Objective:** Provide automated, non-bypassable guardrails preventing developers and administrators from creating insecure
   configurations across all projects in the organization.
 - **Risk:** Without organization policy constraints, individual project owners can deploy publicly exposed virtual machines, create static
@@ -180,17 +179,19 @@ Assessments must be conducted by an authorized security auditor with Organizatio
 - **Verification Procedure:**
   1. Inspect organization policy constraints at the organization root:
      `gcloud resource-manager org-policies describe constraints/iam.disableServiceAccountKeyCreation --organization=<org-id>`
-     `gcloud resource-manager org-policies describe constraints/compute.restrictPublicIp --organization=<org-id>`
+     `gcloud resource-manager org-policies describe constraints/compute.vmExternalIpAccess --organization=<org-id>`
      `gcloud resource-manager org-policies describe constraints/storage.uniformBucketLevelAccess --organization=<org-id>`
      `gcloud resource-manager org-policies describe constraints/compute.requireOsLogin --organization=<org-id>`
-     `gcloud resource-manager org-policies describe constraints/gcp.restrictNonCompliantResourceLocations --organization=<org-id>`
-  2. Verify that each constraint specifies `enforce: true` or specifies a restrictive `allowedValues` list.
+     `gcloud resource-manager org-policies describe constraints/gcp.resourceLocations --organization=<org-id>`
+  2. Verify that boolean constraints specify `enforce: true` and list constraints (`vmExternalIpAccess`, `resourceLocations`) specify a
+     restrictive `deniedValues` (`allValues: DENY`) or `allowedValues` policy.
   3. Confirm that child folders and projects inherit these constraints without unauthorized exemption policies.
-- **Expected Result:** Organization policy constraints for key creation, public IPs, uniform bucket access, and OS Login are enforced
-  at the root node.
+- **Expected Result:** Organization policy constraints for key creation, VM external IPs, uniform bucket access, OS Login, and resource
+  locations are enforced at the root node.
 - **Evidence:** JSON output from `gcloud resource-manager org-policies describe` for all mandatory constraints.
-- **Remediation:** Enforce mandatory constraints at the organization root using `gcloud resource-manager org-policies enable-enforce
-  --organization=<org-id> <constraint-name>`.
+- **Remediation:** Enforce mandatory boolean constraints at the organization root using
+  `gcloud resource-manager org-policies enable-enforce --organization=<org-id> <constraint-name>`, and apply list policies for
+  `constraints/compute.vmExternalIpAccess` and `constraints/gcp.resourceLocations` via `gcloud org-policies set-policy`.
 - **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/docs>;
   CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-53 Rev. 5, AC-3, CM-7, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;

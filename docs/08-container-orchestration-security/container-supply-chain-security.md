@@ -133,8 +133,8 @@ Applicability binds per requirement across the target environment:
 - **Verification Procedure:**
   1. Inspect CI/CD pipeline definitions for SLSA provenance generators (such as slsa-github-generator):
      `grep -rn 'slsa-framework/slsa-github-generator' .github/workflows/`
-  2. Query the registry to verify the presence and cryptographic signature of the SLSA provenance attestation:
-     `cosign verify-attestation --type slsaprovenance <registry-domain>/<repo-name>@sha256:<digest>`
+  2. Query the registry to verify the presence and cryptographic signature of the SLSA v1.0 provenance attestation:
+     `cosign verify-attestation --type slsaprovenance1 <registry-domain>/<repo-name>@sha256:<digest>`
   3. Inspect the verified provenance predicate to confirm source repository, commit SHA, and builder identity match expected metadata.
 - **Expected Result:** SLSA provenance attestation is present, cryptographically verified, and meets the required SLSA level (L1/L2
   for baseline workloads, L3 for high-risk workloads).
@@ -237,8 +237,8 @@ Applicability binds per requirement across the target environment:
   are rejected at admission.
 - **Evidence:** ClusterPolicy YAML manifests and command execution transcripts demonstrating rejected pod deployments due to
   missing attestations.
-- **Remediation:** Deploy admission policies in Kyverno or Sigstore Policy Controller requiring valid attestations of type 'spdx'
-  and 'slsaprovenance' matching the approved build repository identity and workload risk tier.
+- **Remediation:** Deploy admission policies in Kyverno or Sigstore Policy Controller requiring valid attestations of type `spdx`
+  and `slsaprovenance1` (SLSA v1.0) matching the approved build repository identity and workload risk tier.
 - **References:** Supply-chain Levels for Software Artifacts (SLSA) — <https://slsa.dev/spec/v1.0/>;
   Sigstore Documentation — <https://docs.sigstore.dev/>; NIST SP 800-190 —
   <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, AC-3, SI-7 —
