@@ -64,6 +64,13 @@ PUBLISHER_GROUPS = (
             "NIST SP 800-145 The NIST Definition of Cloud Computing",
             "NIST SP 800-190 Application Container Security Guide",
             "NIST SP 800-77 Guide to IPsec VPNs",
+            "FIPS 140-3 Security Requirements for Cryptographic Modules",
+            "NIST SP 800-57 Part 2 Best Practices for Key Management Organizations",
+            "NIST SP 800-90A Recommendation for Random Number Generation Using Deterministic Random Bit Generators",
+            "NIST SP 800-132 Recommendation for Password-Based Key Derivation",
+            "NIST SP 800-88 Guidelines for Media Sanitization",
+            "NIST SP 800-86 Guide to Integrating Forensic Techniques into Incident Response",
+            "NIST SP 800-101 Guidelines on Mobile Device Forensics",
         ),
     ),
     (
@@ -175,6 +182,8 @@ PUBLISHER_GROUPS = (
             "IETF RFC 8555 Automatic Certificate Management Environment (ACME)",
             "IETF RFC 5424 The Syslog Protocol",
             "IETF RFC 5425 Transport Layer Security (TLS) Transport Mapping for Syslog",
+            "IETF RFC 4086 Randomness Requirements for Security",
+            "IETF RFC 5280 Internet X.509 Public Key Infrastructure Certificate and CRL Profile",
         ),
     ),
     (
@@ -193,6 +202,8 @@ PUBLISHER_GROUPS = (
             "OASIS Static Analysis Results Interchange Format (SARIF)",
             "System Package Data Exchange (SPDX) Specification",
             "CycloneDX Specification",
+            "W3C Web Authentication (WebAuthn)",
+            "FIDO Alliance Specifications and CTAP2",
         ),
     ),
     (

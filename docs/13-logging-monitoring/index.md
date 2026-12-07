@@ -1,6 +1,6 @@
 # 13 · Logging, Monitoring & SIEM
 
-**Status:** Planned
+**Status:** Draft
 
 ## Scope
 
@@ -20,20 +20,31 @@ it does **not** cover the incident response process that consumes the detections
 
 ## Planned Checklists
 
-| Checklist | Checklist ID | Status |
-|---|---|---|
-| Security Logging | `LOG-SECURITY` | Planned |
-| Audit Trails | `LOG-AUDIT` | Planned |
-| Centralized Logging | `LOG-CENTRAL` | Planned |
-| Log Integrity | `LOG-INTEGRITY` | Planned |
-| Log Retention | `LOG-RETENTION` | Planned |
-| Security Monitoring | `LOG-MONITORING` | Planned |
-| SIEM Configuration | `LOG-SIEM` | Planned |
-| Alert Management | `LOG-ALERTS` | Planned |
-| Security Event Correlation | `LOG-CORRELATION` | Planned |
-| Time Synchronization | `LOG-TIME` | Planned |
-| Log Access Control | `LOG-ACCESS` | Planned |
-| Detection Engineering | `LOG-DETECTION` | Planned |
+| Checklist | Checklist ID | Status | Review state | Controls | Document |
+|---|---|---|---|---|---|
+| Security Logging | `LOG-SECURITY` | Draft | Authoring Complete | 6 | [View](security-logging.md) |
+| Audit Trails | `LOG-AUDIT` | Draft | Authoring Complete | 6 | [View](audit-trails.md) |
+| Centralized Logging | `LOG-CENTRAL` | Draft | Authoring Complete | 6 | [View](centralized-logging.md) |
+| Log Integrity | `LOG-INTEGRITY` | Draft | Authoring Complete | 6 | [View](log-integrity.md) |
+| Log Retention | `LOG-RETENTION` | Draft | Authoring Complete | 6 | [View](log-retention.md) |
+| Security Monitoring | `LOG-MONITORING` | Draft | Authoring Complete | 6 | [View](security-monitoring.md) |
+| SIEM Configuration | `LOG-SIEM` | Draft | Authoring Complete | 6 | [View](siem-configuration.md) |
+| Alert Management | `LOG-ALERTS` | Draft | Authoring Complete | 6 | [View](alert-management.md) |
+| Security Event Correlation | `LOG-CORRELATION` | Draft | Authoring Complete | 6 | [View](security-event-correlation.md) |
+| Time Synchronization | `LOG-TIME` | Draft | Authoring Complete | 6 | [View](time-synchronization.md) |
+| Log Access Control | `LOG-ACCESS` | Draft | Authoring Complete | 6 | [View](log-access-control.md) |
+| Detection Engineering | `LOG-DETECTION` | Draft | Authoring Complete | 6 | [View](detection-engineering.md) |
+| **Total** | | | | **72** | |
+
+### Summary & Quick Navigation
+
+| Metric | Details |
+|---|---|
+| **Authored documents / controls** | 12 security documents · 72 controls (`Draft / Authoring Complete`) |
+| **Priority distribution** | `Required`: 48 · `Recommended`: 23 · `Advanced`: 1 |
+| **Verification types** | `Automated`: 42 · `Hybrid`: 13 · `Manual`: 17 |
+| **Related environment profiles** | [`security-operations-environment.md`](../profiles/security-operations-environment.md), [`enterprise-network.md`](../profiles/enterprise-network.md) |
+| **Standards mappings** | [`owasp-asvs.csv`](../mappings/owasp-asvs.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv) |
 
 ## Relevant Standards
 

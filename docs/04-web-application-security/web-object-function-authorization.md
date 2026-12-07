@@ -171,7 +171,7 @@ All controls are read-only. Active tests require authorisation.
 - **References:** OWASP ASVS v5.0.0, V8.3.3 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
-### WEB-OBJAUTHZ-006 Parameter Tampering Is Prevented
+### WEB-OBJAUTHZ-006 Access-Control Parameter Tampering Is Prevented
 
 - **Requirement:** The application does not trust parameters that control access —
   role, privilege, price, or quantity — when they are supplied by the client.
@@ -267,7 +267,7 @@ All controls are read-only. Active tests require authorisation.
 | WEB-OBJAUTHZ-003 | Insecure Direct Object Reference Is Prevented | Required | NOT-TESTED | | | | |
 | WEB-OBJAUTHZ-004 | Horizontal Access Control Is Enforced | Required | NOT-TESTED | | | | |
 | WEB-OBJAUTHZ-005 | Vertical Access Control Is Enforced | Required | NOT-TESTED | | | | |
-| WEB-OBJAUTHZ-006 | Parameter Tampering Is Prevented | Required | NOT-TESTED | | | | |
+| WEB-OBJAUTHZ-006 | Access-Control Parameter Tampering Is Prevented | Required | NOT-TESTED | | | | |
 | WEB-OBJAUTHZ-007 | Forced Browsing Is Prevented | Required | NOT-TESTED | | | | |
 | WEB-OBJAUTHZ-008 | Authorization Bypass Is Tested | Required | NOT-TESTED | | | | |
 | WEB-OBJAUTHZ-009 | Authorization Errors Are Handled Securely | Required | NOT-TESTED | | | | |

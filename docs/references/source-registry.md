@@ -73,6 +73,13 @@ canonical URL and its license.
 | [NIST SP 800-145 The NIST Definition of Cloud Computing](https://csrc.nist.gov/pubs/sp/800/145/final) | Final | 2011 | 2026-11-20 | `stable` | Public Domain |
 | [NIST SP 800-190 Application Container Security Guide](https://csrc.nist.gov/pubs/sp/800/190/final) | 1 | 2017-09 | 2026-11-22 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-77 Guide to IPsec VPNs](https://csrc.nist.gov/pubs/sp/800/77/r1/final) | Rev. 1 | 2020-06 | 2026-12-06 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [FIPS 140-3 Security Requirements for Cryptographic Modules](https://csrc.nist.gov/pubs/fips/140-3/final) | 140-3 | 2019-03 | 2026-12-07 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-57 Part 2 Best Practices for Key Management Organizations](https://csrc.nist.gov/pubs/sp/800/57/pt2/r1/final) | Rev. 1 | 2019-05 | 2026-12-07 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-90A Recommendation for Random Number Generation Using Deterministic Random Bit Generators](https://csrc.nist.gov/pubs/sp/800/90/a/r1/final) | Rev. 1 | 2015-06 | 2026-11-26 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-132 Recommendation for Password-Based Key Derivation](https://csrc.nist.gov/pubs/sp/800/132/final) | 1 | 2010-12 | 2026-11-26 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-88 Guidelines for Media Sanitization](https://csrc.nist.gov/pubs/sp/800/88/r2/final) | Rev. 2 | 2025-09 | 2026-12-07 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-86 Guide to Integrating Forensic Techniques into Incident Response](https://csrc.nist.gov/pubs/sp/800/86/final) | — | 2006-08 | 2026-12-07 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-101 Guidelines on Mobile Device Forensics](https://csrc.nist.gov/pubs/sp/800/101/r1/final) | Rev. 1 | 2014-05 | 2026-12-07 | `stable` | US-GOV-PUBLIC-DOMAIN |
 
 ## Center for Internet Security (CIS)
 
@@ -184,6 +191,8 @@ canonical URL and its license.
 | [IETF RFC 8555 Automatic Certificate Management Environment (ACME)](https://www.rfc-editor.org/info/rfc8555) | — | 2019-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF RFC 5424 The Syslog Protocol](https://www.rfc-editor.org/info/rfc5424) | — | 2009-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF RFC 5425 Transport Layer Security (TLS) Transport Mapping for Syslog](https://www.rfc-editor.org/info/rfc5425) | — | 2009-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 4086 Randomness Requirements for Security](https://www.rfc-editor.org/info/rfc4086) | — | 2005-06 | 2026-12-07 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 5280 Internet X.509 Public Key Infrastructure Certificate and CRL Profile](https://www.rfc-editor.org/info/rfc5280) | — | 2008-05 | 2026-12-07 | `stable` | IETF-TRUST-LEGAL |
 
 ## IEEE, OASIS, OpenID, and Open Standards
 
@@ -202,6 +211,8 @@ canonical URL and its license.
 | [OASIS Static Analysis Results Interchange Format (SARIF)](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html) | 2.1.0 | 2020-03 | 2026-11-22 | `stable` | OASIS IPR Policy |
 | [System Package Data Exchange (SPDX) Specification](https://spdx.github.io/spdx-spec/v2.3/) | 2.3 | 2022-11 | 2026-11-22 | `stable` | CC-BY-3.0 |
 | [CycloneDX Specification](https://cyclonedx.org/specification/overview/) | 1.6 | 2024-04 | 2026-11-22 | `stable` | Apache-2.0 |
+| [W3C Web Authentication (WebAuthn)](https://www.w3.org/TR/webauthn-3/) | Level 3 | — | 2026-12-07 | `stable` | W3C-DOCUMENT-LICENSE |
+| [FIDO Alliance Specifications and CTAP2](https://fidoalliance.org/specifications/) | CTAP 2 | — | 2026-12-07 | `stable` | FIDO-ALLIANCE |
 
 ## Supply Chain, Runtime, and Toolchain Frameworks
 
@@ -257,13 +268,6 @@ canonical URL and its license.
 | [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring VLAN Trunks, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_vlan_trunks.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
 | [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring Private VLANs, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_private_vlans.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
 
-## Other registered sources
-
-| Source | Version | Published | Verified | Status | Licence |
-|---|---|---|---|---|---|
-| [NIST SP 800-90A Recommendation for Random Number Generation Using Deterministic Random Bit Generators](https://csrc.nist.gov/pubs/sp/800/90/a/r1/final) | Rev. 1 | 2015-06 | 2026-11-26 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [NIST SP 800-132 Recommendation for Password-Based Key Derivation](https://csrc.nist.gov/pubs/sp/800/132/final) | 1 | 2010-12 | 2026-11-26 | `stable` | US-GOV-PUBLIC-DOMAIN |
-
 ## Notes
 
 - Sources are cited by identifier and version, never reproduced. The full third-party
@@ -276,4 +280,4 @@ canonical URL and its license.
 - CIS Benchmarks are product- and date-specific. No benchmark version number is asserted
   anywhere in this repository unless it was verified on the CIS site at authoring time.
 
-*193 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
+*202 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*

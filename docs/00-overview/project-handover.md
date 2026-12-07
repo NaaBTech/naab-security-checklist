@@ -20,8 +20,14 @@ auditors, developers, and AI agents.
 | 07 — Cloud Security | Draft / Authoring Complete | 14 | 3 | 17 | 119 |
 | 08 — Container & Orchestration Security | Draft / Authoring Complete | 17 | 0 | 17 | 119 |
 | 09 — DevSecOps & Software Development Security | Draft / Authoring Complete | 17 | 0 | 17 | 119 |
-| Other domains (01, 10–20) | Planned | 0 | 0 | 0 | 0 |
-| **Total** | | **168** | **10** | **178** | **1350** |
+| 10 — Identity & Access Management | Draft / Authoring Complete | 12 | 0 | 12 | 72 |
+| 12 — Cryptography & Secrets Management | Draft / Authoring Complete | 10 | 0 | 10 | 60 |
+| 13 — Logging, Monitoring & SIEM | Draft / Authoring Complete | 12 | 0 | 12 | 72 |
+| 14 — Backup, Recovery & Disaster Recovery | Draft / Authoring Complete | 11 | 0 | 11 | 66 |
+| 15 — Incident Response | Draft / Authoring Complete | 12 | 0 | 12 | 72 |
+| Environment Profiles (`docs/profiles/`) | Draft / Authoring Complete | 0 | 13 | 13 | — |
+| Other domains (01, 11, 16–20) | Planned | 0 | 0 | 0 | 0 |
+| **Total** | | **225** | **23** | **248** | **1692** |
 
 No domain is Published. All require independent technical review.
 
@@ -70,32 +76,34 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 
 ## E. Current Statistics
 
-- Security checklist documents: 168
-- Technology profiles: 10
-- Total security documents: 178
-- Defined controls: 1350
-- Reserved identifiers: 1
-- Total registered identifiers: 1351
+- Security checklist documents: 225
+- Profiles: 23 (13 composite environment profiles + 10 technology profiles)
+- Total security documents: 248
+- Defined controls: 1692
+- Reserved identifiers: 0 (`IAM-MFA-001` promoted)
+- Total registered identifiers: 1692
 - Retired identifiers: 0
-- References: 193
-- Mapping rows: 7 (ASVS, Domain 02 only)
-- Automated tests: 101
-- Control registry: 1351 rows (1350 defined + 1 reserved)
+- References: 202
+- Mapping rows: 424 across 7 CSV files (`owasp-asvs.csv`, `owasp-top10.csv`, `owasp-api-top10.csv`,
+  `owasp-wstg.csv`, `nist-csf.csv`, `nist-sp-800-53.csv`, `nist-ssdf.csv`)
+- Automated tests: 103
+- Control registry: 1692 rows (1692 defined + 0 reserved)
 
 ## F. Known Limitations
 
-1. 1 reserved identifier remains for future domains (`IAM-MFA-001`).
-2. 10 technology profiles exist (6 database profiles + 3 cloud profiles + `cisco-catalyst-switching.md`).
-3. ASVS mapping CSV has only 7 rows (Domain 02). Domain 04–09 mappings not populated.
-4. Origin remote (`https://github.com/NaaBTech/naab-security-checklist.git`) is configured locally.
-5. Git author email uses `.invalid` suffix.
-6. Domains 01, 10–20 are planned but not authored.
+1. Seven domains remain planned (`01`, `11`, `16`–`20`).
+2. `owasp-masvs.csv`, `cis-controls.csv`, and `cis-benchmarks.csv` remain planned pending Domain 18 and
+   CIS member-gated safeguard verification.
+3. Earlier Phase 0–3 bootstrap commits retain `.invalid` email attribution in Git history (current local
+   `git config user.email` is valid).
+4. Repository remains private (`0.10.0-draft`) until all domains are complete and independent
+   technical reviews promote checklists to `Published`.
 
 ## G. Next Development Steps
 
-1. Independent technical review of Domains 02–09.
-2. Phase 3 (continued): Domain 10 — Identity & Access Management (IAM).
-3. Populate ASVS mapping CSV for Domains 03–09.
+1. Independent technical review of Domains 02–10 and 12–15 (`Authoring Complete` → `Technical Review` → `Published`).
+2. Phase 3 (continued): Domain 11 — Data Protection & Privacy (`11-data-privacy-security/`), then Domains `16`–`20` and `01`.
+3. Continue expanding cross-standard mappings (`cis-*`, `owasp-masvs.csv`) as remaining domains are authored.
 
 ## H. How to Start With a New Agent
 
@@ -105,7 +113,7 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 4. Run the full validation suite.
 5. Read `docs/00-overview/registry-reconciliation.md` for historical Domain 02–04 reconciliation details.
 6. Read `docs/00-overview/contributing-checklist.md` for authoring standards.
-7. Proceed to Domain 10 (`10-identity-access-security/`) for continued Phase 3 development.
+7. Proceed to Domain 11 (`11-data-privacy-security/`) for continued Phase 3 development.
 
 ## Key Files
 

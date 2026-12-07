@@ -150,7 +150,7 @@ All controls are read-only. No control modifies a GPO or restarts a service.
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; SRC-VENDOR-WINDOWS, Microsoft
   Windows Security Documentation — <https://learn.microsoft.com/en-us/windows/security/>
 
-### WND-GPO-004 Restricted Groups Are Used to Control Privileged Membership
+### WND-GPO-004 Domain GPO Restricted Groups Enforce Privileged Membership
 
 - **Requirement:** Restricted Groups is used to enforce the membership of privileged
   groups, so that unauthorised members are removed automatically.
@@ -284,7 +284,7 @@ All controls are read-only. No control modifies a GPO or restarts a service.
 | WND-GPO-001 | GPO Integrity Is Verified | Required | NOT-TESTED | | | | |
 | WND-GPO-002 | SYSVOL Permissions Are Restricted | Required | NOT-TESTED | | | | |
 | WND-GPO-003 | GPOs Are Reviewed and Change-Controlled | Required | NOT-TESTED | | | | |
-| WND-GPO-004 | Restricted Groups Are Used to Control Privileged Membership | Required | NOT-TESTED | | | | |
+| WND-GPO-004 | Domain GPO Restricted Groups Enforce Privileged Membership | Required | NOT-TESTED | | | | |
 | WND-GPO-005 | Security Filtering Is Restricted | Required | NOT-TESTED | | | | |
 | WND-GPO-006 | WMI Filtering Is Used to Scope Policies | Recommended | NOT-TESTED | | | | |
 | WND-GPO-007 | GPO Backup and Version Control Are Maintained | Required | NOT-TESTED | | | | |

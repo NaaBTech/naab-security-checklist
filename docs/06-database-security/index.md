@@ -64,6 +64,16 @@ totaling 21 security documents and 147 controls:
 | MongoDB Profile | `DB-MONGODB` | Draft | Authoring Complete | 7 | [mongodb-profile.md](mongodb-profile.md) |
 | **Domain Total** | | | | **147** | |
 
+### Summary & Quick Navigation
+
+| Metric | Details |
+|---|---|
+| **Authored documents / controls** | 21 security documents · 147 controls (`Draft / Authoring Complete`) |
+| **Priority distribution** | `Required`: 126 · `Recommended`: 21 · `Advanced`: 0 |
+| **Verification types** | `Automated`: 136 · `Hybrid`: 0 · `Manual`: 11 |
+| **Related environment profiles** | [`production-database.md`](../profiles/production-database.md), [`saas-multi-tenant-platform.md`](../profiles/saas-multi-tenant-platform.md) |
+| **Standards mappings** | [`nist-csf.csv`](../mappings/nist-csf.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv) |
+
 ## Relevant Standards
 
 | Source | Version | Relevance |

@@ -82,6 +82,16 @@ that names "Router and Switch Security" as one topic. The two planned identifier
 therefore not used; no identifier has been reused, and none has been retired, because
 neither was ever published.
 
+### Summary & Quick Navigation
+
+| Metric | Details |
+|---|---|
+| **Authored documents / controls** | 17 security documents · 163 controls (`Draft / Authoring Complete`) |
+| **Priority distribution** | `Required`: 130 · `Recommended`: 32 · `Advanced`: 1 |
+| **Verification types** | `Automated`: 7 · `Hybrid`: 7 · `Manual`: 149 |
+| **Related environment profiles** | [`enterprise-network.md`](../profiles/enterprise-network.md), [`cisco-catalyst-switching.md`](../profiles/cisco-catalyst-switching.md) |
+| **Standards mappings** | [`nist-csf.csv`](../mappings/nist-csf.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv) |
+
 ## Relevant Standards
 
 | Source | Version | Relevance |

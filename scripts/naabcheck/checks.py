@@ -49,7 +49,7 @@ from .model import (
     Document,
     Report,
 )
-from .parser import github_anchor
+from .parser import github_anchor, match_fence_open
 from .registry import ControlRecord, SourceRecord, read_csv_rows, registered_urls
 
 # --------------------------------------------------------------------------- #
@@ -67,15 +67,15 @@ def _rel(root: Path, path: Path) -> str:
 
 def _strip_code_segments(lines: list[str]) -> list[bool]:
     """Return a mask marking which lines are inside fenced code blocks."""
-    from .parser import FENCE_RE, _is_fence_end
+    from .parser import _is_fence_end
 
     mask: list[bool] = []
     fence: str | None = None
     for line in lines:
         if fence is None:
-            match = FENCE_RE.match(line)
-            if match:
-                fence = match.group("fence")
+            opened = match_fence_open(line)
+            if opened is not None:
+                fence = opened
                 mask.append(True)
                 continue
             mask.append(False)
@@ -676,6 +676,80 @@ def check_control_ids(
                 hint="run 'py -3 scripts/build-registry.py --update' to "
                 "promote the reservation",
             )
+
+    _check_control_title_similarity(documents, report)
+
+
+_TITLE_STOP_WORDS = frozenset(
+    {
+        "a",
+        "all",
+        "an",
+        "and",
+        "are",
+        "be",
+        "by",
+        "for",
+        "from",
+        "in",
+        "is",
+        "must",
+        "of",
+        "on",
+        "or",
+        "the",
+        "to",
+        "using",
+        "via",
+        "with",
+    }
+)
+
+
+def _check_control_title_similarity(
+    documents: dict[str, Document],
+    report: Report,
+) -> None:
+    """Detect duplicate or near-duplicate control titles within a domain code."""
+    by_domain: dict[str, list[tuple[str, str, str, int, set[str], str]]] = {}
+    for relative, doc in sorted(documents.items()):
+        for control in doc.controls:
+            domain_code = control.control_id.split("-")[0]
+            normalised = re.sub(r"[^a-z0-9]+", " ", control.title.lower()).strip()
+            tokens = set(re.findall(r"[a-z0-9]+", control.title.lower())) - _TITLE_STOP_WORDS
+            by_domain.setdefault(domain_code, []).append(
+                (control.control_id, control.title, relative, control.line, tokens, normalised)
+            )
+
+    for items in by_domain.values():
+        for i, first in enumerate(items):
+            id_a, title_a, rel_a, line_a, tokens_a, norm_a = first
+            for second in items[i + 1 :]:
+                id_b, title_b, rel_b, line_b, tokens_b, norm_b = second
+                if id_a == id_b:
+                    continue
+                if norm_a and norm_a == norm_b:
+                    report.error(
+                        "CONTROL-DUPLICATE-TITLE",
+                        f"control '{id_b}' repeats the title of '{id_a}': '{title_b}'",
+                        rel_b,
+                        line_b,
+                        hint=f"differentiate from '{id_a}' in {rel_a}:{line_a}",
+                    )
+                    continue
+                if len(tokens_a) < 3 or len(tokens_b) < 3:
+                    continue
+                union = tokens_a | tokens_b
+                similarity = len(tokens_a & tokens_b) / len(union)
+                if similarity >= 0.80:
+                    report.warning(
+                        "CONTROL-SIMILAR-TITLE",
+                        f"control '{id_b}' ('{title_b}') is highly similar to "
+                        f"'{id_a}' ('{title_a}')",
+                        rel_b,
+                        line_b,
+                        hint=f"verify '{id_b}' is distinct from '{id_a}' in {rel_a}:{line_a}",
+                    )
 
 
 def check_control_references(

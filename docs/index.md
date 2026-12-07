@@ -41,11 +41,36 @@ The four axes are kept separate on purpose:
 
 ## Current state
 
-The knowledge base is being built domain by domain. Every domain index records its own
-honest development status, and no checklist is published before its content is real. See
-the [Roadmap](00-overview/roadmap.md) for the plan and the
-[Phase 0 architecture report](00-overview/phase-0-architecture.md) for the research and
-design decisions behind it.
+The knowledge base has **13 authored domains** (`02`–`10`, `12`–`15`) at `Draft / Authoring
+Complete`, **13 composite environment profiles**, **10 technology profiles**, and **7 standards
+mapping CSVs** (`424` traceability rows), totalling **248 security documents** and **1,692
+defined controls**. Seven domains (`01`, `11`, `16`–`20`) remain `Planned`.
+
+### Knowledge base summary
+
+| Metric | Value | Breakdown |
+|---|---|---|
+| Authored security domains | 13 of 20 | Domains 02–10, 12–15 (`Draft / Authoring Complete`) |
+| Security documents | 248 | 225 checklists + 23 profiles (13 environment + 10 technology) |
+| Defined controls | 1,692 | `Required`: 1,423 · `Recommended`: 246 · `Advanced`: 23 |
+| Verification coverage | 1,692 | `Manual`: 837 · `Automated`: 732 · `Hybrid`: 123 |
+| Authoritative sources | 202 | Tracked in [source registry](references/source-registry.csv) |
+| Standards mapping rows | 424 | Across OWASP ASVS, Top 10, API Top 10, WSTG, NIST CSF, SP 800-53, SSDF |
+
+### Quick navigation matrix by role
+
+| Practitioner role | Primary domains | Recommended profiles | Mappings |
+|---|---|---|---|
+| System / Infrastructure SRE | [03 Server & OS](03-server-os-security/index.md), [14 Backup & DR](14-backup-disaster-recovery/index.md) | [`production-server.md`](profiles/production-server.md), [`linux-production-server.md`](profiles/linux-production-server.md), [`windows-production-server.md`](profiles/windows-production-server.md) | [NIST SP 800-53](mappings/index.md) |
+| Network Security Engineer | [02 Network Security](02-network-security/index.md), [12 Cryptography](12-cryptography-secrets/index.md) | [`enterprise-network.md`](profiles/enterprise-network.md), [`cisco-catalyst-switching.md`](profiles/cisco-catalyst-switching.md) | [NIST CSF](mappings/index.md), [NIST SP 800-53](mappings/index.md) |
+| Application / API Developer | [04 Web App](04-web-application-security/index.md), [05 API](05-api-web-services-security/index.md), [12 Cryptography](12-cryptography-secrets/index.md) | [`internet-facing-web-application.md`](profiles/internet-facing-web-application.md), [`public-api-service.md`](profiles/public-api-service.md) | [OWASP ASVS / Top 10 / API / WSTG](mappings/index.md) |
+| Cloud / Kubernetes / DevSecOps | [07 Cloud](07-cloud-security/index.md), [08 Containers](08-container-orchestration-security/index.md), [09 DevSecOps](09-devsecops-security/index.md) | [`cloud-environment.md`](profiles/cloud-environment.md), [`kubernetes-cluster.md`](profiles/kubernetes-cluster.md), [`cicd-environment.md`](profiles/cicd-environment.md) | [NIST SSDF](mappings/index.md), [NIST CSF](mappings/index.md) |
+| Identity / Database Administrator | [10 IAM](10-identity-access-security/index.md), [06 Database](06-database-security/index.md) | [`saas-multi-tenant-platform.md`](profiles/saas-multi-tenant-platform.md), [`production-database.md`](profiles/production-database.md) | [OWASP ASVS](mappings/index.md), [NIST SP 800-53](mappings/index.md) |
+| SOC Analyst / Incident Responder | [13 Logging & SIEM](13-logging-monitoring/index.md), [15 Incident Response](15-incident-response/index.md) | [`security-operations-environment.md`](profiles/security-operations-environment.md) | [NIST CSF](mappings/index.md), [NIST SP 800-53](mappings/index.md) |
+
+Every domain index records its honest development status, and no checklist is marked `Published`
+before independent technical review. See the [Roadmap](00-overview/roadmap.md) and
+[Phase 0 architecture report](00-overview/phase-0-architecture.md) for details.
 
 ---
 

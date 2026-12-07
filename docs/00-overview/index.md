@@ -58,12 +58,12 @@ planned for it, the standards it draws on, and its honest development status.
 | 07 | [Cloud Security](../07-cloud-security/index.md) | Draft |
 | 08 | [Container & Orchestration Security](../08-container-orchestration-security/index.md) | Draft |
 | 09 | [DevSecOps & Software Development Security](../09-devsecops-security/index.md) | Draft |
-| 10 | [Identity & Access Management](../10-identity-access-security/index.md) | Planned |
+| 10 | [Identity & Access Management](../10-identity-access-security/index.md) | Draft |
 | 11 | [Data Protection & Privacy](../11-data-privacy-security/index.md) | Planned |
-| 12 | [Cryptography & Secrets Management](../12-cryptography-secrets/index.md) | Planned |
-| 13 | [Logging, Monitoring & SIEM](../13-logging-monitoring/index.md) | Planned |
-| 14 | [Backup, Recovery & Disaster Recovery](../14-backup-disaster-recovery/index.md) | Planned |
-| 15 | [Incident Response](../15-incident-response/index.md) | Planned |
+| 12 | [Cryptography & Secrets Management](../12-cryptography-secrets/index.md) | Draft |
+| 13 | [Logging, Monitoring & SIEM](../13-logging-monitoring/index.md) | Draft |
+| 14 | [Backup, Recovery & Disaster Recovery](../14-backup-disaster-recovery/index.md) | Draft |
+| 15 | [Incident Response](../15-incident-response/index.md) | Draft |
 | 16 | [Email, DNS & Domain Security](../16-email-dns-domain-security/index.md) | Planned |
 | 17 | [Endpoint Security](../17-endpoint-security/index.md) | Planned |
 | 18 | [Mobile Security](../18-mobile-security/index.md) | Planned |

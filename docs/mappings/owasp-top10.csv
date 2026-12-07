@@ -1,0 +1,50 @@
+internal_control_id,external_standard,external_control_id,external_version,relationship,notes
+API-BOLA-001,OWASP Top 10,A01:2025,2025,Partial,A01:2025 covers broken access control broadly across web apps and APIs. This control addresses API object-level authorization specifically.
+API-THIRDPARTY-002,OWASP Top 10,A01:2025,2025,Partial,A01:2025 incorporates SSRF within broken access control. This control enforces outbound allowlisting on third-party API calls.
+CRY-ALGO-001,OWASP Top 10,A04:2025,2025,Partial,A04:2025 covers cryptographic failures from weak primitives. This control enforces approved symmetric AEAD ciphers.
+CRY-HASHING-001,OWASP Top 10,A04:2025,2025,Partial,A04:2025 highlights weak password storage mechanisms. This control mandates memory-hard password hashing.
+CRY-SECRETS-001,OWASP Top 10,A02:2025,2025,Partial,A02:2025 covers misconfigured secret storage and exposed credentials. This control enforces centralized secrets vault storage.
+CRY-TLS-001,OWASP Top 10,A04:2025,2025,Partial,A04:2025 covers weak transport encryption protocols. This control sets the organizational TLS version baseline.
+DEV-ARTIFACT-001,OWASP Top 10,A08:2025,2025,Partial,A08:2025 covers integrity protection for published software artifacts. This control mandates immutable release artifact storage.
+DEV-ARTIFACT-002,OWASP Top 10,A08:2025,2025,Partial,A08:2025 requires verifying cryptographic signatures on software releases. This control mandates binary and image signing.
+DEV-DEPS-003,OWASP Top 10,A03:2025,2025,Partial,A03:2025 addresses software supply chain integrity across third-party packages. This control enforces lockfile integrity verification.
+DEV-DEPS-004,OWASP Top 10,A03:2025,2025,Partial,A03:2025 warns against unverified floating third-party components. This control prohibits unpinned floating dependencies.
+DEV-SBOM-001,OWASP Top 10,A03:2025,2025,Partial,A03:2025 recommends maintaining software component transparency. This control mandates build-time SBOM generation.
+DEV-SCA-001,OWASP Top 10,A03:2025,2025,Partial,A03:2025 targets known vulnerabilities in third-party components. This control enforces automated pipeline SCA scanning.
+DEV-SUPPLY-001,OWASP Top 10,A03:2025,2025,Partial,A03:2025 covers build provenance across the software supply chain. This control mandates SLSA provenance generation.
+IAM-MFA-001,OWASP Top 10,A07:2025,2025,Partial,A07:2025 covers authentication failures due to missing MFA. This control mandates universal MFA for interactive access.
+IAM-PASSWORD-002,OWASP Top 10,A07:2025,2025,Partial,A07:2025 covers credential stuffing and compromised passwords. This control screens against breached password corpora.
+IAM-RBAC-001,OWASP Top 10,A01:2025,2025,Partial,A01:2025 addresses missing least-privilege authorization governance. This control maps roles to minimum entitlements.
+LOG-ALERTS-001,OWASP Top 10,A09:2025,2025,Partial,A09:2025 emphasizes effective security alerting. This control defines severity taxonomy and alert prioritization.
+LOG-CENTRAL-001,OWASP Top 10,A09:2025,2025,Partial,A09:2025 covers preserving logs outside compromised hosts. This control mandates centralized out-of-band log aggregation.
+LOG-SECURITY-002,OWASP Top 10,A09:2025,2025,Partial,A09:2025 explicitly lists unlogged authentication failures. This control mandates capturing authentication successes and failures.
+NET-TLS-001,OWASP Top 10,A04:2025,2025,Partial,A04:2025 addresses weak transport encryption protocols. This control governs allowed TLS versions at network endpoints.
+NET-TLS-002,OWASP Top 10,A04:2025,2025,Partial,A04:2025 covers weak cipher suites in transit. This control governs forward-secret AEAD cipher suites.
+WEB-ACCTABUSE-001,OWASP Top 10,A07:2025,2025,Partial,A07:2025 addresses user enumeration during authentication flows. This control prohibits observable username enumeration.
+WEB-APPMON-001,OWASP Top 10,A09:2025,2025,Partial,A09:2025 requires security logging and alerting visibility. This control covers implementing application security monitoring.
+WEB-APPMON-003,OWASP Top 10,A09:2025,2025,Partial,A09:2025 emphasizes timely alerting and escalation. This control covers routing and escalating security alerts.
+WEB-AUTH-001,OWASP Top 10,A07:2025,2025,Partial,A07:2025 covers authentication design and failures broadly. This control requires documenting and enforcing authentication requirements.
+WEB-AUTH-004,OWASP Top 10,A09:2025,2025,Partial,A09:2025 highlights logging failed and successful logins. This control specifically requires logging authentication events.
+WEB-AUTH-005,OWASP Top 10,A07:2025,2025,Partial,A07:2025 focuses on preventing authentication bypass. This control requires verification that all routes enforce authentication consistently.
+WEB-AUTHRECOVERY-001,OWASP Top 10,A07:2025,2025,Partial,A07:2025 includes weak credential recovery flows. This control mandates cryptographically secure password reset tokens.
+WEB-AUTHZ-002,OWASP Top 10,A01:2025,2025,Partial,A01:2025 requires enforcing least privilege and deny-by-default authorization. This control enforces default-deny access decisions.
+WEB-BIZLOGIC-001,OWASP Top 10,A06:2025,2025,Partial,A06:2025 addresses insecure application design and business logic flaws. This control covers preventing business logic abuse.
+WEB-CMDTEMPL-001,OWASP Top 10,A05:2025,2025,Partial,A05:2025 addresses command and template injection risks. This control avoids direct OS command execution.
+WEB-CORS-001,OWASP Top 10,A02:2025,2025,Partial,A02:2025 addresses permissive cross-origin configuration. This control enforces default-deny CORS policy.
+WEB-CORS-005,OWASP Top 10,A02:2025,2025,Partial,A02:2025 warns against unsafe wildcard origin policies. This control prohibits wildcard origins on sensitive endpoints.
+WEB-CRYPTO-001,OWASP Top 10,A04:2025,2025,Partial,A04:2025 covers unencrypted sensitive data in storage and transit. This control enforces application-layer encryption at rest and in transit.
+WEB-CRYPTO-003,OWASP Top 10,A04:2025,2025,Partial,A04:2025 addresses use of broken or deprecated cryptographic primitives. This control mandates approved algorithms.
+WEB-CRYPTO-005,OWASP Top 10,A08:2025,2025,Partial,A08:2025 requires integrity validation before trusting serialized data or tokens. This control mandates verifying signatures before use.
+WEB-ERRLOG-001,OWASP Top 10,A10:2025,2025,Partial,A10:2025 addresses mishandling of exceptional conditions. This control enforces a global error handler catching unhandled exceptions.
+WEB-ERRLOG-002,OWASP Top 10,A10:2025,2025,Direct,Both require that exceptions be managed safely so systems fail closed rather than entering insecure open states.
+WEB-ERRLOG-003,OWASP Top 10,A10:2025,2025,Partial,A10:2025 warns against leaking sensitive error details on exceptions. This control prevents internal system data disclosure in errors.
+WEB-MFA-001,OWASP Top 10,A07:2025,2025,Partial,A07:2025 recommends multi-factor authentication to prevent credential stuffing and takeover. This control covers MFA availability.
+WEB-OBJAUTHZ-001,OWASP Top 10,A01:2025,2025,Partial,A01:2025 highlights IDOR and broken object authorization. This control verifies object-level authorization per request.
+WEB-OBJAUTHZ-002,OWASP Top 10,A01:2025,2025,Partial,A01:2025 includes broken function-level access control. This control verifies function-level authorization.
+WEB-OUTENC-001,OWASP Top 10,A05:2025,2025,Partial,A05:2025 includes cross-site scripting under injection. This control enforces context-aware output encoding.
+WEB-PWD-001,OWASP Top 10,A07:2025,2025,Partial,A07:2025 addresses weak password policies. This control mandates minimum password length requirements.
+WEB-PWDSTORE-001,OWASP Top 10,A04:2025,2025,Partial,A04:2025 addresses weak password storage. This control requires computationally intensive password hashing.
+WEB-SESS-001,OWASP Top 10,A07:2025,2025,Partial,A07:2025 covers broken session creation and fixation. This control mandates secure session creation.
+WEB-SQLI-001,OWASP Top 10,A05:2025,2025,Partial,A05:2025 addresses SQL injection flaws. This control requires parameterized queries for database operations.
+WEB-SSRFHPP-002,OWASP Top 10,A01:2025,2025,Partial,A01:2025 covers SSRF as part of broken access control. This control restricts outbound requests via strict allowlists.
+WEB-THREAT-001,OWASP Top 10,A06:2025,2025,Partial,A06:2025 emphasizes threat modeling during software design. This control mandates maintaining an application threat model.

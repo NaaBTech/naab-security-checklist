@@ -120,7 +120,7 @@ tests are performed against a test account only.
   <https://asvs.owasp.org/>; NIST SP 800-92, Section 3 —
   <https://csrc.nist.gov/pubs/sp/800/92/final>
 
-### WEB-SECEVTLOG-002 All Authentication Events Are Logged
+### WEB-SECEVTLOG-002 Security Event Logging Captures Authentication Outcomes
 
 - **Requirement:** The application logs all authentication operations,
   including successful and unsuccessful attempts, and collects additional
@@ -426,7 +426,7 @@ tests are performed against a test account only.
 | Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
 |---|---|---|---|---|---|---|---|
 | WEB-SECEVTLOG-001 | Security Events Are Defined and Documented | Required | NOT-TESTED | | | | |
-| WEB-SECEVTLOG-002 | All Authentication Events Are Logged | Required | NOT-TESTED | | | | |
+| WEB-SECEVTLOG-002 | Security Event Logging Captures Authentication Outcomes | Required | NOT-TESTED | | | | |
 | WEB-SECEVTLOG-003 | Failed Authorisation Attempts Are Logged | Required | NOT-TESTED | | | | |
 | WEB-SECEVTLOG-004 | Attempts to Bypass Security Controls Are Logged | Required | NOT-TESTED | | | | |
 | WEB-SECEVTLOG-005 | Logs Are Protected from Unauthorised Access and Modification | Required | NOT-TESTED | | | | |

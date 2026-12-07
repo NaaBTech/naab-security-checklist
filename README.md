@@ -130,12 +130,12 @@ reviewed.
 | 07 | [Cloud Security](docs/07-cloud-security/index.md) | Draft / Authoring Complete — 14 checklists, 3 profiles, 119 controls |
 | 08 | [Container Security](docs/08-container-orchestration-security/index.md) | Draft / Authoring Complete — 17 checklists, 119 controls |
 | 09 | [DevSecOps & Software Development Security](docs/09-devsecops-security/index.md) | Draft / Authoring Complete — 17 checklists, 119 controls |
-| 10 | [Identity & Access Management](docs/10-identity-access-security/index.md) | Planned |
+| 10 | [Identity & Access Management](docs/10-identity-access-security/index.md) | Draft / Authoring Complete — 12 checklists, 72 controls |
 | 11 | [Data Protection & Privacy](docs/11-data-privacy-security/index.md) | Planned |
-| 12 | [Cryptography & Secrets Management](docs/12-cryptography-secrets/index.md) | Planned |
-| 13 | [Logging, Monitoring & SIEM](docs/13-logging-monitoring/index.md) | Planned |
-| 14 | [Backup, Recovery & Disaster Recovery](docs/14-backup-disaster-recovery/index.md) | Planned |
-| 15 | [Incident Response](docs/15-incident-response/index.md) | Planned |
+| 12 | [Cryptography & Secrets Management](docs/12-cryptography-secrets/index.md) | Draft / Authoring Complete — 10 checklists, 60 controls |
+| 13 | [Logging, Monitoring & SIEM](docs/13-logging-monitoring/index.md) | Draft / Authoring Complete — 12 checklists, 72 controls |
+| 14 | [Backup, Recovery & Disaster Recovery](docs/14-backup-disaster-recovery/index.md) | Draft / Authoring Complete — 11 checklists, 66 controls |
+| 15 | [Incident Response](docs/15-incident-response/index.md) | Draft / Authoring Complete — 12 checklists, 72 controls |
 | 16 | [Email, DNS & Domain Security](docs/16-email-dns-domain-security/index.md) | Planned |
 | 17 | [Endpoint Security](docs/17-endpoint-security/index.md) | Planned |
 | 18 | [Mobile Security](docs/18-mobile-security/index.md) | Planned |
@@ -151,10 +151,12 @@ Profiles assemble controls from multiple domains for a specific environment. The
 the **original control identifiers** rather than repeating control text, so there is exactly
 one authoritative statement of each requirement in the repository.
 
-Planned profiles: production server · internet-facing web application · public API service ·
-Linux production server · Windows production server · enterprise network · cloud environment ·
-SaaS multi-tenant platform · Docker host · Kubernetes cluster · production database ·
-CI/CD environment · security operations environment.
+All **13 composite environment profiles** (`production-server`,
+`internet-facing-web-application`, `public-api-service`, `linux-production-server`,
+`windows-production-server`, `enterprise-network`, `cloud-environment`,
+`saas-multi-tenant-platform`, `docker-host`, `kubernetes-cluster`, `production-database`,
+`cicd-environment`, `security-operations-environment`) and **10 technology profiles** are
+authored at `Draft / Authoring Complete`.
 
 See [`docs/profiles/index.md`](docs/profiles/index.md).
 
@@ -169,12 +171,24 @@ The relationship is typed, and is never a claim of equivalence.
 | `Partial` | One covers part of the other. The scope difference is recorded. |
 | `Related` | Same topic, different or non-overlapping obligations. The difference is recorded. |
 
-Planned mappings: OWASP ASVS · OWASP Top 10 · OWASP API Security Top 10 · OWASP WSTG ·
-OWASP MASVS · NIST CSF · NIST SP 800-53 · NIST SSDF · CIS Controls · CIS Benchmarks.
+**Active mappings (424 rows across 7 CSVs):** OWASP ASVS 5.0.0 · OWASP Top 10:2025 · OWASP API
+Security Top 10:2023 · OWASP WSTG v4.2 · NIST CSF 2.0 · NIST SP 800-53 Rev. 5 · NIST SSDF
+v1.1. Planned mappings: OWASP MASVS · CIS Controls · CIS Benchmarks.
 
 See [`docs/mappings/index.md`](docs/mappings/index.md).
 
 ## How to use the checklists
+
+### Quick navigation matrix by role
+
+| Practitioner role | Start with domains | Recommended environment profiles |
+|---|---|---|
+| System / Infrastructure SRE | [03 Server & OS](docs/03-server-os-security/index.md), [14 Backup & DR](docs/14-backup-disaster-recovery/index.md) | [`production-server.md`](docs/profiles/production-server.md), [`linux-production-server.md`](docs/profiles/linux-production-server.md), [`windows-production-server.md`](docs/profiles/windows-production-server.md) |
+| Network Security Engineer | [02 Network](docs/02-network-security/index.md), [12 Cryptography](docs/12-cryptography-secrets/index.md) | [`enterprise-network.md`](docs/profiles/enterprise-network.md), [`cisco-catalyst-switching.md`](docs/profiles/cisco-catalyst-switching.md) |
+| Application / API Developer | [04 Web App](docs/04-web-application-security/index.md), [05 API](docs/05-api-web-services-security/index.md), [12 Cryptography](docs/12-cryptography-secrets/index.md) | [`internet-facing-web-application.md`](docs/profiles/internet-facing-web-application.md), [`public-api-service.md`](docs/profiles/public-api-service.md) |
+| Cloud / Kubernetes / DevSecOps | [07 Cloud](docs/07-cloud-security/index.md), [08 Containers](docs/08-container-orchestration-security/index.md), [09 DevSecOps](docs/09-devsecops-security/index.md) | [`cloud-environment.md`](docs/profiles/cloud-environment.md), [`kubernetes-cluster.md`](docs/profiles/kubernetes-cluster.md), [`cicd-environment.md`](docs/profiles/cicd-environment.md) |
+| Identity / Database Administrator | [10 IAM](docs/10-identity-access-security/index.md), [06 Database](docs/06-database-security/index.md) | [`saas-multi-tenant-platform.md`](docs/profiles/saas-multi-tenant-platform.md), [`production-database.md`](docs/profiles/production-database.md) |
+| SOC Analyst / Incident Responder | [13 Logging & SIEM](docs/13-logging-monitoring/index.md), [15 Incident Response](docs/15-incident-response/index.md) | [`security-operations-environment.md`](docs/profiles/security-operations-environment.md) |
 
 **For an assessor**
 
@@ -423,27 +437,35 @@ normal vulnerability disclosure process.
 
 ## Project status
 
-**Version 0.9.0 — Domains 02–09 Authoring Complete (Draft / Authoring Complete)**
-*(168 security checklist documents, 10 technology profiles, 178 total security documents, 1,350 defined controls).*
+**Pre-release (`0.10.0-draft`, Private Development) — Domains 02–10 and 12–15 Authoring Complete (Draft / Authoring Complete)**
+*(225 security checklists, 23 profiles — 13 environment and 10 technology — 248 security documents, 1,692 controls).*
 
-The foundation and eight core/advanced domains are authored and validated:
+The foundation, thirteen security domains, twenty-three profiles, and seven standards mapping files (`424` rows) are authored and validated:
 
-- **Phase 2 (Core Domains 02–06):** Network Security (17 checklists + 1 profile, 163 controls),
+- **Phase 2 (Core Domains 02–06):** Network Security (17 checklists, 163 controls),
   Server & OS Security (30 checklists, 231 controls), Web Application Security (38 checklists,
   312 controls), API & Web Services Security (20 checklists, 140 controls), and Database
   Security (15 universal checklists + 6 vendor profiles, 147 controls).
-- **Phase 3 in progress (Domains 07–09):** Cloud Security (14 universal checklists + 3
+- **Phase 3 in progress (Domains 07–10, 12–15):** Cloud Security (14 universal checklists + 3
   provider profiles, 119 controls), Container & Orchestration Security (17 checklists, 119
-  controls), and DevSecOps & Software Development Security (17 checklists, 119 controls).
+  controls), DevSecOps & Software Development Security (17 checklists, 119 controls), Identity &
+  Access Management (12 checklists, 72 controls), Cryptography & Secrets Management (10 checklists,
+  60 controls), Logging, Monitoring & SIEM (12 checklists, 72 controls), Backup, Recovery &
+  Disaster Recovery (11 checklists, 66 controls), and Incident Response (12 checklists, 72 controls).
+- **Phase 4 in progress (Profiles & Mappings):** All 13 composite environment profiles and
+  10 technology profiles authored (`Draft / Authoring Complete`); 7 mapping CSVs (`owasp-asvs.csv`,
+  `owasp-top10.csv`, `owasp-api-top10.csv`, `owasp-wstg.csv`, `nist-csf.csv`, `nist-sp-800-53.csv`,
+  `nist-ssdf.csv`) active.
 
-The control registry contains **1,351** registered identifiers (`1,350` Draft controls and `1`
-remaining reserved identifier: `IAM-MFA-001`), backed by **192** verified authoritative
-sources. Every authored control carries all eleven required fields, a verification procedure,
-expected result, evidence requirement, remediation guidance, and traceable reference. All
-checklists and profiles are at `Draft / Authoring Complete`: they pass every automated gate and
-await independent technical review before publication.
+The control registry contains **1,692** registered identifiers (`1,692` Draft controls, `0`
+remaining reserved identifiers), backed by **202** verified authoritative sources (`Required`:
+1,423 · `Recommended`: 246 · `Advanced`: 23; `Manual`: 837 · `Automated`: 732 · `Hybrid`: 123).
+Every authored control carries all eleven required fields, a verification procedure, expected
+result, evidence requirement, remediation guidance, and traceable reference. All checklists and
+profiles remain at `Draft / Authoring Complete` and private/unreleased until remaining domains
+(`01, 11, 16–20`) and independent technical reviews conclude.
 
-Domain 10 (10 · Identity & Access Management) continues next.
+Domain 11 (11 · Data Protection & Privacy) continues next.
 
 ## Roadmap
 

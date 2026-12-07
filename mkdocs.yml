@@ -73,7 +73,7 @@ extra:
   # this with:
   #   version:
   #     provider: mike
-  version: "0.9.0"
+  version: "0.10.0-draft"
   social:
     - icon: fontawesome/brands/github
       link: "https://github.com/NaaBTech/naab-security-checklist"
@@ -123,6 +123,8 @@ markdown_extensions:
   - pymdownx.tilde
 
 nav:
+# GENERATED FILE — do not edit by hand.
+# Regenerate with: py -3 scripts/build-nav.py --print
 - Home: index.md
 - Overview: 00-overview/index.md
 - Authoring a Checklist: 00-overview/contributing-checklist.md
@@ -227,22 +229,22 @@ nav:
       - API Authentication: 05-api-web-services-security/api-authentication.md
       - API Authorization: 05-api-web-services-security/api-authorization.md
       - API Gateway Security: 05-api-web-services-security/api-gateway-security.md
-      - API Inventory and Exposure Management: 05-api-web-services-security/api-inventory-exposure.md
+      - API Inventory and Exposure Management Security Checklist: 05-api-web-services-security/api-inventory-exposure.md
       - API Key Management: 05-api-web-services-security/api-key-management.md
-      - API Versioning and Deprecation: 05-api-web-services-security/api-versioning-deprecation.md
+      - API Versioning and Deprecation Security Checklist: 05-api-web-services-security/api-versioning-deprecation.md
       - Broken Function Level Authorization (BFLA): 05-api-web-services-security/broken-function-level-authorization.md
       - Broken Object Level Authorization (BOLA): 05-api-web-services-security/broken-object-level-authorization.md
       - GraphQL Security: 05-api-web-services-security/graphql-security.md
       - gRPC Security: 05-api-web-services-security/grpc-security.md
-      - API Input Validation: 05-api-web-services-security/input-validation.md
+      - API Input Validation Security Checklist: 05-api-web-services-security/input-validation.md
       - JSON Web Token Security: 05-api-web-services-security/jwt-security.md
       - OAuth 2.0 Security: 05-api-web-services-security/oauth2-security.md
       - OpenID Connect Security: 05-api-web-services-security/openid-connect-security.md
-      - API Output Filtering and BOPLA: 05-api-web-services-security/output-filtering.md
-      - Rate Limiting and Throttling: 05-api-web-services-security/rate-limiting-throttling.md
+      - API Output Filtering and BOPLA Security Checklist: 05-api-web-services-security/output-filtering.md
+      - Rate Limiting and Throttling Security Checklist: 05-api-web-services-security/rate-limiting-throttling.md
       - REST API Security: 05-api-web-services-security/rest-api-security.md
       - SOAP Web Services Security: 05-api-web-services-security/soap-web-services-security.md
-      - Third-Party API Integration Security: 05-api-web-services-security/third-party-api-integration.md
+      - Third-Party API Integration Security Checklist: 05-api-web-services-security/third-party-api-integration.md
       - Webhook Security: 05-api-web-services-security/webhook-security.md
   - 06 · Database Security:
       - Overview: 06-database-security/index.md
@@ -307,35 +309,92 @@ nav:
       - Runtime Threat Detection Checklist: 08-container-orchestration-security/runtime-threat-detection.md
   - 09 · DevSecOps & Software Development Security:
       - Overview: 09-devsecops-security/index.md
-      - Secure Software Development Lifecycle Checklist: 09-devsecops-security/secure-software-development-lifecycle.md
-      - Secure Coding Checklist: 09-devsecops-security/secure-coding.md
-      - Source Code Security Checklist: 09-devsecops-security/source-code-security.md
-      - Git Repository Security Checklist: 09-devsecops-security/git-repository-security.md
-      - Code Review Security Checklist: 09-devsecops-security/code-review-security.md
-      - Secrets Scanning Checklist: 09-devsecops-security/secrets-scanning.md
-      - CI/CD Pipeline Security Checklist: 09-devsecops-security/ci-cd-pipeline-security.md
-      - Build Environment Security Checklist: 09-devsecops-security/build-environment-security.md
-      - Infrastructure as Code Security Checklist: 09-devsecops-security/infrastructure-as-code-security.md
-      - Static Application Security Testing Checklist: 09-devsecops-security/static-application-security-testing.md
-      - Dynamic Application Security Testing Checklist: 09-devsecops-security/dynamic-application-security-testing.md
-      - Software Composition Analysis Checklist: 09-devsecops-security/software-composition-analysis.md
-      - Dependency Security Checklist: 09-devsecops-security/dependency-security.md
-      - Software Bill of Materials Checklist: 09-devsecops-security/software-bill-of-materials.md
       - Artifact Integrity Checklist: 09-devsecops-security/artifact-integrity.md
+      - Build Environment Security Checklist: 09-devsecops-security/build-environment-security.md
+      - CI/CD Pipeline Security Checklist: 09-devsecops-security/ci-cd-pipeline-security.md
+      - Code Review Security Checklist: 09-devsecops-security/code-review-security.md
+      - Dependency Security Checklist: 09-devsecops-security/dependency-security.md
+      - Dynamic Application Security Testing (DAST) Checklist: 09-devsecops-security/dynamic-application-security-testing.md
+      - Git Repository Security Checklist: 09-devsecops-security/git-repository-security.md
+      - Infrastructure as Code (IaC) Security Checklist: 09-devsecops-security/infrastructure-as-code-security.md
       - Release and Deployment Security Checklist: 09-devsecops-security/release-deployment-security.md
+      - Secrets Scanning Checklist: 09-devsecops-security/secrets-scanning.md
+      - Secure Coding Standards Checklist: 09-devsecops-security/secure-coding.md
+      - Secure Software Development Lifecycle (SSDLC) Checklist: 09-devsecops-security/secure-software-development-lifecycle.md
+      - Software Bill of Materials (SBOM) Checklist: 09-devsecops-security/software-bill-of-materials.md
+      - Software Composition Analysis (SCA) Checklist: 09-devsecops-security/software-composition-analysis.md
       - Software Supply Chain Security Checklist: 09-devsecops-security/software-supply-chain-security.md
+      - Source Code Security Checklist: 09-devsecops-security/source-code-security.md
+      - Static Application Security Testing (SAST) Checklist: 09-devsecops-security/static-application-security-testing.md
   - 10 · Identity & Access Management:
       - Overview: 10-identity-access-security/index.md
+      - Access Reviews Checklist: 10-identity-access-security/access-reviews.md
+      - Account Recovery Security Checklist: 10-identity-access-security/account-recovery-security.md
+      - Attribute-Based Access Control Checklist: 10-identity-access-security/attribute-based-access-control.md
+      - Identity and Access Management Checklist: 10-identity-access-security/identity-and-access-management.md
+      - Machine Identities Checklist: 10-identity-access-security/machine-identities.md
+      - Multi-Factor Authentication Checklist: 10-identity-access-security/multi-factor-authentication.md
+      - Password Policies Checklist: 10-identity-access-security/password-policies.md
+      - Privileged Access Management Checklist: 10-identity-access-security/privileged-access-management.md
+      - Role-Based Access Control Checklist: 10-identity-access-security/role-based-access-control.md
+      - Service Accounts Checklist: 10-identity-access-security/service-accounts.md
+      - Single Sign-On Checklist: 10-identity-access-security/single-sign-on.md
+      - User Lifecycle Management Checklist: 10-identity-access-security/user-lifecycle-management.md
   - 11 · Data Protection & Privacy:
       - Overview: 11-data-privacy-security/index.md
   - 12 · Cryptography & Secrets Management:
       - Overview: 12-cryptography-secrets/index.md
+      - Certificate Management Checklist: 12-cryptography-secrets/certificate-management.md
+      - Cryptographic Algorithms Checklist: 12-cryptography-secrets/cryptographic-algorithms.md
+      - Cryptographic Configuration Auditing Checklist: 12-cryptography-secrets/cryptographic-configuration-auditing.md
+      - Encryption Key Management Checklist: 12-cryptography-secrets/encryption-key-management.md
+      - Key Rotation Checklist: 12-cryptography-secrets/key-rotation.md
+      - Password Hashing Checklist: 12-cryptography-secrets/password-hashing.md
+      - Public Key Infrastructure (PKI) Checklist: 12-cryptography-secrets/public-key-infrastructure.md
+      - Secrets Management Checklist: 12-cryptography-secrets/secrets-management.md
+      - Secure Random Number Generation Checklist: 12-cryptography-secrets/secure-random-number-generation.md
+      - TLS Configuration Checklist: 12-cryptography-secrets/tls-configuration.md
   - 13 · Logging, Monitoring & SIEM:
       - Overview: 13-logging-monitoring/index.md
+      - Alert Management Checklist: 13-logging-monitoring/alert-management.md
+      - Audit Trails Checklist: 13-logging-monitoring/audit-trails.md
+      - Centralized Logging Checklist: 13-logging-monitoring/centralized-logging.md
+      - Detection Engineering Checklist: 13-logging-monitoring/detection-engineering.md
+      - Log Access Control Checklist: 13-logging-monitoring/log-access-control.md
+      - Log Integrity Checklist: 13-logging-monitoring/log-integrity.md
+      - Log Retention Checklist: 13-logging-monitoring/log-retention.md
+      - Security Event Correlation Checklist: 13-logging-monitoring/security-event-correlation.md
+      - Security Logging Checklist: 13-logging-monitoring/security-logging.md
+      - Security Monitoring Checklist: 13-logging-monitoring/security-monitoring.md
+      - SIEM Configuration Checklist: 13-logging-monitoring/siem-configuration.md
+      - Time Synchronization Checklist: 13-logging-monitoring/time-synchronization.md
   - 14 · Backup, Recovery & Disaster Recovery:
       - Overview: 14-backup-disaster-recovery/index.md
+      - Backup Access Control Checklist: 14-backup-disaster-recovery/backup-access-control.md
+      - Backup Encryption Checklist: 14-backup-disaster-recovery/backup-encryption.md
+      - Backup Integrity Verification Checklist: 14-backup-disaster-recovery/backup-integrity-verification.md
+      - Backup Security Checklist: 14-backup-disaster-recovery/backup-security.md
+      - Backup Strategy Checklist: 14-backup-disaster-recovery/backup-strategy.md
+      - Business Continuity Checklist: 14-backup-disaster-recovery/business-continuity.md
+      - Disaster Recovery Planning Checklist: 14-backup-disaster-recovery/disaster-recovery-planning.md
+      - Immutable and Offline Backups Checklist: 14-backup-disaster-recovery/immutable-and-offline-backups.md
+      - Ransomware Recovery Checklist: 14-backup-disaster-recovery/ransomware-recovery.md
+      - Recovery Time and Recovery Point Objectives Checklist: 14-backup-disaster-recovery/recovery-time-and-rpo-objectives.md
+      - Restore Testing Checklist: 14-backup-disaster-recovery/restore-testing.md
   - 15 · Incident Response:
       - Overview: 15-incident-response/index.md
+      - Digital Forensics Checklist: 15-incident-response/digital-forensics.md
+      - Evidence Preservation Checklist: 15-incident-response/evidence-preservation.md
+      - Incident Classification Checklist: 15-incident-response/incident-classification.md
+      - Incident Communication Checklist: 15-incident-response/incident-communication.md
+      - Incident Containment Checklist: 15-incident-response/incident-containment.md
+      - Incident Detection Checklist: 15-incident-response/incident-detection.md
+      - Incident Eradication Checklist: 15-incident-response/incident-eradication.md
+      - Incident Recovery Checklist: 15-incident-response/incident-recovery.md
+      - Incident Response Planning Checklist: 15-incident-response/incident-response-planning.md
+      - Incident Triage Checklist: 15-incident-response/incident-triage.md
+      - Lessons Learned Checklist: 15-incident-response/lessons-learned.md
+      - Post-Incident Review Checklist: 15-incident-response/post-incident-review.md
   - 16 · Email, DNS & Domain Security:
       - Overview: 16-email-dns-domain-security/index.md
   - 17 · Endpoint Security:
@@ -347,8 +406,21 @@ nav:
   - 20 · Artificial Intelligence Security:
       - Overview: 20-ai-security/index.md
 - Technology & Environment Profiles:
+  - CI/CD Environment — Environment Profile: profiles/cicd-environment.md
   - Cisco Catalyst Switching — Technology Profile: profiles/cisco-catalyst-switching.md
+  - Cloud Environment — Environment Profile: profiles/cloud-environment.md
+  - Docker Host — Environment Profile: profiles/docker-host.md
+  - Enterprise Network — Environment Profile: profiles/enterprise-network.md
   - Overview: profiles/index.md
+  - Internet-Facing Web Application — Environment Profile: profiles/internet-facing-web-application.md
+  - Kubernetes Cluster — Environment Profile: profiles/kubernetes-cluster.md
+  - Linux Production Server — Environment Profile: profiles/linux-production-server.md
+  - Production Database — Environment Profile: profiles/production-database.md
+  - Production Server — Environment Profile: profiles/production-server.md
+  - Public API Service — Environment Profile: profiles/public-api-service.md
+  - SaaS Multi-Tenant Platform — Environment Profile: profiles/saas-multi-tenant-platform.md
+  - Security Operations Environment — Environment Profile: profiles/security-operations-environment.md
+  - Windows Production Server — Environment Profile: profiles/windows-production-server.md
 - Standards Mappings:
   - Overview: mappings/index.md
 - Reference Registry:
@@ -370,3 +442,4 @@ not_in_nav: |
   00-overview/decisions/adr-005-reference-registry-design.md
   00-overview/decisions/adr-006-validation-architecture.md
   00-overview/decisions/adr-007-publication-lifecycle.md
+

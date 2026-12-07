@@ -34,8 +34,25 @@ from .model import (
     REF_LINK_DEF_RE,
 )
 
-#: Opening fence for a fenced code block, e.g. `````bash``.
-FENCE_RE = re.compile(r"^\s{0,3}(?P<fence>`{3,}|~{3,})(?P<info>.*)$")
+#: Opening fence for a fenced code block, e.g. `````bash`` (may be indented inside list items).
+FENCE_RE = re.compile(r"^[ ]*(?P<fence>`{3,}|~{3,})(?P<info>.*)$")
+
+
+def match_fence_open(line: str) -> str | None:
+    """Return the fence delimiter when ``line`` opens a fenced code block.
+
+    Supports indented code fences nested inside list items. Backtick info
+    strings containing backticks are excluded per CommonMark rules so inline
+    triple-backtick spans on a single line are not mistaken for block fences.
+    """
+    match = FENCE_RE.match(line)
+    if not match:
+        return None
+    fence = match.group("fence")
+    info = match.group("info")
+    if fence[0] == "`" and "`" in info:
+        return None
+    return fence
 
 #: An ATX heading, e.g. ``## 1. Purpose``.
 ATX_HEADING_RE = re.compile(r"^\s{0,3}(?P<hashes>#{1,6})\s+(?P<text>.+?)\s*#*\s*$")
@@ -88,9 +105,9 @@ def _iter_code_and_text(lines: list[str]):
     fence: str | None = None
     for index, line in enumerate(lines):
         if fence is None:
-            match = FENCE_RE.match(line)
-            if match:
-                fence = match.group("fence")
+            opened = match_fence_open(line)
+            if opened is not None:
+                fence = opened
                 yield index, line, True
                 continue
             yield index, line, False
@@ -123,9 +140,9 @@ def _parse_headings(doc: Document, lines: list[str]) -> None:
                 fence = None
             continue
 
-        fence_match = FENCE_RE.match(line)
-        if fence_match:
-            fence = fence_match.group("fence")
+        opened = match_fence_open(line)
+        if opened is not None:
+            fence = opened
             previous_index = None
             continue
 
@@ -163,9 +180,9 @@ def _parse_links(doc: Document, lines: list[str]) -> None:
 
     for index, line in enumerate(lines):
         if fence is None:
-            fence_match = FENCE_RE.match(line)
-            if fence_match:
-                fence = fence_match.group("fence")
+            opened = match_fence_open(line)
+            if opened is not None:
+                fence = opened
                 in_code = True
                 continue
         else:
@@ -200,9 +217,24 @@ def _collect_field_bullets(lines: list[str], start: int, end: int) -> list[Field
     """
     fields: list[Field] = []
     current: Field | None = None
+    fence: str | None = None
 
     for index in range(start, end):
         raw = lines[index]
+        if fence is not None:
+            if _is_fence_end(raw, fence):
+                fence = None
+            if current is not None:
+                current.continuation_lines.append(raw)
+            continue
+
+        opened = match_fence_open(raw)
+        if opened is not None:
+            fence = opened
+            if current is not None:
+                current.continuation_lines.append(raw)
+            continue
+
         if not raw.strip():
             if current is not None:
                 current.continuation_lines.append("")

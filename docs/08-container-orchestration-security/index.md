@@ -44,6 +44,16 @@ process that produces the images, which is
 | Runtime Threat Detection | CTR-THREAT | Draft | Authoring Complete | 7 | [View](runtime-threat-detection.md) |
 | **Total** | | | | **119** | |
 
+### Summary & Quick Navigation
+
+| Metric | Details |
+|---|---|
+| **Authored documents / controls** | 17 security documents · 119 controls (`Draft / Authoring Complete`) |
+| **Priority distribution** | `Required`: 104 · `Recommended`: 15 · `Advanced`: 0 |
+| **Verification types** | `Automated`: 113 · `Hybrid`: 0 · `Manual`: 6 |
+| **Related environment profiles** | [`kubernetes-cluster.md`](../profiles/kubernetes-cluster.md), [`docker-host.md`](../profiles/docker-host.md) |
+| **Standards mappings** | [`nist-csf.csv`](../mappings/nist-csf.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv) |
+
 ## Relevant Standards
 
 | Source | Version | Relevance |

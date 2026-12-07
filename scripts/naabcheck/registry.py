@@ -58,7 +58,11 @@ def read_csv_rows(path: Path) -> list[dict[str, str]]:
         if reader.fieldnames is None:
             raise ValueError(f"CSV file has no header row: {path}")
         rows = []
-        for row in reader:
+        for index, row in enumerate(reader, start=2):
+            if None in row:
+                raise ValueError(
+                    f"CSV row {index} in {path} has extra fields (check quoting)"
+                )
             rows.append({(k or "").strip(): (v or "").strip() for k, v in row.items()})
         return rows
 

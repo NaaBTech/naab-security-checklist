@@ -1,0 +1,21 @@
+internal_control_id,external_standard,external_control_id,external_version,relationship,notes
+NET-TLS-001,OWASP Web Security Testing Guide,WSTG-CRYP-01,v4.2,Partial,WSTG-CRYP-01 tests TLS protocol versions and ciphers together. This control covers allowed TLS protocol versions specifically.
+NET-TLS-002,OWASP Web Security Testing Guide,WSTG-CRYP-01,v4.2,Partial,WSTG-CRYP-01 tests TLS protocol versions and cipher suites. This control covers forward-secret authenticated-encryption cipher suites.
+WEB-ACCTABUSE-001,OWASP Web Security Testing Guide,WSTG-ATHN-02,v4.2,Related,WSTG-ATHN-02 checks for default accounts whereas this control checks against account and username enumeration responses.
+WEB-AUTH-001,OWASP Web Security Testing Guide,WSTG-ATHN-01,v4.2,Partial,WSTG-ATHN-01 tests encrypted transport of authentication credentials. This control covers broader authentication requirements including transport protection.
+WEB-BROWSERSEC-001,OWASP Web Security Testing Guide,WSTG-CONF-07,v4.2,Related,WSTG-CONF-07 focuses on HTTP Strict Transport Security headers while this control focuses on Content Security Policy configuration.
+WEB-CMDTEMPL-002,OWASP Web Security Testing Guide,WSTG-INPV-01,v4.2,Related,WSTG-INPV-01 targets reflected XSS validation while this control covers OS command input validation under the same input-validation discipline.
+WEB-COOKIE-001,OWASP Web Security Testing Guide,WSTG-SESS-02,v4.2,Partial,"WSTG-SESS-02 evaluates all security cookie flags (Secure, HttpOnly, SameSite, and scope). This control verifies the Secure attribute."
+WEB-COOKIE-002,OWASP Web Security Testing Guide,WSTG-SESS-02,v4.2,Partial,WSTG-SESS-02 evaluates all cookie attributes. This control verifies the HttpOnly attribute on session cookies.
+WEB-COOKIE-003,OWASP Web Security Testing Guide,WSTG-SESS-02,v4.2,Partial,WSTG-SESS-02 evaluates cookie security flags. This control verifies the SameSite attribute.
+WEB-CSRF-001,OWASP Web Security Testing Guide,WSTG-SESS-05,v4.2,Partial,WSTG-SESS-05 evaluates end-to-end CSRF protections. This control specifically covers anti-CSRF token presence.
+WEB-CSRF-002,OWASP Web Security Testing Guide,WSTG-SESS-05,v4.2,Partial,WSTG-SESS-05 evaluates full CSRF validation. This control covers server-side CSRF token verification.
+WEB-OBJAUTHZ-002,OWASP Web Security Testing Guide,WSTG-ATHZ-02,v4.2,Direct,Both verify that function-level authorization schemas cannot be bypassed by unprivileged callers.
+WEB-OBJAUTHZ-003,OWASP Web Security Testing Guide,WSTG-ATHZ-04,v4.2,Direct,Both specifically test and prevent Insecure Direct Object References (IDOR).
+WEB-OBJAUTHZ-004,OWASP Web Security Testing Guide,WSTG-ATHZ-03,v4.2,Partial,WSTG-ATHZ-03 covers both horizontal and vertical privilege escalation. This control covers horizontal access control specifically.
+WEB-OBJAUTHZ-005,OWASP Web Security Testing Guide,WSTG-ATHZ-03,v4.2,Partial,WSTG-ATHZ-03 covers both vertical and horizontal privilege escalation. This control covers vertical access control specifically.
+WEB-OUTENC-002,OWASP Web Security Testing Guide,WSTG-INPV-01,v4.2,Partial,WSTG-INPV-01 specifically tests reflected XSS vectors. This control covers XSS prevention more broadly across application contexts.
+WEB-SESS-001,OWASP Web Security Testing Guide,WSTG-SESS-01,v4.2,Partial,WSTG-SESS-01 inspects session token randomness and lifecycle schema. This control enforces secure session creation.
+WEB-SESS-002,OWASP Web Security Testing Guide,WSTG-SESS-01,v4.2,Partial,WSTG-SESS-01 tests session identifier entropy and predictability. This control enforces minimum cryptographic entropy in session IDs.
+WEB-SESSCTRL-001,OWASP Web Security Testing Guide,WSTG-SESS-06,v4.2,Partial,WSTG-SESS-06 checks session termination and logout invalidation. This control addresses inactivity timeouts alongside explicit logout.
+WEB-SQLI-001,OWASP Web Security Testing Guide,WSTG-INPV-05,v4.2,Partial,WSTG-INPV-05 tests for SQL injection across inputs. This control requires parameterized queries as the primary preventive control.

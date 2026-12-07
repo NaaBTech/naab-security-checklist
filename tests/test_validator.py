@@ -1468,3 +1468,70 @@ def test_orphaned_documents_counts_reference_links(tmp_path: Path) -> None:
     report = Report()
     check_orphaned_documents(tmp_path, docs, report)
     assert "ORPHAN-DOCUMENT" not in codes(report)
+
+
+def test_indented_fenced_code_blocks_are_exempt_from_prose_checks(tmp_path: Path) -> None:
+    """Indented fenced code blocks inside list items do not trigger prose checks."""
+    body = _sample_checklist_doc("| NET-SAMPLE-001 | Enforce TLS | Required | `NOT-TESTED` |").replace(
+        "  1. Inspect configuration.\n",
+        (
+            "  1. Inspect configuration with an indented block:\n\n"
+            "     ```bash\n"
+            "     # Heading-like comment must not pollute document headings\n"
+            "     aws securityhub get-findings --filters '{\"SeverityLabel\":[{\"Value\":\"CRITICAL\"}]}' "
+            "--endpoint-url https://unregistered.example.invalid/v1/extra/long/path/exceeding/one/hundred/forty/chars\n"
+            "     ```\n"
+        ),
+    )
+    doc = parse(tmp_path, "docs/02-network-security/sample-indented.md", body)
+    assert all(level != 1 or text != "Heading-like comment must not pollute document headings" for level, text, _ in doc.headings)
+    assert all("unregistered.example.invalid" not in url for url, _ in doc.bare_urls)
+
+    report = Report()
+    check_markdown_hygiene(tmp_path, {doc.rel_path: doc}, report)
+    assert "PLACEHOLDER-SLOT" not in codes(report)
+    assert "MD-LONG-LINE" not in codes(report)
+
+
+def test_control_title_similarity_checks(tmp_path: Path) -> None:
+    """Duplicate and near-duplicate titles within a domain code are flagged; cross-domain is allowed."""
+    doc_a = parse(
+        tmp_path,
+        "docs/04-web-application-security/a.md",
+        _sample_checklist_doc("| NET-SAMPLE-001 | Enforce TLS | Required | `NOT-TESTED` |").replace(
+            "NET-SAMPLE-001 Enforce TLS",
+            "WEB-AAA-001 Enforce Session Idle Timeout Controls",
+        ),
+    )
+    doc_dup = parse(
+        tmp_path,
+        "docs/04-web-application-security/b.md",
+        _sample_checklist_doc("| NET-SAMPLE-001 | Enforce TLS | Required | `NOT-TESTED` |").replace(
+            "NET-SAMPLE-001 Enforce TLS",
+            "WEB-BBB-001 Enforce Session Idle Timeout Controls",
+        ),
+    )
+    doc_sim = parse(
+        tmp_path,
+        "docs/04-web-application-security/c.md",
+        _sample_checklist_doc("| NET-SAMPLE-001 | Enforce TLS | Required | `NOT-TESTED` |").replace(
+            "NET-SAMPLE-001 Enforce TLS",
+            "WEB-CCC-001 Enforce Session Idle Timeout Expiration Controls",
+        ),
+    )
+    doc_other_domain = parse(
+        tmp_path,
+        "docs/05-api-web-services-security/d.md",
+        _sample_checklist_doc("| NET-SAMPLE-001 | Enforce TLS | Required | `NOT-TESTED` |").replace(
+            "NET-SAMPLE-001 Enforce TLS",
+            "API-DDD-001 Enforce Session Idle Timeout Controls",
+        ),
+    )
+    docs = {d.rel_path: d for d in (doc_a, doc_dup, doc_sim, doc_other_domain)}
+    report = Report()
+    check_control_ids(docs, {}, report)
+    dup_files = {f.file for f in report.findings if f.code == "CONTROL-DUPLICATE-TITLE"}
+    sim_files = {f.file for f in report.findings if f.code == "CONTROL-SIMILAR-TITLE"}
+    assert "docs/04-web-application-security/b.md" in dup_files
+    assert "docs/04-web-application-security/c.md" in sim_files
+    assert "docs/05-api-web-services-security/d.md" not in dup_files | sim_files

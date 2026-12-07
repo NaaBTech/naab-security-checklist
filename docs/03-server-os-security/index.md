@@ -94,6 +94,16 @@ The checklists in this domain are at `Draft` / `Authoring Complete`. They are no
 [contributing-checklist.md](../00-overview/contributing-checklist.md), and that review has not
 happened yet. Passing the automated validation does not promote a checklist.
 
+### Summary & Quick Navigation
+
+| Metric | Details |
+|---|---|
+| **Authored documents / controls** | 30 security documents · 231 controls (`Draft / Authoring Complete`) |
+| **Priority distribution** | `Required`: 223 · `Recommended`: 8 · `Advanced`: 0 |
+| **Verification types** | `Automated`: 0 · `Hybrid`: 0 · `Manual`: 231 |
+| **Related environment profiles** | [`production-server.md`](../profiles/production-server.md), [`linux-production-server.md`](../profiles/linux-production-server.md), [`windows-production-server.md`](../profiles/windows-production-server.md) |
+| **Standards mappings** | [`nist-csf.csv`](../mappings/nist-csf.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv) |
+
 ## Relevant Standards
 
 | Source | Version | Relevance |

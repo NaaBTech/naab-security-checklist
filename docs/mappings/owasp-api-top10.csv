@@ -1,0 +1,44 @@
+internal_control_id,external_standard,external_control_id,external_version,relationship,notes
+API-AUTH-001,OWASP API Security Top 10,API2:2023,2023,Partial,API2:2023 covers authentication weaknesses across token and credential validation. This control enforces mandatory authentication on non-public endpoints.
+API-AUTH-002,OWASP API Security Top 10,API2:2023,2023,Partial,API2:2023 covers credential exposure in authentication flows. This control restricts credential transport to approved HTTP headers over encrypted transport.
+API-AUTH-003,OWASP API Security Top 10,API2:2023,2023,Partial,API2:2023 covers machine and client authentication hardening. This control requires mutual TLS for high-privilege system-to-system integrations.
+API-AUTHZ-001,OWASP API Security Top 10,API5:2023,2023,Partial,API5:2023 addresses missing function-level authorization checks. This control requires a fail-closed default authorization posture across API endpoints.
+API-AUTHZ-002,OWASP API Security Top 10,API5:2023,2023,Partial,API5:2023 highlights missing role and policy enforcement on sensitive functions. This control enforces explicit RBAC and ABAC evaluation before handler execution.
+API-BFLA-001,OWASP API Security Top 10,API5:2023,2023,Direct,Both require strict segregation and authorization enforcement on administrative and high-privilege API endpoints.
+API-BFLA-002,OWASP API Security Top 10,API5:2023,2023,Direct,Both require validating user privilege against each HTTP method to prevent broken function-level authorization.
+API-BFLA-003,OWASP API Security Top 10,API5:2023,2023,Partial,API5:2023 covers privilege escalation through exposed functions. This control specifically mitigates functional parameter manipulation.
+API-BOLA-001,OWASP API Security Top 10,API1:2023,2023,Direct,Both require object-level authorization verification on every data access using the authenticated subject context.
+API-BOLA-002,OWASP API Security Top 10,API1:2023,2023,Partial,API1:2023 covers cross-user object access. This control enforces data-tier tenancy scoping and query partitioning.
+API-BOLA-003,OWASP API Security Top 10,API1:2023,2023,Related,Predictable identifiers increase IDOR discoverability under API1:2023; this control mitigates enumeration without replacing authorization checks.
+API-GATEWAY-001,OWASP API Security Top 10,API8:2023,2023,Partial,API8:2023 addresses API security configuration across the stack. This control enforces centralized gateway policy and ingress routing.
+API-GATEWAY-002,OWASP API Security Top 10,API8:2023,2023,Partial,API8:2023 includes exposing internal services directly. This control isolates backends so all external traffic passes through the gateway.
+API-GATEWAY-004,OWASP API Security Top 10,API8:2023,2023,Partial,API8:2023 requires strong TLS configuration across API endpoints. This control enforces centralized gateway TLS termination and cipher hardening.
+API-GATEWAY-006,OWASP API Security Top 10,API4:2023,2023,Partial,API4:2023 addresses unrestricted resource consumption. This control covers edge rate limiting and connection throttling at the gateway.
+API-GRAPHQL-001,OWASP API Security Top 10,API4:2023,2023,Partial,API4:2023 covers resource exhaustion via nested or abusive API queries. This control limits GraphQL query depth.
+API-GRAPHQL-002,OWASP API Security Top 10,API4:2023,2023,Partial,API4:2023 addresses unbounded query execution costs. This control enforces GraphQL query complexity and cost analysis.
+API-GRAPHQL-003,OWASP API Security Top 10,API8:2023,2023,Partial,API8:2023 warns against exposing unnecessary metadata and debug features. This control restricts GraphQL schema introspection by context.
+API-INPUT-001,OWASP API Security Top 10,API8:2023,2023,Partial,API8:2023 includes missing schema validation for incoming payloads. This control enforces contract and schema-first input validation.
+API-INPUT-003,OWASP API Security Top 10,API4:2023,2023,Partial,API4:2023 covers unrestricted payload sizes and request resource consumption. This control bounds request payloads and headers.
+API-INVENTORY-001,OWASP API Security Top 10,API9:2023,2023,Direct,Both require maintaining a centralized and current machine-readable inventory of exposed API endpoints and versions.
+API-INVENTORY-002,OWASP API Security Top 10,API9:2023,2023,Direct,Both require continuous discovery to detect shadow and undocumented APIs exposed outside governance.
+API-INVENTORY-003,OWASP API Security Top 10,API9:2023,2023,Direct,Both require identifying and decommissioning deprecated or zombie API versions that remain reachable.
+API-JWT-001,OWASP API Security Top 10,API2:2023,2023,Partial,API2:2023 covers weak token verification in authentication. This control enforces explicit algorithm allowlisting and rejection of 'none'.
+API-JWT-002,OWASP API Security Top 10,API2:2023,2023,Partial,API2:2023 covers token signature bypass vulnerabilities. This control prevents asymmetric-to-HMAC key and algorithm confusion.
+API-OAUTH2-001,OWASP API Security Top 10,API2:2023,2023,Partial,API2:2023 addresses broken authorization-code authentication flows. This control enforces PKCE for OAuth 2.0 flows.
+API-OAUTH2-003,OWASP API Security Top 10,API2:2023,2023,Partial,API2:2023 includes token theft via open redirectors. This control enforces exact OAuth 2.0 redirect URI matching.
+API-OUTPUT-001,OWASP API Security Top 10,API3:2023,2023,Direct,Both require serializing explicit DTO schemas so sensitive internal object properties are not exposed to API callers.
+API-OUTPUT-002,OWASP API Security Top 10,API3:2023,2023,Direct,Both explicitly address mass assignment by binding only allowlisted properties on incoming API requests.
+API-OUTPUT-003,OWASP API Security Top 10,API3:2023,2023,Partial,API3:2023 covers property-level read and write authorization. This control enforces dynamic field projection per caller privilege.
+API-RATELIMIT-001,OWASP API Security Top 10,API4:2023,2023,Direct,Both require enforcing tiered rate limits and quotas to prevent API resource exhaustion and automated abuse.
+API-RATELIMIT-001,OWASP API Security Top 10,API6:2023,2023,Partial,API6:2023 requires anti-automation defenses on sensitive business flows. Tiered rate limiting supports this control alongside workflow limits.
+API-RATELIMIT-002,OWASP API Security Top 10,API4:2023,2023,Partial,API4:2023 addresses burst traffic abuse. This control specifies rate-limiting algorithms and burst handling.
+API-REST-001,OWASP API Security Top 10,API6:2023,2023,Related,Strict HTTP method semantics support predictable API state transitions relevant to protecting sensitive business flows under API6:2023.
+API-SOAP-001,OWASP API Security Top 10,API8:2023,2023,Partial,API8:2023 includes disabling insecure XML parser features. This control disables XXE and DTD processing for SOAP endpoints.
+API-THIRDPARTY-001,OWASP API Security Top 10,API10:2023,2023,Partial,API10:2023 covers unsafe interactions with external APIs. This control isolates and secures credentials used for third-party API integrations.
+API-THIRDPARTY-002,OWASP API Security Top 10,API7:2023,2023,Direct,Both require outbound egress filtering and destination allowlisting on server-initiated requests to prevent SSRF.
+API-THIRDPARTY-003,OWASP API Security Top 10,API10:2023,2023,Direct,Both require strict schema validation and sanitization of data consumed from third-party APIs before internal processing.
+API-VERSION-001,OWASP API Security Top 10,API9:2023,2023,Partial,API9:2023 highlights tracking API versions across their lifecycle. This control mandates explicit immutable API versioning.
+API-VERSION-002,OWASP API Security Top 10,API9:2023,2023,Partial,API9:2023 covers sunsetting old versions in an orderly way. This control covers deprecation signaling via RFC 9745.
+API-VERSION-003,OWASP API Security Top 10,API9:2023,2023,Partial,API9:2023 covers communicating retirement timelines for older APIs. This control covers Sunset header signaling via RFC 8594.
+API-WEBHOOK-001,OWASP API Security Top 10,API2:2023,2023,Partial,API2:2023 requires authenticating external event senders. This control enforces HMAC signature verification on inbound webhooks.
+API-WEBHOOK-002,OWASP API Security Top 10,API2:2023,2023,Partial,API2:2023 addresses token and request replay in machine integrations. This control validates webhook timestamps to reject replays.

@@ -1,6 +1,6 @@
 # 14 · Backup, Recovery & Disaster Recovery
 
-**Status:** Planned
+**Status:** Draft
 
 ## Scope
 
@@ -20,19 +20,30 @@ the relevant platform checklist and referenced here.
 
 ## Planned Checklists
 
-| Checklist | Checklist ID | Status |
-|---|---|---|
-| Backup Strategy | `BDR-STRATEGY` | Planned |
-| Backup Security | `BDR-SECURITY` | Planned |
-| Backup Encryption | `BDR-ENCRYPTION` | Planned |
-| Backup Access Control | `BDR-ACCESS` | Planned |
-| Immutable and Offline Backups | `BDR-IMMUTABLE` | Planned |
-| Backup Integrity Verification | `BDR-INTEGRITY` | Planned |
-| Restore Testing | `BDR-RESTORE` | Planned |
-| Disaster Recovery Planning | `BDR-DR` | Planned |
-| Business Continuity | `BDR-BCM` | Planned |
-| Recovery Time and Recovery Point Objectives | `BDR-RTO` | Planned |
-| Ransomware Recovery | `BDR-RANSOMWARE` | Planned |
+| Checklist | Checklist ID | Status | Review state | Controls | Document |
+|---|---|---|---|---|---|
+| Backup Strategy | `BDR-STRATEGY` | Draft | Authoring Complete | 6 | [View](backup-strategy.md) |
+| Backup Security | `BDR-SECURITY` | Draft | Authoring Complete | 6 | [View](backup-security.md) |
+| Backup Encryption | `BDR-ENCRYPTION` | Draft | Authoring Complete | 6 | [View](backup-encryption.md) |
+| Backup Access Control | `BDR-ACCESS` | Draft | Authoring Complete | 6 | [View](backup-access-control.md) |
+| Immutable and Offline Backups | `BDR-IMMUTABLE` | Draft | Authoring Complete | 6 | [View](immutable-and-offline-backups.md) |
+| Backup Integrity Verification | `BDR-INTEGRITY` | Draft | Authoring Complete | 6 | [View](backup-integrity-verification.md) |
+| Restore Testing | `BDR-RESTORE` | Draft | Authoring Complete | 6 | [View](restore-testing.md) |
+| Disaster Recovery Planning | `BDR-DR` | Draft | Authoring Complete | 6 | [View](disaster-recovery-planning.md) |
+| Business Continuity | `BDR-BCM` | Draft | Authoring Complete | 6 | [View](business-continuity.md) |
+| Recovery Time and Recovery Point Objectives | `BDR-RTO` | Draft | Authoring Complete | 6 | [View](recovery-time-and-rpo-objectives.md) |
+| Ransomware Recovery | `BDR-RANSOMWARE` | Draft | Authoring Complete | 6 | [View](ransomware-recovery.md) |
+| **Total** | | | | **66** | |
+
+### Summary & Quick Navigation
+
+| Metric | Details |
+|---|---|
+| **Authored documents / controls** | 11 security documents · 66 controls (`Draft / Authoring Complete`) |
+| **Priority distribution** | `Required`: 48 · `Recommended`: 16 · `Advanced`: 2 |
+| **Verification types** | `Automated`: 18 · `Hybrid`: 22 · `Manual`: 26 |
+| **Related environment profiles** | [`production-database.md`](../profiles/production-database.md), [`production-server.md`](../profiles/production-server.md) |
+| **Standards mappings** | [`nist-csf.csv`](../mappings/nist-csf.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv) |
 
 ## Relevant Standards
 
@@ -40,10 +51,10 @@ the relevant platform checklist and referenced here.
 |---|---|---|
 | NIST SP 800-34 Rev. 1 | 2010 | Contingency planning guide — continuity, recovery and backup concepts. |
 | NIST SP 800-53 Rev. 5 | Release 5.2.0 | CP (Contingency Planning) family: CP-9 System Backup, CP-10 Recovery and Reconstitution, CP-11 Alternate Processing. |
-| NIST SP 800-88 Rev. 1 | 2017 | Media sanitisation for backup media. |
+| NIST SP 800-88 Rev. 2 | Sep 2025 | Media sanitisation (Clear, Purge, Destroy) for backup and storage media. |
 | NIST CSF 2.0 | — | The Recover function and its outcomes. |
 | CIS Controls | v8.1 | Data backup and recovery safeguards, including the requirement to test restoration. |
-| OWASP ASVS | v5.0.0 | V5.3 File Storage — backup storage requirements for uploaded content. |
+| OWASP ASVS | v5.0.0 | V5.3 File Storage and V11.3 Encryption Algorithms — storage and cryptographic requirements. |
 | BSI / national implementations | current | Where an applicable national implementation of the SP 800-34 concepts exists, it is cited by name. |
 
 ## Development Notes

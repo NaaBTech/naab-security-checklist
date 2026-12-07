@@ -57,3 +57,30 @@ NET-DEV-017,NIST Cybersecurity Framework,PR.IR-01,2.0,Partial,PR.IR-01 requires 
 NET-DEV-018,NIST Cybersecurity Framework,PR.IR-01,2.0,Partial,PR.IR-01 requires that networks and environments be protected from unauthorized logical access and usage. This control addresses the isolation of hosts within a broadcast domain.
 NET-DEV-019,NIST Cybersecurity Framework,PR.IR-01,2.0,Partial,PR.IR-01 requires that networks and environments be protected from unauthorized logical access and usage. This control addresses the separation of the management plane from the forwarding plane.
 NET-DEV-020,NIST Cybersecurity Framework,PR.IR-01,2.0,Partial,PR.IR-01 requires that networks and environments be protected from unauthorized logical access and usage. This control addresses the restriction of the SNMP agent to the management interface.
+BDR-INTEGRITY-001,NIST Cybersecurity Framework,RC.RP-03,2.0,Direct,Both require verifying cryptographic integrity of backups and restoration assets prior to use during recovery.
+BDR-RESTORE-001,NIST Cybersecurity Framework,PR.DS-11,2.0,Partial,"PR.DS-11 requires creating, protecting, maintaining, and testing backups. This control mandates scheduled end-to-end restore drills."
+BDR-STRATEGY-001,NIST Cybersecurity Framework,PR.DS-11,2.0,Partial,PR.DS-11 covers establishing backup coverage across data assets. This control covers backup inventory and scope classification.
+CLD-ARCH-001,NIST Cybersecurity Framework,PR.IR-01,2.0,Partial,PR.IR-01 protects environments via logical segmentation. This control enforces multi-account cloud segmentation boundaries.
+CLD-IAM-001,NIST Cybersecurity Framework,PR.AA-01,2.0,Partial,PR.AA-01 requires managing identities and credentials across systems. This control governs centralized enterprise cloud identity architecture.
+CRY-KM-001,NIST Cybersecurity Framework,PR.DS-01,2.0,Partial,PR.DS-01 covers protecting data at rest including key safeguards. This control defines cryptographic key lifecycle policy and ownership.
+CRY-TLS-001,NIST Cybersecurity Framework,PR.DS-02,2.0,Partial,PR.DS-02 protects data in transit broadly. This control establishes the organizational TLS version baseline.
+CTR-DOCKER-001,NIST Cybersecurity Framework,PR.PS-01,2.0,Partial,PR.PS-01 covers configuration hardening baselines. This control hardens Docker daemon TLS mutual authentication and socket exposure.
+DB-ACCESS-001,NIST Cybersecurity Framework,PR.AA-01,2.0,Partial,PR.AA-01 requires managing accounts and removing default credentials. This control mandates default database account lockdown.
+DEV-SUPPLY-001,NIST Cybersecurity Framework,GV.SC-07,2.0,Partial,GV.SC-07 manages third-party and supply chain risk. This control requires end-to-end SLSA build provenance.
+IAM-CORE-001,NIST Cybersecurity Framework,PR.AA-01,2.0,Direct,Both require maintaining a centralized authoritative directory managing authorized identities and credentials.
+IAM-MFA-001,NIST Cybersecurity Framework,PR.AA-03,2.0,Direct,Both require authenticating interactive users with strong multi-factor mechanisms.
+IAM-PAM-002,NIST Cybersecurity Framework,PR.AA-05,2.0,Partial,PR.AA-05 governs least-privilege access permissions. This control enforces just-in-time elevation and eliminates standing administrative privileges.
+IAM-REVIEWS-001,NIST Cybersecurity Framework,PR.AA-05,2.0,Partial,PR.AA-05 requires periodic review of authorizations. This control establishes scheduled access certification campaigns.
+IR-CLASSIFICATION-001,NIST Cybersecurity Framework,RS.MA-03,2.0,Direct,Both require standardizing incident categorization and severity prioritization schemas.
+IR-CONTAINMENT-001,NIST Cybersecurity Framework,RS.MI-01,2.0,Direct,Both require containing active incidents promptly through pre-authorized network isolation procedures.
+IR-ERADICATION-001,NIST Cybersecurity Framework,RS.MI-02,2.0,Direct,Both require eradicating root causes and attacker artifacts prior to returning systems to production.
+IR-PLANNING-001,NIST Cybersecurity Framework,RS.MA-01,2.0,Direct,Both require maintaining and executing an authorized incident response charter and coordinated response plan.
+IR-RECOVERY-001,NIST Cybersecurity Framework,RC.RP-01,2.0,Partial,RC.RP-01 covers executing recovery procedures after incidents. This control mandates verified clean backup selection before restoration.
+IR-TRIAGE-001,NIST Cybersecurity Framework,RS.MA-02,2.0,Direct,Both require validating and triaging incoming alerts to separate true incidents from benign activity.
+LNX-HARDEN-001,NIST Cybersecurity Framework,PR.PS-02,2.0,Partial,PR.PS-02 covers maintaining supported software releases. This control verifies supported Linux distribution and kernel currency.
+LOG-CENTRAL-001,NIST Cybersecurity Framework,PR.PS-04,2.0,Partial,PR.PS-04 ensures audit log records are generated and retained for monitoring. This control mandates out-of-band centralized log aggregation.
+LOG-CORRELATION-001,NIST Cybersecurity Framework,DE.AE-03,2.0,Direct,Both require correlating security event telemetry across multiple identity and network sources.
+LOG-DETECTION-001,NIST Cybersecurity Framework,DE.AE-02,2.0,Partial,DE.AE-02 analyzes potentially adverse events. This control establishes peer-reviewed detection-as-code rules.
+SRV-AUDIT-001,NIST Cybersecurity Framework,PR.PS-04,2.0,Direct,Both require enabling host operating system audit record generation across covered servers.
+WEB-AUTHZ-002,NIST Cybersecurity Framework,PR.AA-05,2.0,Partial,PR.AA-05 requires enforcing least-privilege access permissions. This control mandates default-deny authorization in web applications.
+WND-AD-001,NIST Cybersecurity Framework,PR.AA-01,2.0,Partial,PR.AA-01 covers managing directory identities and infrastructure. This control mandates hardening Active Directory Domain Controllers.

@@ -44,6 +44,16 @@ requirements of the resulting artefact are specified in
 | Software Supply Chain Security | `DEV-SUPPLY` | Draft | Authoring Complete | 7 | [View](software-supply-chain-security.md) |
 | **Total** | | | | **119** | |
 
+### Summary & Quick Navigation
+
+| Metric | Details |
+|---|---|
+| **Authored documents / controls** | 17 security documents · 119 controls (`Draft / Authoring Complete`) |
+| **Priority distribution** | `Required`: 93 · `Recommended`: 25 · `Advanced`: 1 |
+| **Verification types** | `Automated`: 101 · `Hybrid`: 0 · `Manual`: 18 |
+| **Related environment profiles** | [`cicd-environment.md`](../profiles/cicd-environment.md), [`public-api-service.md`](../profiles/public-api-service.md) |
+| **Standards mappings** | [`nist-ssdf.csv`](../mappings/nist-ssdf.csv), [`owasp-top10.csv`](../mappings/owasp-top10.csv) |
+
 ## Relevant Standards
 
 | Source | Version | Relevance |

@@ -53,6 +53,16 @@ totaling 17 security documents and 119 controls:
 | Google Cloud Platform Profile | `CLD-GCP` | Draft | Authoring Complete | 7 | [View](gcp-profile.md) |
 | **Domain Total** | | | | **119** | |
 
+### Summary & Quick Navigation
+
+| Metric | Details |
+|---|---|
+| **Authored documents / controls** | 17 security documents · 119 controls (`Draft / Authoring Complete`) |
+| **Priority distribution** | `Required`: 109 · `Recommended`: 10 · `Advanced`: 0 |
+| **Verification types** | `Automated`: 116 · `Hybrid`: 0 · `Manual`: 3 |
+| **Related environment profiles** | [`cloud-environment.md`](../profiles/cloud-environment.md), [`saas-multi-tenant-platform.md`](../profiles/saas-multi-tenant-platform.md) |
+| **Standards mappings** | [`nist-csf.csv`](../mappings/nist-csf.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv) |
+
 ## Relevant Standards
 
 | Source | Version | Relevance |

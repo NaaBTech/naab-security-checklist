@@ -72,9 +72,10 @@ have been confirmed against the original source, and whose controls are verified
 
 ## Phase 3 — Advanced Security Domains
 
-**Status: in progress.** Three domains (07 Cloud, 08 Container & Orchestration, 09 DevSecOps)
-are authored at `Draft / Authoring Complete` (1,350 cumulative controls across Domains
-02–09); twelve domains (01, 10–20) remain planned, starting with Domain 10.
+**Status: in progress.** Eight domains (07 Cloud, 08 Container & Orchestration, 09 DevSecOps,
+10 IAM, 12 Cryptography, 13 Logging & SIEM, 14 Backup & DR, 15 Incident Response) are authored at
+`Draft / Authoring Complete` (1,692 cumulative controls across Domains 02–10 and 12–15); seven
+domains (01, 11, 16–20) remain planned, starting with Domain 11 (Data Protection & Privacy).
 
 **Domain accounting.** The knowledge base has **20 security domains** in total. **5** are
 developed at full depth in Phase 2 and **15** follow in Phase 3. No domain is merged into
@@ -93,12 +94,12 @@ page, and the two phases together account for all 20.
 | 07 · Cloud Security | [`../07-cloud-security/index.md`](../07-cloud-security/index.md) | Draft / Authoring Complete (14 checklists + 3 profiles, 119 controls) |
 | 08 · Container & Orchestration Security | [`../08-container-orchestration-security/index.md`](../08-container-orchestration-security/index.md) | Draft / Authoring Complete (17 checklists, 119 controls) |
 | 09 · DevSecOps & Software Development Security | [`../09-devsecops-security/index.md`](../09-devsecops-security/index.md) | Draft / Authoring Complete (17 checklists, 119 controls) |
-| 10 · Identity & Access Management | [`../10-identity-access-security/index.md`](../10-identity-access-security/index.md) | Planned (next) |
-| 11 · Data Protection & Privacy | [`../11-data-privacy-security/index.md`](../11-data-privacy-security/index.md) | Planned |
-| 12 · Cryptography & Secrets Management | [`../12-cryptography-secrets/index.md`](../12-cryptography-secrets/index.md) | Planned |
-| 13 · Logging, Monitoring & SIEM | [`../13-logging-monitoring/index.md`](../13-logging-monitoring/index.md) | Planned |
-| 14 · Backup, Recovery & Disaster Recovery | [`../14-backup-disaster-recovery/index.md`](../14-backup-disaster-recovery/index.md) | Planned |
-| 15 · Incident Response | [`../15-incident-response/index.md`](../15-incident-response/index.md) | Planned |
+| 10 · Identity & Access Management | [`../10-identity-access-security/index.md`](../10-identity-access-security/index.md) | Draft / Authoring Complete (12 checklists, 72 controls) |
+| 11 · Data Protection & Privacy | [`../11-data-privacy-security/index.md`](../11-data-privacy-security/index.md) | Planned (next) |
+| 12 · Cryptography & Secrets Management | [`../12-cryptography-secrets/index.md`](../12-cryptography-secrets/index.md) | Draft / Authoring Complete (10 checklists, 60 controls) |
+| 13 · Logging, Monitoring & SIEM | [`../13-logging-monitoring/index.md`](../13-logging-monitoring/index.md) | Draft / Authoring Complete (12 checklists, 72 controls) |
+| 14 · Backup, Recovery & Disaster Recovery | [`../14-backup-disaster-recovery/index.md`](../14-backup-disaster-recovery/index.md) | Draft / Authoring Complete (11 checklists, 66 controls) |
+| 15 · Incident Response | [`../15-incident-response/index.md`](../15-incident-response/index.md) | Draft / Authoring Complete (12 checklists, 72 controls) |
 | 16 · Email, DNS & Domain Security | [`../16-email-dns-domain-security/index.md`](../16-email-dns-domain-security/index.md) | Planned |
 | 17 · Endpoint Security | [`../17-endpoint-security/index.md`](../17-endpoint-security/index.md) | Planned |
 | 18 · Mobile Security | [`../18-mobile-security/index.md`](../18-mobile-security/index.md) | Planned |
@@ -112,7 +113,9 @@ establishes the control identifiers and reference patterns they will follow.
 
 ## Phase 4 — Profiles and Standards Mappings
 
-**Status: planned.**
+**Status: in progress.** All 13 composite environment profiles and 10 technology profiles are
+authored at `Draft / Authoring Complete`; 7 standards mapping files (`424` rows) cover Domains
+02–15 (`owasp-masvs.csv`, `cis-controls.csv`, and `cis-benchmarks.csv` remain planned).
 
 ### Environment and technology profiles
 

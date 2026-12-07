@@ -1,6 +1,6 @@
 # Technology & Environment Profiles
 
-**Status:** In progress — ten technology profiles are authored at `Draft / Authoring Complete`; environment profiles remain planned.
+**Status:** In progress — all 13 composite environment profiles and 10 technology profiles are authored at `Draft / Authoring Complete`.
 
 ## What a profile is
 
@@ -30,20 +30,40 @@ This is enforced by review and by the validator, which rejects a control identif
 referenced but not defined. It matters because a requirement that exists in two places
 eventually exists in two versions, and the reader cannot tell which one was assessed.
 
-## Planned profiles
+## Quick navigation by role and stack
+
+| Role or target stack | Start with profile | Supporting profiles |
+|---|---|---|
+| Infrastructure / Linux & Windows SRE | [`production-server.md`](production-server.md) | [`linux-production-server.md`](linux-production-server.md), [`windows-production-server.md`](windows-production-server.md) |
+| Web / API Engineering & AppSec | [`internet-facing-web-application.md`](internet-facing-web-application.md) | [`public-api-service.md`](public-api-service.md), [`saas-multi-tenant-platform.md`](saas-multi-tenant-platform.md) |
+| Cloud & Platform Architecture | [`cloud-environment.md`](cloud-environment.md) | [`aws-profile.md`](../07-cloud-security/aws-profile.md), [`azure-profile.md`](../07-cloud-security/azure-profile.md), [`gcp-profile.md`](../07-cloud-security/gcp-profile.md) |
+| Containers & Kubernetes | [`kubernetes-cluster.md`](kubernetes-cluster.md) | [`docker-host.md`](docker-host.md), [`cicd-environment.md`](cicd-environment.md) |
+| Network Engineering | [`enterprise-network.md`](enterprise-network.md) | [`cisco-catalyst-switching.md`](cisco-catalyst-switching.md) |
+| Database Engineering | [`production-database.md`](production-database.md) | [`postgresql-profile.md`](../06-database-security/postgresql-profile.md), [`mysql-profile.md`](../06-database-security/mysql-profile.md), [`mssql-profile.md`](../06-database-security/mssql-profile.md) |
+| DevSecOps & Software Supply Chain | [`cicd-environment.md`](cicd-environment.md) | [`kubernetes-cluster.md`](kubernetes-cluster.md), [`cloud-environment.md`](cloud-environment.md) |
+| SOC, SIEM & Incident Response | [`security-operations-environment.md`](security-operations-environment.md) | [`enterprise-network.md`](enterprise-network.md), [`cloud-environment.md`](cloud-environment.md) |
+
+## Authored environment profiles
+
+The following thirteen composite environment profiles assemble existing controls across authored
+domains (`02`–`10`, `12`–`15`) and note any remaining planned-domain dependencies (`01`, `11`,
+`17`, `19`) explicitly:
 
 | Profile | Covers | Primary domains | Status |
 |---|---|---|---|
-| `production-server` | A general-purpose production server | 02, 03, 06, 12, 13 | Planned |
-| `internet-facing-web-application` | A web application reachable from the internet | 02, 04, 05, 10, 12, 13 | Planned |
-| `public-api-service` | A documented, publicly consumed API | 02, 05, 10, 12, 13 | Planned |
-| `linux-production-server` | A Linux production host | 03 (LNX, SRV), 06, 12, 13 | Planned |
-| `windows-production-server` | A Windows Server production host | 03 (WND, SRV), 06, 12, 13 | Planned |
-| `enterprise-network` | An enterprise internal network | 02, 10, 13, 19 | Planned |
-| `cloud-environment` | A public cloud environment | 02, 07, 10, 12, 13 | Planned |
-| `saas-multi-tenant-platform` | A multi-tenant SaaS platform | 04, 05, 07, 10, 11 | Planned |
-| `docker-host` | A host running Docker workloads | 03, 08, 12 | Planned |
-| `kubernetes-cluster` | A Kubernetes cluster | 08, 10, 12, 13 | Planned |
+| [`production-server.md`](production-server.md) | General-purpose production servers | 02, 03, 10, 12, 13, 14, 15 | Draft / Authoring Complete |
+| [`internet-facing-web-application.md`](internet-facing-web-application.md) | Web applications reachable from the internet | 02, 04, 05, 10, 12, 13, 15 | Draft / Authoring Complete |
+| [`public-api-service.md`](public-api-service.md) | Documented, publicly consumed APIs | 02, 05, 09, 10, 12, 13, 15 | Draft / Authoring Complete |
+| [`linux-production-server.md`](linux-production-server.md) | Linux production hosts | 02, 03 (`LNX`, `SRV`), 10, 12, 13, 14, 15 | Draft / Authoring Complete |
+| [`windows-production-server.md`](windows-production-server.md) | Windows Server production hosts | 02, 03 (`WND`), 10, 12, 13, 14, 15 | Draft / Authoring Complete |
+| [`enterprise-network.md`](enterprise-network.md) | Enterprise internal and edge networks | 02, 10, 12, 13, 15 | Draft / Authoring Complete |
+| [`cloud-environment.md`](cloud-environment.md) | Public cloud landing zones and workloads | 07, 09, 10, 12, 13, 14, 15 | Draft / Authoring Complete |
+| [`saas-multi-tenant-platform.md`](saas-multi-tenant-platform.md) | Multi-tenant SaaS applications and platforms | 04, 05, 06, 07, 10, 12, 13, 14, 15 | Draft / Authoring Complete |
+| [`docker-host.md`](docker-host.md) | Hosts running Docker Engine containers | 03 (`LNX`), 08, 09, 10, 12, 13, 15 | Draft / Authoring Complete |
+| [`kubernetes-cluster.md`](kubernetes-cluster.md) | Managed and self-hosted Kubernetes clusters | 02, 08, 10, 12, 13, 15 | Draft / Authoring Complete |
+| [`production-database.md`](production-database.md) | Production relational and NoSQL databases | 02, 03, 06, 10, 12, 13, 14, 15 | Draft / Authoring Complete |
+| [`cicd-environment.md`](cicd-environment.md) | Source control, build, and deployment pipelines | 08, 09, 10, 12, 13 | Draft / Authoring Complete |
+| [`security-operations-environment.md`](security-operations-environment.md) | SIEM, detection engineering, and IR tooling | 10, 13, 14, 15 | Draft / Authoring Complete |
 
 ## Authored technology profiles
 
@@ -63,15 +83,7 @@ independent technical review before publication):
 | [`azure-profile.md`](../07-cloud-security/azure-profile.md) | Microsoft Azure cloud environments | 07 (`CLD-AZURE`) | Draft / Authoring Complete |
 | [`gcp-profile.md`](../07-cloud-security/gcp-profile.md) | Google Cloud Platform environments | 07 (`CLD-GCP`) | Draft / Authoring Complete |
 
-Additional planned multi-domain environment profiles:
-
-| Profile | Covers | Primary domains | Status |
-|---|---|---|---|
-| `production-database` | A production database platform | 06, 12, 13, 14 | Planned |
-| `cicd-environment` | A CI/CD environment | 09, 10, 12, 13 | Planned |
-| `security-operations-environment` | A SOC or security operations platform | 13, 15, 19 | Planned |
-
-Profiles are written in **Phase 4**, after the Phase 2 checklists they reference exist.
+Profiles are written after the checklists they reference exist.
 Writing a profile before its controls do would produce dangling references and a profile
 that cannot be assessed.
 

@@ -51,6 +51,16 @@ see [04 · Web Application Security](../04-web-application-security/index.md).
 | Third-Party API Integration Security | `API-THIRDPARTY` | Draft | Authoring Complete | 6 | [third-party-api-integration.md](third-party-api-integration.md) |
 | **Total** | | | | **140** | |
 
+### Summary & Quick Navigation
+
+| Metric | Details |
+|---|---|
+| **Authored documents / controls** | 20 security documents · 140 controls (`Draft / Authoring Complete`) |
+| **Priority distribution** | `Required`: 121 · `Recommended`: 19 · `Advanced`: 0 |
+| **Verification types** | `Automated`: 122 · `Hybrid`: 0 · `Manual`: 18 |
+| **Related environment profiles** | [`public-api-service.md`](../profiles/public-api-service.md), [`internet-facing-web-application.md`](../profiles/internet-facing-web-application.md) |
+| **Standards mappings** | [`owasp-api-top10.csv`](../mappings/owasp-api-top10.csv), [`owasp-asvs.csv`](../mappings/owasp-asvs.csv) |
+
 ## Relevant Standards
 
 | Source | Version | Relevance |

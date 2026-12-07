@@ -247,7 +247,7 @@ performed against a test account only.
   Sheet_ —
   <https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html>
 
-### WEB-ERRLOG-005 Sensitive Data Is Not Written to Logs
+### WEB-ERRLOG-005 Error Logs Exclude Sensitive Data
 
 - **Requirement:** The application enforces, for each category of data it
   handles, whether that data may be logged: credentials, payment details and
@@ -448,7 +448,7 @@ performed against a test account only.
 | WEB-ERRLOG-002 | Exceptions Are Managed So the Application Fails Securely | Required | NOT-TESTED | | | | |
 | WEB-ERRLOG-003 | Error Responses Disclose No Internal System Data | Required | NOT-TESTED | | | | |
 | WEB-ERRLOG-004 | Stack Traces Are Suppressed in All Responses | Required | NOT-TESTED | | | | |
-| WEB-ERRLOG-005 | Sensitive Data Is Not Written to Logs | Required | NOT-TESTED | | | | |
+| WEB-ERRLOG-005 | Error Logs Exclude Sensitive Data | Required | NOT-TESTED | | | | |
 | WEB-ERRLOG-006 | Error Pages Are Customised and Contain No Default Content | Required | NOT-TESTED | | | | |
 | WEB-ERRLOG-007 | Debug Mode Is Disabled in Production | Required | NOT-TESTED | | | | |
 | WEB-ERRLOG-008 | The Application Fails Secure (Fail-Closed) by Default | Required | NOT-TESTED | | | | |

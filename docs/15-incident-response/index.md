@@ -1,6 +1,6 @@
 # 15 · Incident Response
 
-**Status:** Planned
+**Status:** Draft
 
 ## Scope
 
@@ -25,20 +25,31 @@ see [13 · Logging, Monitoring & SIEM](../13-logging-monitoring/index.md).
 
 ## Planned Checklists
 
-| Checklist | Checklist ID | Status |
-|---|---|---|
-| Incident Response Planning | `IR-PLANNING` | Planned |
-| Incident Detection | `IR-DETECTION` | Planned |
-| Incident Classification | `IR-CLASSIFICATION` | Planned |
-| Incident Triage | `IR-TRIAGE` | Planned |
-| Incident Containment | `IR-CONTAINMENT` | Planned |
-| Incident Eradication | `IR-ERADICATION` | Planned |
-| Incident Recovery | `IR-RECOVERY` | Planned |
-| Digital Forensics | `IR-FORENSICS` | Planned |
-| Evidence Preservation | `IR-EVIDENCE` | Planned |
-| Incident Communication | `IR-COMMUNICATION` | Planned |
-| Post-Incident Review | `IR-PIR` | Planned |
-| Lessons Learned | `IR-LESSONS` | Planned |
+| Checklist | Checklist ID | Status | Review state | Controls | Document |
+|---|---|---|---|---|---|
+| Incident Response Planning | `IR-PLANNING` | Draft | Authoring Complete | 6 | [View](incident-response-planning.md) |
+| Incident Detection | `IR-DETECTION` | Draft | Authoring Complete | 6 | [View](incident-detection.md) |
+| Incident Classification | `IR-CLASSIFICATION` | Draft | Authoring Complete | 6 | [View](incident-classification.md) |
+| Incident Triage | `IR-TRIAGE` | Draft | Authoring Complete | 6 | [View](incident-triage.md) |
+| Incident Containment | `IR-CONTAINMENT` | Draft | Authoring Complete | 6 | [View](incident-containment.md) |
+| Incident Eradication | `IR-ERADICATION` | Draft | Authoring Complete | 6 | [View](incident-eradication.md) |
+| Incident Recovery | `IR-RECOVERY` | Draft | Authoring Complete | 6 | [View](incident-recovery.md) |
+| Digital Forensics | `IR-FORENSICS` | Draft | Authoring Complete | 6 | [View](digital-forensics.md) |
+| Evidence Preservation | `IR-EVIDENCE` | Draft | Authoring Complete | 6 | [View](evidence-preservation.md) |
+| Incident Communication | `IR-COMMUNICATION` | Draft | Authoring Complete | 6 | [View](incident-communication.md) |
+| Post-Incident Review | `IR-PIR` | Draft | Authoring Complete | 6 | [View](post-incident-review.md) |
+| Lessons Learned | `IR-LESSONS` | Draft | Authoring Complete | 6 | [View](lessons-learned.md) |
+| **Total** | | | | **72** | |
+
+### Summary & Quick Navigation
+
+| Metric | Details |
+|---|---|
+| **Authored documents / controls** | 12 security documents · 72 controls (`Draft / Authoring Complete`) |
+| **Priority distribution** | `Required`: 45 · `Recommended`: 18 · `Advanced`: 9 |
+| **Verification types** | `Automated`: 14 · `Hybrid`: 22 · `Manual`: 36 |
+| **Related environment profiles** | [`security-operations-environment.md`](../profiles/security-operations-environment.md), [`cloud-environment.md`](../profiles/cloud-environment.md) |
+| **Standards mappings** | [`nist-csf.csv`](../mappings/nist-csf.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv) |
 
 ## Relevant Standards
 

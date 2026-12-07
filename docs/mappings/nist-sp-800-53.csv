@@ -98,3 +98,34 @@ NET-DEV-017,NIST SP 800-53 Security and Privacy Controls,AC-3,5.2.0,Partial,"AC-
 NET-DEV-018,NIST SP 800-53 Security and Privacy Controls,SC-7,5.2.0,Partial,"SC-7 requires that managed interfaces be restricted. This control addresses the isolation of hosts within a single broadcast domain, which SC-7 does not enumerate."
 NET-DEV-019,NIST SP 800-53 Security and Privacy Controls,SC-7,5.2.0,Partial,"SC-7 requires that managed interfaces be restricted. This control addresses the separation of the management plane from the forwarding plane, which SC-7 does not enumerate."
 NET-DEV-020,NIST SP 800-53 Security and Privacy Controls,SC-7,5.2.0,Partial,"SC-7 requires that managed interfaces be restricted. This control addresses the restriction of the SNMP agent to the management interface, which SC-7 does not enumerate."
+BDR-ENCRYPTION-001,NIST SP 800-53 Security and Privacy Controls,SC-28,5.2.0,Partial,SC-28 protects information confidentiality at rest broadly. This control enforces authenticated encryption for backup archives.
+BDR-RESTORE-001,NIST SP 800-53 Security and Privacy Controls,CP-4,5.2.0,Partial,CP-4 mandates testing contingency plans periodically. This control requires scheduled full-medium restore drills.
+BDR-STRATEGY-001,NIST SP 800-53 Security and Privacy Controls,CP-9,5.2.0,Partial,CP-9 governs system backups of user and system data. This control mandates data inventory and backup scope classification.
+BDR-DR-001,NIST SP 800-53 Security and Privacy Controls,CP-2,5.2.0,Partial,CP-2 requires maintaining an organizational contingency plan. This control mandates documented system-level disaster recovery runbooks.
+BDR-DR-002,NIST SP 800-53 Security and Privacy Controls,CP-7,5.2.0,Direct,Both require establishing geographically separated alternate processing sites capable of supporting critical workloads.
+BDR-RANSOMWARE-001,NIST SP 800-53 Security and Privacy Controls,CP-10,5.2.0,Partial,CP-10 covers system recovery to a known secure state. This control addresses Tier-Zero clean-room identity forest recovery.
+CLD-ARCH-002,NIST SP 800-53 Security and Privacy Controls,CM-2,5.2.0,Partial,CM-2 covers configuration baselines. This control enforces centralized cloud Service Control Policies and guardrails.
+CRY-ALGO-001,NIST SP 800-53 Security and Privacy Controls,SC-13,5.2.0,Direct,Both mandate FIPS/NIST-approved cryptographic algorithms and authenticated encryption modes.
+CRY-KM-001,NIST SP 800-53 Security and Privacy Controls,SC-12,5.2.0,Direct,"Both require formal cryptographic key lifecycle establishment, management, and ownership."
+CRY-PKI-001,NIST SP 800-53 Security and Privacy Controls,SC-17,5.2.0,Partial,SC-17 governs PKI certificate issuance and policies. This control mandates offline air-gapped Root CA isolation.
+CTR-DOCKER-001,NIST SP 800-53 Security and Privacy Controls,CM-6,5.2.0,Partial,CM-6 mandates enforcing hardened configuration settings. This control hardens Docker daemon TLS authentication and socket exposure.
+DB-ACCESS-001,NIST SP 800-53 Security and Privacy Controls,IA-5,5.2.0,Partial,IA-5 governs authenticator management including prohibiting default credentials. This control locks down default database accounts.
+DEV-SUPPLY-001,NIST SP 800-53 Security and Privacy Controls,SR-3,5.2.0,Partial,SR-3 covers supply chain risk management processes. This control requires SLSA build provenance generation across CI/CD pipelines.
+IAM-CORE-001,NIST SP 800-53 Security and Privacy Controls,AC-2,5.2.0,Partial,AC-2 governs full account lifecycle management. This control establishes a centralized authoritative identity directory.
+IAM-CORE-002,NIST SP 800-53 Security and Privacy Controls,IA-4,5.2.0,Direct,Both require issuing unique non-shared principal identifiers across systems to ensure individual accountability.
+IAM-MFA-001,NIST SP 800-53 Security and Privacy Controls,IA-2,5.2.0,Direct,Both require enforcing multi-factor authentication for interactive privileged and non-privileged access.
+IAM-PAM-002,NIST SP 800-53 Security and Privacy Controls,AC-6,5.2.0,Partial,AC-6 enforces least privilege across accounts. This control enforces just-in-time elevation with zero standing administrative access.
+IAM-RBAC-002,NIST SP 800-53 Security and Privacy Controls,AC-5,5.2.0,Direct,Both require separation of duties constraints preventing conflicting entitlement combinations.
+IR-COMMUNICATION-002,NIST SP 800-53 Security and Privacy Controls,IR-6,5.2.0,Partial,IR-6 requires reporting incidents per defined timelines. This control verifies tested escalation and on-call communication directories.
+IR-CONTAINMENT-001,NIST SP 800-53 Security and Privacy Controls,IR-4,5.2.0,Partial,IR-4 covers full incident handling including containment. This control defines pre-authorized network quarantine procedures.
+IR-PLANNING-001,NIST SP 800-53 Security and Privacy Controls,IR-8,5.2.0,Direct,"Both mandate an approved incident response policy, charter, and plan."
+LNX-HARDEN-004,NIST SP 800-53 Security and Privacy Controls,AC-3,5.2.0,Partial,AC-3 enforces approved access authorizations. This control enforces Mandatory Access Control (SELinux/AppArmor) on Linux hosts.
+LOG-CENTRAL-001,NIST SP 800-53 Security and Privacy Controls,AU-9,5.2.0,Partial,AU-9 requires protecting audit logs from alteration. This control mandates out-of-band centralized log aggregation.
+LOG-INTEGRITY-001,NIST SP 800-53 Security and Privacy Controls,AU-9,5.2.0,Direct,Both mandate protecting stored audit logs from modification or deletion using immutable append-only controls.
+LOG-RETENTION-001,NIST SP 800-53 Security and Privacy Controls,AU-11,5.2.0,Direct,Both require retaining audit records according to tiered policy and legal investigation minimums.
+LOG-SECURITY-001,NIST SP 800-53 Security and Privacy Controls,AU-2,5.2.0,Direct,Both require inventorying and selecting auditable security events across all infrastructure layers.
+LOG-SECURITY-004,NIST SP 800-53 Security and Privacy Controls,AU-3,5.2.0,Direct,"Both require audit records to contain structured metadata identifying who, what, when, where, and outcome."
+LOG-TIME-001,NIST SP 800-53 Security and Privacy Controls,AU-8,5.2.0,Direct,Both require synchronizing system clocks across log producers against authoritative time sources.
+SRV-AUDIT-001,NIST SP 800-53 Security and Privacy Controls,AU-2,5.2.0,Partial,AU-2 covers audit event selection across the organization. This control enables the host OS audit facility.
+WEB-AUTHZ-002,NIST SP 800-53 Security and Privacy Controls,AC-3,5.2.0,Partial,AC-3 enforces logical access policies. This control mandates default-deny authorization in web applications.
+WND-AD-001,NIST SP 800-53 Security and Privacy Controls,CM-6,5.2.0,Partial,CM-6 mandates secure configuration settings. This control hardens Windows Active Directory Domain Controllers.

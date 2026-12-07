@@ -64,6 +64,16 @@ This domain does **not** cover the API-only surface; see
 | Web Threat Modeling | WEB-THREAT | Draft | Authoring Complete | 7 | [web-threat-modeling.md](web-threat-modeling.md) |
 | **Total** | | | | **312** | |
 
+### Summary & Quick Navigation
+
+| Metric | Details |
+|---|---|
+| **Authored documents / controls** | 38 security documents · 312 controls (`Draft / Authoring Complete`) |
+| **Priority distribution** | `Required`: 288 · `Recommended`: 24 · `Advanced`: 0 |
+| **Verification types** | `Automated`: 1 · `Hybrid`: 10 · `Manual`: 301 |
+| **Related environment profiles** | [`internet-facing-web-application.md`](../profiles/internet-facing-web-application.md), [`saas-multi-tenant-platform.md`](../profiles/saas-multi-tenant-platform.md) |
+| **Standards mappings** | [`owasp-asvs.csv`](../mappings/owasp-asvs.csv), [`owasp-top10.csv`](../mappings/owasp-top10.csv), [`owasp-wstg.csv`](../mappings/owasp-wstg.csv) |
+
 ## Relevant Standards
 
 | Source | Version | Relevance |

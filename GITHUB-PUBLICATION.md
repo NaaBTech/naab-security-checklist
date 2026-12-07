@@ -55,8 +55,10 @@ Replace `<OWNER>` with your GitHub username or organization.
 ## Important Notes
 
 - Remote `origin` is configured for `https://github.com/NaaBTech/naab-security-checklist.git`. Do not force push.
-- Do not create a public repository without an explicit visibility decision.
+- **Hold Public Release Until Ready:** Keep the repository private and all checklists/profiles at `Draft` (never cut public GitHub releases or switch repository visibility to public) until:
+  1. All remaining planned domains (`01`, `11`, `16`–`20`) are authored.
+  2. Independent technical review promotes target checklists from `Authoring Complete` to `Published`.
+  3. All 8 strict validation gates (`validate-checklists.py --strict`, `pytest`, `mkdocs build --strict`, `check-markdown.py`, `check-links.py`, `build-registry.py --check`, `build-nav.py --check`, `check-workflows.py`) pass cleanly.
 - All commit history must be preserved.
-- The `.invalid` email in Git author identity may affect GitHub attribution.
-  Configure a valid email with `git config user.email "your@email.com"` for
-  future commits.
+- Author identity checks: active commits use the configured local identity (`git config user.name` / `git config user.email`); older Phase 0–3 bootstrap commits retain `.invalid` metadata in history. Verify `git config user.email` before any release tag.
+- Line endings are normalized to LF (`\n`) via `.gitattributes` across Markdown, CSV, YAML, and Python files.

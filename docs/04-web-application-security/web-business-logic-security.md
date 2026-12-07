@@ -256,7 +256,7 @@ without explicit approval.
   The server must persist only `item` and `quantity`, and must reject or ignore
   `price`, `status` and `ownerId`.
 
-### WEB-BIZLOGIC-005 Parameter Tampering Is Prevented
+### WEB-BIZLOGIC-005 Business-Outcome Parameter Tampering Is Prevented
 
 - **Requirement:** Values that determine the outcome of a business operation —
   prices, quantities, discounts, identifiers, totals, and flags — are derived or
@@ -463,7 +463,7 @@ without explicit approval.
 | WEB-BIZLOGIC-002 | Workflow Bypass Is Prevented | Required | NOT-TESTED | | | | |
 | WEB-BIZLOGIC-003 | State Transitions Are Validated | Required | NOT-TESTED | | | | |
 | WEB-BIZLOGIC-004 | Mass Assignment Is Prevented | Required | NOT-TESTED | | | | |
-| WEB-BIZLOGIC-005 | Parameter Tampering Is Prevented | Required | NOT-TESTED | | | | |
+| WEB-BIZLOGIC-005 | Business-Outcome Parameter Tampering Is Prevented | Required | NOT-TESTED | | | | |
 | WEB-BIZLOGIC-006 | Business Rules Are Enforced | Required | NOT-TESTED | | | | |
 | WEB-BIZLOGIC-007 | Transaction Integrity Is Maintained | Required | NOT-TESTED | | | | |
 | WEB-BIZLOGIC-008 | Business Logic Is Tested | Recommended | NOT-TESTED | | | | |

@@ -12,6 +12,55 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **Domains 10, 12, 13, 14, and 15 — Core Phase 3 Expansion (57 checklists, 342 controls; Draft / Authoring Complete).**
+  Promoted the final reserved identifier (`IAM-MFA-001`) and authored five core operational domains,
+  bringing repository totals to 225 checklists, 23 profiles (13 composite environment + 10 technology),
+  248 security documents, and 1,692 defined and registered controls (`0` Reserved):
+  - **Domain 10 — Identity & Access Management:** 12 checklists (`IAM-CORE`, `IAM-MFA`, `IAM-SSO`,
+    `IAM-PASSWORD`, `IAM-PAM`, `IAM-RBAC`, `IAM-ABAC`, `IAM-LIFECYCLE`, `IAM-SERVICE`, `IAM-MACHINE`,
+    `IAM-REVIEWS`, `IAM-RECOVERY`), 72 controls.
+  - **Domain 12 — Cryptography & Secrets Management:** 10 checklists (`CRY-ALGO`, `CRY-KM`, `CRY-CERT`,
+    `CRY-TLS`, `CRY-PKI`, `CRY-SECRETS`, `CRY-ROTATION`, `CRY-HASHING`, `CRY-RANDOM`, `CRY-AUDIT`), 60 controls.
+  - **Domain 13 — Logging, Monitoring & SIEM:** 12 checklists (`LOG-SECURITY`, `LOG-AUDIT`, `LOG-CENTRAL`,
+    `LOG-INTEGRITY`, `LOG-RETENTION`, `LOG-MONITORING`, `LOG-SIEM`, `LOG-ALERTS`, `LOG-CORRELATION`,
+    `LOG-TIME`, `LOG-ACCESS`, `LOG-DETECTION`), 72 controls.
+  - **Domain 14 — Backup, Recovery & Disaster Recovery:** 11 checklists (`BDR-STRATEGY`, `BDR-SECURITY`,
+    `BDR-ENCRYPTION`, `BDR-ACCESS`, `BDR-IMMUTABLE`, `BDR-INTEGRITY`, `BDR-RESTORE`, `BDR-DR`,
+    `BDR-BCM`, `BDR-RTO`, `BDR-RANSOMWARE`), 66 controls.
+  - **Domain 15 — Incident Response:** 12 checklists (`IR-PLANNING`, `IR-DETECTION`, `IR-CLASSIFICATION`,
+    `IR-TRIAGE`, `IR-CONTAINMENT`, `IR-ERADICATION`, `IR-RECOVERY`, `IR-FORENSICS`, `IR-EVIDENCE`,
+    `IR-COMMUNICATION`, `IR-PIR`, `IR-LESSONS`), 72 controls aligned to NIST SP 800-61 Rev. 3.
+- **Composite Environment Profiles (`docs/profiles/`).** Authored all 13 planned cross-domain environment
+  profiles (`production-server.md`, `internet-facing-web-application.md`, `public-api-service.md`,
+  `linux-production-server.md`, `windows-production-server.md`, `enterprise-network.md`,
+  `cloud-environment.md`, `saas-multi-tenant-platform.md`, `docker-host.md`, `kubernetes-cluster.md`,
+  `production-database.md`, `cicd-environment.md`, `security-operations-environment.md`) referencing
+  authoritative control IDs without duplicating requirement text.
+- **Standards Mappings Expansion (`docs/mappings/`).** Added four new mapping CSVs (`owasp-top10.csv`
+  49 rows, `owasp-api-top10.csv` 43 rows, `owasp-wstg.csv` 20 rows, `nist-ssdf.csv` 21 rows) and
+  expanded `owasp-asvs.csv` (76 rows), `nist-csf.csv` (85 rows), and `nist-sp-800-53.csv` (130 rows)
+  to cover Domains 02–15 (**424 rows total** across 7 active mapping files).
+- **Authoritative Sources (`docs/references/source-registry.csv`).** Registered nine additional verified
+  standards (`FIPS 140-3`, `NIST SP 800-57 Part 2 Rev. 1`, `SP 800-88 Rev. 2`, `SP 800-86`,
+  `SP 800-101 Rev. 1`, `IETF RFC 4086`, `RFC 5280`, `W3C WebAuthn Level 3`, `FIDO CTAP2`), bringing
+  verified sources to **202**.
+- **Summary Metrics & Role Navigation.** Added knowledge-base summaries and role-based quick-navigation
+  matrices to `README.md`, `docs/index.md`, `docs/profiles/index.md`, and all 13 authored domain indexes.
+
+### Changed
+
+- **Parser & Validator Enhancements (`scripts/naabcheck/`, `tests/test_validator.py`).**
+  - Supported indented fenced code blocks inside list items (`parser.py`) so multi-line verification
+    commands with `#` comments, JSON brackets, and API URLs stay isolated from prose hygiene checks.
+  - Added same-domain control title duplicate (`CONTROL-DUPLICATE-TITLE`) and high-similarity
+    (`CONTROL-SIMILAR-TITLE`) checks in `checks.py` and disambiguated five existing control titles
+    across Domains 03 and 04.
+  - Hardened `read_csv_rows` (`registry.py`) to raise a clear `ValueError` on malformed CSV rows with
+    extra unquoted fields, and expanded automated validator tests (`103 passed`).
+- **Pre-Release Documentation (`0.10.0-draft`, Private Repository).** Updated `mkdocs.yml`,
+  `GITHUB-PUBLICATION.md`, `AGENTS.md`, `project-status.md`, and `project-handover.md` with pre-publication
+  release gates; all content stays `Draft` and private until remaining domains and technical reviews conclude.
+
 - **Domain 08 — Container & Orchestration Security (Batch 4: Network Policies, Secrets, Auditing, and Threat Detection — Domain Complete).**
   Four checklists, 28 controls, completing Domain 08 at 17 security documents (119 controls) and bringing repository totals to
   151 security checklist documents, 10 technology profiles, 161 total security documents, 1231 defined controls,
