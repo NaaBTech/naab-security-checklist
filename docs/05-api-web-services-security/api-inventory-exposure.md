@@ -197,7 +197,7 @@ Evaluating API inventory and exposure controls combines passive catalog verifica
 - **Evidence:** External port scan results, network architecture diagrams, and secrets configuration audit transcripts.
 - **Remediation:** Place non-production environments inside private VPCs accessible only via Zero Trust Network Access (ZTNA) or corporate
   VPN, and implement data masking scripts for non-production database seeding.
-- **References:** OWASP ASVS v5.0.0, V14.1.2, V15.3.4 — <https://asvs.owasp.org/>; NIST SP 800-53 Rev. 5,
+- **References:** OWASP ASVS v5.0.0, V14.1.2 — <https://asvs.owasp.org/>; NIST SP 800-53 Rev. 5,
   AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### API-INVENTORY-005 Interactive Documentation and Debug Endpoint Protection
@@ -224,7 +224,7 @@ Evaluating API inventory and exposure controls combines passive catalog verifica
 - **Evidence:** HTTP response transcripts confirming rejection of unauthenticated access to documentation and diagnostic endpoints.
 - **Remediation:** Disable Swagger UI in production builds (e.g., conditional Spring profiles or middleware flags), and configure reverse
   proxies to block external traffic to `/actuator/*` and debug paths.
-- **References:** OWASP ASVS v5.0.0, V4.1.2, V13.1.3 — <https://asvs.owasp.org/>; OWASP API Security
+- **References:** OWASP ASVS v5.0.0, V13.4.2, V15.2.3 — <https://asvs.owasp.org/>; OWASP API Security
   Top 10 (2023), API9:2023 — <https://api-security.owasp.org/>; NIST SP 800-53 Rev. 5,
   CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 

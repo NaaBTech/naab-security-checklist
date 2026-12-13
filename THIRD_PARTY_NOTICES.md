@@ -72,6 +72,14 @@ the vendored 5.0.0 requirement list.
 
 This is the **only** third-party file redistributed inside the repository.
 
+**Built-site artefacts.** The deployed documentation site additionally bundles the
+Material for MkDocs theme's compiled CSS/JavaScript (MIT-licensed; Copyright Martin Donath /
+squidfunk) and search assets produced by the pinned build dependencies in
+`requirements-dev.txt` (MkDocs, PyYAML, and their transitive dependencies). These are
+build-time components of the published site artefact, not repository content; their
+respective upstream licences apply to the bundled copies. The Python dependencies are not
+redistributed as source in this repository.
+
 ---
 
 ## 4. NIST publications

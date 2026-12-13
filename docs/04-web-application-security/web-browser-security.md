@@ -81,8 +81,10 @@ All controls are read-only.
 
 ### WEB-BROWSERSEC-002 Clickjacking Is Prevented
 
-- **Requirement:** The application prevents clickjacking — by setting
-  X-Frame-Options or the frame-ancestors CSP directive.
+- **Requirement:** The application prevents clickjacking — every response sets
+  the frame-ancestors CSP directive so the application cannot be embedded by
+  default. X-Frame-Options may be set additionally as a legacy fallback, but
+  because it is obsolete it does not by itself satisfy this control.
 - **Security Objective:** The application cannot be framed by another site.
 - **Risk:** An application that can be framed can be used in a clickjacking
   attack — the user clicks on a hidden element.
@@ -91,11 +93,13 @@ All controls are read-only.
 - **Verification Type:** Manual
 - **Verification Procedure:**
   1. Inspect the response headers.
-  2. Confirm that X-Frame-Options or frame-ancestors is set.
-  3. Confirm that the value prevents framing by other sites.
+  2. Confirm that frame-ancestors is set on every response.
+  3. Confirm that the value prevents framing by other sites (the frame-ancestors
+     directive, not X-Frame-Options alone).
 - **Expected Result:** Clickjacking is prevented.
 - **Evidence:** The response headers.
-- **Remediation:** Set X-Frame-Options or frame-ancestors.
+- **Remediation:** Set frame-ancestors on every response; retain X-Frame-Options
+  only as a legacy fallback where older clients must be supported.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.4.6 — <https://asvs.owasp.org/>
 
@@ -198,8 +202,9 @@ All controls are read-only.
 - **Expected Result:** Browser feature policy is configured.
 - **Evidence:** The response headers.
 - **Remediation:** Configure Permissions-Policy.
-- **References:** NIST SP 800-53 Rev. 5, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
-  ASVS v5.0.0, V3.1.1, V3.4.8 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-53 Rev. 5, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  (ASVS 5.0.0 has no Permissions-Policy requirement; least-privilege configuration
+  is the governing principle.)
 
 ## 6. Assessment Summary
 
@@ -228,8 +233,8 @@ All controls are read-only.
 | Metric | Count |
 |---|---|
 | Total controls | 7 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 5 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

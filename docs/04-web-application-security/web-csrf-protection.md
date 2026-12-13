@@ -50,11 +50,16 @@ Every control applies to every web application.
 - **Access required:** the application's CSRF configuration and the source code.
 - **Permissions:** read access to the source code.
 - **Preparation:** record the CSRF mechanism in use.
-- **Authorisation:** all verification procedures are passive.
+- **Authorisation:** most verification is passive (configuration and source
+  review), but several procedures submit forged, invalid-token, or missing-token
+  requests. Those active tests require authorisation and test accounts.
 
 ### Verification safety
 
-All controls are read-only.
+Configuration review is read-only. Forgery tests (submitting requests with a
+missing, invalid, or foreign-session token) MUST be performed only against test
+accounts in a test or staging environment, with the written authorisation of the
+application owner, so that no production state change can result.
 
 ## 5. Security Checklist
 
@@ -106,8 +111,11 @@ All controls are read-only.
 ### WEB-CSRF-003 SameSite Cookies Are Configured
 
 - **Requirement:** The application sets the SameSite attribute on session cookies
-  to Lax or Strict, so the browser does not send them on cross-site requests.
-- **Security Objective:** Session cookies are not sent on cross-site requests.
+  to Lax or Strict. Strict cookies are never sent on cross-site requests; Lax
+  cookies are withheld cross-site except on top-level GET navigations, which is
+  Lax's documented trade-off and does not weaken protection for state-changing
+  requests because cross-site requests that change state are not top-level GETs.
+- **Security Objective:** Session cookies are withheld from cross-site requests.
 - **Risk:** A cookie without SameSite is sent on every request to the domain,
   including cross-site requests. This is the basis of CSRF.
 - **Applicability:** Applies to every web application.
@@ -277,8 +285,8 @@ All controls are read-only.
 | Metric | Count |
 |---|---|
 | Total controls | 9 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

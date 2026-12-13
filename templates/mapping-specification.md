@@ -1,20 +1,21 @@
 # Standards Mapping — Column Specification
 
 Each standards mapping lives in its own file under `mappings/`, named after the external
-standard in lowercase with hyphens:
+standard in lowercase with hyphens. The seven files present today are:
 
 ```text
 mappings/owasp-asvs.csv
 mappings/owasp-top10.csv
 mappings/owasp-api-top10.csv
 mappings/owasp-wstg.csv
-mappings/owasp-masvs.csv
 mappings/nist-csf.csv
 mappings/nist-sp-800-53.csv
 mappings/nist-ssdf.csv
-mappings/cis-controls.csv
-mappings/cis-benchmarks.csv
 ```
+
+Planned (not yet present — do not cite them as existing files):
+`mappings/owasp-masvs.csv` (awaiting Domain 18), `mappings/cis-controls.csv` and
+`mappings/cis-benchmarks.csv` (awaiting CIS safeguard verification).
 
 Every file uses the same header row, defined in `templates/mapping-template.csv`:
 

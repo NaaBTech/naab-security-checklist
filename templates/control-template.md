@@ -97,7 +97,7 @@ written justification in the assessment record.
 ## Worked example
 
 ```markdown
-### WEB-SESS-003 Session Cookies Are Marked Secure and HttpOnly
+### WEB-EXAMPLE-001 Session Cookies Are Marked Secure and HttpOnly
 
 - **Requirement:** The application sets the `Secure` and `HttpOnly` attributes on every
   session cookie it issues, including cookies created during authentication and any

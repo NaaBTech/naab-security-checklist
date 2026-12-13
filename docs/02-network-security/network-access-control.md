@@ -112,10 +112,11 @@ configuration rather than by moving a device into it.
   1. Confirm the admission criterion is documented, including which device classes are
      subject to it and which are not.
   2. Confirm that the criterion is enforced at the access layer. On a Cisco Catalyst
-     switch, `show authentication methods interface <port>` displays the configured
-     methods for the port; on an Aruba controller, `show dot1x authentication`
-     displays the port-level configuration; read access in an operational role is
-     sufficient.
+     switch, `show authentication sessions interface <port> details` displays the
+     session/method state for the port (and configuration via
+     `show running-config interface <port>`); on an Aruba controller,
+     `show dot1x authentication` displays the port-level configuration; read access
+     in an operational role is sufficient.
   3. Confirm that the ports serving the controlled segments have the criterion
      applied, and record the ports where it is not.
   4. Confirm that the exceptions are recorded individually with the device, the reason,
@@ -149,7 +150,7 @@ configuration rather than by moving a device into it.
 - **Verification Type:** Manual
 - **Verification Procedure:**
   1. Confirm the remediation path exists and is assigned by the network. On a Cisco
-     Catalyst switch, `show authentication methods interface <port>` and the
+     Catalyst switch, `show authentication sessions interface <port> details` and the
      authentication host-mode configuration display the fallback assignment; read
      access in an operational role is sufficient.
   2. Confirm the enforcement point policy for the remediation network denies traffic to
@@ -200,9 +201,11 @@ configuration rather than by moving a device into it.
      transit; confirm the transport configuration.
   3. Confirm that the backend credential is distinct from the device credential, and
      that it is stored in the network device's protected credential store rather than
-     in the configuration as plaintext. On Cisco IOS, the credential is referenced by
-     a key name and written with `radius server <name> key <key-name>`; the plaintext
-     is not displayed by the running configuration.
+     in the configuration as plaintext. On Cisco IOS the secret is written inline in
+     the RADIUS server definition — `radius server <name>` then `key {0|6|7} <secret>`;
+     there is no key-name indirection. A type-0 secret is plaintext and **is**
+     displayed by `show running-config` (flag it on sight); types 6/7 are stored
+     encrypted and do not expose the plaintext.
   4. Confirm that the backend's shared secrets are unique per client device, are not
      the vendor default, and are rotated at a defined interval.
   5. Confirm that the backend's administrative access is restricted to the
@@ -239,11 +242,13 @@ configuration rather than by moving a device into it.
 - **Priority:** Required
 - **Verification Type:** Manual
 - **Verification Procedure:**
-  1. Confirm the credential storage. On Windows, `netsh lan show profiles` and `netsh
-     lan show profiles name="<profile>"` display the wired or wireless profile and
-     its settings; the credential itself is not returned by these commands and they
-     require no administrative privilege to confirm that the profile does not expose
-     it.
+  1. Confirm the credential storage. On Windows, `netsh lan show profiles` lists the
+     wired profiles (optionally `interface="<name>"` to scope by interface). The LAN
+     context has no per-profile detail command equivalent to `netsh wlan show
+     profile name=...` — detail beyond the listing comes from the exported profile
+     XML or Group Policy; the credential itself is not returned by these commands
+     and they require no administrative privilege to confirm that the profile does
+     not expose it.
   2. Confirm that the supplicant configuration is protected against local
      modification — that the device's local users cannot add or alter a network
      profile without administrative rights, and that the configuration is managed
@@ -332,8 +337,9 @@ configuration rather than by moving a device into it.
 - **Verification Type:** Manual
 - **Verification Procedure:**
   1. Confirm the mapping from admission result to assigned network. On a Cisco
-     Catalyst switch, `show authentication methods interface <port>` and the
-     authentication host-mode configuration display the assignment rules; read access
+     Catalyst switch, `show authentication sessions interface <port> details`, the
+     authentication host-mode configuration, and the downloadable ACL / VLAN
+     assignment in the session details display the assignment rules; read access
      in an operational role is sufficient.
   2. Confirm that the assignment is derived from the admission result and from
      attributes the backend returns, and that the device cannot request a different
@@ -474,7 +480,7 @@ configuration rather than by moving a device into it.
 | Metric | Count |
 |---|---|
 | Total controls | 8 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 8 / 0 |
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 

@@ -1,3 +1,7 @@
+---
+title: 07 Cloud Security
+---
+
 # 07 · Cloud Security
 
 **Status:** Draft

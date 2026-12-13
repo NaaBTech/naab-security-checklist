@@ -1,6 +1,7 @@
 # Production Database — Environment Profile
 
 **Status:** Draft
+**Review State:** Authoring Complete
 
 ## Target environment
 
@@ -191,8 +192,8 @@ attributable.
   <https://mariadb.com/kb/en/documentation/>
 - Microsoft SQL Server Security Documentation —
   <https://learn.microsoft.com/en-us/sql/relational-databases/security/>
-- Oracle Database Security Guide (23ai) —
-  <https://docs.oracle.com/en/database/oracle/oracle-database/23/dbseg/>
+- Oracle Database Security Guide (26ai) —
+  <https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/>
 - MongoDB Security Documentation (8.0) —
   <https://www.mongodb.com/docs/manual/security/>
 - CIS Critical Security Controls v8.1 —

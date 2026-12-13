@@ -8,13 +8,14 @@
 | **Source** | OWASP Application Security Verification Standard |
 | **Version** | 5.0.0 (stable release) |
 | **Publication date** | 30 May 2025 |
-| **Downloaded from** | `https://github.com/OWASP/ASVS/releases/download/latest/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv` |
+| **Downloaded from** | `https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv` (the tagged source file; verified byte-identical by SHA-256 — the generated release asset under tag `v5.0.0_release` differs) |
 | **Upstream project** | <https://github.com/OWASP/ASVS> |
 | **Upstream documentation** | <https://asvs.owasp.org/> |
 | **Licence** | Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) |
-| **Licence text** | `LICENSES/CC-BY-SA-4.0.txt` and `LICENSES/Apache-2.0.txt` |
+| **Licence text** | `LICENSES/CC-BY-SA-4.0.txt` |
 | **Upstream licence file** | `LICENSE.md` in the `OWASP/ASVS` repository at tag `v5.0.0` |
 | **Retrieved on** | 2026-11-12 |
+| **SHA-256 (vendored file)** | `98c8fe911b9edb403af8ee05d3ce8201ecac2659e313b053890a62847cdcf680` |
 
 ### Why this file is vendored
 
@@ -66,7 +67,8 @@ repository satisfies by:
 
 - retaining the upstream attribution, source URL and version in this notice;
 - shipping the complete CC BY-SA 4.0 licence text in `LICENSES/CC-BY-SA-4.0.txt`;
-- **not modifying** the vendored file — it is a byte-for-byte copy of the upstream release asset;
+- **not modifying** the vendored file — it is a byte-for-byte copy of the tagged upstream
+  source file named above (the generated release asset differs and must not be substituted);
 - linking to the upstream document rather than reproducing its prose in project checklists.
 
 The project-authored checklists in `docs/` are **independent summaries** written against this
@@ -77,9 +79,12 @@ substituted for it. Readers who need the normative wording must consult the upst
 
 To move to a future ASVS edition:
 
-1. Download the new release's CSV asset from the `OWASP/ASVS` GitHub releases page.
+1. Download the new edition's CSV from the tagged source file in `OWASP/ASVS`
+   (path pattern `v<version>/5.0/docs_en/…_en.csv`) — not the generated release asset,
+   whose bytes differ.
 2. Replace this file, rename it to `asvs-<version>-requirements.csv`, and update this notice.
 3. Update the `SRC-OWASP-ASVS` row in `references/source-registry.csv`.
-4. Update the `asvs_version` constant in `scripts/validate-checklists.py`.
+4. Update the `ASVS_VERSION` constant in `scripts/naabcheck/model.py` (the vendored
+   filename, the release-URL template and every hardcoded reference derive from it).
 5. Re-run `py -3 scripts/validate-checklists.py --strict` — every ASVS citation in the
    repository must be re-verified against the new edition before the update is accepted.

@@ -131,7 +131,7 @@ read-only.
   against every endpoint and against the client that consumes it.
 - **References:** OWASP ASVS v5.0.0, V14.2.6 — <https://asvs.owasp.org/>;
   SRC-OWASP-TOP10, A01 Broken Access Control —
-  <https://top10.owasp.org/A01_2021-Broken_Access_Control/>
+  <https://top10.owasp.org/2025/>
 
 ### WEB-SENSDATA-002 Sensitive Data Is Minimised in Processing and Storage
 
@@ -404,9 +404,10 @@ read-only.
   2. Issue an authenticated request to each and confirm that the response carries
      `Cache-Control: no-store`, and `Pragma: no-cache` where HTTP/1.0 clients
      are supported.
-  3. Confirm that the response does not carry a `Vary` header that would permit
-     caching by a shared cache, and that no `Expires` or `ETag` header invites
-     caching.
+  3. Confirm that the response carries no permissive caching directives (`public`,
+     a future `Expires`, a positive `max-age`). (An `ETag` is inert under
+     `no-store`, and `Vary` — for example `Vary: Authorization` — prevents shared-cache
+     mixing rather than permitting caching; neither is a finding by itself.)
   4. Confirm that the application cache, if present, does not store responses for
      sensitive endpoints, and that any stored entry is purged on session end.
   5. Confirm that the `Clear-Site-Data` header is sent on logout where the
@@ -497,8 +498,8 @@ read-only.
 | Metric | Count |
 |---|---|
 | Total controls | 9 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 8 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

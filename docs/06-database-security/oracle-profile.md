@@ -102,8 +102,10 @@ Hardening Oracle Database requires configuring its multi-layered enterprise secu
 - **Requirement:** All sample schemas, demonstration accounts (`SCOTT`, `HR`, `OE`, `PM`, `IX`, `SH`), and unneeded default database
   users in Oracle Database MUST be dropped or locked with expired passwords (`ACCOUNT LOCK PASSWORD EXPIRE`). Default system accounts
   (`SYS`, `SYSTEM`) MUST be assigned high-entropy passwords. All active user accounts MUST be assigned a hardened security profile
-  enforcing: failed login limits (`FAILED_LOGIN_ATTEMPTS <= 5`), password lifetime boundaries (`PASSWORD_LIFE_TIME <= 90`), complex
-  verification logic (`PASSWORD_VERIFY_FUNCTION`), and password reuse prevention (`PASSWORD_REUSE_TIME >= 365`).
+  enforcing: failed login limits (`FAILED_LOGIN_ATTEMPTS <= 5`), no arbitrary periodic password expiry
+  (`PASSWORD_LIFE_TIME UNLIMITED` — passwords rotate on suspected compromise, not by calendar; see IAM-PASSWORD-003),
+  complex verification logic (`PASSWORD_VERIFY_FUNCTION`), and password reuse prevention
+  (`PASSWORD_REUSE_TIME >= 365` with `PASSWORD_REUSE_MAX >= 10`).
 - **Security Objective:** Eliminate default credential pairs, mitigate brute-force password guessing, and enforce enterprise password
   hygiene across all Oracle user accounts.
 - **Risk:** Known default credentials on unlocked sample or maintenance accounts represent one of the most common initial compromise
@@ -117,18 +119,19 @@ Hardening Oracle Database requires configuring its multi-layered enterprise secu
   2. Verify that all listed accounts report `LOCKED` or `LOCKED(TIMED)` or are completely absent from `dba_users`.
   3. Inspect active password profiles:
      `SELECT profile, resource_name, limit FROM dba_profiles WHERE resource_name`
-     `IN ('FAILED_LOGIN_ATTEMPTS', 'PASSWORD_LIFE_TIME', 'PASSWORD_VERIFY_FUNCTION');`.
-  4. Verify that `FAILED_LOGIN_ATTEMPTS <= 5` and `PASSWORD_VERIFY_FUNCTION` is set to an approved complexity function
-     (e.g., `ORA12C_STRONG_VERIFY_FUNCTION`).
+     `IN ('FAILED_LOGIN_ATTEMPTS', 'PASSWORD_LIFE_TIME', 'PASSWORD_VERIFY_FUNCTION', 'PASSWORD_REUSE_TIME', 'PASSWORD_REUSE_MAX');`.
+  4. Verify that `FAILED_LOGIN_ATTEMPTS <= 5`, `PASSWORD_VERIFY_FUNCTION` is set to an approved verification function
+     (e.g., `ORA12C_STRONG_VERIFY_FUNCTION`), `PASSWORD_LIFE_TIME` carries no arbitrary periodic expiry (`UNLIMITED`),
+     and reuse limits (`PASSWORD_REUSE_TIME`/`PASSWORD_REUSE_MAX`) are enforced.
   5. Confirm that no active user accounts are assigned the default `DEFAULT` profile without hardened limits.
 - **Expected Result:** Sample accounts are locked or dropped; all active accounts enforce hardened password profiles with
   verification functions.
 - **Evidence:** Query outputs from `dba_users` and `dba_profiles`.
 - **Remediation:** Drop sample schemas, lock default accounts (`ALTER USER hr ACCOUNT LOCK PASSWORD EXPIRE;`), and create/assign a hardened
-  profile (`CREATE PROFILE secure_prof LIMIT FAILED_LOGIN_ATTEMPTS 5 PASSWORD_LIFE_TIME 90`
-  `PASSWORD_VERIFY_FUNCTION ora12c_strong_verify_function;`).
+  profile (`CREATE PROFILE secure_prof LIMIT FAILED_LOGIN_ATTEMPTS 5 PASSWORD_LIFE_TIME UNLIMITED`
+  `PASSWORD_REUSE_TIME 365 PASSWORD_REUSE_MAX 10 PASSWORD_VERIFY_FUNCTION ora12c_strong_verify_function;`).
 - **References:** CIS Benchmarks: Oracle Database Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
-  Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/23/dbseg/>;
+  Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/>;
   NIST SP 800-53 Rev. 5, IA-2, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DB-ORACLE-002 Native Network Encryption (NNE) and TLS TCPS Listener Configuration
@@ -159,7 +162,7 @@ Hardening Oracle Database requires configuring its multi-layered enterprise secu
 - **Remediation:** Configure TCPS listener in `listener.ora` with Oracle Wallet certificates, and configure `sqlnet.ora` to require
   TCPS or AES-256 encryption.
 - **References:** CIS Benchmarks: Oracle Database Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
-  Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/23/dbseg/>;
+  Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/>;
   NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
   OWASP ASVS v5.0.0, V12.1.1, V12.2.1 — <https://asvs.owasp.org/>
 
@@ -192,7 +195,7 @@ Hardening Oracle Database requires configuring its multi-layered enterprise secu
   (`ADMINISTER KEY MANAGEMENT SET KEY USING TAG 'master_key' IDENTIFIED BY "pwd" WITH BACKUP;`),
   and encrypt tablespaces (`ALTER TABLESPACE <name> ENCRYPTION ONLINE USING 'AES256' ENCRYPT;`).
 - **References:** CIS Benchmarks: Oracle Database Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
-  Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/23/dbseg/>;
+  Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/>;
   NIST SP 800-53 Rev. 5, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V14.2.4 — <https://asvs.owasp.org/>
 
@@ -217,16 +220,18 @@ Hardening Oracle Database requires configuring its multi-layered enterprise secu
   2. Query active audit policies:
      `SELECT policy_name, enabled_option FROM audit_unified_enabled_policies;`.
   3. Verify that `ORA_SECURECONFIG`, `ORA_LOGON_FAILURES`, and custom administrative policies are `ENABLED`.
-  4. Execute a test DDL sequence (`CREATE TABLE tst_aud (id int); DROP TABLE tst_aud;`).
-  5. Query `UNIFIED_AUDIT_TRAIL`:
-     `SELECT dbusername, action_name, object_name, event_timestamp FROM unified_audit_trail WHERE object_name = 'TST_AUD';`
+  4. Execute a test DDL sequence in a non-production test schema with a uniquely named object (for example
+     `CREATE TABLE tst_aud_<unique-id> (id int); DROP TABLE tst_aud_<unique-id>;` — never a fixed name, so a
+     pre-existing object cannot be dropped by the test).
+  5. Query `UNIFIED_AUDIT_TRAIL` for the unique test object from step 4:
+     `SELECT dbusername, action_name, object_name, event_timestamp FROM unified_audit_trail WHERE object_name = '<UNIQUE_OBJECT_NAME>';`
      and confirm audit capture.
 - **Expected Result:** Pure Unified Auditing is active; `ORA_SECURECONFIG` is enabled; DDL and failed logins generate audit records.
 - **Evidence:** Query results from `V$OPTION`, `audit_unified_enabled_policies`, and `unified_audit_trail`.
 - **Remediation:** Relink Oracle kernel with Unified Auditing (`uniaud_on`), restart instance, and enable policies:
   `AUDIT POLICY ORA_SECURECONFIG; AUDIT POLICY ORA_LOGON_FAILURES;`.
 - **References:** CIS Benchmarks: Oracle Database Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
-  Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/23/dbseg/>;
+  Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/>;
   NIST SP 800-53 Rev. 5, AU-2, AU-3, AU-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V16.1.1, V16.3.1 — <https://asvs.owasp.org/>
 
@@ -256,7 +261,7 @@ Hardening Oracle Database requires configuring its multi-layered enterprise secu
 - **Remediation:** Revoke execution rights from `PUBLIC`:
   `REVOKE EXECUTE ON UTL_FILE FROM PUBLIC; REVOKE EXECUTE ON UTL_HTTP FROM PUBLIC; REVOKE EXECUTE ON UTL_TCP FROM PUBLIC;`.
 - **References:** CIS Benchmarks: Oracle Database Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
-  Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/23/dbseg/>;
+  Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/>;
   NIST SP 800-53 Rev. 5, AC-6, CM-7, SI-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DB-ORACLE-006 Oracle Database Vault and Separation of Administrative Duties
@@ -287,7 +292,7 @@ Hardening Oracle Database requires configuring its multi-layered enterprise secu
   create application realms (`DBMS_MACADM.CREATE_REALM`),
   and assign only authorized application service accounts to the realm.
 - **References:** CIS Benchmarks: Oracle Database Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
-  Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/23/dbseg/>;
+  Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/>;
   NIST SP 800-53 Rev. 5, AC-3, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DB-ORACLE-007 Oracle Data Guard Redo Transport Security and RMAN Backup Encryption
@@ -316,7 +321,7 @@ Hardening Oracle Database requires configuring its multi-layered enterprise secu
 - **Remediation:** Configure TCPS for Data Guard standby TNS entries in `tnsnames.ora`, and configure RMAN default encryption:
   `CONFIGURE ENCRYPTION FOR DATABASE ON; CONFIGURE ENCRYPTION ALGORITHM 'AES256';`.
 - **References:** CIS Benchmarks: Oracle Database Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
-  Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/23/dbseg/>;
+  Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/>;
   NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
   NIST SP 800-53 Rev. 5, CP-9, SC-8, SC-13, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V12.3.5, V14.2.4 — <https://asvs.owasp.org/>
@@ -364,8 +369,8 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 ## 7. References
 
 - CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
-- Oracle Database Security Guide (23ai) —
-  <https://docs.oracle.com/en/database/oracle/oracle-database/23/dbseg/> — Oracle License
+- Oracle Database Security Guide (26ai) —
+  <https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/> — Oracle License
 - NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
   — US-GOV-PUBLIC-DOMAIN
 - OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0

@@ -43,8 +43,8 @@ Deliverable: [`phase-0-architecture.md`](phase-0-architecture.md).
 - Python validation tooling with automated tests.
 - GitHub Actions workflows for validation, Markdown linting, link checking, documentation
   build and CodeQL.
-- MkDocs with Material for MkDocs, generated navigation and a reserved locale directory for
-  future translations.
+- MkDocs with Material for MkDocs and generated navigation. (Language-neutral file names
+  and identifiers keep a future translation possible; no locale directory exists.)
 - Index page for each of the 20 domains, with scope, planned checklists, relevant standards
   and honest development status.
 
@@ -114,8 +114,9 @@ establishes the control identifiers and reference patterns they will follow.
 ## Phase 4 — Profiles and Standards Mappings
 
 **Status: in progress.** All 13 composite environment profiles and 10 technology profiles are
-authored at `Draft / Authoring Complete`; 7 standards mapping files (`424` rows) cover Domains
-02–15 (`owasp-masvs.csv`, `cis-controls.csv`, and `cis-benchmarks.csv` remain planned).
+authored at `Draft / Authoring Complete`; 7 standards mapping files (`424` rows) cover the
+authored domains (02–04, 06–10, 12–15, plus Domain 05 in the OWASP files; `owasp-masvs.csv`,
+`cis-controls.csv`, and `cis-benchmarks.csv` remain planned).
 
 ### Environment and technology profiles
 
@@ -182,6 +183,6 @@ roadmap items.
   the change is recorded in `CHANGELOG.md`. Identifiers are preserved.
 - **Deprecation notices.** Where a control cites a source that is `obsolete` or
   `under-review` in the registry, the reference line says so.
-- **Translations.** The documentation site reserves a locale directory so that a
-  translation — including Persian — can be added without restructuring the English content
-  tree.
+- **Translations.** No locale directory exists today. Because file names and identifiers
+  are language-neutral, a translation — including Persian — can be added later without
+  restructuring the English content tree.

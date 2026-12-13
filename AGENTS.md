@@ -38,7 +38,9 @@ docs/           Documentation and checklists
   15-incident-response/ Domain 15 (12 checklists, 72 controls)
   16-..20-     Remaining domains (planned)
   mappings/     Standards mapping CSVs (ASVS, OWASP Top 10/API/WSTG, CSF, 800-53, SSDF)
-  profiles/     Environment and technology implementation profiles (13 env + 1 tech)
+  profiles/     Environment profiles (13) + the Cisco technology profile here;
+                6 database and 3 cloud technology profiles live in Domains 06/07
+                (23 profiles in total — see Current State below)
   references/   Control registry, source registry, vendor ASVS data
 templates/      Checklist and document templates
 scripts/        Validation and build tools
@@ -102,10 +104,11 @@ python3 scripts/check-workflows.py
 
 ### Dependencies
 
-- Python 3.10+ (tested on 3.14)
+- Python 3.11+ (tested on 3.14; the floor is set by mkdocs-material 9.8.2, which requires >=3.11)
 - Install: `pip install -r requirements-dev.txt`
 - MkDocs with Material theme
-- markdownlint-cli2 (for Markdown lint)
+- Node.js/`npx` for markdownlint-cli2 (for Markdown lint; fetched at run time at the
+  pinned version in `scripts/check-markdown.py`)
 
 ## Agent Operating Rules
 
@@ -120,7 +123,8 @@ python3 scripts/check-workflows.py
 9. Never mark a checklist Published merely because automated tests pass.
 10. Request approval before major architectural changes.
 11. Never assume previous conversation context is available.
-12. Do not start Domain 05 without presenting a Domain 04 completion report.
+12. Domains 04 and 05 are complete. Present a completion report before starting
+    each subsequent domain (next: Domain 11).
 
 ## Current State
 

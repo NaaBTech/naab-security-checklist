@@ -197,11 +197,10 @@ infrastructure designated for disaster recovery capability.
 - **Priority:** Required
 - **Verification Type:** Hybrid
 - **Verification Procedure:**
-  1. Compare IaC security definitions, firewall rules, WAF policies, KMS encryption, and SIEM agents between primary and DR environments:
-
-     ```bash
-     terraform plan -var="region=dr-secondary" -detailed-exitcode
-     ```
+  1. Compare IaC security definitions, firewall rules, WAF policies, KMS encryption, and SIEM agents between primary and DR
+     environments by diffing the deployed configuration exports (or by planning each environment from its own state with its
+     own variable files). A single `terraform plan` against the primary state with an altered variable proves nothing about
+     DR parity — and exit code 2 ("changes present") is the expected outcome of any cross-region plan, not a parity signal.
 
   2. Verify that DR endpoints sit behind equivalent WAF, TLS, and network segmentation controls as production.
   3. Confirm SIEM log ingestion and EDR telemetry remain active on standby or newly spun-up DR hosts during exercises.

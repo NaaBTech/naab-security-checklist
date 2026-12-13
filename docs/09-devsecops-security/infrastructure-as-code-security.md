@@ -140,25 +140,36 @@ Applicability binds per requirement across the target environment:
 
 ### DEV-IAC-003 State File Secret Scrubbing and Vault Integration
 
-- **Requirement:** Infrastructure as Code templates MUST NOT hardcode plaintext passwords, private keys, or API tokens that become
-  persisted in unencrypted format within state files. Sensitive secrets MUST be retrieved dynamically at runtime from dedicated secret
-  vaults (such as HashiCorp Vault, AWS Secrets Manager, or Azure Key Vault) or managed via ephemeral cloud identity tokens.
-- **Security Objective:** Prevent plaintext sensitive credentials from persisting in Terraform state files or execution plans.
+- **Requirement:** Infrastructure as Code templates MUST NOT hardcode plaintext passwords, private keys, or API tokens. Where a
+  credential must be supplied at runtime, use ephemeral or dynamic credentials (for example Vault database secrets engines,
+  AWS IAM database authentication, or cloud-managed identity) whose lifetime is short and revocable, in preference to static
+  secrets. Note that any value Terraform reads — including from a vault data source — is still persisted in plaintext in state
+  and plan files (`sensitive = true` only masks CLI output): state must therefore be encrypted at rest, access to it tightly
+  restricted and audited, and treated as secret material itself.
+- **Security Objective:** Prevent long-lived plaintext credentials from persisting in Terraform state files or execution plans.
 - **Risk:** Terraform state files record all resource attributes in JSON format; passing sensitive credentials directly into resource
   arguments stores plaintext passwords in the state file indefinitely, exposing them to anyone with state read permissions.
+  Reading the same secret from a vault data source does not remove it from state — it only changes where it was fetched from.
 - **Applicability:** All IaC templates provisioning databases, compute instances, API services, or identity accounts.
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
   1. Review Terraform resource configurations for password and credential arguments.
   2. Verify that sensitive values are marked with `sensitive = true` on outputs and variables.
-  3. Confirm that secrets are injected via vault data sources (e.g., `data "vault_generic_secret"`) or dynamic provider credentials.
-  4. Inspect generated state files in non-production test environments to verify that static passwords are not recorded in plaintext.
-- **Expected Result:** Static secrets are absent from IaC code; sensitive variables are marked sensitive; credentials are sourced from
-  dynamic vaults or managed cloud identity.
-- **Evidence:** Terraform variable definitions showing `sensitive = true` and vault data source configuration blocks.
-- **Remediation:** Refactor IaC templates to remove hardcoded credential strings. Utilize vault data providers or cloud-managed identity
-  (such as AWS IAM database authentication) to eliminate stored passwords in state files.
+  3. Confirm that credentials are ephemeral or dynamically issued (for example Vault database leases, AWS IAM database
+     authentication, or managed cloud identity) rather than static secrets read from a vault into long-lived state; where a
+     static secret is unavoidable, confirm it is marked `sensitive` and that state encryption and access controls treat the
+     state file itself as secret material.
+  4. In a non-production test environment, inspect a generated state file and record which credential values it contains in
+     plaintext — including values obtained from data sources — and confirm each is short-lived or the state file is protected
+     accordingly (encrypted backend, restricted and audited access).
+- **Expected Result:** Static secrets are absent from IaC code; credentials are ephemeral/dynamic where achievable; any secret
+  value that does reach state is short-lived or the state is encrypted and access-controlled as secret material.
+- **Evidence:** Terraform variable definitions showing `sensitive = true`, credential-issuing configuration (vault leases,
+  IAM database authentication, managed identity), state-backend encryption/access settings, and the test state inspection.
+- **Remediation:** Refactor IaC templates to remove hardcoded credential strings. Prefer ephemeral credentials (vault lease
+  engines, AWS IAM database authentication, managed identity) so state contains only short-lived values; encrypt state at
+  rest, restrict and audit access to it, and rotate any credential that has persisted in state.
 - **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   NIST SP 800-53 Rev. 5, IA-5, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V13.3.1 — <https://asvs.owasp.org/>

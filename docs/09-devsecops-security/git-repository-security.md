@@ -131,9 +131,13 @@ Applicability binds per requirement across the target environment:
   1. Inspect the branch protection API response to verify commit signing enforcement:
      `curl -s -H "Authorization: token <token>" https://<vcs-api-endpoint>/repos/<org>/<repo>/branches/main/protection/required_signatures`
   2. Verify that 'enabled: true' is returned.
-  3. Attempt to push an unsigned test commit to the protected branch from a test client:
-     `git commit -m "test unsigned" && git push origin test-branch 2>&1`
-  4. Confirm that the remote repository rejects unsigned pushes with an explicit signature requirement error.
+  3. Negative test, safely scoped: in a disposable test repository (or a scratch branch in a fork) protected by an
+     equivalent ruleset, attempt `git commit -m "test unsigned" && git push origin <protected-test-branch> 2>&1` from an
+     unsigned test client. Never push a junk unsigned commit to a real protected branch: on a non-compliant repository
+     such a push would land on the production branch, and on any branch other than the protected one it proves nothing
+     about the protected branch's rule.
+  4. Confirm that the remote repository rejects unsigned pushes to the protected branch with an explicit signature
+     requirement error.
 - **Expected Result:** Required signature rule is enabled on the remote platform; unsigned commits are rejected
   at push time; verified commits display valid GPG/SSH/Sigstore badges.
 - **Evidence:** Branch protection signature API query outputs and rejected push execution transcripts.
@@ -271,8 +275,15 @@ Applicability binds per requirement across the target environment:
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. Inspect repository Actions settings for fork pull request run approvals:
-     `curl -s -H "Authorization: token <token>" https://<vcs-api-endpoint>/repos/<org>/<repo>/actions/permissions/access`
+  1. Inspect the fork pull request contributor approval setting (this is a distinct
+     setting from `actions/permissions/access`, which governs reusable-workflow access
+     for private repositories and proves nothing about fork PR approvals):
+
+     ```bash
+     curl -s -H "Authorization: token <token>" \
+       https://<vcs-api-endpoint>/repos/<org>/<repo>/actions/permissions/fork-pr-contributor-approval
+     ```
+
   2. Verify that fork pull requests from outside collaborators require approval before running workflows.
   3. Inspect CI workflow files for dangerous usage of 'pull_request_target' combined with 'actions/checkout' of head refs:
      `grep -rn -B 5 -A 10 'pull_request_target' .github/workflows/ | grep -E 'ref:.*head'`

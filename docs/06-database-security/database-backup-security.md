@@ -131,8 +131,11 @@ Securing database backup architectures requires end-to-end cryptographic and acc
 - **Verification Procedure:**
   1. Inspect the cloud backup bucket or repository configuration via CLI (e.g., `aws s3api get-object-lock-configuration --bucket <name>`).
   2. Verify that Object Lock is `Enabled` and configured in `COMPLIANCE` mode with a retention duration meeting policy requirements.
-  3. Attempt an intentional deletion of a protected backup file using an administrative role (e.g., `aws s3 rm s3://<bucket>/backup.bak`).
-  4. Verify that the storage service rejects the delete request with an `AccessDenied` / object locked error.
+  3. Negative test on a disposable dummy object only — never on a real backup: place a throwaway object in the test
+     bucket under the same lifecycle/retention regime, then attempt its deletion using an administrative role
+     (e.g., `aws s3 rm s3://<test-bucket>/deletion-test-object`).
+  4. Verify that the storage service rejects the delete request with an `AccessDenied` / object locked error, and that
+     the dummy object remains until its retention expires (then clean it up through the approved retention path).
 - **Expected Result:** Backup storage enforces compliance-mode immutability; deletion attempts by privileged users are blocked.
 - **Evidence:** Cloud storage bucket lock configuration JSON exports and rejected delete test command transcripts.
 - **Remediation:** Create a dedicated backup bucket with Object Lock enabled at creation time, configure default compliance retention,

@@ -1,3 +1,7 @@
+---
+title: 19 Physical Security
+---
+
 # 19 · Physical Security
 
 **Status:** Planned
@@ -36,9 +40,8 @@ which are [03 · Server & OS Security](../03-server-os-security/index.md).
 
 | Source | Version | Relevance |
 |---|---|---|
-| NIST SP 800-53 Rev. 5 | Release 5.2.0 | PE (Physical and Environmental Protection) family: PE-1 Physical Access Control, PE-2 Physical Access Authorizations, PE-3 Access Control, PE-5 Non-Standard Entry Points, PE-6 Monitoring Physical Entry, PE-8 Access After Separation, PE-20 Tamper Protection, PE-22 Co-located Equipment. |
-| NIST SP 800-88 Rev. 1 | 2017 | Media sanitisation for equipment and media disposal. |
-| NIST SP 800-53 Rev. 5 | Release 5.2.0 | MP (Media Protection) family for equipment disposal. |
+| NIST SP 800-53 Rev. 5 | Release 5.2.0 | PE (Physical and Environmental Protection) family: PE-1 Physical Access Control, PE-2 Physical Access Authorizations, PE-3 Access Control, PE-5 Non-Standard Entry Points, PE-6 Monitoring Physical Entry, PE-8 Access After Separation, PE-20 Tamper Protection, PE-22 Co-located Equipment; and the MP (Media Protection) family for equipment disposal. |
+| NIST SP 800-88 Rev. 2 | 2025 | Media sanitisation for equipment and media disposal. |
 | CIS Controls | v8.1 | Physical access control and media protection safeguards. |
 | TIA-942 and EN 50600 | current revision | Data centre facility design and security tiers — referenced by name; the standards themselves are licensed and are not reproduced. |
 | ISO/IEC 27001 / 27002 | current revision | Physical and environmental controls. |

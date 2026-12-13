@@ -344,8 +344,8 @@ control requires a maintenance window.
   component on one path, does not remove connectivity or expose the environment.
 - **Risk:** Two links that share a carrier, a conduit or a power feed provide
   availability without providing diversity; a fault or a compromise at the shared element
-  disables both. The environment then either becomes unavailable or becomes fully
-  attacker-controlled.
+  disables both. The environment then either becomes unavailable or is forced onto
+  a single remaining path whose compromise cannot be tolerated.
 - **Applicability:** Applies where the environment has a documented availability
   requirement, such as a payment, healthcare, telecoms or public-service function.
   Records the availability requirement source in the assessment record.
@@ -379,7 +379,10 @@ control requires a maintenance window.
   serve which zones, whether those resolvers validate DNSSEC, whether any resolver
   forwards queries for internal names to an external resolver, and how split-horizon
   names are served, and no zone's resolution path permits a public name to resolve to a
-  private address or a private name to resolve to a public address.
+  private address or a private name to resolve to a public address — except where a
+  public name is intentionally resolved to a private address by documented split-horizon
+  design, recorded as an exception whose segmentation policy accounts for it (see
+  Remediation).
 - **Security Objective:** Name resolution cannot be used to move traffic across a trust
   boundary that the routing policy would otherwise block.
 - **Risk:** A resolver that answers internal names from an external source, or a public
@@ -487,8 +490,8 @@ and is independent of the assessment result.
 | Metric | Count |
 |---|---|
 | Total controls | 9 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 3 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

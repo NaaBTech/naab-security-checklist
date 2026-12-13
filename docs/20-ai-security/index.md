@@ -1,3 +1,7 @@
+---
+title: 20 Artificial Intelligence Security
+---
+
 # 20 · Artificial Intelligence Security
 
 **Status:** Planned

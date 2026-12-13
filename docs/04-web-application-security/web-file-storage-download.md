@@ -101,14 +101,21 @@ performed against a test account only.
      executed.
   4. Confirm that the storage directories are not reachable as static file
      directories.
-  5. Confirm that execute permission is not granted on the storage
-     directories.
-- **Expected Result:** Stored files are outside the web root and are not
-  executable.
-- **Evidence:** The storage path configuration and the direct request result.
+  5. Confirm that the web server cannot interpret stored files as code: script
+     handlers/execution are disabled for the storage location, the filesystem is
+     mounted `noexec` where the platform supports it, and files are served only
+     through the controlled endpoint with a safe content type. (Do not rely on
+     directory execute permission: on Linux the directory `x` bit is
+     search/traversal permission — removing it breaks access to the files —
+     and interpreted handlers execute regardless of file permissions.)
+- **Expected Result:** Stored files are outside the web root and cannot be
+  executed by the web server.
+- **Evidence:** The storage path configuration, the handler/mount configuration,
+  and the direct request result.
 - **Remediation:** Move stored files outside the web root and the code tree,
-  and serve them through an application endpoint that sets a safe content
-  type. Remove execute permission from the storage directories.
+  disable script handlers for the storage location, mount it `noexec` where
+  supported, and serve files through an application endpoint that sets a safe
+  content type.
 - **References:** OWASP ASVS v5.0.0, V5.3.1 —
   <https://asvs.owasp.org/>
 
@@ -227,8 +234,11 @@ performed against a test account only.
 - **Priority:** Required
 - **Verification Type:** Manual
 - **Verification Procedure:**
-  1. Upload or otherwise place a file containing the EICAR test signature in
-     the storage location.
+  1. In a test environment, upload a file containing the EICAR test signature
+     through the normal production upload path (not by placing it directly in
+     storage, which would bypass a scan-on-upload design and falsely fail it;
+     if the design scans on serve rather than on upload, say so in the evidence
+     and still exercise the upload path).
   2. Request the file through the download endpoint.
   3. Confirm that the request is rejected or that the file is quarantined.
   4. Confirm that the scan result is recorded.
@@ -405,8 +415,8 @@ performed against a test account only.
 | Metric | Count |
 |---|---|
 | Total controls | 9 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 8 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

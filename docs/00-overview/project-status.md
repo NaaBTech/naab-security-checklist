@@ -3,7 +3,7 @@
 ## Current State
 
 - **Branch:** `main`
-- **Last updated:** 2026-12-07
+- **Last updated:** 2026-12-11
 - **Working tree:** Phases 2–3 core operational domains (`02`–`10`, `12`–`15`), 13 composite profiles,
   and 7 standards mapping files authored (private pre-release `0.10.0-draft`)
 
@@ -24,7 +24,7 @@
 | 13 — Logging, Monitoring & SIEM | Draft / Authoring Complete | 12 | 0 | 12 | 72 |
 | 14 — Backup, Recovery & Disaster Recovery | Draft / Authoring Complete | 11 | 0 | 11 | 66 |
 | 15 — Incident Response | Draft / Authoring Complete | 12 | 0 | 12 | 72 |
-| Environment Profiles (`docs/profiles/`) | Draft / Authoring Complete | 0 | 13 | 13 | — |
+| Environment profiles in `docs/profiles/` (Cisco technology profile counted under Domain 02) | Draft / Authoring Complete | 0 | 13 | 13 | — |
 | Remaining domains (01, 11, 16–20) | Planned | 0 | 0 | 0 | 0 |
 | **Total** | | **225** | **23** | **248** | **1692** |
 
@@ -41,16 +41,16 @@ private (`0.10.0-draft`) until remaining planned domains and reviews conclude.
 - Duplicate IDs: 0
 - Retired IDs: 0
 
-## Validation Status (last run: 2026-12-07)
+## Validation Status (last run: 2026-12-11)
 
 | Check | Result |
 |---|---|
-| `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings; 310 docs) |
-| `pytest` | 103 passed |
-| Markdown lint | 0 issues (303 applicable files) |
-| Internal links | 2338 resolve |
-| Registry consistency | 1692 defined / 1692 registered, consistent; 202 sources synced |
-| Navigation | 288 documents consistent |
+| `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings; 311 docs) |
+| `pytest` | 244 passed |
+| Markdown lint | 0 issues (304 applicable files) |
+| Internal links | 2356 resolve |
+| Registry consistency | 1692 defined / 1692 registered, consistent; 205 sources synced |
+| Navigation | 289 documents consistent |
 | Workflows | valid |
 | `mkdocs build --strict` | built successfully |
 
@@ -61,9 +61,15 @@ private (`0.10.0-draft`) until remaining planned domains and reviews conclude.
 - Standards mapping CSVs cover representative baselines (`424` rows across 7 files);
   `owasp-masvs.csv` awaits Domain 18 and `cis-controls.csv` / `cis-benchmarks.csv` await CIS
   safeguard verification.
+- Direct Python dependencies are exact-pinned in `requirements-dev.txt`, but transitives
+  resolve fresh at install time (no hashed lockfile yet); the scheduled `pip-audit` job in
+  the Security workflow is the detection gate for known-vulnerable transitives.
 - Repository stays private (`0.10.0-draft`) until remaining domains and independent technical
-  reviews complete; earlier bootstrap commits retain `.invalid` metadata while current local git
-  config (`git config user.email`) is valid.
+  reviews complete. Commit authorship is mixed: earlier bootstrap commits retain `.invalid`
+  metadata, while recent commits use the maintainer's personal name and email. Before any
+  public push, decide the publication identity deliberately (for example a project or
+  `users.noreply.github.com` address for future commits); do not rewrite history casually —
+  see `GITHUB-PUBLICATION.md`.
 
 ## Recommended Next Task
 

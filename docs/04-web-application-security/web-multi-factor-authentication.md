@@ -74,7 +74,7 @@ All controls are read-only.
 - **Expected Result:** MFA is available to all users.
 - **Evidence:** The registration flow and the account settings.
 - **Remediation:** Add MFA to registration and account settings.
-- **References:** OWASP ASVS v5.0.0, V6.5.1 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V6.3.3 — <https://asvs.owasp.org/>; NIST SP
   800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### WEB-MFA-002 MFA Is Enforced for Sensitive Operations
@@ -98,7 +98,7 @@ All controls are read-only.
 - **Expected Result:** Sensitive operations require MFA.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Require MFA for sensitive operations.
-- **References:** OWASP ASVS v5.0.0, V6.5.2 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V6.3.3 — <https://asvs.owasp.org/>; NIST SP
   800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### WEB-MFA-003 Phishing-Resistant Factors Are Supported
@@ -119,7 +119,8 @@ All controls are read-only.
 - **Expected Result:** A phishing-resistant factor is supported and recommended.
 - **Evidence:** The MFA configuration and the user interface.
 - **Remediation:** Add a phishing-resistant factor.
-- **References:** OWASP ASVS v5.0.0, V6.5.3 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V6.3.3 (Level 3 hardware-based phishing-resistant
+  factor) — <https://asvs.owasp.org/>; NIST SP
   800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ### WEB-MFA-004 MFA Bypass Is Prevented
@@ -206,7 +207,8 @@ All controls are read-only.
 - **Expected Result:** Sensitive operations require MFA step-up.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Require MFA step-up for sensitive operations.
-- **References:** OWASP ASVS v5.0.0, V6.5.7 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V8.1.4 (documented contextual authentication
+  decisions) — <https://asvs.owasp.org/>; NIST SP
   800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
 ## 6. Assessment Summary
@@ -236,7 +238,7 @@ All controls are read-only.
 | Metric | Count |
 |---|---|
 | Total controls | 7 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 

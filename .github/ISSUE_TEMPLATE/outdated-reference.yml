@@ -19,7 +19,7 @@ body:
     attributes:
       label: Where is the outdated reference?
       description: File path and, where applicable, the control identifier.
-      placeholder: docs/05-api-web-services-security/oauth-2.md — API-OAUTH2-004
+      placeholder: docs/05-api-web-services-security/oauth2-security.md — API-OAUTH2-004
     validations:
       required: true
 

@@ -169,8 +169,11 @@ Applicability binds per requirement across the target environment:
 ### CTR-REGISTRY-004 Automated Vulnerability and Malware Scanning on Push
 
 - **Requirement:** Container registries MUST automatically initiate static vulnerability scanning and malware detection for all
-  container image layers immediately upon completion of an image push. Registries MUST maintain updated vulnerability databases
-  and block the deployment or distribution of images exhibiting unresolved Critical severity vulnerabilities.
+  container image layers immediately upon completion of an image push, and registries MUST maintain updated vulnerability
+  databases. Images exhibiting unresolved Critical severity vulnerabilities MUST be blocked from deployment by an
+  admission/enforcement mechanism consuming the scan results (for example a Kubernetes admission policy or registry
+  pull-blocking integration) — scan-on-push alone (for example ECR enhanced scanning) reports findings but does not by
+  itself block pulls or deployments.
 - **Security Objective:** Detect known security vulnerabilities and malicious binaries immediately upon registry ingestion before
   workloads can be scheduled.
 - **Risk:** Distributing unscanned container images permits known, remotely exploitable vulnerabilities to proliferate across
@@ -237,8 +240,11 @@ Applicability binds per requirement across the target environment:
 - **Verification Procedure:**
   1. Verify that registry diagnostic and audit logging is enabled and routed to central log analytics:
      `az monitor diagnostic-settings list --resource <registry-resource-id>`
-  2. Query the central logging system for recent container pull and push events:
-     `aws logs filter-log-events --log-group-name /aws/events/ecr --filter-pattern '{ $.detail.action-type = "PUSH" }'`
+  2. Query the central logging system for recent container pull and push events. For ECR there is no default
+     `/aws/events/ecr` log group: registry management/data events are CloudTrail events delivered to the trail's
+     chosen S3 bucket/log group (custom name), and image actions surface as EventBridge events — verify via
+     `aws cloudtrail lookup-events` (or the SIEM query over the trail destination) for `PutImage`/`InitiateLayerUpload`
+     events, and via the EventBridge rule routed to the SIEM for image scan/push notifications.
   3. Verify that audit events record timestamp, caller identity, source IP, repository name, image digest, and operation result.
 - **Expected Result:** Audit logging is enabled; push, pull, delete, and policy events are actively ingested by central SIEM;
   alerts trigger on unauthorized actions.

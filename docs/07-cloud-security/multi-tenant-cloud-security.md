@@ -121,7 +121,7 @@ Auditors and security engineers evaluating multi-tenant cloud security MUST:
   NIST SP 800-53 Rev. 5, AC-3, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-MULTITENANT-002 Tenant-Aware Identity and Dynamic Contextual Access Tokens
 
@@ -152,7 +152,7 @@ Auditors and security engineers evaluating multi-tenant cloud security MUST:
   NIST SP 800-53 Rev. 5, AC-3, AC-6, IA-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-MULTITENANT-003 Database-Tier Multi-Tenant Isolation and Row-Level Security (RLS)
 
@@ -186,7 +186,7 @@ Auditors and security engineers evaluating multi-tenant cloud security MUST:
   NIST SP 800-53 Rev. 5, AC-3, SC-28, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-MULTITENANT-004 Compute and Container Runtime Tenant Sandboxing
 
@@ -218,14 +218,16 @@ Auditors and security engineers evaluating multi-tenant cloud security MUST:
   NIST SP 800-53 Rev. 5, SC-7, SC-28, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-MULTITENANT-005 Cryptographic Tenant Data Separation and Per-Tenant KMS Keys
 
 - **Requirement:** Multi-tenant platforms storing sensitive enterprise tenant records MUST provide cryptographic data separation using
   dedicated, per-tenant Customer Managed Keys (AWS KMS, Azure Key Vault, Google Cloud KMS). Cloud storage buckets, database tables, or
   individual document records for enterprise-tier tenants MUST: (1) be encrypted using a unique KMS key dedicated to that specific tenant;
-  (2) enforce KMS key policies that permit decryption exclusively when the calling context matches the tenant identity; and (3) support
+  (2) enforce KMS key policies that grant decryption only to the tenant's own service principals (per-tenant principal
+  authorization — encryption context is caller-supplied data, **not** authenticated identity, and matching
+  `kms:EncryptionContext:tenant_id` conditions must never be treated as tenant authentication); and (3) support
   Bring Your Own Key (BYOK) architectures allowing enterprise tenants to retain control over their key material and revoke access
   unilaterally.
 - **Security Objective:** Provide cryptographic proof of data separation, ensuring that even a total database dump is useless without
@@ -238,18 +240,25 @@ Auditors and security engineers evaluating multi-tenant cloud security MUST:
 - **Verification Procedure:**
   1. Inspect the cryptographic key management architecture in the multi-tenant application.
   2. In AWS KMS / Azure Key Vault / GCP KMS, verify that dedicated key aliases exist per enterprise tenant (e.g., `alias/tenant-12345`).
-  3. Inspect the key policy; confirm that `kms:Decrypt` permissions require matching `kms:EncryptionContext:tenant_id` conditions.
-  4. Perform an authorized cross-tenant cryptographic test: attempt to decrypt Tenant A's ciphertext using Tenant B's credentials.
-  5. Verify that KMS denies the request with an AccessDeniedException due to encryption context mismatch.
-- **Expected Result:** Enterprise tenants have dedicated KMS keys; cryptographic decryption enforces tenant context verification.
+  3. Inspect the key policy; confirm that `kms:Decrypt` (or the equivalent) is granted only to Tenant A's own service
+     principals. (Encryption-context conditions such as `kms:EncryptionContext:tenant_id` may additionally bind
+     ciphertext to its context as defense in depth, but any principal holding Decrypt on the key can supply any context
+     value — context matching is not tenant authentication and must not be the isolation mechanism.)
+  4. Perform an authorized cross-tenant cryptographic test: attempt to decrypt Tenant A's ciphertext using Tenant B's
+     credentials and key access.
+  5. Verify that KMS denies the request with an AccessDeniedException because Tenant B's principals have no Decrypt
+     permission on Tenant A's key.
+- **Expected Result:** Enterprise tenants have dedicated KMS keys; decryption is authorized per-tenant by principal
+  policy, not by caller-supplied context matching.
 - **Evidence:** KMS key inventory manifests, per-tenant key policy JSON documents, and cross-tenant decryption failure test logs.
-- **Remediation:** Implement per-tenant envelope encryption in application storage layers; dynamically bind tenant KMS key aliases
-  and encryption contexts during data storage and retrieval.
+- **Remediation:** Implement per-tenant envelope encryption in application storage layers; select the tenant's dedicated
+  KMS key for every encrypt/decrypt operation and authorize only that tenant's service principals on it (encryption
+  context may additionally bind ciphertext to its tenant context as defense in depth, never as the isolation mechanism).
 - **References:** CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-53 Rev. 5, SC-12, SC-13, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-MULTITENANT-006 Noisy Neighbor Prevention and Per-Tenant Rate Limiting
 
@@ -280,7 +289,7 @@ Auditors and security engineers evaluating multi-tenant cloud security MUST:
   NIST SP 800-53 Rev. 5, SC-5, SC-6, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-MULTITENANT-007 Tenant Offboarding, Cryptographic Data Destruction, and Audit Attestation
 
@@ -313,7 +322,7 @@ Auditors and security engineers evaluating multi-tenant cloud security MUST:
   NIST SP 800-53 Rev. 5, MP-6, AC-2, SI-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ## 6. Assessment Summary
 
@@ -363,7 +372,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 - AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
 - Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
   MICROSOFT-PROPRIETARY
-- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices> — PROPRIETARY
 
 ---
 

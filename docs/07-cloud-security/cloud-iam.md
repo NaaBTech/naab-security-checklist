@@ -116,7 +116,7 @@ Evaluating cloud IAM posture requires querying identity metadata and evaluating 
   800-53 Rev. 5, AC-2, IA-2, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; AWS Security
   Documentation — <https://docs.aws.amazon.com/security/>; Microsoft Azure Security Documentation —
   <https://learn.microsoft.com/en-us/azure/security/>; Google Cloud Security Documentation —
-  <https://cloud.google.com/security/docs>
+  <https://cloud.google.com/security/best-practices>
 
 ### CLD-IAM-002 Phishing-Resistant Multi-Factor Authentication (MFA) for Administrative Access
 
@@ -149,7 +149,7 @@ Evaluating cloud IAM posture requires querying identity metadata and evaluating 
   800-53 Rev. 5, IA-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; AWS Security Documentation —
   <https://docs.aws.amazon.com/security/>; Microsoft Azure Security Documentation —
   <https://learn.microsoft.com/en-us/azure/security/>; Google Cloud Security Documentation —
-  <https://cloud.google.com/security/docs>
+  <https://cloud.google.com/security/best-practices>
 
 ### CLD-IAM-003 Workload Identity Federation for Machine and Service Credentials
 
@@ -185,7 +185,7 @@ Evaluating cloud IAM posture requires querying identity metadata and evaluating 
   800-53 Rev. 5, AC-3, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; AWS Security
   Documentation — <https://docs.aws.amazon.com/security/>; Microsoft Azure Security Documentation —
   <https://learn.microsoft.com/en-us/azure/security/>; Google Cloud Security Documentation —
-  <https://cloud.google.com/security/docs>
+  <https://cloud.google.com/security/best-practices>
 
 ### CLD-IAM-004 Principle of Least Privilege and Role-Based Access Control (RBAC)
 
@@ -220,7 +220,7 @@ Evaluating cloud IAM posture requires querying identity metadata and evaluating 
   NIST SP 800-53 Rev. 5, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-IAM-005 Just-in-Time (JIT) Privilege Elevation and Privileged Access Management (PAM)
 
@@ -257,7 +257,7 @@ Evaluating cloud IAM posture requires querying identity metadata and evaluating 
   NIST SP 800-53 Rev. 5, AC-2, AC-3, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-IAM-006 Automated Inactive Credential Pruning and Access Key Lifecycle Management
 
@@ -289,7 +289,7 @@ Evaluating cloud IAM posture requires querying identity metadata and evaluating 
   NIST SP 800-53 Rev. 5, AC-2, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-IAM-007 Cross-Account and External Tenant Role Trust Boundary Enforcement
 
@@ -323,7 +323,7 @@ Evaluating cloud IAM posture requires querying identity metadata and evaluating 
   NIST SP 800-53 Rev. 5, AC-3, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ## 6. Assessment Summary
 
@@ -373,7 +373,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 - AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
 - Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
   MICROSOFT-PROPRIETARY
-- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices> — PROPRIETARY
 
 ---
 

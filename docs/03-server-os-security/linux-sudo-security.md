@@ -292,8 +292,11 @@ All controls are read-only. No control changes the sudo configuration.
   2. Confirm that no editor, pager, shell or package manager is permitted
      without restriction.
   3. Where such a program must be permitted, confirm that it is restricted so
-     that it cannot escape: for editors, the `NOEXEC` tag prevents the
-     execution of other programs from within it.
+     that it cannot escape: for editors and pagers, the `NOEXEC` tag prevents
+     executing other programs (shells) from within them. Note the limit of this
+     restriction: an editor running as root can still directly read and modify
+     any file, so `NOEXEC` does not make a sudo editor safe — the residual risk
+     must be accepted explicitly or the editor removed from sudoers.
   4. Confirm that the restriction is tested, and that the test result is
      recorded.
   5. Confirm that the list of permitted programs is reviewed when the
@@ -302,8 +305,10 @@ All controls are read-only. No control changes the sudo configuration.
   path.
 - **Evidence:** The sudoers listing, the restriction configuration, and the
   test record.
-- **Remediation:** Remove the unrestricted programs, or restrict them with
-  `NOEXEC` and the other tags. Apply the change with a tested rollback.
+- **Remediation:** Remove the unrestricted programs. Where one is unavoidable,
+  restrict it with `NOEXEC` and the other tags and record the residual risk (for
+  an editor, direct root file modification remains possible). Apply the change
+  with a tested rollback.
 - **References:** NIST SP 800-53 Rev. 5, AC-6, Least Privilege —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-53 Rev. 5,
   CM-7, Least Functionality —
@@ -369,7 +374,7 @@ All controls are read-only. No control changes the sudo configuration.
 | Metric | Count |
 |---|---|
 | Total controls | 8 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 8 / 0 |
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 

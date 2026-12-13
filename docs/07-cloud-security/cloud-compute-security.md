@@ -98,7 +98,9 @@ Auditors and security engineers evaluating cloud compute security MUST:
 - **Requirement:** Organizations MUST enforce Instance Metadata Service Version 2 (IMDSv2) on 100% of virtual machine instances (AWS
   EC2, Azure VM IMDS, GCP Compute Engine metadata). On AWS EC2 instances, configurations MUST mandate token-oriented requests
   (`HttpTokens: required`), restrict the HTTP response hop limit to 1 (`HttpPutResponseHopLimit: 1`) to block metadata traversal
-  across container bridges, and prohibit IMDSv1 (`HttpEndpoint: enabled` with tokens optional). Launch templates, autoscaling groups,
+  across container bridges, and prohibit IMDSv1 — that is, permit the endpoint only with tokens required
+  (`HttpTokens: required`); the endpoint itself MUST remain enabled for IMDSv2, so do not "fix" IMDSv1 by disabling
+  `HttpEndpoint`. Launch templates, autoscaling groups,
   and organization-level policy guardrails (AWS SCPs) MUST prevent launching instances configured with IMDSv1.
 - **Security Objective:** Neutralize Server-Side Request Forgery (SSRF) vulnerabilities in web applications, preventing adversaries from
   exfiltrating temporary IAM role credentials from the instance metadata endpoint.
@@ -123,7 +125,7 @@ Auditors and security engineers evaluating cloud compute security MUST:
   NIST SP 800-53 Rev. 5, AC-3, SC-7, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-COMPUTE-002 Agentless and Agent-Based Compute Vulnerability Assessment
 
@@ -154,7 +156,7 @@ Auditors and security engineers evaluating cloud compute security MUST:
   NIST SP 800-53 Rev. 5, RA-5, SI-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-COMPUTE-003 Serverless Function Runtime Hardening and Ephemeral Execution Security
 
@@ -186,7 +188,7 @@ Auditors and security engineers evaluating cloud compute security MUST:
   NIST SP 800-53 Rev. 5, AC-3, AC-6, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-COMPUTE-004 Cryptographic Attestation and Confidential Computing VM Isolation
 
@@ -218,7 +220,7 @@ Auditors and security engineers evaluating cloud compute security MUST:
   NIST SP 800-53 Rev. 5, SC-13, SC-28, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-COMPUTE-005 Secure Administrative Access and Elimination of Bastion Hosts
 
@@ -250,7 +252,7 @@ Auditors and security engineers evaluating cloud compute security MUST:
   NIST SP 800-53 Rev. 5, AC-2, AC-3, AC-17, IA-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-COMPUTE-006 Ephemeral Infrastructure and Automated Auto-Scaling Instance Replacement
 
@@ -281,7 +283,7 @@ Auditors and security engineers evaluating cloud compute security MUST:
   NIST SP 800-53 Rev. 5, CM-2, CM-3, SI-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-COMPUTE-007 Host-Level Storage Encryption and Ephemeral Swap/Scratch Sanitization
 
@@ -311,7 +313,7 @@ Auditors and security engineers evaluating cloud compute security MUST:
   NIST SP 800-53 Rev. 5, SC-13, SC-28, MP-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ## 6. Assessment Summary
 
@@ -361,7 +363,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 - AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
 - Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
   MICROSOFT-PROPRIETARY
-- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices> — PROPRIETARY
 
 ---
 

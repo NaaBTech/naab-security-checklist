@@ -115,7 +115,7 @@ Auditing cloud architecture security requires evaluating organizational hierarch
   NIST SP 800-53 Rev. 5, AC-3, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-ARCH-002 Centralized Service Control Policies and Guardrail Enforcement
 
@@ -149,7 +149,7 @@ Auditing cloud architecture security requires evaluating organizational hierarch
   NIST SP 800-53 Rev. 5, AC-3, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-ARCH-003 Secure Landing Zone and Infrastructure as Code Baseline
 
@@ -210,7 +210,7 @@ Auditing cloud architecture security requires evaluating organizational hierarch
   NIST SP 800-53 Rev. 5, CP-6, CP-9, CP-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-ARCH-005 Centralized Transit Networking and Hub-and-Spoke Topology
 
@@ -243,7 +243,7 @@ Auditing cloud architecture security requires evaluating organizational hierarch
   NIST SP 800-53 Rev. 5, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-ARCH-006 Automated Architecture Posture Assessment and Well-Architected Framework
 
@@ -277,7 +277,7 @@ Auditing cloud architecture security requires evaluating organizational hierarch
   NIST SP 800-53 Rev. 5, CA-2, CA-7, CM-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-ARCH-007 Cloud Service Catalog and Whitelisted Services Governance
 
@@ -310,7 +310,7 @@ Auditing cloud architecture security requires evaluating organizational hierarch
   NIST SP 800-53 Rev. 5, CM-7, SA-9 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ## 6. Assessment Summary
 
@@ -360,7 +360,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 - AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
 - Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
   MICROSOFT-PROPRIETARY
-- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices> — PROPRIETARY
 - NIST Cybersecurity Framework (2.0) — <https://www.nist.gov/cyberframework> — US-GOV-PUBLIC-DOMAIN
 
 ---

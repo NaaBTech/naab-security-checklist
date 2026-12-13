@@ -123,7 +123,7 @@ Assessments must be conducted by an authorized security auditor with Organizatio
 - **Evidence:** Output from `gcloud resource-manager folders list` and project hierarchy listings.
 - **Remediation:** Create a structured Folder hierarchy using Terraform or the Google Cloud Console. Move standalone projects into their
   corresponding lifecycle and environment folders.
-- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/docs>;
+- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>;
   CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-53 Rev. 5, AC-2, AC-3, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST Cybersecurity Framework (CSF) 2.0 — <https://www.nist.gov/cyberframework>
@@ -157,7 +157,7 @@ Assessments must be conducted by an authorized security auditor with Organizatio
 - **Evidence:** Command output from `gcloud iam service-accounts keys list` and `gcloud iam workload-identity-pools list`.
 - **Remediation:** Delete user-managed service account keys (`gcloud iam service-accounts keys delete`). Configure Workload Identity
   Federation for external pipelines and enable GKE Workload Identity on container clusters.
-- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/docs>;
+- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>;
   CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-53 Rev. 5, AC-2, AC-6, IA-2, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST SP 800-207 — <https://csrc.nist.gov/pubs/sp/800/207/final>
@@ -192,7 +192,7 @@ Assessments must be conducted by an authorized security auditor with Organizatio
 - **Remediation:** Enforce mandatory boolean constraints at the organization root using
   `gcloud resource-manager org-policies enable-enforce --organization=<org-id> <constraint-name>`, and apply list policies for
   `constraints/compute.vmExternalIpAccess` and `constraints/gcp.resourceLocations` via `gcloud org-policies set-policy`.
-- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/docs>;
+- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>;
   CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-53 Rev. 5, AC-3, CM-7, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST Cybersecurity Framework (CSF) 2.0 — <https://www.nist.gov/cyberframework>
@@ -233,7 +233,7 @@ Assessments must be conducted by an authorized security auditor with Organizatio
 - **Remediation:** Activate Security Command Center Premium at the organization root, enable all core threat detection services, and
   configure a Cloud Pub/Sub notification sink for real-time SIEM alerting. If currently on Enterprise, execute migration to Premium
   ahead of May 21, 2027.
-- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/docs>; CIS
+- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>; CIS
   Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-53 Rev. 5, AU-6,
   CA-7, IR-4, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -266,7 +266,7 @@ Assessments must be conducted by an authorized security auditor with Organizatio
 - **Evidence:** CLI outputs from `gcloud compute instances list` and firewall rule listings confirming IAP source filtering.
 - **Remediation:** Remove external IP access configs from Compute Engine instances. Create an ingress firewall rule allowing port 22/3389
   strictly from `35.235.240.0/20`, and enable OS Login organization-wide.
-- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/docs>;
+- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>;
   CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-53 Rev. 5, AC-3, AC-17, CM-7, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST SP 800-207 — <https://csrc.nist.gov/pubs/sp/800/207/final>
@@ -302,7 +302,7 @@ Assessments must be conducted by an authorized security auditor with Organizatio
 - **Evidence:** CLI output from `gcloud kms keys describe` and storage bucket encryption property listings.
 - **Remediation:** Provision Cloud KMS keys with 90-day rotation schedules. Configure Cloud Storage default CMEK keys and specify CMEK
   during persistent disk and BigQuery dataset provisioning.
-- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/docs>; CIS
+- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>; CIS
   Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-53 Rev. 5, SC-12,
   SC-13, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -337,7 +337,7 @@ Assessments must be conducted by an authorized security auditor with Organizatio
 - **Evidence:** CLI output from `gcloud access-context-manager perimeters describe` and hierarchical firewall policy listings.
 - **Remediation:** Configure an Access Context Manager policy, define a VPC Service Controls perimeter around sensitive projects protecting
   Storage and BigQuery APIs, and apply hierarchical firewall policies with Cloud NGFW IPS inspection across all folders.
-- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/docs>;
+- **References:** Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>;
   CIS Benchmarks: Cloud Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-53 Rev. 5, AC-4, CA-3, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST Cybersecurity Framework (CSF) 2.0 — <https://www.nist.gov/cyberframework>
@@ -384,7 +384,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 
 ## 7. References
 
-- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices> — PROPRIETARY
 - CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks> — PROPRIETARY-MEMBER-GATED
 - NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
   — US-GOV-PUBLIC-DOMAIN

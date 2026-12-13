@@ -37,7 +37,6 @@ jobs:
 
       - name: Report Markdown lint coverage
         run: |
-          python -m pip install --upgrade pip
           python scripts/check-markdown.py --report
 
       - name: Lint Markdown files

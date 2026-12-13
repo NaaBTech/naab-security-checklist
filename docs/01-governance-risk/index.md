@@ -1,3 +1,7 @@
+---
+title: 01 Governance, Risk and Compliance
+---
+
 # 01 · Governance, Risk & Compliance
 
 **Status:** Planned

@@ -243,9 +243,12 @@ itself.
      the network it observes is not a path to it. On a Cisco device, `show ip
      interface brief` lists the interface addresses and states; read access in an
      operational role is sufficient.
-  2. Confirm the transport to the central store. On a Cisco device, `show monitor
-     session all` displays the destination address and the transport for each
-     session; confirm that the transport is authenticated and encrypted.
+  2. Confirm the transport to the central store. A SPAN/ERSPAN session display
+     (`show monitor session all`) shows ports and encapsulation — it does not
+     evidence an authenticated/encrypted forwarding channel. Verify the flow
+     exporter/monitor configuration (`show flow exporter`, `show flow monitor`)
+     and confirm the collector transport is authenticated and encrypted (for
+     example TLS-protected IPFIX/NetFlowv9 or an encrypted tunnel).
   3. Confirm that the account used to write the collected data has no administrative
      privilege on the monitored devices, and that it cannot alter the collection
      configuration.
@@ -516,8 +519,8 @@ itself.
 | Metric | Count |
 |---|---|
 | Total controls | 9 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

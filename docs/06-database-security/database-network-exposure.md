@@ -278,9 +278,13 @@ Evaluating database network exposure combines port scanning, routing table audit
 - **Verification Procedure:**
   1. Inspect outbound egress firewall rules and cloud security groups attached to database instances.
   2. Verify that outbound egress rules enforce a default-deny policy, whitelisting only essential internal services.
-  3. Execute an outbound connection command from the database host shell to the Internet (e.g., `curl -m 3 203.0.113.1:80`).
-  4. Verify that the connection times out and is blocked by the egress firewall.
-  5. Attempt an HTTP request to the cloud metadata service (`169.254.169.254/latest/meta-data/`) and verify it is blocked.
+  3. From a test host in the same network segment, attempt an outbound connection to a controlled external endpoint
+     you own (a routable address whose behaviour you can observe). (Probing unroutable documentation prefixes such
+     as 203.0.113.0/24 proves nothing — they time out regardless of firewall policy.)
+  4. Verify that the connection is refused or dropped by the egress firewall.
+  5. Verify metadata-service protection by rule/policy inspection (IMDSv2-required hop-limit-1 configuration,
+     security-group egress rules showing no route to 169.254.169.254) — do not harvest instance metadata from the
+     database host as a "test": if the path is open, the probe itself collects the credentials.
 - **Expected Result:** Database server cannot initiate outbound connections to the Internet or cloud metadata services.
 - **Evidence:** Cloud security group egress rule exports and terminal transcripts demonstrating blocked outbound requests.
 - **Remediation:** Remove `0.0.0.0/0` outbound allow rules from database security groups, apply host-based firewall rules blocking

@@ -119,7 +119,7 @@ Auditors and security engineers evaluating cloud network security MUST:
   NIST SP 800-53 Rev. 5, SC-7, AC-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-NETWORK-002 Stateful Security Groups and Network Access Control Lists (NACLs) Least Privilege
 
@@ -152,7 +152,7 @@ Auditors and security engineers evaluating cloud network security MUST:
   NIST SP 800-53 Rev. 5, SC-7, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-NETWORK-003 Secure Cloud Interconnects and Encrypted Transit Gateways
 
@@ -183,7 +183,7 @@ Auditors and security engineers evaluating cloud network security MUST:
   NIST SP 800-53 Rev. 5, SC-7, SC-8, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-NETWORK-004 Private Endpoints and Cloud Service Virtual Network Integration
 
@@ -214,7 +214,7 @@ Auditors and security engineers evaluating cloud network security MUST:
   NIST SP 800-53 Rev. 5, AC-4, SC-7, SC-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-NETWORK-005 Centralized Cloud Egress Filtering and Next-Generation Firewall (NGFW) Inspection
 
@@ -246,7 +246,7 @@ Auditors and security engineers evaluating cloud network security MUST:
   NIST SP 800-53 Rev. 5, SC-7, SI-4, AC-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-NETWORK-006 Web Application Firewall (WAF) and Distributed Denial-of-Service (DDoS) Shielding
 
@@ -279,7 +279,7 @@ Auditors and security engineers evaluating cloud network security MUST:
   NIST SP 800-53 Rev. 5, SC-5, SC-7, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-NETWORK-007 VPC Flow Logging and Network Traffic Analysis
 
@@ -311,7 +311,7 @@ Auditors and security engineers evaluating cloud network security MUST:
   NIST SP 800-53 Rev. 5, AU-2, AU-12, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ## 6. Assessment Summary
 
@@ -361,7 +361,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 - AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
 - Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
   MICROSOFT-PROPRIETARY
-- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices> — PROPRIETARY
 
 ---
 

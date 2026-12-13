@@ -67,8 +67,9 @@ Test cadence scales by service criticality tier (at least monthly or quarterly f
 ### BDR-RESTORE-001 Scheduled Full-Medium End-to-End Restore Drills
 
 - **Requirement:** Organizations MUST perform scheduled end-to-end restore drills directly from primary and offsite backup media (not
-  merely inspecting snapshot listings or job logs) against recovery points at least as old as the stated RPO, at least quarterly for
-  Tier-1 systems and annually for all other in-scope systems.
+  merely inspecting snapshot listings or job logs) against recovery points **no older than** the stated RPO — proving the
+  recovery point that RPO compliance depends on is actually restorable — plus, separately, representative long-term archive
+  points for retention-era recoverability, at least quarterly for Tier-1 systems and annually for all other in-scope systems.
 - **Security Objective:** Prove empirically that stored backups can be decrypted, extracted, mounted, and brought online from actual
   offsite or immutable storage media.
 - **Risk:** Relying on green backup job logs conceals missing prerequisites, expired encryption keys, or broken restore procedures until a

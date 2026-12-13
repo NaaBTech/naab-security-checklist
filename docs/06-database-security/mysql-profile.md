@@ -106,8 +106,12 @@ Hardening MySQL requires understanding the security architecture of the MySQL se
   accounts. On MySQL 8.4 LTS and MySQL 9.x, the default plugin policy `authentication_policy` MUST specify `caching_sha2_password`
   (`authentication_policy = 'caching_sha2_password,,'`), and `mysql_native_password` MUST remain disabled (`OFF` on 8.4; removed in 9.x).
   (Note: `default_authentication_plugin` was deprecated in 8.0 and removed in MySQL 8.4.0.)
-- **Security Objective:** Protect user password credentials using SHA-256 password hashing with salting and memory-hard caching,
-  preventing offline credential recovery and dictionary attacks.
+- **Security Objective:** Protect user password credentials using salted SHA-256
+  password hashing (with the server-side credential cache avoiding repeated full
+  authentication exchanges), preventing offline credential recovery and dictionary
+  attacks. Note that `caching_sha2_password` is a fast salted hash, not a
+  memory-hard password KDF in the Argon2id/scrypt sense; credential resistance
+  therefore still depends on password strength and on protecting `mysql.user`.
 - **Risk:** `mysql_native_password` relies on un-salted double SHA-1 hashing, which is highly vulnerable to rapid offline cracking
   via modern GPU-accelerated hash recovery tools if hashes are leaked from `mysql.user`.
 - **Applicability:** All MySQL 9.7, 8.4, and 8.0 database user accounts.

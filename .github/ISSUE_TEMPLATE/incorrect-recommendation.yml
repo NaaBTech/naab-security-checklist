@@ -17,7 +17,7 @@ body:
     attributes:
       label: Where is the problem?
       description: File path and, where applicable, the control identifier.
-      placeholder: docs/04-web-application-security/session-management.md — WEB-SESS-003
+      placeholder: docs/04-web-application-security/web-session-management.md — WEB-SESS-003
     validations:
       required: true
 

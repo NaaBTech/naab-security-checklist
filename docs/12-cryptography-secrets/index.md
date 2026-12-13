@@ -1,3 +1,7 @@
+---
+title: 12 Cryptography and Secrets Management
+---
+
 # 12 · Cryptography & Secrets Management
 
 **Status:** Draft
@@ -45,7 +49,7 @@ TLS handshake in a web server, which is specified in
 | **Priority distribution** | `Required`: 39 · `Recommended`: 16 · `Advanced`: 5 |
 | **Verification types** | `Automated`: 28 · `Hybrid`: 15 · `Manual`: 17 |
 | **Related environment profiles** | [`production-server.md`](../profiles/production-server.md), [`cloud-environment.md`](../profiles/cloud-environment.md) |
-| **Standards mappings** | [`owasp-asvs.csv`](../mappings/owasp-asvs.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv) |
+| **Standards mappings** | [`owasp-asvs.csv`](../mappings/owasp-asvs.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv), [`nist-csf.csv`](../mappings/nist-csf.csv), [`owasp-top10.csv`](../mappings/owasp-top10.csv) |
 
 ## Relevant Standards
 

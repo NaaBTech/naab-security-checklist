@@ -8,8 +8,9 @@ and third-party material retains its original licence.
 
 | Component | Path | Licence | Full text |
 |---|---|---|---|
-| Project-authored documentation, checklists, profiles, mappings and repository documentation | `docs/`, `docs/profiles/`, `docs/mappings/`, `docs/references/` (excluding `docs/references/vendor/`), `templates/`, and the repository-root Markdown files | **CC BY-SA 4.0** — Creative Commons Attribution-ShareAlike 4.0 International | [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt) |
+| Project-authored documentation, checklists, profiles, mappings and repository documentation | `docs/`, `docs/profiles/`, `docs/mappings/`, `docs/references/` (excluding `docs/references/vendor/`), `templates/`, `LICENSES/README.md`, and the repository-root Markdown files (except the Apache-licensed configuration component above) | **CC BY-SA 4.0** — Creative Commons Attribution-ShareAlike 4.0 International | [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt) |
 | Original Python scripts, validators and other tooling | `scripts/`, `tests/` | **Apache License 2.0** | [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt) |
+| Project configuration and CI artefacts | `.github/`, `mkdocs.yml`, `requirements-dev.txt`, `pytest.ini`, `.editorconfig`, `.gitattributes`, `.gitignore`, `.gitleaks.toml`, `.markdownlint-cli2.yaml` | **Apache License 2.0** | [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt) |
 | Vendored third-party artefact (OWASP ASVS 5.0.0 requirement export) | `docs/references/vendor/` | **CC BY-SA 4.0** (upstream terms, unmodified) | [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt) and [`docs/references/vendor/README.md`](docs/references/vendor/README.md) |
 | Referenced external standards (OWASP, NIST, IETF, CIS, vendor documentation) | not redistributed | **their respective original licences** | see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
 
@@ -26,8 +27,8 @@ The two licences are chosen for the nature of each artefact:
   software — matching the practical needs of CI pipelines and downstream automation.
 
 The split does not apply within a single component: every file under `scripts/` and `tests/`
-is Apache-2.0, and every project-authored document elsewhere is CC BY-SA 4.0. There are no
-files carrying a mixed or ambiguous licence.
+and every configuration/CI artefact is Apache-2.0, and every project-authored document
+elsewhere is CC BY-SA 4.0. Every tracked file is classified by the table above.
 
 ## Attribution
 

@@ -15,6 +15,16 @@ site_author: NaaB Security Checklist Maintainers
 # deliberately not duplicated into the site.
 docs_dir: docs
 site_dir: site
+site_url: "https://naabtech.github.io/naab-security-checklist/"
+
+# Link/anchor strictness lives in the configuration; at `warn` level a
+# plain `mkdocs build` reports problems and `mkdocs build --strict` (as run
+# in CI) turns them into errors.
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
 
 exclude_docs: |
   references/vendor/asvs-5.0.0-requirements.csv
@@ -28,8 +38,12 @@ exclude_docs: |
   00-overview/decisions/adr-005-reference-registry-design.md
   00-overview/decisions/adr-006-validation-architecture.md
   00-overview/decisions/adr-007-publication-lifecycle.md
+  00-overview/decisions/adr-008-mkdocs-material-successor.md
 
 repo_url: "https://github.com/NaaBTech/naab-security-checklist"
+# Edit links are deliberately disabled: the checklists are Draft / Authoring
+# Complete and unpublished, so an "edit this page" target would invite edits
+# against unpublished content. Revisit when content reaches Published.
 edit_uri: ""
 
 theme:
@@ -48,19 +62,17 @@ theme:
     - search.highlight
     - search.share
     - content.code.copy
-    - content.code.annotate
+  # Palette colours are defined in docs/assets/stylesheets/extra.css (--md-*
+  # custom properties, loaded after the theme); primary/accent here would be
+  # overridden by that stylesheet, so they are intentionally not repeated.
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
-      accent: indigo
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
-      accent: indigo
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
@@ -86,8 +98,6 @@ plugins:
   - search:
       lang: en
       separator: '[\s\-\.\/]+'
-  - tags:
-      enabled: true
 
 markdown_extensions:
   - abbr
@@ -103,9 +113,6 @@ markdown_extensions:
   - pymdownx.betterem
   - pymdownx.caret
   - pymdownx.details
-  - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.highlight:
       anchor_linenums: true
       line_spans: __span
@@ -114,10 +121,7 @@ markdown_extensions:
   - pymdownx.keys
   - pymdownx.mark
   - pymdownx.smartsymbols
-  - pymdownx.snippets
   - pymdownx.superfences
-  - pymdownx.tabbed:
-      alternate_style: true
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.tilde
@@ -442,4 +446,5 @@ not_in_nav: |
   00-overview/decisions/adr-005-reference-registry-design.md
   00-overview/decisions/adr-006-validation-architecture.md
   00-overview/decisions/adr-007-publication-lifecycle.md
+  00-overview/decisions/adr-008-mkdocs-material-successor.md
 

@@ -188,8 +188,8 @@ Applicability binds per requirement across the target environment:
 - **Remediation:** Integrate VEX authoring tools (such as OpenVEX or CycloneDX VEX generators) into vulnerability triage workflows.
   Publish VEX metadata alongside release SBOMs to communicate verified non-exploitability status.
 - **References:** CycloneDX Specification — <https://cyclonedx.org/specification/overview/>;
-  NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
-  OWASP ASVS v5.0.0, V15.2.4 — <https://asvs.owasp.org/>
+  NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  (ASVS 5.0.0 has no VEX requirement; V15.2.4 covers dependency-confusion resistance.)
 
 ### DEV-SBOM-005 SBOM Publication and Secure Distribution
 

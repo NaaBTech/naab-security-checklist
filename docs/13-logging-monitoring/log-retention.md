@@ -207,7 +207,10 @@ Applicability binds across environments according to each control's scope:
 - **Verification Type:** Automated
 - **Verification Procedure:**
   1. Inspect SIEM cluster disk/storage monitoring alerts and daily ingestion volume trend reports.
-  2. Verify cluster allocation thresholds (`watermark.low`, `watermark.high`, `flood_stage`) and alert triggers at <= 75% and <= 85%.
+  2. Verify the SIEM storage _alert_ thresholds (targeted at <= 75% and <= 85% utilisation) in the monitoring/alerting
+     configuration — separately from the cluster disk watermarks (`watermark.low`, `watermark.high`, `flood_stage`),
+     which are shard-allocation and read-only thresholds (defaults 85%/90%/95%), not SOC alert thresholds. Lowering
+     `flood_stage` to an alert level would trip indices read-only; do not conflate the two.
 
      ```bash
      curl -s -X GET "https://siem.example.internal/_cluster/settings?include_defaults=true&pretty" \

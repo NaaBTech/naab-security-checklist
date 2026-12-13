@@ -164,7 +164,8 @@ Assessments require authorized root or sudo access to the container host or Kube
 - **Verification Type:** Automated
 - **Verification Procedure:**
   1. Inspect the `default_capabilities` array in CRI-O configuration:
-     `crictl info --output json | grep -A 10 "default_capabilities"`
+     `crio status config` (or read `/etc/crio/crio.conf` and `/etc/crio/crio.conf.d/`).
+     (`crictl info` does not expose `default_capabilities`; grepping it finds nothing.)
   2. Verify that `SYS_ADMIN`, `NET_ADMIN`, and `SYS_PTRACE` are absent from `default_capabilities`.
   3. Inspect CRI-O socket permissions:
      `stat -c "%a %U:%G %n" /var/run/crio/crio.sock`

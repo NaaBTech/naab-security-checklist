@@ -261,12 +261,21 @@ Hardening PostgreSQL requires addressing its distinct authentication, authorizat
      `SELECT lanname, lanpltrusted FROM pg_language WHERE NOT lanpltrusted;`.
   2. Confirm that zero untrusted languages (e.g., `plpythonu`, `plperlu`, `C`) are available for unprivileged execution.
   3. Verify that non-superusers cannot create C-language functions or install extensions:
-     `SELECT rolname, rolsuper FROM pg_roles WHERE rolsuper = false;` and verify they lack `CREATE ON DATABASE` rights for extensions.
+     `SELECT rolname, rolsuper FROM pg_roles WHERE rolsuper = false;` is only the
+     starting point — extension installation rights follow the extension control
+     file, not a single database privilege: `CREATE EXTENSION` requires superuser
+     unless the extension is marked `trusted` in its control file, in which case
+     the database owner may install it. Confirm which extensions are trusted
+     (`SELECT name, trusted FROM pg_available_extensions;`), that no untrusted
+     language or C extension is installable by non-superusers beyond the approved
+     list, and that this matches policy.
   4. Inspect the PostgreSQL `pkglibdir` on the host OS; verify permissions prevent non-root writing.
-- **Expected Result:** Untrusted procedural languages are absent; extension creation is restricted strictly to superusers.
+- **Expected Result:** Untrusted procedural languages are absent; C and untrusted extension creation is
+  restricted to superusers, and only policy-approved trusted extensions are installable by database owners.
 - **Evidence:** Query results from `pg_language` and host directory permission listings.
-- **Remediation:** Drop untrusted languages (`DROP LANGUAGE IF EXISTS plpythonu CASCADE;`), and restrict extension installation to
-  superusers.
+- **Remediation:** Drop untrusted languages (`DROP LANGUAGE IF EXISTS plpythonu CASCADE;`), restrict C and
+  untrusted extension installation to superusers, and audit `pg_available_extensions` to remove or un-trust
+  any unapproved trusted extensions.
 - **References:** CIS Benchmarks: PostgreSQL Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   PostgreSQL Documentation — <https://www.postgresql.org/docs/>;
   NIST SP 800-53 Rev. 5, CM-7, SI-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>

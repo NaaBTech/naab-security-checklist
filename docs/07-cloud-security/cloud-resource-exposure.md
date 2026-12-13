@@ -121,7 +121,7 @@ Auditors and security engineers evaluating cloud resource exposure MUST:
   NIST SP 800-53 Rev. 5, CM-8, RA-5, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-EXPOSURE-002 Prevention of Subdomain Takeover and Dangling Cloud DNS Records
 
@@ -151,7 +151,7 @@ Auditors and security engineers evaluating cloud resource exposure MUST:
   NIST SP 800-53 Rev. 5, SC-7, SC-20, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-EXPOSURE-003 Public IP Address Governance and Elastic IP Elimination
 
@@ -184,7 +184,7 @@ Auditors and security engineers evaluating cloud resource exposure MUST:
   NIST SP 800-53 Rev. 5, AC-3, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-EXPOSURE-004 Unauthenticated Object Storage and Public Bucket Discovery
 
@@ -217,7 +217,7 @@ Auditors and security engineers evaluating cloud resource exposure MUST:
   NIST SP 800-53 Rev. 5, AC-3, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-EXPOSURE-005 Management Interface Exposure and Administrative Port Shielding
 
@@ -249,7 +249,7 @@ Auditors and security engineers evaluating cloud resource exposure MUST:
   NIST SP 800-53 Rev. 5, AC-3, SC-7, IA-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-EXPOSURE-006 Cloud Snapshot and Machine Image Exposure Prevention
 
@@ -282,7 +282,7 @@ Auditors and security engineers evaluating cloud resource exposure MUST:
   NIST SP 800-53 Rev. 5, AC-3, AC-4, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-EXPOSURE-007 Automated Public Exposure Notification and Rapid Triage SLA
 
@@ -314,7 +314,7 @@ Auditors and security engineers evaluating cloud resource exposure MUST:
   NIST SP 800-53 Rev. 5, IR-4, SI-4, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ## 6. Assessment Summary
 
@@ -364,7 +364,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 - AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
 - Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
   MICROSOFT-PROPRIETARY
-- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices> — PROPRIETARY
 
 ---
 

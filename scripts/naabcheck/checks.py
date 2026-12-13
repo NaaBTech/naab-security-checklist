@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """The individual validation checks performed by the NaaB validator.
 
 Licensed under the Apache License, Version 2.0.
@@ -12,7 +13,9 @@ records findings on a :class:`~naabcheck.model.Report`. Severity semantics:
 
 from __future__ import annotations
 
+import os
 import re
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
@@ -29,6 +32,7 @@ from .model import (
     ALLOWED_VERIFICATION_TYPES,
     ANCHOR_RE,
     ASVS_CITATION_RE,
+    ASVS_VERSION,
     BAD_FILENAME_RE,
     BRACKET_SLOT_RE,
     CHECKLIST_ID_RE,
@@ -43,14 +47,27 @@ from .model import (
     PLACEHOLDER_TOKENS,
     REF_LINK_DEF_RE,
     REQUIRED_CONTROL_FIELD_KEYS,
+    REQUIRED_CONTROL_FIELDS,
     REVIEW_STATE_CONTROL_STATUS,
     SECURITY_DOMAINS,
     Control,
     Document,
     Report,
 )
-from .parser import github_anchor, match_fence_open
-from .registry import ControlRecord, SourceRecord, read_csv_rows, registered_urls
+from .parser import (
+    blank_html_comments_lines,
+    blank_inline_code,
+    github_anchor,
+    match_fence_open,
+)
+from .registry import (
+    ControlRecord,
+    SourceRecord,
+    normalize_url,
+    read_csv_rows,
+    registered_urls,
+    successor_cycle_ids,
+)
 
 # --------------------------------------------------------------------------- #
 # Helpers
@@ -63,6 +80,23 @@ def _rel(root: Path, path: Path) -> str:
         return path.relative_to(root).as_posix()
     except ValueError:
         return path.as_posix()
+
+
+def _rel_any(root: Path, path: Path) -> str:
+    """Return ``path`` relative to ``root`` under either root spelling.
+
+    ``path`` is usually fully resolved while a caller's ``root`` may not
+    be (symlinked or short-name roots, e.g. macOS ``/var`` → ``/private/var``);
+    fall back to the resolved root before giving up and returning the
+    absolute path (which would never match a repository-relative key).
+    """
+    relative = _rel(root, path)
+    if relative == path.as_posix():
+        try:
+            relative = _rel(root.resolve(), path)
+        except (OSError, RuntimeError):
+            pass
+    return relative
 
 
 def _strip_code_segments(lines: list[str]) -> list[bool]:
@@ -87,14 +121,61 @@ def _strip_code_segments(lines: list[str]) -> list[bool]:
     return mask
 
 
-def _markdown_text_only(lines: list[str]) -> list[str]:
-    """Return the document with fenced code block content blanked out."""
-    mask = _strip_code_segments(lines)
-    return [
-        "" if mask[index] and not line.strip().startswith("```") and not line.strip().startswith("~~~")
-        else line
-        for index, line in enumerate(lines)
-    ]
+#: Assessment-summary metric line, e.g.
+#: ``| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |``.
+_ASSESSMENT_METRIC_RE = re.compile(
+    r"^\|\s*(?P<priority>Required|Recommended|Advanced)\s+—\s+"
+    r"PASS\s*/\s*FAIL\s*/\s*PARTIAL\s*/\s*NOT-TESTED\s*/\s*N/A\s*\|\s*"
+    r"(?P<counts>\d+(?:\s*/\s*\d+){4})\s*\|"
+)
+
+#: Assessment-summary total line, e.g. ``| Total controls | 9 |``.
+_ASSESSMENT_TOTAL_RE = re.compile(r"^\|\s*Total controls\s*\|\s*(?P<count>\d+)\s*\|")
+
+
+def _markdown_text_only(lines: list[str], mask: list[bool] | None = None) -> list[str]:
+    """Return the document with code content blanked out.
+
+    Fenced blocks are blanked entirely and inline code spans are blanked
+    in the remaining lines, so control references, ASVS citations and
+    URLs that appear only as code examples are not mistaken for prose
+    references or citations.
+    """
+    if mask is None:
+        mask = _strip_code_segments(lines)
+    # Fence delimiter lines are blanked too: their info strings are code
+    # as well, and must not leak URLs or citation-shaped text into the
+    # prose scans. Line positions are preserved (empty lines). Inline
+    # code spans may wrap across lines, so blanking is stateful; a fence
+    # boundary resets any span opened before it.
+    from .parser import _blank_line_stateful
+
+    result: list[str] = []
+    open_run = 0
+    for index, line in enumerate(lines):
+        if mask[index]:
+            result.append("")
+            open_run = 0
+            continue
+        blanked, open_run = _blank_line_stateful(line, open_run)
+        result.append(blanked)
+    # HTML comments are invisible when rendered: blank them as well so
+    # commented-out citations/references are not scanned as prose.
+    return blank_html_comments_lines(result)
+
+
+def _code_mask(doc: Document) -> list[bool]:
+    """Return the cached fenced-code mask for ``doc``."""
+    if doc.mask_cache is None:
+        doc.mask_cache = _strip_code_segments(doc.lines)
+    return doc.mask_cache
+
+
+def _prose_lines(doc: Document) -> list[str]:
+    """Return the cached code-blanked prose lines for ``doc``."""
+    if doc.prose_cache is None:
+        doc.prose_cache = _markdown_text_only(doc.lines, _code_mask(doc))
+    return doc.prose_cache
 
 
 # --------------------------------------------------------------------------- #
@@ -188,9 +269,19 @@ def check_domain_indexes(root: Path, documents: dict[str, Document], report: Rep
 
         doc = documents.get(relative)
         if doc is None:
+            report.error(
+                "DOMAIN-INDEX-UNREADABLE",
+                f"domain index exists on disk but was not parsed: {relative}",
+                relative,
+                hint="the document loader skipped it (unreadable or undecodable); "
+                "see DOCUMENT-UNREADABLE findings",
+            )
             continue
 
-        text = "\n".join(doc.lines)
+        # Headings and the status declaration are read from the parsed
+        # structure and code-masked text, so a required section that exists
+        # only inside a fenced code block does not satisfy the check.
+        text = "\n".join(_prose_lines(doc))
         if len(text.strip()) < 400:
             report.error(
                 "DOMAIN-THIN-INDEX",
@@ -200,11 +291,12 @@ def check_domain_indexes(root: Path, documents: dict[str, Document], report: Rep
                 hint="see docs/00-overview/ for the expected structure of a domain index",
             )
 
-        for heading in ("## Scope", "## Planned Checklists", "## Relevant Standards"):
-            if heading not in text:
+        level_two = {heading for level, heading, _line in doc.headings if level == 2}
+        for heading in ("Scope", "Planned Checklists", "Relevant Standards"):
+            if heading not in level_two:
                 report.error(
                     "DOMAIN-INDEX-SECTION",
-                    f"domain index is missing the required section '{heading}'",
+                    f"domain index is missing the required section '## {heading}'",
                     relative,
                 )
 
@@ -245,9 +337,31 @@ def check_checklist_structure(root: Path, documents: dict[str, Document], report
     (``## Metadata`` with a valid ``Checklist ID``) and satisfy the eight-section
     checklist layout. The control-field rules apply to every control as well.
     """
+    # A Checklist ID is the identifier of a document: two documents
+    # declaring the same one make every checklist-scoped lookup ambiguous.
+    seen_checklist_ids: dict[str, str] = {}
+    for relative, doc in sorted(documents.items()):
+        checklist_field = doc.metadata.get("Checklist ID")
+        if not checklist_field:
+            continue
+        checklist_id = checklist_field.value.strip()
+        if checklist_id in seen_checklist_ids:
+            report.error(
+                "DUPLICATE-CHECKLIST-ID",
+                f"checklist ID '{checklist_id}' is declared by both "
+                f"'{seen_checklist_ids[checklist_id]}' and '{relative}'",
+                relative,
+                checklist_field.line,
+                hint="a Checklist ID identifies exactly one document; "
+                "give the second document its own identifier",
+            )
+        else:
+            seen_checklist_ids[checklist_id] = relative
+
     for relative, doc in sorted(documents.items()):
         if doc.is_checklist:
             _check_checklist_sections(doc, report)
+            _check_control_headings(doc, report)
         elif doc.controls:
             report.error(
                 "CHECKLIST-INVALID-FORMAT",
@@ -283,6 +397,72 @@ def _check_checklist_sections(doc: Document, report: Report) -> None:
                 relative,
             )
 
+    # The eight sections must also appear once each, in canonical order. A
+    # presence-only check cannot see a duplicated or transposed section.
+    seen_sections: set[str] = set()
+    positions: dict[str, int] = {}
+    for position, (level, text, line) in enumerate(doc.headings):
+        if level != 2 or text not in CHECKLIST_SECTIONS:
+            continue
+        if text in seen_sections:
+            report.error(
+                "CHECKLIST-DUPLICATE-SECTION",
+                f"checklist section '{text}' appears more than once",
+                relative,
+                line,
+            )
+            continue
+        seen_sections.add(text)
+        positions[text] = position
+    ordered = [section for section in CHECKLIST_SECTIONS if section in positions]
+    for earlier, later in zip(ordered, ordered[1:]):
+        if positions[earlier] > positions[later]:
+            report.error(
+                "CHECKLIST-SECTION-ORDER",
+                f"checklist sections are out of order: '{later}' must come "
+                f"after '{earlier}'",
+                relative,
+                hint="sections must follow the canonical order: "
+                + ", ".join(CHECKLIST_SECTIONS),
+            )
+            break
+
+    checklist_id_field = doc.metadata.get("Checklist ID")
+    if checklist_id_field:
+        checklist_id = checklist_id_field.value.strip()
+        domain_code = checklist_id.split("-", 1)[0]
+        if domain_code not in DOMAIN_CODES:
+            report.error(
+                "CHECKLIST-ID-UNKNOWN-DOMAIN",
+                f"checklist identifier '{checklist_id}' uses an unknown "
+                f"domain code '{domain_code}'",
+                relative,
+                checklist_id_field.line,
+                hint="known domain codes: " + ", ".join(DOMAIN_CODES),
+            )
+        for control in doc.controls:
+            if not control.control_id.startswith(checklist_id + "-"):
+                report.error(
+                    "CONTROL-CHECKLIST-MISMATCH",
+                    f"control '{control.control_id}' does not belong to "
+                    f"checklist '{checklist_id}'",
+                    relative,
+                    control.line,
+                    hint="a control identifier must start with its checklist "
+                    "identifier followed by '-'",
+                )
+
+    for duplicate_name in doc.metadata_duplicates:
+        report.error(
+            "CHECKLIST-DUPLICATE-METADATA",
+            f"checklist metadata declares '{duplicate_name}' more than once; "
+            "the first declaration wins and later ones are ignored",
+            relative,
+            doc.metadata[duplicate_name].line
+            if duplicate_name in doc.metadata
+            else None,
+        )
+
     present = list(doc.metadata.keys())
     for key in CHECKLIST_METADATA_KEYS:
         if key not in present:
@@ -299,6 +479,27 @@ def _check_checklist_sections(doc: Document, report: Report) -> None:
                     f"checklist metadata '{key}' has no value",
                     relative,
                     field.line,
+                )
+
+    for date_key in ("Created", "Last Reviewed"):
+        date_field = doc.metadata.get(date_key)
+        if date_field and date_field.value.strip():
+            raw_date = date_field.value.strip()
+            if not _is_iso_date(raw_date):
+                report.error(
+                    "CHECKLIST-DATE-FORMAT",
+                    f"checklist metadata '{date_key}' is '{raw_date}', "
+                    "expected a YYYY-MM-DD date",
+                    relative,
+                    date_field.line,
+                )
+            elif _is_future_iso_date(raw_date):
+                report.error(
+                    "CHECKLIST-DATE-FUTURE",
+                    f"checklist metadata '{date_key}' is '{raw_date}', "
+                    "which is in the future",
+                    relative,
+                    date_field.line,
                 )
 
     status = doc.metadata.get("Status")
@@ -357,18 +558,29 @@ def _check_checklist_sections(doc: Document, report: Report) -> None:
             ),
             len(doc.lines),
         )
-        summary_block = "\n".join(doc.lines[start_line:end_line])
+        # Fenced code inside the summary section is sample content, not
+        # the assessment table: a summary that exists only inside a
+        # fence must not satisfy (or contradict) these checks.
+        code_mask = _code_mask(doc)
+        summary_lines = [
+            "" if code_mask[start_line + offset] else block_line
+            for offset, block_line in enumerate(doc.lines[start_line:end_line])
+        ]
         controls_by_id = {control.control_id: control for control in doc.controls}
-        for control in doc.controls:
-            if control.control_id not in summary_block:
-                report.error(
-                    "CHECKLIST-SUMMARY-MISSING-CONTROL",
-                    f"checklist assessment summary is missing control '{control.control_id}'",
-                    relative,
-                    control.line,
-                )
+        # Presence is judged by actual table rows parsed below, not by a
+        # substring search over the block (which an HTML table or a prose
+        # mention would satisfy without any countable row).
+        summary_row_ids: set[str] = set()
 
-        for offset, line in enumerate(doc.lines[start_line:end_line]):
+        # Derived counts from the assessment table itself: the metric lines
+        # beneath the table must agree with these, per priority.
+        derived_counts: dict[str, dict[str, int]] = {
+            priority: {status: 0 for status in ALLOWED_ASSESSMENT_STATUSES}
+            for priority in ALLOWED_PRIORITIES
+        }
+        metric_lines: dict[str, tuple[list[int], int]] = {}
+
+        for offset, line in enumerate(summary_lines):
             stripped = line.strip()
             if not stripped.startswith("|"):
                 continue
@@ -376,10 +588,41 @@ def _check_checklist_sections(doc: Document, report: Report) -> None:
             cells = [cell.replace(r"\|", "|").strip() for cell in raw_cells]
             if not cells:
                 continue
+            line_no = start_line + offset + 1
+
+            metric_match = _ASSESSMENT_METRIC_RE.match(line)
+            if metric_match:
+                priority = metric_match.group("priority")
+                if priority in metric_lines:
+                    report.error(
+                        "ASSESSMENT-COUNT-DUPLICATE",
+                        f"assessment summary repeats the metric line for "
+                        f"'{priority}'; only the first occurrence is checked",
+                        relative,
+                        line_no,
+                    )
+                    continue
+                metric_lines[priority] = (
+                    [int(part) for part in metric_match.group("counts").split("/")],
+                    line_no,
+                )
+                continue
+            total_match = _ASSESSMENT_TOTAL_RE.match(line)
+            if total_match:
+                declared_total = int(total_match.group("count"))
+                if declared_total != len(doc.controls):
+                    report.error(
+                        "ASSESSMENT-COUNT-MISMATCH",
+                        f"assessment summary declares {declared_total} total "
+                        f"controls but the checklist defines {len(doc.controls)}",
+                        relative,
+                        line_no,
+                    )
+                continue
+
             first_cell = cells[0].strip("`").strip()
             if not CONTROL_ID_RE.fullmatch(first_cell):
                 continue
-            line_no = start_line + offset + 1
             control = controls_by_id.get(first_cell)
             if control is None:
                 report.error(
@@ -389,41 +632,190 @@ def _check_checklist_sections(doc: Document, report: Report) -> None:
                     line_no,
                 )
                 continue
-            if len(cells) >= 2 and cells[1] != control.title:
+            if first_cell in summary_row_ids:
+                report.error(
+                    "CHECKLIST-SUMMARY-DUPLICATE-ROW",
+                    f"assessment summary row for '{first_cell}' appears more "
+                    "than once; duplicate rows are not counted",
+                    relative,
+                    line_no,
+                )
+                continue
+            summary_row_ids.add(first_cell)
+            if len(cells) < 4:
+                report.error(
+                    "CHECKLIST-SUMMARY-ROW-FORMAT",
+                    f"assessment summary row for '{first_cell}' has "
+                    f"{len(cells)} cell(s); it must carry at least Control ID, "
+                    "Title, Priority and Status",
+                    relative,
+                    line_no,
+                )
+                continue
+            if cells[1] != control.title:
                 report.error(
                     "CHECKLIST-SUMMARY-TITLE-MISMATCH",
                     f"assessment summary title for '{first_cell}' does not match control heading",
                     relative,
                     line_no,
                 )
-            if len(cells) >= 3:
-                priority_field = control.field("Priority")
-                expected_priority = priority_field.value.strip() if priority_field else ""
-                if expected_priority and cells[2] != expected_priority:
-                    report.error(
-                        "CHECKLIST-SUMMARY-PRIORITY-MISMATCH",
-                        f"assessment summary priority '{cells[2]}' for '{first_cell}' "
-                        f"does not match '{expected_priority}'",
-                        relative,
-                        line_no,
-                    )
-            if len(cells) >= 4:
-                status_cell = cells[3].strip("`").strip()
-                if status_cell and status_cell not in ALLOWED_ASSESSMENT_STATUSES:
-                    report.error(
-                        "INVALID-STATUS-VALUE",
-                        f"invalid assessment status '{status_cell}'",
-                        relative,
-                        line_no,
-                        hint="allowed values: " + ", ".join(ALLOWED_ASSESSMENT_STATUSES),
-                    )
+            priority_field = control.field("Priority")
+            expected_priority = priority_field.value.strip() if priority_field else ""
+            if expected_priority and cells[2] != expected_priority:
+                report.error(
+                    "CHECKLIST-SUMMARY-PRIORITY-MISMATCH",
+                    f"assessment summary priority '{cells[2]}' for '{first_cell}' "
+                    f"does not match '{expected_priority}'",
+                    relative,
+                    line_no,
+                )
+            status_cell = cells[3].strip("`").strip()
+            if not status_cell:
+                report.error(
+                    "CHECKLIST-SUMMARY-STATUS-EMPTY",
+                    f"assessment summary row for '{first_cell}' has an empty "
+                    "Status cell; use NOT-TESTED until the control is assessed",
+                    relative,
+                    line_no,
+                )
+            elif status_cell not in ALLOWED_ASSESSMENT_STATUSES:
+                report.error(
+                    "INVALID-STATUS-VALUE",
+                    f"invalid assessment status '{status_cell}'",
+                    relative,
+                    line_no,
+                    hint="allowed values: " + ", ".join(ALLOWED_ASSESSMENT_STATUSES),
+                )
+            else:
+                bucket_priority = cells[2] if cells[2] in derived_counts else expected_priority
+                if bucket_priority in derived_counts:
+                    derived_counts[bucket_priority][status_cell] += 1
+
+        for control in doc.controls:
+            if control.control_id not in summary_row_ids:
+                report.error(
+                    "CHECKLIST-SUMMARY-MISSING-CONTROL",
+                    f"checklist assessment summary is missing control '{control.control_id}'",
+                    relative,
+                    control.line,
+                )
+
+        for priority in ALLOWED_PRIORITIES:
+            expected = [derived_counts[priority][s] for s in ALLOWED_ASSESSMENT_STATUSES]
+            if priority not in metric_lines:
+                report.error(
+                    "ASSESSMENT-COUNT-MISSING",
+                    f"assessment summary has no metric line for priority "
+                    f"'{priority}' (PASS / FAIL / PARTIAL / NOT-TESTED / N/A)",
+                    relative,
+                    doc.headings[summary_heading][2],
+                )
+                continue
+            declared, metric_line_no = metric_lines[priority]
+            if declared != expected:
+                rendered_expected = " / ".join(str(value) for value in expected)
+                rendered_declared = " / ".join(str(value) for value in declared)
+                report.error(
+                    "ASSESSMENT-COUNT-MISMATCH",
+                    f"assessment summary counts for '{priority}' are "
+                    f"{rendered_declared} but the table above gives "
+                    f"{rendered_expected} (PASS / FAIL / PARTIAL / NOT-TESTED / N/A)",
+                    relative,
+                    metric_line_no,
+                )
+
+
+#: A heading token that looks like an attempted control identifier but is
+#: not a well-formed one (wrong digit count, lowercase, trailing punctuation).
+_LOOSE_CONTROL_TOKEN_RE = re.compile(
+    r"^[A-Za-z]{2,5}-[A-Za-z0-9]{2,15}-\d+(?:\b|:)"
+)
+
+
+def _check_control_headings(doc: Document, report: Report) -> None:
+    """Flag malformed control headings that the parser cannot see as controls.
+
+    The parser only recognises headings matching ``CONTROL_HEADING_RE``
+    exactly, so a heading such as ``### WEB-SESS-01 Short`` or a level-two
+    ``## WEB-SESS-001 Title`` would otherwise vanish: no control, no
+    duplicate, no registry finding. Inside the Security Checklist section of
+    a checklist, every level-three heading must be a well-formed control
+    heading; anywhere else, a heading that starts with an identifier-like
+    token is treated as a malformed control heading.
+    """
+    relative = doc.rel_path
+    section_start: int | None = None
+    section_end: int | None = None
+    for level, text, line in doc.headings:
+        if level == 2 and text == "5. Security Checklist":
+            section_start = line
+        elif level == 2 and text == "6. Assessment Summary" and section_start is not None:
+            section_end = line
+            break
+
+    parsed_control_lines = {control.line for control in doc.controls}
+    for level, text, line in doc.headings:
+        if line in parsed_control_lines:
+            continue
+        in_checklist_section = (
+            section_start is not None
+            and line > section_start
+            and (section_end is None or line < section_end)
+        )
+        if in_checklist_section and level == 3:
+            report.error(
+                "CONTROL-ID-FORMAT",
+                f"heading '{text}' in the Security Checklist section is not "
+                "a well-formed control heading (expected "
+                "'### DOMAIN-TOPIC-NNN Title')",
+                relative,
+                line,
+                hint="control identifiers are DOMAIN-TOPIC-NNN with a "
+                "three-digit number, followed by the control title",
+            )
+        elif level in (1, 2, 3, 4, 5, 6) and _LOOSE_CONTROL_TOKEN_RE.match(text):
+            report.error(
+                "CONTROL-ID-FORMAT",
+                f"heading '{text}' looks like a control heading but is not "
+                "well-formed (expected '### DOMAIN-TOPIC-NNN Title')",
+                relative,
+                line,
+                hint="control identifiers are DOMAIN-TOPIC-NNN with a "
+                "three-digit number, followed by the control title",
+            )
+
+    # Raw-line scan for heading-shaped pseudo-controls the parser never
+    # records as headings: blockquoted/list-nested/indented ATX headings
+    # (rendered as real headings inside <blockquote>/<li>). Prose bullets
+    # merely mentioning an identifier (no '#') are not flagged.
+    heading_lines = {line for _level, _text, line in doc.headings} | parsed_control_lines
+    code_mask = _code_mask(doc)
+    pseudo_re = re.compile(
+        r"^\s*(?:>\s*|[-*+]\s+)?#{1,6}\s+"
+        r"([A-Za-z]{2,5}-[A-Za-z0-9]{2,15}-\d+)\b"
+    )
+    for index, raw_line in enumerate(doc.lines):
+        line_no = index + 1
+        if code_mask[index] or line_no in heading_lines:
+            continue
+        if pseudo_re.match(raw_line):
+            report.error(
+                "CONTROL-ID-FORMAT",
+                f"line looks like a control heading but is not a level-three "
+                f"heading: '{raw_line.strip()[:80]}'",
+                relative,
+                line_no,
+                hint="control identifiers are DOMAIN-TOPIC-NNN with a "
+                "three-digit number, followed by the control title, as a "
+                "plain '###' heading",
+            )
 
 
 def _check_control_fields(doc: Document, control: Control, report: Report) -> None:
     """Verify that a single control defines all eleven required fields."""
     present = {field.key for field in control.fields}
 
-    for key, canonical in zip(REQUIRED_CONTROL_FIELD_KEYS, _canonical_fields()):
+    for key, canonical in zip(REQUIRED_CONTROL_FIELD_KEYS, REQUIRED_CONTROL_FIELDS):
         if key not in present:
             report.error(
                 "CONTROL-MISSING-FIELD",
@@ -490,28 +882,29 @@ def _check_control_fields(doc: Document, control: Control, report: Report) -> No
 
     references = control.field("References")
     if references:
-        body = "\n".join([references.value] + references.continuation_lines)
-        if "https://" not in body:
+        raw_lines = [references.value] + references.continuation_lines
+        body_mask = _strip_code_segments(raw_lines)
+        # URLs inside code (inline or fenced) are examples, not citations;
+        # scheme matching is case-insensitive (``HTTPS://`` is valid).
+        body = "\n".join(
+            "" if body_mask[i] else blank_inline_code(raw_line)
+            for i, raw_line in enumerate(raw_lines)
+        )
+        lowered = body.lower()
+        if "https://" not in lowered:
             report.error(
                 "CONTROL-MISSING-REFERENCE-URL",
                 f"control {control.control_id} does not cite a source with an HTTPS URL",
                 doc.rel_path,
                 references.line,
             )
-        if "http://" in body:
+        if "http://" in lowered.replace("https://", ""):
             report.error(
                 "CONTROL-INSECURE-REFERENCE-URL",
                 f"control {control.control_id} cites an insecure 'http://' URL; use 'https://'",
                 doc.rel_path,
                 references.line,
             )
-
-
-def _canonical_fields() -> tuple[str, ...]:
-    """Return the canonical control field names in canonical order."""
-    from .model import REQUIRED_CONTROL_FIELDS
-
-    return REQUIRED_CONTROL_FIELDS
 
 
 # --------------------------------------------------------------------------- #
@@ -524,8 +917,9 @@ def check_assessment_statuses(documents: dict[str, Document], report: Report) ->
     status_pattern = re.compile(r"`(?P<status>[A-Z][A-Z0-9/-]*)`")
 
     for relative, doc in sorted(documents.items()):
+        code_mask = _code_mask(doc)
         for index, line in enumerate(doc.lines):
-            if not line.strip().startswith("|"):
+            if code_mask[index] or not line.strip().startswith("|"):
                 continue
             for match in status_pattern.finditer(line):
                 value = match.group("status")
@@ -609,6 +1003,7 @@ def check_control_ids(
     # defines it. A control in a checklist that has not been independently
     # reviewed is registered as Draft, never as Published.
     expected_status: dict[str, str] = {}
+    defined_meta: dict[str, tuple[str, str]] = {}
     for relative, doc in sorted(documents.items()):
         review_state = doc.metadata.get("Review State")
         derived = (
@@ -616,9 +1011,12 @@ def check_control_ids(
             if review_state
             else None
         )
+        checklist_field = doc.metadata.get("Checklist ID")
+        checklist_id = checklist_field.value.strip() if checklist_field else ""
         for control in doc.controls:
             if derived is not None:
                 expected_status[control.control_id] = derived
+            defined_meta.setdefault(control.control_id, (control.title, checklist_id))
 
     for control_id, locations in sorted(definitions.items()):
         record = control_registry.get(control_id)
@@ -633,8 +1031,29 @@ def check_control_ids(
             )
             continue
 
+        # A retired identifier is permanently unavailable: a document that
+        # still defines it must be corrected by hand (remove the definition
+        # or un-retire the row), which no automated synchronisation can do.
+        # The drift comparisons below still run for retired rows (matching
+        # the builder, which reports each field independently); only the
+        # status expectation is inapplicable, since Retired is terminal.
+        if record.status == "Retired":
+            report.error(
+                "RETIRED-CONTROL-DEFINED",
+                f"control '{control_id}' is registered as Retired but is "
+                "still defined in a document",
+                locations[0][0],
+                locations[0][1],
+                hint="remove the definition (a retired identifier is never "
+                "reused) or change the registry row back from Retired",
+            )
+
         expected = expected_status.get(control_id)
-        if expected is not None and record.status != expected:
+        if (
+            record.status != "Retired"
+            and expected is not None
+            and record.status != expected
+        ):
             report.error(
                 "REGISTRY-STATUS-MISMATCH",
                 f"control '{control_id}' is registered as '{record.status}' but "
@@ -645,10 +1064,88 @@ def check_control_ids(
                 "synchronise the registry with the documents",
             )
 
+        # The remaining registry fields must mirror the defining document.
+        # Attributes are read defensively so that lightweight test doubles
+        # lacking a field skip that comparison instead of failing it.
+        defined_title, defined_checklist = defined_meta.get(control_id, ("", ""))
+        registry_title = getattr(record, "title", None)
+        if registry_title is not None and defined_title and registry_title != defined_title:
+            report.error(
+                "REGISTRY-TITLE-MISMATCH",
+                f"control '{control_id}' is registered with title "
+                f"'{registry_title}' but the defining heading reads "
+                f"'{defined_title}'",
+                "references/control-registry.csv",
+                hint="run 'py -3 scripts/build-registry.py --update' to "
+                "synchronise the registry with the documents",
+            )
+        registry_checklist = getattr(record, "checklist_id", None)
+        if (
+            registry_checklist is not None
+            and defined_checklist
+            and registry_checklist != defined_checklist
+        ):
+            report.error(
+                "REGISTRY-CHECKLIST-MISMATCH",
+                f"control '{control_id}' is registered under checklist "
+                f"'{registry_checklist}' but is defined in '{defined_checklist}'",
+                "references/control-registry.csv",
+                hint="run 'py -3 scripts/build-registry.py --update' to "
+                "synchronise the registry with the documents",
+            )
+        registry_domain = getattr(record, "domain_code", None)
+        identifier_domain = control_id.split("-", 1)[0]
+        if registry_domain is not None and registry_domain != identifier_domain:
+            report.error(
+                "REGISTRY-DOMAIN-MISMATCH",
+                f"control '{control_id}' is registered with domain code "
+                f"'{registry_domain}' but its identifier implies "
+                f"'{identifier_domain}'",
+                "references/control-registry.csv",
+            )
+
     # Every registry entry must correspond to a defined control, or be an
     # explicit reservation or retirement.
     defined_ids = set(definitions)
     for control_id, record in sorted(control_registry.items()):
+        if not CONTROL_ID_RE.match(control_id) or (
+            control_id.split("-", 1)[0] not in DOMAIN_CODES
+        ):
+            report.error(
+                "REGISTRY-INVALID-ID",
+                f"registry control_id '{control_id}' is not a valid control "
+                "identifier (expected DOMAIN-TOPIC-NNN with a known domain code)",
+                "references/control-registry.csv",
+            )
+        # Registry integrity applies to every row — including Reserved
+        # advance allocations and orphans, whose dates/domain the
+        # defined-control comparisons above never see. A bogus Reserved
+        # row (bad dates, wrong domain code) must fail here, not only
+        # in the builder.
+        first = getattr(record, "first_published", "") or ""
+        last = getattr(record, "last_reviewed", "") or ""
+        if not _is_iso_date(first) or not _is_iso_date(last) or last < first:
+            report.error(
+                "REGISTRY-INVALID-DATES",
+                f"control '{control_id}' has invalid registry dates "
+                f"(first_published='{first}', last_reviewed='{last}'); "
+                "expected YYYY-MM-DD with last_reviewed not preceding "
+                "first_published",
+                "references/control-registry.csv",
+            )
+        registry_domain_all = getattr(record, "domain_code", None)
+        if (
+            control_id not in defined_ids
+            and registry_domain_all is not None
+            and registry_domain_all != control_id.split("-", 1)[0]
+        ):
+            report.error(
+                "REGISTRY-DOMAIN-MISMATCH",
+                f"control '{control_id}' is registered with domain code "
+                f"'{registry_domain_all}' but its identifier implies "
+                f"'{control_id.split('-', 1)[0]}'",
+                "references/control-registry.csv",
+            )
         if record.status not in ALLOWED_CONTROL_STATUSES:
             report.error(
                 "REGISTRY-INVALID-STATUS",
@@ -657,6 +1154,21 @@ def check_control_ids(
                 "references/control-registry.csv",
                 hint="allowed values: " + ", ".join(ALLOWED_CONTROL_STATUSES),
             )
+        successor_id = getattr(record, "successor_id", None)
+        if successor_id:
+            if successor_id == control_id:
+                report.error(
+                    "REGISTRY-INVALID-SUCCESSOR",
+                    f"control '{control_id}' names itself as its successor",
+                    "references/control-registry.csv",
+                )
+            elif successor_id not in control_registry:
+                report.error(
+                    "REGISTRY-INVALID-SUCCESSOR",
+                    f"control '{control_id}' names successor '{successor_id}' "
+                    "which is not present in the registry",
+                    "references/control-registry.csv",
+                )
         if control_id not in defined_ids and record.status in {
             "Draft",
             "Published",
@@ -676,6 +1188,15 @@ def check_control_ids(
                 hint="run 'py -3 scripts/build-registry.py --update' to "
                 "promote the reservation",
             )
+
+    for control_id in sorted(successor_cycle_ids(control_registry)):
+        report.error(
+            "REGISTRY-SUCCESSOR-CYCLE",
+            f"control '{control_id}' is part of a successor cycle in the registry",
+            "references/control-registry.csv",
+            hint="successor chains must terminate; break the cycle by fixing "
+            "the successor_id of one row in the cycle",
+        )
 
     _check_control_title_similarity(documents, report)
 
@@ -768,7 +1289,7 @@ def check_control_references(
     for relative, doc in sorted(documents.items()):
         if not relative.endswith(".md"):
             continue
-        prose = _markdown_text_only(doc.lines)
+        prose = _prose_lines(doc)
         for index, line in enumerate(prose):
             for match in CONTROL_ID_TOKEN_RE.finditer(line):
                 control_id = match.group(1)
@@ -803,6 +1324,15 @@ def _check_internal_target(
     report: Report,
 ) -> None:
     """Verify one relative internal link target and optional heading anchor."""
+    if not target:
+        report.error(
+            "EMPTY-LINK",
+            "link has an empty destination",
+            relative,
+            line,
+            hint="give the link a target or remove the brackets",
+        )
+        return
     if _is_external(target):
         return
     resolved = _resolve_link(root, doc.path, target)
@@ -817,9 +1347,60 @@ def _check_internal_target(
     if resolved.suffix.lower() == ".md" and "#" in target:
         anchor = ANCHOR_RE.match("#" + target.split("#", 1)[1])
         if anchor:
-            target_doc = documents.get(_rel(root, resolved))
-            if target_doc is not None:
-                if anchor.group("anchor").lower() not in target_doc.anchors():
+            # ``resolved`` is fully resolved; the caller's root may not be
+            # (symlinked/short-name roots), so fall back to the resolved
+            # root when the direct relative lookup misses. Fragment
+            # comparison is exact: GitHub heading ids are lowercase and
+            # fragment matching does not fold case.
+            target_doc = documents.get(_rel(root, resolved)) or documents.get(
+                _rel(root.resolve(), resolved)
+            )
+            fragment = unquote(anchor.group("anchor"))
+            if target_doc is None:
+                report.warning(
+                    "ANCHOR-UNVERIFIED",
+                    f"anchor '{target}' could not be verified: the target "
+                    "document is not part of the validated document set",
+                    relative,
+                    line,
+                )
+            else:
+                in_github = fragment in target_doc.anchors()
+                in_mkdocs = fragment in target_doc.mkdocs_anchors()
+                # Only matters for pages actually published on the site;
+                # root documents (CHANGELOG.md, README.md, …) render on
+                # GitHub only, where the GitHub slug is the correct one.
+                try:
+                    resolved.relative_to(_resolved_root(root) / "docs")
+                    on_site = True
+                except ValueError:
+                    on_site = False
+                if in_github and in_mkdocs:
+                    pass
+                elif in_github:
+                    if on_site:
+                        report.warning(
+                            "ANCHOR-SITE-SLUG",
+                            f"anchor '{target}' matches the GitHub-style anchor but "
+                            "not the published site's MkDocs slug for that heading; "
+                            "it will not scroll on the rendered site",
+                            relative,
+                            line,
+                            hint="use the MkDocs slug (single hyphens where punctuation "
+                            "sat between spaces) for links meant for the site",
+                        )
+                elif in_mkdocs:
+                    # Correct on the site, wrong on GitHub — still valid for
+                    # site readers, so this is advisory only.
+                    report.warning(
+                        "ANCHOR-GITHUB-SLUG",
+                        f"anchor '{target}' matches the published site's MkDocs "
+                        "slug but not the GitHub-style anchor; it will not "
+                        "scroll when the same file is viewed on GitHub",
+                        relative,
+                        line,
+                    )
+                else:
                     report.warning(
                         "BROKEN-ANCHOR",
                         f"anchor '{target}' does not match any heading in "
@@ -838,14 +1419,105 @@ def check_internal_links(
             _check_internal_target(root, relative, doc, documents, target, line, report)
         for _label, target in sorted(doc.reference_links.items()):
             _check_internal_target(root, relative, doc, documents, target, None, report)
+        for label, line in doc.reference_usages:
+            if label not in doc.reference_links:
+                report.error(
+                    "UNDEFINED-REFERENCE",
+                    f"reference-style link label '{label}' is used but never "
+                    "defined in this document",
+                    relative,
+                    line,
+                )
 
 
 def _is_external(target: str) -> bool:
-    """True when a link target points outside the repository."""
-    if target.startswith(("http://", "https://", "mailto:", "tel:", "ftp://", "//")):
+    """True when a link target points outside the repository.
+
+    Only known URL schemes count as external. An arbitrary scheme-like
+    prefix (``foo:bar.md``) is treated as a (broken) internal target and
+    reported, instead of silently escaping link checking.
+    """
+    if target.startswith("//"):
         return True
-    parsed = urlparse(target)
-    return bool(parsed.scheme)
+    try:
+        parsed = urlparse(target)
+    except ValueError:
+        return False
+    return parsed.scheme.lower() in ("http", "https", "mailto", "tel", "ftp")
+
+
+@lru_cache(maxsize=None)
+def _dir_entry_names(directory: str) -> frozenset[str]:
+    """Return the entry names of ``directory``.
+
+    Directory listings are immutable for the duration of a validation
+    run; caching them keeps the case-exact component check in
+    :func:`_path_case_matches` cheap.
+    """
+    try:
+        return frozenset(entry.name for entry in Path(directory).iterdir())
+    except OSError:
+        return frozenset()
+
+
+def _path_case_matches(lexical: Path, root: Path) -> bool:
+    """Return whether every component of ``lexical`` matches on-disk case.
+
+    ``Path.exists()`` is case-insensitive on default Windows/NTFS, so a
+    link to ``Guide.md`` would pass locally while failing on the
+    case-sensitive filesystems that serve the site. Comparing each
+    lexical component against the actual directory entries catches the
+    wrong-case link on every platform.
+
+    Only components below ``root`` are checked: ancestors of the root
+    are outside the repository (the containment check in
+    :func:`_resolve_link` rejects escapes separately), and consulting
+    their listings would also make the cached listings stale across
+    the per-test temporary roots used by the test suite.
+    """
+    try:
+        relative = lexical.relative_to(root)
+    except ValueError:
+        return True
+    current = root
+    for part in relative.parts:
+        if part in (".", ".."):
+            continue
+        if part not in _dir_entry_names(str(current)):
+            return False
+        current = current / part
+    return True
+
+
+#: Successful resolutions memoised for the process: the same
+#: ``(root, source, target)`` is otherwise resolved twice per validation
+#: run (internal-link check and orphan check), each time paying for two
+#: filesystem ``resolve()`` calls. Only successes are cached, so a file
+#: created after a failed probe is still found on a later call.
+_RESOLVE_CACHE: dict[tuple[Path, Path, str], Path] = {}
+_ROOT_RESOLVE_CACHE: dict[Path, Path] = {}
+
+
+def _resolved_root(root: Path) -> Path:
+    cached = _ROOT_RESOLVE_CACHE.get(root)
+    if cached is None:
+        cached = root.resolve()
+        _ROOT_RESOLVE_CACHE[root] = cached
+    return cached
+
+
+def clear_link_caches() -> None:
+    """Drop all link-resolution caches.
+
+    The caches memoise filesystem state (directory listings, resolved
+    paths) for the duration of one validation run; without clearing,
+    a long-lived process that validates again after files are created,
+    deleted, or retargeted would keep seeing the stale filesystem.
+    Entry points that start a fresh run call this first.
+    """
+    _RESOLVE_CACHE.clear()
+    _ROOT_RESOLVE_CACHE.clear()
+    _dir_entry_names.cache_clear()
 
 
 def _resolve_link(root: Path, source: Path, target: str) -> Path | None:
@@ -855,16 +1527,38 @@ def _resolve_link(root: Path, source: Path, target: str) -> Path | None:
     directory listing, and the repository has no ``index.md`` in every
     directory.
     """
+    cache_key = (root, source, target)
+    cached = _RESOLVE_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+    resolved = _resolve_link_uncached(root, source, target)
+    if resolved is not None:
+        _RESOLVE_CACHE[cache_key] = resolved
+    return resolved
+
+
+def _resolve_link_uncached(root: Path, source: Path, target: str) -> Path | None:
     path_part = unquote(target.split("#", 1)[0])
     if not path_part:
         return source
     if path_part.startswith("/"):
-        candidate = root / path_part.lstrip("/")
+        lexical = root / path_part.lstrip("/")
     else:
-        candidate = (source.parent / path_part).resolve()
+        lexical = source.parent / path_part
+    # Normalise ``.``/``..`` lexically first so the case check below walks
+    # the components the link actually names.
+    lexical = Path(os.path.normpath(str(lexical)))
+    if not _path_case_matches(lexical, root):
+        return None
+    # Both branches resolve before the containment check: without
+    # ``resolve()`` the lexical ``relative_to`` test is fooled by ``..``
+    # segments (e.g. ``/../outside.md`` would escape the repository) and
+    # by symlinks. resolve() can also raise RuntimeError on a symlink
+    # loop; that is an unresolvable link, not a validator crash.
     try:
-        candidate.relative_to(root.resolve())
-    except ValueError:
+        candidate = lexical.resolve()
+        candidate.relative_to(_resolved_root(root))
+    except (ValueError, RuntimeError, OSError):
         return None
     if candidate.is_dir():
         return candidate
@@ -878,6 +1572,44 @@ def _resolve_link(root: Path, source: Path, target: str) -> Path | None:
 # --------------------------------------------------------------------------- #
 
 
+def _is_iso_date(value: str) -> bool:
+    """True when ``value`` is a valid ``YYYY-MM-DD`` calendar date."""
+    import datetime
+
+    try:
+        datetime.date.fromisoformat(value.strip())
+    except ValueError:
+        return False
+    return bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", value.strip()))
+
+
+def _is_future_iso_date(value: str) -> bool:
+    """True when ``value`` is a valid ISO date strictly after today."""
+    import datetime
+
+    if not _is_iso_date(value):
+        return False
+    return datetime.date.fromisoformat(value.strip()) > datetime.date.today()
+
+
+def _is_partial_iso_date(value: str) -> bool:
+    """True when ``value`` is a valid ``YYYY``, ``YYYY-MM`` or ``YYYY-MM-DD``."""
+    import datetime
+
+    text = value.strip()
+    if re.fullmatch(r"\d{4}", text):
+        return 1 <= int(text) <= 9999
+    if re.fullmatch(r"\d{4}-\d{2}", text):
+        year, month = int(text[:4]), int(text[5:])
+        return 1 <= month <= 12
+    return _is_iso_date(text)
+
+
+def _normalised_source_name(name: str) -> str:
+    """Normalise a source name for duplicate detection."""
+    return re.sub(r"\s+", " ", name.strip().lower()).rstrip(".,;:!?")
+
+
 def check_source_registry(
     documents: dict[str, Document],
     sources: list[SourceRecord],
@@ -885,6 +1617,8 @@ def check_source_registry(
 ) -> None:
     """Verify registry integrity and that external links are registered."""
     seen_ids: set[str] = set()
+    seen_names: set[str] = set()
+    seen_urls: dict[str, str] = {}
     for source in sources:
         if not source.source_id:
             report.error(
@@ -914,18 +1648,77 @@ def check_source_registry(
                 f"source '{source.source_id}' has no name",
                 "references/source-registry.csv",
             )
+        elif _normalised_source_name(source.name) in seen_names:
+            report.error(
+                "SOURCE-REGISTRY-DUPLICATE-NAME",
+                f"duplicate source name '{source.name}' (names are compared "
+                "case-insensitively, ignoring whitespace runs and trailing "
+                "punctuation)",
+                "references/source-registry.csv",
+            )
+        else:
+            seen_names.add(_normalised_source_name(source.name))
         if not source.canonical_url:
             report.error(
                 "SOURCE-REGISTRY-NO-URL",
                 f"source '{source.source_id}' has no canonical URL",
                 "references/source-registry.csv",
             )
+        else:
+            try:
+                parsed = urlparse(source.canonical_url)
+            except ValueError:
+                # urlparse raises on malformed bracketed hosts
+                # (e.g. https://[::1/path); report it as an invalid URL
+                # finding instead of crashing the whole validation.
+                parsed = None
+            if parsed is None or parsed.scheme.lower() not in ("http", "https") or not parsed.netloc:
+                report.error(
+                    "SOURCE-REGISTRY-INVALID-URL",
+                    f"source '{source.source_id}' has an invalid canonical "
+                    f"URL '{source.canonical_url}' (expected an absolute "
+                    "http(s) URL)",
+                    "references/source-registry.csv",
+                )
+            normalised_url = normalize_url(source.canonical_url)
+            if normalised_url in seen_urls:
+                report.error(
+                    "SOURCE-REGISTRY-DUPLICATE-URL",
+                    f"sources '{seen_urls[normalised_url]}' and "
+                    f"'{source.source_id}' share the canonical URL "
+                    f"'{source.canonical_url}'",
+                    "references/source-registry.csv",
+                )
+            else:
+                seen_urls[normalised_url] = source.source_id
         if not source.verification_date:
             report.error(
                 "SOURCE-REGISTRY-NO-VERIFICATION-DATE",
                 f"source '{source.source_id}' has no verification date",
                 "references/source-registry.csv",
                 hint="every source must record when it was last verified",
+            )
+        elif not _is_iso_date(source.verification_date):
+            report.error(
+                "SOURCE-REGISTRY-INVALID-DATE",
+                f"source '{source.source_id}' has an invalid verification "
+                f"date '{source.verification_date}' (expected YYYY-MM-DD)",
+                "references/source-registry.csv",
+            )
+        elif _is_future_iso_date(source.verification_date):
+            report.error(
+                "SOURCE-REGISTRY-FUTURE-DATE",
+                f"source '{source.source_id}' has a verification date in "
+                f"the future ('{source.verification_date}')",
+                "references/source-registry.csv",
+            )
+        if source.publication_date and not _is_partial_iso_date(source.publication_date):
+            report.error(
+                "SOURCE-REGISTRY-INVALID-DATE",
+                f"source '{source.source_id}' has an invalid publication "
+                f"date '{source.publication_date}' (expected YYYY, YYYY-MM "
+                "or YYYY-MM-DD)",
+                "references/source-registry.csv",
             )
         if not source.license:
             report.error(
@@ -944,10 +1737,10 @@ def check_source_registry(
             continue
         candidates: list[tuple[str, int | None]] = list(doc.bare_urls)
         for target, line in doc.links:
-            if target.startswith(("http://", "https://")):
+            if target.lower().startswith(("http://", "https://")):
                 candidates.append((target, line))
         for _label, target in sorted(doc.reference_links.items()):
-            if target.startswith(("http://", "https://")):
+            if target.lower().startswith(("http://", "https://")):
                 candidates.append((target, None))
 
         seen_url_lines: set[tuple[str, int | None]] = set()
@@ -955,7 +1748,7 @@ def check_source_registry(
             if (url, line) in seen_url_lines:
                 continue
             seen_url_lines.add((url, line))
-            normalised = url.rstrip("/")
+            normalised = normalize_url(url)
             if normalised in known_urls:
                 continue
             if _url_is_registered_under_root(normalised, known_urls):
@@ -990,9 +1783,17 @@ def check_source_markdown_sync(
         )
         return
     expected = build_source_markdown(sources)
-    actual = target.read_text(encoding="utf-8")
+    try:
+        actual = target.read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeDecodeError) as error:
+        report.error(
+            "SOURCE-MARKDOWN-UNREADABLE",
+            f"cannot read docs/references/source-registry.md: {error}",
+            "docs/references/source-registry.md",
+        )
+        return
     if actual != expected:
-        report.warning(
+        report.error(
             "SOURCE-MARKDOWN-OUT-OF-SYNC",
             "docs/references/source-registry.md is out of sync with source-registry.csv",
             "docs/references/source-registry.md",
@@ -1022,38 +1823,128 @@ def check_asvs_citations(
             "ASVS-EXPORT-MISSING",
             "the vendored ASVS requirement list could not be loaded; ASVS "
             "citations cannot be verified",
-            "references/vendor/asvs-5.0.0-requirements.csv",
+            f"references/vendor/asvs-{ASVS_VERSION}-requirements.csv",
             hint=(
                 "see references/vendor/README.md for the update procedure"
             ),
         )
         return
 
+    vendored_path = f"references/vendor/asvs-{ASVS_VERSION}-requirements.csv"
     for relative, doc in sorted(documents.items()):
-        prose = _markdown_text_only(doc.lines)
-        for index, line in enumerate(prose):
-            for match in ASVS_CITATION_RE.finditer(line):
-                version = match.group("version")
-                requirement = match.group("req")
-                if version != "5.0.0":
+        # Search the joined prose so a citation wrapped across physical
+        # lines (the norm at the repository's line width) is still seen.
+        prose_lines = _prose_lines(doc)
+        joined = "\n".join(prose_lines)
+        line_starts: list[int] = []
+        offset = 0
+        for prose_line in prose_lines:
+            line_starts.append(offset)
+            offset += len(prose_line) + 1
+
+        def _line_of(position: int) -> int:
+            import bisect
+
+            return bisect.bisect_right(line_starts, position)
+
+        seen_citations: set[tuple[str | None, str]] = set()
+        for match in ASVS_CITATION_RE.finditer(joined):
+            groups = match.groupdict()
+            version = groups.get("version") or groups.get("version_bare")
+            requirement = (
+                groups.get("req")
+                or groups.get("req_bare")
+                or groups.get("req_bare2")
+            )
+            if not requirement:
+                continue
+            seen_citations.add((version, "V" + requirement[1:]))
+            line_number = _line_of(match.start())
+            # A bare citation (``ASVS V6.2.1``) names no version; it is read
+            # against the vendored edition. Any version that is named must
+            # be the vendored one.
+            if version is not None and version != ASVS_VERSION:
+                report.error(
+                    "ASVS-UNKNOWN-VERSION",
+                    f"ASVS citation uses version {version}, but the "
+                    f"vendored requirement list is version {ASVS_VERSION}",
+                    relative,
+                    line_number,
+                )
+                continue
+            # Requirement identifiers are canonical with an uppercase V;
+            # a lowercase citation of a real requirement verifies, while
+            # an invented one is still reported.
+            if ("V" + requirement[1:]) not in asvs_requirements:
+                report.error(
+                    "ASVS-UNKNOWN-REQUIREMENT",
+                    f"ASVS requirement '{requirement}' does not exist in "
+                    f"ASVS {ASVS_VERSION}",
+                    relative,
+                    line_number,
+                    hint=(
+                        "check the requirement identifier against "
+                        + vendored_path
+                    ),
+                )
+
+        # Secondary scan: citations written inside inline code spans are
+        # blanked from the prose above (deliberately, for syntax examples),
+        # but a code-spanned citation in a control's References field still
+        # displays to readers — verify those too (fences remain masked).
+        for control in doc.controls:
+            references = control.field("References")
+            if not references:
+                continue
+            raw_lines = [references.value] + references.continuation_lines
+            raw_mask = _strip_code_segments(raw_lines)
+            raw_text = "\n".join(
+                "" if raw_mask[i] else raw_line
+                for i, raw_line in enumerate(raw_lines)
+            )
+            code_spans = [
+                span_match.span()
+                for span_match in re.finditer(r"(`+)(?:.+?)\1", raw_text, re.S)
+            ]
+            if not code_spans:
+                continue
+            for match in ASVS_CITATION_RE.finditer(raw_text):
+                if not any(
+                    start <= match.start() < end for start, end in code_spans
+                ):
+                    continue
+                groups = match.groupdict()
+                version = groups.get("version") or groups.get("version_bare")
+                requirement = (
+                    groups.get("req")
+                    or groups.get("req_bare")
+                    or groups.get("req_bare2")
+                )
+                if not requirement:
+                    continue
+                normalised = "V" + requirement[1:]
+                if (version, normalised) in seen_citations:
+                    continue
+                seen_citations.add((version, normalised))
+                ref_line = references.line + raw_text[: match.start()].count("\n")
+                if version is not None and version != ASVS_VERSION:
                     report.error(
                         "ASVS-UNKNOWN-VERSION",
                         f"ASVS citation uses version {version}, but the "
-                        "vendored requirement list is version 5.0.0",
+                        f"vendored requirement list is version {ASVS_VERSION}",
                         relative,
-                        index + 1,
+                        ref_line,
                     )
-                    continue
-                if requirement not in asvs_requirements:
+                elif normalised not in asvs_requirements:
                     report.error(
                         "ASVS-UNKNOWN-REQUIREMENT",
                         f"ASVS requirement '{requirement}' does not exist in "
-                        "ASVS 5.0.0",
+                        f"ASVS {ASVS_VERSION}",
                         relative,
-                        index + 1,
+                        ref_line,
                         hint=(
                             "check the requirement identifier against "
-                            "references/vendor/asvs-5.0.0-requirements.csv"
+                            + vendored_path
                         ),
                     )
 
@@ -1066,11 +1957,20 @@ def check_asvs_citations(
 def check_mappings(
     root: Path,
     documents: dict[str, Document],
-    control_registry: dict[str, ControlRecord],
-    asvs_requirements: dict[str, str],
+    control_registry: dict[str, ControlRecord] | None,
+    asvs_requirements: dict[str, str] | None,
     report: Report,
+    sources: list[SourceRecord] | None = None,
 ) -> None:
-    """Validate every mapping file in ``mappings/``."""
+    """Validate every mapping file in ``mappings/``.
+
+    ``sources`` is the already-loaded source registry when the caller has
+    one. Passing ``None`` for any of the three registries means "could
+    not be loaded; the caller already reported the root cause", and the
+    dependent sub-check is skipped — with an empty substitute registry
+    every mapping row would cascade into an unknown-control /
+    unknown-standard / unknown-requirement finding.
+    """
     expected_header = [
         "internal_control_id",
         "external_standard",
@@ -1079,18 +1979,33 @@ def check_mappings(
         "relationship",
         "notes",
     ]
-    standard_names = {source.name for source in _load_sources(root)}
-
-    mapping_dir = (
-        root / "docs" / "mappings"
-        if (root / "docs" / "mappings").exists()
-        else (root / "mappings")
+    standard_names = (
+        {source.name for source in sources} if sources is not None else None
     )
-    for path in sorted(mapping_dir.glob("*.csv")):
+
+    docs_mapping_dir = root / "docs" / "mappings"
+    root_mapping_dir = root / "mappings"
+    if docs_mapping_dir.exists() and root_mapping_dir.exists():
+        report.error(
+            "MAPPING-AMBIGUOUS-DIRECTORY",
+            "both docs/mappings/ and mappings/ exist; remove one so the "
+            "checked set is unambiguous",
+            "docs/mappings",
+        )
+    mapping_dir = docs_mapping_dir if docs_mapping_dir.exists() else root_mapping_dir
+    mapping_files = sorted(mapping_dir.glob("*.csv")) if mapping_dir.exists() else []
+    if mapping_dir.exists() and not mapping_files:
+        report.error(
+            "MAPPING-EMPTY-DIRECTORY",
+            f"mapping directory {_rel(root, mapping_dir)} contains no CSV "
+            "mapping files",
+            _rel(root, mapping_dir),
+        )
+    for path in mapping_files:
         relative = _rel(root, path)
         try:
             rows = read_csv_rows(path)
-        except (FileNotFoundError, ValueError) as error:
+        except (FileNotFoundError, ValueError, OSError) as error:
             report.error(
                 "MAPPING-UNREADABLE",
                 f"cannot read mapping file: {error}",
@@ -1098,11 +2013,19 @@ def check_mappings(
             )
             continue
 
-        with path.open("r", encoding="utf-8-sig", newline="") as handle:
-            import csv
+        try:
+            with path.open("r", encoding="utf-8-sig", newline="") as handle:
+                import csv
 
-            reader = csv.reader(handle)
-            header = next(reader, [])
+                reader = csv.reader(handle)
+                header = next(reader, [])
+        except OSError as error:
+            report.error(
+                "MAPPING-UNREADABLE",
+                f"cannot read mapping file: {error}",
+                relative,
+            )
+            continue
         if header != expected_header:
             report.error(
                 "MAPPING-BAD-HEADER",
@@ -1114,7 +2037,12 @@ def check_mappings(
 
         seen: set[tuple[str, str, str]] = set()
         for index, row in enumerate(rows):
-            line_number = index + 2
+            # Physical line number recorded by the CSV reader; blank lines
+            # skipped by DictReader must not shift later rows.
+            try:
+                line_number = int(row.get("_line", index + 2))
+            except ValueError:
+                line_number = index + 2
             internal = row.get("internal_control_id", "")
             standard = row.get("external_standard", "")
             external_id = row.get("external_control_id", "")
@@ -1122,14 +2050,14 @@ def check_mappings(
             relationship = row.get("relationship", "")
             notes = row.get("notes", "")
 
-            if internal not in control_registry:
+            if control_registry is not None and internal not in control_registry:
                 report.error(
                     "MAPPING-UNKNOWN-CONTROL",
                     f"mapping references unknown internal control '{internal}'",
                     relative,
                     line_number,
                 )
-            if standard not in standard_names:
+            if standard_names is not None and standard not in standard_names:
                 report.error(
                     "MAPPING-UNKNOWN-STANDARD",
                     f"mapping references unknown external standard '{standard}'",
@@ -1168,11 +2096,22 @@ def check_mappings(
                     line_number,
                 )
             if standard.startswith("OWASP Application Security") and external_id:
-                if external_id not in asvs_requirements:
+                if version and version != ASVS_VERSION:
+                    report.error(
+                        "MAPPING-ASVS-VERSION",
+                        f"ASVS mapping row names version {version}, but the "
+                        f"vendored requirement list is version {ASVS_VERSION}",
+                        relative,
+                        line_number,
+                    )
+                if (
+                    asvs_requirements is not None
+                    and external_id not in asvs_requirements
+                ):
                     report.error(
                         "MAPPING-UNKNOWN-ASVS-REQUIREMENT",
                         f"ASVS requirement '{external_id}' does not exist in "
-                        "ASVS 5.0.0",
+                        f"ASVS {ASVS_VERSION}",
                         relative,
                         line_number,
                     )
@@ -1186,16 +2125,6 @@ def check_mappings(
                     line_number,
                 )
             seen.add(key)
-
-
-def _load_sources(root: Path) -> list[SourceRecord]:
-    """Load the source registry, tolerating a missing file."""
-    from .registry import load_source_registry
-
-    try:
-        return load_source_registry(root)
-    except (FileNotFoundError, ValueError):
-        return []
 
 
 # --------------------------------------------------------------------------- #
@@ -1222,23 +2151,36 @@ def check_markdown_hygiene(root: Path, documents: dict[str, Document], report: R
     for relative, doc in sorted(documents.items()):
         if not relative.endswith(".md"):
             continue
-        prose = _markdown_text_only(doc.lines)
+        if doc.unterminated_fence:
+            report.error(
+                "UNTERMINATED-CODE-FENCE",
+                "a fenced code block is never closed; everything after its "
+                "opening fence is treated as code and is invisible to the "
+                "structural checks",
+                relative,
+                hint="close the fence with a matching ``` line",
+            )
+        prose = _prose_lines(doc)
+        code_mask = _code_mask(doc)
         for index, line in enumerate(doc.lines):
             number = index + 1
-            if line.rstrip("\n") != line.rstrip():
-                report.warning(
-                    "MD-TRAILING-WHITESPACE",
-                    "line has trailing whitespace",
-                    relative,
-                    number,
-                )
-            if "\t" in line:
-                report.warning(
-                    "MD-TAB",
-                    "line contains a tab character; use spaces for indentation",
-                    relative,
-                    number,
-                )
+            # Tabs and trailing whitespace inside fenced code are sample
+            # content, not formatting defects.
+            if not code_mask[index]:
+                if line.rstrip("\n") != line.rstrip():
+                    report.warning(
+                        "MD-TRAILING-WHITESPACE",
+                        "line has trailing whitespace",
+                        relative,
+                        number,
+                    )
+                if "\t" in line:
+                    report.warning(
+                        "MD-TAB",
+                        "line contains a tab character; use spaces for indentation",
+                        relative,
+                        number,
+                    )
             stripped = prose[index]
             # Markdown table rows cannot be wrapped without breaking the table,
             # and a URL is an atomic token that cannot be split, so the
@@ -1257,9 +2199,12 @@ def check_markdown_hygiene(root: Path, documents: dict[str, Document], report: R
                     number,
                 )
             if stripped:
-                for match in _MALFORMED_AUTOLINK_RE.finditer(
-                    _INLINE_CODE_SPAN_RE.sub("", stripped)
-                ):
+                # ``stripped`` is already code-blanked prose; the span
+                # substitution only matters for a stray unmatched backtick.
+                autolink_text = (
+                    _INLINE_CODE_SPAN_RE.sub("", stripped) if "`" in stripped else stripped
+                )
+                for match in _MALFORMED_AUTOLINK_RE.finditer(autolink_text):
                     report.error(
                         "MALFORMED-AUTOLINK",
                         f"malformed autolink includes trailing punctuation: <{match.group('url')}>",
@@ -1283,6 +2228,16 @@ def _strip_markdown_links(text: str) -> str:
     return text
 
 
+#: Precompiled whole-word patterns for alphabetic placeholder tokens,
+#: built once instead of per line (the per-line ``re.escape`` + compile
+#: was the validator's single largest cost).
+_PLACEHOLDER_WORD_RES = {
+    token: re.compile(r"(?<![A-Za-z])" + re.escape(token) + r"(?![A-Za-z])", re.IGNORECASE)
+    for token in PLACEHOLDER_TOKENS
+    if re.fullmatch(r"[A-Za-z]+", token)
+}
+
+
 def _check_placeholders(doc: Document, prose: list[str], report: Report) -> None:
     """Report unresolved template slots and editorial markers."""
     if doc.rel_path.startswith("templates/"):
@@ -1295,11 +2250,23 @@ def _check_placeholders(doc: Document, prose: list[str], report: Report) -> None
         if not line.strip():
             continue
         number = index + 1
-        stripped = _strip_markdown_links(line)
+        # ``prose`` lines already have inline code blanked (see
+        # _markdown_text_only), so a bracketed example or the word TODO
+        # inside backticks never reaches this scan.
+        without_code = line
+        stripped = (
+            _strip_markdown_links(without_code) if "[" in without_code else without_code
+        )
 
         for match in BRACKET_SLOT_RE.finditer(stripped):
             slot = match.group("slot").strip()
             if slot in ALLOWED_BRACKET_SLOTS:
+                continue
+            if slot == "Unreleased" or re.fullmatch(
+                r"v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?", slot
+            ):
+                # Keep-a-Changelog release headings (``## [0.10.0-draft]``),
+                # not unresolved template slots.
                 continue
             if CONTROL_ID_RE.match(slot):
                 continue
@@ -1316,9 +2283,17 @@ def _check_placeholders(doc: Document, prose: list[str], report: Report) -> None
                 hint="published content must not contain template slots",
             )
 
-        lowered = line.lower()
+        lowered = without_code.lower()
         for token in PLACEHOLDER_TOKENS:
-            if token.lower() in lowered:
+            if token.lower() not in lowered:
+                continue
+            if re.fullmatch(r"[A-Za-z]+", token):
+                # Whole-word match: ``TODOS`` or ``METHODOLOGY`` must not
+                # trip a search for the bare token ``TODO``/``TBD``.
+                found = _PLACEHOLDER_WORD_RES[token].search(without_code)
+            else:
+                found = True
+            if found:
                 report.error(
                     "PLACEHOLDER-TEXT",
                     f"unresolved placeholder token found: '{token}'",
@@ -1326,6 +2301,28 @@ def _check_placeholders(doc: Document, prose: list[str], report: Report) -> None
                     number,
                     hint="published content must not contain placeholders",
                 )
+
+
+# --------------------------------------------------------------------------- #
+# Check: empty documents
+# --------------------------------------------------------------------------- #
+
+
+def check_empty_documents(documents: dict[str, Document], report: Report) -> None:
+    """Report Markdown documents with no content at all.
+
+    A stub file otherwise passes silently: it defines no controls, matches
+    no checklist structure, and at most earns an orphan warning.
+    """
+    for relative, doc in sorted(documents.items()):
+        if not relative.endswith(".md"):
+            continue
+        if not "\n".join(doc.lines).strip():
+            report.error(
+                "EMPTY-DOCUMENT",
+                "document is empty; write its content or remove the file",
+                relative,
+            )
 
 
 # --------------------------------------------------------------------------- #
@@ -1359,6 +2356,18 @@ def check_filenames(root: Path, report: Report) -> None:
                     f"filename '{name}' is not lowercase",
                     _rel(root, path),
                 )
+            # Directory components are served as part of the site URL, so
+            # they follow the same convention as the filenames inside them.
+            for part in path.relative_to(base).parts[:-1]:
+                if BAD_FILENAME_RE.search(part) or part != part.lower():
+                    report.error(
+                        "BAD-FILENAME",
+                        f"directory '{part}' in '{_rel(root, path)}' violates "
+                        "the naming convention ([a-z0-9._-], lowercase)",
+                        _rel(root, path),
+                        hint="use lowercase with hyphens",
+                    )
+                    break
 
 
 # --------------------------------------------------------------------------- #
@@ -1373,14 +2382,21 @@ def check_orphaned_documents(
     linked: set[str] = set()
     for relative, doc in documents.items():
         targets = [target for target, _line in doc.links]
-        targets.extend(doc.reference_links.values())
+        # Only *used* reference definitions count as links: an unused
+        # definition must not rescue its target from orphanhood.
+        used_labels = {label for label, _line in doc.reference_usages}
+        targets.extend(
+            target
+            for label, target in doc.reference_links.items()
+            if label in used_labels
+        )
         for target in targets:
             if _is_external(target):
                 continue
             resolved = _resolve_link(root, doc.path, target)
             if resolved is None:
                 continue
-            resolved_rel = _rel(root, resolved)
+            resolved_rel = _rel_any(root, resolved)
             if resolved_rel != relative:
                 linked.add(resolved_rel)
 

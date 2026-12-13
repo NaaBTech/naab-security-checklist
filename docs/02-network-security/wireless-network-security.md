@@ -133,9 +133,7 @@ associate with any access point.
   client that cannot negotiate the new mode loses connectivity, and the affected
   clients are identified in the window rather than in production.
 - **References:** NIST SP 800-153, Guidelines for Securing Wireless Local Area
-  Networks, Section 3 — <https://csrc.nist.gov/pubs/sp/800/153/final>; IETF RFC 8996,
-  Deprecating TLS 1.0 and TLS 1.1 —
-  <https://www.rfc-editor.org/info/rfc8996>
+  Networks, Section 3 — <https://csrc.nist.gov/pubs/sp/800/153/final>
 
 ### NET-WIRELESS-002 Wireless Authentication Is Per User or Per Device, and No Pre-Shared Key Is Shared Across the Estate
 
@@ -528,8 +526,8 @@ associate with any access point.
 | Metric | Count |
 |---|---|
 | Total controls | 9 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_
@@ -555,8 +553,6 @@ applications and accounts actually in scope, and those explicitly excluded.
   <https://csrc.nist.gov/pubs/sp/800/153/final> — US Government public domain
 - NIST SP 800-207, _Zero Trust Architecture_ (2020) —
   <https://csrc.nist.gov/pubs/sp/800/207/final> — US Government public domain
-- IETF RFC 8996, _Deprecating TLS 1.0 and TLS 1.1_ (2021) —
-  <https://www.rfc-editor.org/info/rfc8996> — IETF Trust legal provisions
 
 ---
 

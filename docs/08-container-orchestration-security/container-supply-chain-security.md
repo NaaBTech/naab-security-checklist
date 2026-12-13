@@ -230,9 +230,11 @@ Applicability binds per requirement across the target environment:
   2. Inspect admission policy configurations to confirm tiered enforcement (baseline signatures and provenance across all
      production namespaces; mandatory SLSA L3 provenance and SBOM for high-risk namespaces):
      `kubectl get clusterpolicy check-supply-chain-attestations -o yaml`
-  3. Attempt to deploy a pod into a high-risk namespace referencing an image lacking the required SLSA L3 attestation:
-     `kubectl run test-unattested --image=<valid-signed-no-attestation-image> --namespace=production 2>&1`
-  4. Verify that the admission controller blocks the pod deployment with an attestation requirement failure.
+  3. Attempt to deploy a pod referencing an image lacking the required SLSA L3 attestation — in a staging or isolated
+     test namespace only, never production (see this file's guardrail): if the policy is defective, the unattested pod
+     would otherwise run in production. Use a test namespace bound by the same policy tier.
+  4. Verify that the admission controller blocks the pod deployment with an attestation requirement failure, and delete
+     any test pod that was admitted during the probe.
 - **Expected Result:** Admission policies enforce risk-tiered supply chain attestations; workloads lacking required attestations
   are rejected at admission.
 - **Evidence:** ClusterPolicy YAML manifests and command execution transcripts demonstrating rejected pod deployments due to

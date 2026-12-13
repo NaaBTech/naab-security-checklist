@@ -138,10 +138,12 @@ generate a log entry, which should be expected.
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. From an authorised test host, run `openssl s_client -connect <host>:<port>
-     -tls1_2 -cipher 'DEFAULT:@SECLEVEL=0' -brief </dev/null` and record the suites the
-     server accepts. `-cipher` with an explicit list shows which are genuinely offered
-     rather than only the preferred one. The command needs no privilege on the server.
+  1. From an authorised test host, enumerate the suites the server accepts. A
+     single handshake negotiates exactly one suite, so repeat the probe per
+     candidate cipher — `openssl s_client -connect <host>:<port> -tls1_2 -cipher
+     <suite> -brief </dev/null` for each suite of interest — or use a scanner such
+     as testssl.sh or `nmap --script ssl-enum-ciphers`. Record which handshakes
+     complete. The probes need no privilege on the server.
   2. Inspect the configured cipher list and confirm every entry uses ECDHE or DHE key
      exchange with an AEAD cipher such as AES-GCM or ChaCha20-Poly1305.
   3. Confirm that no entry uses a fixed RSA key exchange, CBC mode, RC4, 3DES, or a
@@ -292,10 +294,13 @@ generate a log entry, which should be expected.
 - **Priority:** Required
 - **Verification Type:** Manual
 - **Verification Procedure:**
-  1. Confirm the secure renegotiation extension is required and the insecure extension
-     is refused. For OpenSSL-based servers, `openssl s_client -connect <host>:<port>
-     -legacy_renegotiation </dev/null` and confirm the server refuses the insecure
-     variant; the command requires no privilege on the server.
+  1. Confirm the server requires secure renegotiation (RFC 5746) and refuses the
+     insecure variant. Inspect the server configuration (for example
+     `SSL_OP_NO_RENEGOTIATION` where renegotiation is not required, or a
+     library/version that enforces RFC 5746), or use a scanner such as testssl.sh
+     (renegotiation check) against the endpoint. Note that
+     `openssl s_client -legacy_renegotiation` only loosens the _client's_ own
+     behaviour; it is not by itself evidence about the server.
   2. Confirm the session ticket key is not the vendor default, is stored with the same
      protection as the private key, and is rotated on a defined interval.
   3. Confirm that 0-RTT is disabled, or that the application rejects any state-changing
@@ -446,8 +451,8 @@ generate a log entry, which should be expected.
 | Metric | Count |
 |---|---|
 | Total controls | 9 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

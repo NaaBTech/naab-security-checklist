@@ -46,15 +46,30 @@ jobs:
 
       - name: Install development dependencies
         run: |
-          python -m pip install --upgrade pip
           python -m pip install -r requirements-dev.txt
 
       - name: Check internal links
         run: python scripts/check-links.py
 
       - name: Check external links
+        env:
+          LINK_TIMEOUT: ${{ inputs.timeout }}
+          # Authenticate probes of this (private) repository's own
+          # github.com URLs; unauthenticated requests would 404.
+          NAAB_GITHUB_TOKEN: ${{ github.token }}
         run: |
+          timeout="${LINK_TIMEOUT:-15}"
+          case "$timeout" in
+            ''|0|*[!0-9]*)
+              echo "ERROR: timeout must be a positive whole number of seconds (got '$timeout')" >&2
+              exit 1
+              ;;
+          esac
+          if [ "${#timeout}" -gt 3 ]; then
+            echo "ERROR: timeout must be at most 999 seconds (got '$timeout')" >&2
+            exit 1
+          fi
           python scripts/check-links.py \
             --external \
-            --timeout "${{ github.event.inputs.timeout || '15' }}" \
+            --timeout "$timeout" \
             --workers 8

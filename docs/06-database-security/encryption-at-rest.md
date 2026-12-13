@@ -203,9 +203,12 @@ Effective database encryption at rest relies on a multi-tiered cryptographic arc
 ### DB-ENCREST-005 Application and Column-Level Cryptographic Protection for Sensitive Fields
 
 - **Requirement:** For exceptionally sensitive data elements (such as credit card primary account numbers, government identifiers,
-  health records, and master encryption secrets), organizations SHOULD enforce application-level encryption or database column-level
-  encryption (e.g., SQL Server Always Encrypted, PostgreSQL `pgcrypto`, Oracle Transparent Data Encryption Column Encryption). Cryptographic
-  keys for column-level encryption MUST remain inaccessible to database server memory and database administrative accounts.
+  health records, and master encryption secrets), organizations SHOULD enforce client-side application-level encryption (for
+  example SQL Server Always Encrypted or equivalent client-side envelope encryption) so that the database server only ever
+  stores ciphertext. Cryptographic keys for column-level encryption MUST remain inaccessible to database server memory and
+  database administrative accounts. In-database-only mechanisms (PostgreSQL `pgcrypto`, Oracle column encryption) decrypt
+  inside the server, so keys and plaintext are accessible to the server and its DBAs — they do not satisfy this control's
+  key-inaccessibility requirement and must not be recorded as compliant examples of it.
 - **Security Objective:** Protect highly sensitive data against memory inspection, SQL injection data dumping, and untrusted database
   administrators by ensuring only client applications hold the decryption keys.
 - **Risk:** Standard TDE decrypts data into database shared memory (buffer pool); privileged DBAs, SQL injection attacks, or memory-scraping
@@ -247,7 +250,8 @@ Effective database encryption at rest relies on a multi-tiered cryptographic arc
   1. Inspect KMS or database keystore metadata to verify the date of the last master key rotation.
   2. Confirm that automatic annual rotation is enabled in KMS (e.g., AWS KMS `EnableKeyRotation`).
   3. In self-managed keystores, review the runbook for rotating the database master key
-     (e.g., `ALTER DATABASE ENCRYPTION KEY RE-ENCRYPT BY SERVER CERTIFICATE` in MSSQL, or `ADMINISTER KEY MANAGEMENT SET KEY`
+     (e.g., `ALTER DATABASE ENCRYPTION KEY REGENERATE WITH ALGORITHM = AES_256` or
+   `... ENCRYPTION BY SERVER CERTIFICATE <name>` in MSSQL, or `ADMINISTER KEY MANAGEMENT SET KEY`
      in Oracle).
   4. Verify that backups of the database master key and keystore certificate exist in an isolated, encrypted backup vault.
   5. Review disaster recovery exercise records demonstrating successful database restore from encrypted backup using the archived key.

@@ -217,9 +217,11 @@ crafted requests only; it does not alter state on the target.
   re-validated, so that DNS rebinding cannot bypass the allowlist.
 - **Evidence:** The source review record and the DNS resolver configuration.
 - **Remediation:** Resolve the hostname to an address, validate the address, and connect
-  to the address directly with the original hostname passed as the Host header. Disable
-  or restrict redirect following, or re-validate every redirect target. OWASP ASVS v5.0.0,
-  V1.3.6 — <https://asvs.owasp.org/>
+  to the address directly with the original hostname passed as the Host header — and, for
+  HTTPS, with SNI set to the original hostname and certificate name validation performed
+  against that hostname (connecting to a pinned IP without SNI/certificate checks breaks
+  or bypasses TLS authentication). Disable or restrict redirect following, or re-validate
+  every redirect target. OWASP ASVS v5.0.0, V1.3.6 — <https://asvs.owasp.org/>
 - **References:** OWASP ASVS v5.0.0, V1.3.6 — <https://asvs.owasp.org/>; OWASP Cheat Sheet
   Series, SSRF Prevention —
   <https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html>
@@ -490,7 +492,7 @@ crafted requests only; it does not alter state on the target.
 | Metric | Count |
 |---|---|
 | Total controls | 9 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 9 / 0 |
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 

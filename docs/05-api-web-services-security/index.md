@@ -1,3 +1,7 @@
+---
+title: 05 API and Web Services Security
+---
+
 # 05 · API & Web Services Security
 
 **Status:** Draft
@@ -59,7 +63,7 @@ see [04 · Web Application Security](../04-web-application-security/index.md).
 | **Priority distribution** | `Required`: 121 · `Recommended`: 19 · `Advanced`: 0 |
 | **Verification types** | `Automated`: 122 · `Hybrid`: 0 · `Manual`: 18 |
 | **Related environment profiles** | [`public-api-service.md`](../profiles/public-api-service.md), [`internet-facing-web-application.md`](../profiles/internet-facing-web-application.md) |
-| **Standards mappings** | [`owasp-api-top10.csv`](../mappings/owasp-api-top10.csv), [`owasp-asvs.csv`](../mappings/owasp-asvs.csv) |
+| **Standards mappings** | [`owasp-api-top10.csv`](../mappings/owasp-api-top10.csv), [`owasp-asvs.csv`](../mappings/owasp-asvs.csv), [`owasp-top10.csv`](../mappings/owasp-top10.csv) |
 
 ## Relevant Standards
 

@@ -48,11 +48,17 @@ Every control applies to every web application.
 - **Access required:** the application's session configuration and the source code.
 - **Permissions:** read access to the source code.
 - **Preparation:** record the session mechanism in use.
-- **Authorisation:** all verification procedures are passive.
+- **Authorisation:** mostly passive configuration/source review; the active tests
+  noted in individual controls (access attempts, tampering, invalid submissions)
+  require written authorisation and test accounts.
 
 ### Verification safety
 
-All controls are read-only.
+Configuration and source review is read-only. Active tests named in individual
+controls (for example attempting access with a lower-privileged or unauthorised
+test account, tampering with identifiers, submitting invalid input) MUST be
+performed only with authorisation, against test accounts, and in a test/staging
+environment where the application supports one.
 
 ## 5. Security Checklist
 
@@ -122,43 +128,70 @@ All controls are read-only.
 
 ### WEB-SESS-004 Session Hijacking Is Prevented
 
-- **Requirement:** The session is bound to the client — by IP address, by device
-  fingerprint, or by TLS channel — so that a stolen session identifier cannot be
-  used from another client.
-- **Security Objective:** A stolen session identifier is useless from another client.
-- **Risk:** A session identifier that is not bound to the client can be stolen and
-  used from anywhere. The binding is the defence.
+- **Requirement:** A stolen session identifier is made difficult to replay: the
+  cookie is Secure and HttpOnly, the identifier is regenerated on authentication,
+  and idle and absolute session lifetimes are enforced. Client binding (device,
+  TLS channel, or network attributes) may be used as a risk signal where the user
+  population's network behaviour is stable, but a hard binding to IP address
+  alone MUST NOT be required — it breaks legitimate use behind NAT, VPN egress,
+  and mobile roaming, and is not a substitute for the protections above.
+- **Security Objective:** A stolen session identifier is difficult to replay and
+  its usable lifetime is short.
+- **Risk:** A session identifier that can be replayed freely can be stolen (for
+  example through script access or a related leak) and used from anywhere until
+  it expires. Cookie attributes, regeneration, and bounded lifetimes limit that
+  window; rigid IP binding instead locks out legitimate users on changing
+  networks without stopping theft from the same network path.
 - **Applicability:** Applies to every web application.
 - **Priority:** Required
 - **Verification Type:** Manual
 - **Verification Procedure:**
-  1. Obtain a session identifier.
-  2. Attempt to use it from a different client.
-  3. Confirm that the session is rejected or re-authenticated.
-- **Expected Result:** Session hijacking is prevented.
-- **Evidence:** The test result.
-- **Remediation:** Bind the session to the client.
+  1. Obtain a session identifier and attempt to use it from a different client
+     (for example a second browser profile or test host).
+  2. Confirm that cookie protections, regeneration on authentication, and
+     enforced idle/absolute lifetimes are in place.
+  3. Where client binding is claimed as a control, confirm it is enforced as a
+     risk signal with a documented user-impact assessment — not as a hard IP
+     match — and that replay from a different client is detected, challenged,
+     or re-authenticated.
+- **Expected Result:** Session replay is impeded by cookie protections,
+  regeneration, and bounded lifetimes, with any binding applied proportionately.
+- **Evidence:** The test result and the session configuration.
+- **Remediation:** Apply Secure/HttpOnly cookie attributes, regenerate the
+  identifier on authentication, enforce idle and absolute lifetimes, and treat
+  client attributes as risk signals rather than hard IP bindings.
 - **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.3.1, V3.3.4, V7.2.1 — <https://asvs.owasp.org/>
 
 ### WEB-SESS-005 Session Storage Is Secure
 
-- **Requirement:** The session is stored server-side, and the client holds only the
-  session identifier, and the server-side store is protected.
+- **Requirement:** Session state is protected from client tampering by one of two
+  accepted designs: (a) server-side storage, where the client holds only an
+  opaque identifier and the server-side store is itself protected; or
+  (b) self-contained tokens that are signed or encrypted so tampering is
+  detected, carry no sensitive data, and have a defined revocation or expiry
+  strategy. A client-side token that is neither integrity-protected nor
+  encrypted does not satisfy this control.
 - **Security Objective:** Session data cannot be tampered with by the client.
-- **Risk:** A client-side session — a cookie containing the session data — can be
-  tampered with by the client. The server-side store is the defence.
+- **Risk:** A client-side session — a cookie containing unauthenticated session
+  data — can be tampered with by the client to alter privileges or identity. An
+  unprotected server-side store is likewise exposed to tampering and theft.
 - **Applicability:** Applies to every web application.
 - **Priority:** Required
 - **Verification Type:** Manual
 - **Verification Procedure:**
-  1. Identify the session storage mechanism.
-  2. Confirm that the session is stored server-side.
-  3. Confirm that the client holds only the identifier.
-  4. Confirm that the server-side store is protected.
-- **Expected Result:** Session storage is server-side and protected.
+  1. Identify the session storage mechanism (server-side store or self-contained
+     token).
+  2. If server-side: confirm the client holds only the identifier and the store
+     is protected (access control, encryption at rest where appropriate).
+  3. If self-contained: confirm the token is signed or encrypted, carries no
+     sensitive data beyond the session token itself, and has a defined expiry
+     and revocation strategy.
+- **Expected Result:** Session state is integrity-protected, either server-side
+  or by signed/encrypted self-contained tokens.
 - **Evidence:** The source code and the configuration.
-- **Remediation:** Move session storage server-side.
+- **Remediation:** Move to a protected server-side store, or adopt signed or
+  encrypted self-contained tokens with expiry and revocation.
 - **References:** NIST SP 800-53 Rev. 5, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.3.4, V14.3.3 — <https://asvs.owasp.org/>
 
@@ -201,8 +234,9 @@ All controls are read-only.
 - **Expected Result:** Session management is tested in the pipeline.
 - **Evidence:** The test suite and the pipeline configuration.
 - **Remediation:** Add session management tests to the pipeline.
-- **References:** NIST SP 800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
-  ASVS v5.0.0, V7.2.1, V7.4.1 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-53 Rev. 5, SA-11 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> (ASVS 5.0.0 defines session
+  behaviours, not a session-testing requirement.)
 
 ## 6. Assessment Summary
 
@@ -231,7 +265,7 @@ All controls are read-only.
 | Metric | Count |
 |---|---|
 | Total controls | 7 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 

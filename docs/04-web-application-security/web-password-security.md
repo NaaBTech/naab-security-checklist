@@ -52,19 +52,24 @@ Every control applies to every web application that uses passwords.
   and the source code.
 - **Permissions:** read access to the source code.
 - **Preparation:** record the hashing algorithm and work factor in use.
-- **Authorisation:** all verification procedures are passive.
+- **Authorisation:** mostly passive configuration/source review; the registration
+  attempts in individual controls are active tests requiring test accounts.
 
 ### Verification safety
 
-All controls are read-only.
+Configuration review is read-only. Registration attempts (length, breach,
+and policy probes) MUST use dedicated test accounts in a test/staging
+environment where supported, never real user accounts.
 
 ## 5. Security Checklist
 
 ### WEB-PWD-001 Password Policy Requires Sufficient Length
 
-- **Requirement:** The application requires passwords of at least 12 characters, and
-  does not impose a maximum length below 64 characters, and does not require
-  specific character classes.
+- **Requirement:** The application requires passwords of at least 15 characters for
+  single-factor authentication (at least 8 characters only where the password is
+  used exclusively as one factor inside MFA), does not impose a maximum length
+  below 64 characters, and does not require specific character classes (NIST
+  SP 800-63B-4 §3.1.1.2; ASVS V6.2.1; IAM-PASSWORD-001).
 - **Security Objective:** Passwords are long enough to resist guessing.
 - **Risk:** A short password is guessed quickly. A maximum length below 64
   prevents the use of passphrases. Character class requirements produce predictable
@@ -73,18 +78,23 @@ All controls are read-only.
 - **Priority:** Required
 - **Verification Type:** Manual
 - **Verification Procedure:**
-  1. Attempt to register with a password of 11 characters.
+  1. Attempt to register (test account) with a password of 14 characters where
+     single-factor authentication applies (7 characters where the password is
+     only ever one MFA factor).
   2. Confirm that it is rejected.
-  3. Attempt to register with a password of 12 characters.
+  3. Attempt to register (test account) with a password of 15 characters
+     (8 characters in the MFA-only case).
   4. Confirm that it is accepted.
   5. Attempt to register with a password of 64 characters.
   6. Confirm that it is accepted.
   7. Confirm that no character class requirement is imposed.
-- **Expected Result:** Passwords of 12 to 64 characters are accepted without
-  character class requirements.
+- **Expected Result:** Passwords below the applicable minimum (15 single-factor,
+  8 MFA-only) are rejected; passwords up to at least 64 characters are accepted
+  without character class requirements.
 - **Evidence:** The registration form and the test result.
-- **Remediation:** Set the minimum to 12 and the maximum to at least 64, and
-  remove character class requirements.
+- **Remediation:** Set the minimum to at least 15 characters for single-factor
+  authentication (at least 8 characters only where MFA is enforced) and the
+  maximum to at least 64, and remove character class requirements.
 - **References:** NIST SP 800-63B-4, Section 3.1.1 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V6.2.1, V6.2.5, V6.2.9 — <https://asvs.owasp.org/>
 
@@ -278,7 +288,7 @@ All controls are read-only.
 | Metric | Count |
 |---|---|
 | Total controls | 8 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 8 / 0 |
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 

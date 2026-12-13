@@ -9,11 +9,8 @@
 mkdocs==1.6.1
 mkdocs-material==9.8.2
 
-# Markdown parsing used opportunistically by the validator. The validator falls
-# back to a dependency-free parser when this is not installed.
-markdown-it-py==4.3.0
-
-# YAML parsing, used for workflow and configuration validation.
+# YAML parsing (required, not optional): used by the workflow, navigation
+# and configuration validation in scripts/naabcheck/.
 PyYAML==6.0.4
 
 # Test runner

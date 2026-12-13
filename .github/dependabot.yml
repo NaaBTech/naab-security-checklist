@@ -6,6 +6,8 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     commit-message:
       prefix: "build"
@@ -13,10 +15,32 @@ updates:
       codeql-actions:
         patterns:
           - "github/codeql-action*"
+      github-actions:
+        patterns:
+          - "actions/*"
+          - "DavidAnson/*"
+          - "ossf/*"
+          - "NaaBTech/*"
+          - "github/*"
   - package-ecosystem: pip
     directory: "/"
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     commit-message:
       prefix: "build"
+    groups:
+      # mkdocs and mkdocs-material are released and tested together, so
+      # their minor/patch bumps land as one pull request. Major bumps stay
+      # separate, and pytest/PyYAML are deliberately not grouped with the
+      # MkDocs pair (or each other): one breaking bump must not block an
+      # unrelated security patch behind it.
+      mkdocs:
+        patterns:
+          - "mkdocs"
+          - "mkdocs-material"
+        update-types:
+          - "minor"
+          - "patch"

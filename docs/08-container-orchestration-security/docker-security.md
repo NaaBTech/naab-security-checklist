@@ -142,29 +142,34 @@ Assessments require authorized administrative or audit access to the Docker host
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
   NIST SP 800-53 Rev. 5, AC-6, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
-### CTR-DOCKER-003 Docker Content Trust (DCT) Image Enforcement and Verification
+### CTR-DOCKER-003 Container Image Signature Enforcement and Verification
 
-- **Requirement:** Docker hosts MUST enforce Docker Content Trust (DCT) by configuring the environment variable `DOCKER_CONTENT_TRUST=1`
-  globally across all administrative shells, automated deployment pipelines, and host environment profiles. When Content Trust is enabled,
-  the Docker CLI MUST cryptographically verify digital signatures and image publisher keys before running or pulling container images,
-  rejecting unsigned, unverified, or tampered images.
+- **Requirement:** Docker hosts and their deployment pipelines MUST enforce container image signature verification with a
+  current signing system (for example Cosign/Sigstore or Notation with registry/content-trust policies), so that images are
+  cryptographically verified — signature, publisher identity, and digest — before they are pulled or run, and unsigned,
+  unverified, or tampered images are rejected. Docker Content Trust itself MUST NOT be relied upon: Docker retired it and
+  shut down the Notary v1 service at `notary.docker.io` on 8 December 2026, so `DOCKER_CONTENT_TRUST=1` no longer provides
+  verification and must not be presented as a control.
 - **Security Objective:** Prevent the execution of malicious, tampered, or untrusted container images on production Docker hosts.
 - **Risk:** Without image signature verification, developers and automated scripts can inadvertently pull spoofed, backdoored, or outdated
-  container images from public registries.
+  container images from public registries. A control built on the retired Docker Content Trust service fails open in
+  appearance only: the verification backend no longer exists.
 - **Applicability:** All Docker CLI clients, CI/CD runners, and production Docker deployment hosts.
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. Check the active environment setting for Docker Content Trust:
-     `echo $DOCKER_CONTENT_TRUST`
-  2. Verify that `DOCKER_CONTENT_TRUST` is set to `1` in `/etc/environment` or profile startup scripts.
-  3. Attempt to pull or run an unsigned test image from an external repository:
-     `docker pull hello-world:latest`
-  4. Verify that the operation fails with a signature verification failure message when an unsigned tag is requested.
-- **Expected Result:** `DOCKER_CONTENT_TRUST=1` is enforced globally; pulling unsigned images is actively blocked.
-- **Evidence:** Environment variable inspection output and command transcript showing blocked unsigned image pull.
-- **Remediation:** Add `export DOCKER_CONTENT_TRUST=1` to `/etc/profile.d/docker-content-trust.sh` and `/etc/environment` to enforce
-  signature verification for all users.
+  1. Inspect the enforcement configuration in use (for example the Cosign policy controller / Sigstore policy, or Notation
+     trust policies in `trustpolicy.json`, or registry signing enforcement) and confirm which publishers/identities are trusted.
+  2. Verify a known-signed production image: `cosign verify <image>@<digest>` (or the equivalent `notation verify` command)
+     succeeds for the expected publisher identity.
+  3. Attempt to pull or run an unsigned test image from an external repository.
+  4. Verify that the operation is blocked (pull/admission rejection) when an unsigned or wrongly signed tag is requested,
+     and confirm `DOCKER_CONTENT_TRUST` is not being relied upon as the verification mechanism.
+- **Expected Result:** Signature verification is enforced by a current signing system; pulling unsigned images is actively blocked.
+- **Evidence:** Enforcement configuration inspection output and command transcripts showing blocked unsigned image pull and
+  successful verification of a signed image.
+- **Remediation:** Adopt Cosign/Sigstore or Notation, sign release images in CI, publish trust policies that pin approved
+  publisher identities, and enforce verification at pull/admission time. Remove any reliance on `DOCKER_CONTENT_TRUST`.
 - **References:** Docker Documentation — <https://docs.docker.com/>;
   CIS Docker Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   NIST SP 800-190 — <https://csrc.nist.gov/pubs/sp/800/190/final>;
@@ -301,7 +306,7 @@ and is independent of the assessment result.
 |---|---|---|---|---|---|---|---|
 | CTR-DOCKER-001 | Docker Daemon TLS Mutual Authentication and TCP Socket Lockdown | Required | NOT-TESTED | | | | |
 | CTR-DOCKER-002 | Docker Daemon Rootless Mode Execution and Daemon Privilege Minimization | Recommended | NOT-TESTED | | | | |
-| CTR-DOCKER-003 | Docker Content Trust (DCT) Image Enforcement and Verification | Required | NOT-TESTED | | | | |
+| CTR-DOCKER-003 | Container Image Signature Enforcement and Verification | Required | NOT-TESTED | | | | |
 | CTR-DOCKER-004 | Docker Daemon Logging Driver Configuration and Audit Log Forwarding | Required | NOT-TESTED | | | | |
 | CTR-DOCKER-005 | Docker Default Bridge Network Restriction and Inter-Container Communication (ICC) | Required | NOT-TESTED | | | | |
 | CTR-DOCKER-006 | Docker Host File and Directory Permission Hardening | Required | NOT-TESTED | | | | |

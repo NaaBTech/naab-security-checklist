@@ -114,7 +114,7 @@ and resource servers (protected APIs) participating in OAuth 2.0 delegation flow
 - **Remediation:** Disable `response_type=token` and `grant_type=password` on the authorization server. Migrate user-delegated clients
   to Authorization Code with PKCE (`S256`), and configure autonomous service workloads to authenticate using Client Credentials.
 - **References:** IETF RFC 9700, Section 2.1.2 & 2.1.4 — <https://www.rfc-editor.org/info/rfc9700>; IETF RFC 6749,
-  Section 4.3 & 4.4 — <https://www.rfc-editor.org/info/rfc6749>; OWASP ASVS v5.0.0, V10.2.2, V10.3.1 — <https://asvs.owasp.org/>
+  Section 4.3 & 4.4 — <https://www.rfc-editor.org/info/rfc6749>; OWASP ASVS v5.0.0, V10.4.4 — <https://asvs.owasp.org/>
 
 ### API-OAUTH2-003 Exact Redirect URI Matching and Validation
 

@@ -128,7 +128,12 @@ production host requires a change window and a tested rollback.
 - **Requirement:** The internal WSUS server, where one is used, is the only
   approved source for Windows updates, and its configuration records the
   synchronisation schedule, the classification of updates that are approved, and
-  the target groups to which they are assigned.
+  the target groups to which they are assigned. WSUS was deprecated by Microsoft
+  in September 2024 (supported through each Windows Server lifecycle, with the
+  role removed in Windows Server 2028); a retained WSUS deployment therefore
+  requires a documented migration plan (for example Windows Update client
+  policies with Intune/Autopatch, or Azure Update Manager), and new deployments
+  should adopt the successor mechanisms rather than installing WSUS.
 - **Security Objective:** Updates are sourced from a controlled server whose
   content is approved before it reaches the host.
 - **Risk:** A WSUS server that is not itself configured and maintained becomes
@@ -136,8 +141,10 @@ production host requires a change window and a tested rollback.
   updates without review passes untested fixes to the fleet. Where Windows
   Update is used directly, the absence of an approval record means the
   organisation cannot state what is on the host.
-- **Applicability:** Applies to every environment that uses WSUS. Where Windows
-  Update is used directly, the control is satisfied by the update policy record.
+- **Applicability:** Applies to every environment that uses WSUS (with the migration
+  expectation above). Where Windows Update is used directly — the preferred source
+  for new deployments now that WSUS is deprecated — the control is satisfied by the
+  update policy record.
 - **Priority:** Required
 - **Verification Type:** Manual
 - **Verification Procedure:**
@@ -368,7 +375,7 @@ production host requires a change window and a tested rollback.
 | Metric | Count |
 |---|---|
 | Total controls | 7 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 

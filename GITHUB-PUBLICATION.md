@@ -28,9 +28,10 @@ Replace `<OWNER>` with your GitHub username or organization.
 ## 3. Configure GitHub Pages
 
 1. Go to Settings → Pages.
-2. Source: "Deploy from a branch".
-3. Branch: `main`, folder: `/docs` or use the MkDocs workflow.
-4. The repository includes `.github/workflows/` for CI.
+2. Source: "GitHub Actions". (The `Documentation` workflow builds the site with
+   MkDocs and deploys the built `site/` artefact; do not select "Deploy from a
+   branch", which would publish the raw Markdown source under `/docs`.)
+3. The repository includes `.github/workflows/` for CI.
 
 ## 4. Verify GitHub Actions
 

@@ -49,11 +49,17 @@ Every control applies to every web application.
 - **Access required:** the application's session configuration and the source code.
 - **Permissions:** read access to the source code.
 - **Preparation:** record the session mechanism in use.
-- **Authorisation:** all verification procedures are passive.
+- **Authorisation:** mostly passive configuration/source review; the active tests
+  noted in individual controls (access attempts, tampering, invalid submissions)
+  require written authorisation and test accounts.
 
 ### Verification safety
 
-All controls are read-only.
+Configuration and source review is read-only. Active tests named in individual
+controls (for example attempting access with a lower-privileged or unauthorised
+test account, tampering with identifiers, submitting invalid input) MUST be
+performed only with authorisation, against test accounts, and in a test/staging
+environment where the application supports one.
 
 ## 5. Security Checklist
 
@@ -133,7 +139,10 @@ All controls are read-only.
 - **Verification Procedure:**
   1. Log in from multiple clients.
   2. Confirm that the limit is enforced.
-  3. Confirm that the oldest session is revoked when the limit is exceeded.
+  3. Confirm that the documented behaviour when the limit is exceeded is enforced
+     (for example the new session is rejected, or the oldest session is revoked —
+     either is acceptable if documented per ASVS V7.1.2; the procedure must match
+     the documented behaviour, not assume oldest-first revocation).
 - **Expected Result:** Concurrent sessions are limited.
 - **Evidence:** The configuration and the test result.
 - **Remediation:** Limit concurrent sessions.
@@ -164,8 +173,12 @@ All controls are read-only.
 
 ### WEB-SESSCTRL-006 Session Is Invalidated on Password Change
 
-- **Requirement:** When a user changes their password, all existing sessions are
-  invalidated.
+- **Requirement:** When a user changes their password, the application terminates
+  all other active sessions (the session performing the change may continue, or
+  may be required to re-authenticate — either is acceptable if documented). ASVS
+  V7.4.3 requires that the user is given the option to terminate all other active
+  sessions; automatic termination of all other sessions is the stronger default
+  this control requires.
 - **Security Objective:** A stolen session cannot persist after a password change.
 - **Risk:** A session that persists after a password change allows an attacker who
   stole the session to keep using it. The session must be invalidated.
@@ -254,8 +267,8 @@ All controls are read-only.
 | Metric | Count |
 |---|---|
 | Total controls | 8 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

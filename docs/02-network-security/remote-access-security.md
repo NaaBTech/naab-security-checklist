@@ -73,11 +73,9 @@ them.
 
 ### Verification safety
 
-All controls are passive configuration and record review. NET-REMOTE-007 requires
-establishing a test remote session and is therefore an **active** check: it requires
-written authorisation naming the test account and the target system, and it generates
-authentication and session log entries that should be agreed in advance with the monitoring
-team.
+All controls are passive configuration and record review; no control in this
+checklist requires establishing a test session. (Reviews of recording stores and
+session logs are read-only.)
 
 ## 5. Security Checklist
 
@@ -385,8 +383,8 @@ team.
 | Metric | Count |
 |---|---|
 | Total controls | 8 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

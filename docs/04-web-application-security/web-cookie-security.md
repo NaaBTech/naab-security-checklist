@@ -100,7 +100,8 @@ All controls are read-only.
 
 - **Requirement:** Every cookie that carries a session identifier or other
   sensitive data has the SameSite attribute set to Lax or Strict.
-- **Security Objective:** Sensitive cookies are not sent on cross-site requests.
+- **Security Objective:** Sensitive cookies are withheld from cross-site requests
+  (Strict always; Lax except on top-level GET navigations, by design).
 - **Risk:** A cookie without SameSite is sent on every request to the domain,
   including cross-site requests. This is the basis of CSRF.
 - **Applicability:** Applies to every web application.
@@ -135,26 +136,34 @@ All controls are read-only.
 - **Expected Result:** Cookie scope is minimal.
 - **Evidence:** The Set-Cookie headers.
 - **Remediation:** Narrow the cookie scope.
-- **References:** NIST SP 800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
-  ASVS v5.0.0, V3.3.3 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  (ASVS 5.0.0 has no Domain/Path scoping requirement; V3.3.3 governs the `__Host-`
+  prefix, covered by WEB-COOKIE-006.)
 
 ### WEB-COOKIE-005 Cookie Expiration Is Limited
 
-- **Requirement:** Cookies that carry sensitive data have a defined expiration, and
-  the expiration is not excessive.
+- **Requirement:** Persistent cookies that carry sensitive data have a defined,
+  bounded expiration. Session cookies — which correctly carry no Expires or
+  Max-Age attribute — are acceptable only when the server-side session they
+  reference has enforced inactivity and absolute lifetimes.
 - **Security Objective:** A stolen cookie has a limited lifetime.
-- **Risk:** A cookie that never expires is a credential that never expires. The
-  theft of such a cookie is a permanent compromise.
+- **Risk:** A persistent cookie with no expiration is a credential that never
+  expires. The theft of such a cookie is a permanent compromise.
 - **Applicability:** Applies to every web application.
 - **Priority:** Required
 - **Verification Type:** Manual
 - **Verification Procedure:**
   1. Inspect the Set-Cookie headers.
-  2. Confirm that an Expires or Max-Age attribute is set.
-  3. Confirm that the expiration is not excessive.
-- **Expected Result:** Cookie expiration is limited.
-- **Evidence:** The Set-Cookie headers.
-- **Remediation:** Set a cookie expiration.
+  2. For every persistent sensitive cookie, confirm that Expires or Max-Age is
+     set and is not excessive.
+  3. For every session cookie without Expires/Max-Age, confirm that the
+     referenced server-side session enforces inactivity and absolute timeouts
+     (see the session-control checklist), so the credential still expires.
+- **Expected Result:** Cookie expiration is limited, directly for persistent
+  cookies and through server-side session lifetimes for session cookies.
+- **Evidence:** The Set-Cookie headers and the session timeout configuration.
+- **Remediation:** Bound persistent-cookie expiration; bound session lifetimes
+  server-side.
 - **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V7.3.1, V7.3.2 — <https://asvs.owasp.org/>
 
@@ -226,8 +235,8 @@ All controls are read-only.
 | Metric | Count |
 |---|---|
 | Total controls | 7 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_
@@ -242,7 +251,7 @@ applications and accounts actually in scope, and those explicitly excluded.
   Organizations_ (Release 5.2.0) —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
 - OWASP ASVS v5.0.0 — <https://asvs.owasp.org/> — CC BY-SA 4.0
-- IETF RFC 6265 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — IETF Trust legal
+- IETF RFC 6265 — <https://www.rfc-editor.org/info/rfc6265> — IETF Trust legal
   provisions
 - OWASP Top 10:2025 — <https://top10.owasp.org/> — CC BY-SA 4.0
 

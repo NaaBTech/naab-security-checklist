@@ -117,8 +117,11 @@ Applicability binds per requirement across the target environment:
      ACM/cloud certificates) to confirm automated issuance and renewal jobs are active:
 
      ```bash
-     kubectl get certificates -A -o custom-columns="NS:.metadata.namespace,NAME:.metadata.name,READY:.status.conditions[0].status,RENEW:.status.renewalTime"
+     kubectl get certificates -A -o json | jq -r '.items[] | "\(.metadata.namespace)/\(.metadata.name) READY=\((.status.conditions[] | select(.type=="Ready") | .status) // "<none>") RENEW=\(.status.renewalTime // "<none>")"'
      ```
+
+     (Select the `Ready` condition by type — condition ordering in `status.conditions` is not guaranteed, so
+     `conditions[0]` can be a different condition.)
 
   2. Verify that renewal thresholds occur prior to expiry (for example, 30 days before expiry for 90-day certificates) and that service
      reloads occur automatically upon renewal without manual intervention.

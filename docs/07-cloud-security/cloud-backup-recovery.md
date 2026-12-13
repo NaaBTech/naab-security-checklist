@@ -122,7 +122,7 @@ Auditors and security engineers evaluating cloud backup and disaster recovery MU
   NIST SP 800-53 Rev. 5, CP-9, CP-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-BACKUP-002 Cross-Account and Cross-Region Backup Vault Isolation
 
@@ -154,7 +154,7 @@ Auditors and security engineers evaluating cloud backup and disaster recovery MU
   NIST SP 800-53 Rev. 5, CP-6, CP-9, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-BACKUP-003 Immutable Backups and WORM Protection Against Ransomware
 
@@ -186,7 +186,7 @@ Auditors and security engineers evaluating cloud backup and disaster recovery MU
   NIST SP 800-53 Rev. 5, CP-9, SI-12, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-BACKUP-004 Cryptographic Protection of Backup Archives Using Customer Managed Keys
 
@@ -219,7 +219,7 @@ Auditors and security engineers evaluating cloud backup and disaster recovery MU
   NIST SP 800-53 Rev. 5, SC-12, SC-13, CP-9 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-BACKUP-005 Automated Backup Verification and Periodic Non-Disruptive Restore Testing
 
@@ -251,7 +251,7 @@ Auditors and security engineers evaluating cloud backup and disaster recovery MU
   NIST SP 800-53 Rev. 5, CP-4, CP-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-BACKUP-006 Backup Access Control, Separation of Duties, and Multi-Person Approval
 
@@ -284,7 +284,7 @@ Auditors and security engineers evaluating cloud backup and disaster recovery MU
   NIST SP 800-53 Rev. 5, AC-3, AC-6, CP-9 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-BACKUP-007 Disaster Recovery Orchestration and Infrastructure-as-Code Failover Automation
 
@@ -317,7 +317,7 @@ Auditors and security engineers evaluating cloud backup and disaster recovery MU
   NIST SP 800-53 Rev. 5, CP-2, CP-7, CP-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ## 6. Assessment Summary
 
@@ -367,7 +367,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 - AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
 - Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
   MICROSOFT-PROPRIETARY
-- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices> — PROPRIETARY
 
 ---
 

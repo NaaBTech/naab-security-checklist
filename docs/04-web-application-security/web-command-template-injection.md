@@ -51,11 +51,14 @@ Every control applies to every web application.
 - **Access required:** the application's source code.
 - **Permissions:** read access to the source code.
 - **Preparation:** record the template engine and command execution points.
-- **Authorisation:** all verification procedures are passive except where noted.
+- **Authorisation:** mostly passive source review; the template-syntax tests in
+  individual controls are active and require authorisation and test accounts.
 
 ### Verification safety
 
-All controls are read-only. Active tests require authorisation.
+Source review is read-only. Active tests (submitting template/command syntax in
+test inputs) MUST be performed only with authorisation, against test accounts,
+and in a test/staging environment where supported.
 
 ## 5. Security Checklist
 
@@ -123,22 +126,32 @@ All controls are read-only. Active tests require authorisation.
 
 ### WEB-CMDTEMPL-004 Template Engines Are Used Safely
 
-- **Requirement:** The application uses template engines safely — with
-  auto-escaping enabled, and without allowing user input to control the template.
+- **Requirement:** The application uses template engines safely — user input is
+  never used as template source, and auto-escaping is enabled for values rendered
+  into templates. Auto-escaping alone does not prevent server-side template
+  injection: if an attacker controls the template string itself, directives such
+  as `{{7*7}}` are parsed and executed by the engine before any escaping applies.
 - **Security Objective:** User input cannot become template code.
 - **Risk:** An application that renders user input as a template allows an attacker
-  to inject template directives. The directives are executed by the engine.
+  to inject template directives. The directives are executed by the engine,
+  regardless of output escaping settings.
 - **Applicability:** Applies to every web application that uses templates.
 - **Priority:** Required
 - **Verification Type:** Manual
 - **Verification Procedure:**
-  1. Identify the template engine.
-  2. Confirm that auto-escaping is enabled.
-  3. Confirm that user input is not used as a template.
-  4. Test with template syntax in user input.
-- **Expected Result:** Template engines are used safely.
+  1. Identify the template engine and every place a template string is constructed.
+  2. Confirm that no user input reaches the template _source_ (only fixed,
+     developer-authored templates are compiled); dynamic template construction
+     from untrusted input is absent or sanitised to a safe subset.
+  3. Confirm that auto-escaping of rendered values is enabled.
+  4. Test with template syntax in user-supplied _values_ (they must render as
+     inert text) — a passing auto-escape test never substitutes for step 2.
+- **Expected Result:** Template engines are used safely: fixed developer-authored
+  templates only, user values escaped, no user-controlled template source.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Enable auto-escaping and prevent user-controlled templates.
+- **Remediation:** Remove every path where user input becomes template source;
+  compile only fixed templates, enable auto-escaping for rendered values, and
+  sandbox any unavoidable dynamic templating (see WEB-CMDTEMPL-005).
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.3.7 — <https://asvs.owasp.org/>
 
@@ -257,7 +270,7 @@ All controls are read-only. Active tests require authorisation.
 | Metric | Count |
 |---|---|
 | Total controls | 8 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 8 / 0 |
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 

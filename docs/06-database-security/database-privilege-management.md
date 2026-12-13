@@ -186,8 +186,10 @@ Auditing database privileges combines catalog querying, privilege mapping, and a
 ### DB-PRIV-004 Stored Procedure and Routine Execution Boundaries
 
 - **Requirement:** Stored procedures, user-defined functions (UDFs), and database packages MUST be created with explicit execution
-  context boundaries. By default, procedures MUST execute under the security context of the invoking user (`SECURITY INVOKER` in
-  PostgreSQL/MySQL, `EXECUTE AS CALLER` in SQL Server). Routines requiring elevated rights (`SECURITY DEFINER` / `EXECUTE AS OWNER`)
+  context boundaries. Procedures MUST execute under the security context of the invoking user: PostgreSQL functions default to
+  `SECURITY INVOKER`; in MySQL routines MUST explicitly declare `SQL SECURITY INVOKER` because MySQL's default is `DEFINER`
+  (every MySQL routine runs with its definer's privileges unless declared otherwise); SQL Server uses `EXECUTE AS CALLER`.
+  Routines requiring elevated rights (`SECURITY DEFINER` / `SQL SECURITY DEFINER` / `EXECUTE AS OWNER`)
   MUST be strictly audited, MUST validate and sanitize all dynamic input parameters, and MUST explicitly qualify object references with
   schema names (`schema.table`) to prevent search path hijacking.
 - **Security Objective:** Eliminate privilege escalation vulnerabilities where unprivileged users leverage poorly secured elevated
@@ -199,7 +201,10 @@ Auditing database privileges combines catalog querying, privilege mapping, and a
 - **Verification Type:** Automated
 - **Verification Procedure:**
   1. Enumerate stored procedures with elevated execution context (`SECURITY DEFINER` or `EXECUTE AS OWNER`).
-  2. In PostgreSQL, query `pg_proc` where `prosecdef = true`.
+  2. In PostgreSQL, query `pg_proc` where `prosecdef = true`. In MySQL, query
+     `information_schema.ROUTINES` for `SECURITY_TYPE = 'DEFINER'` — remember this is MySQL's default, so an
+     undeclared routine that is definers-context by default must be treated as elevated and either declared
+     `SQL SECURITY INVOKER` or justified and audited like any other definer routine.
   3. In SQL Server, query `sys.sql_modules` for procedures where `execute_as_principal_id IS NOT NULL`.
   4. Inspect the source code of elevated procedures to verify that all referenced tables and views are schema-qualified.
   5. Confirm that elevated procedures enforce strict parameter validation and do not execute raw dynamic SQL concatenation.

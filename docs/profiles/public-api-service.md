@@ -1,6 +1,7 @@
 # Public API Service — Environment Profile
 
 **Status:** Draft
+**Review State:** Authoring Complete
 
 ## Target environment
 

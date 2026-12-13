@@ -66,8 +66,9 @@ datasets. Controls bind wherever resilience against destructive administrative c
 ### BDR-IMMUTABLE-001 Compliance-Mode WORM Object Lock Enforcement
 
 - **Requirement:** Primary and offsite backup repositories MUST enforce Write Once Read Many (WORM) immutability in strict compliance
-  mode (such as S3 Object Lock Compliance, Azure Immutable Vault Locked state, or hardened Linux XFS immutability), prohibiting deletion
-  or retention reduction by any user including root or global administrators until retention expires.
+  mode (such as S3 Object Lock Compliance or Azure Immutable Blob Storage in locked state), prohibiting deletion or retention
+  reduction by any user including root or global administrators until retention expires. Filesystem immutability such as Linux
+  `chattr +i` on XFS is a useful supplement but is removable by root and is not a compliance-mode equivalent.
 - **Security Objective:** Guarantee stored backup objects cannot be overwritten, encrypted in place, or prematurely purged even under
   full administrative or root account compromise.
 - **Risk:** Governance-mode locks or mutable repositories allow an attacker who escalates to root or global admin to unlock and delete

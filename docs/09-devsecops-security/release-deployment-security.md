@@ -229,11 +229,15 @@ Applicability binds per requirement across the target environment:
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. Query deployment API or CI/CD platform audit log feeds for recent release events:
-     `curl -s -H "Authorization: token <token>" "https://<vcs-api-endpoint>/orgs/<org>/audit-log?phrase=action:environment.deploy"`
+  1. Query deployment API or CI/CD platform audit log feeds for recent release events. (GitHub's organization audit
+     log has no `action:environment.deploy` event — its environment category covers protection-rule/secret/variable/
+     delete actions — so deployment evidence must come from the deployment provider's own audit trail or streamed
+     deployment webhooks, not from that query.)
   2. Verify that log entries record the user identity, commit SHA, environment name, and timestamp.
   3. Verify that deployment event streaming is active, exporting logs to a centralized, write-once log archive.
-  4. Confirm that log retention policies enforce a minimum 365-day retention period.
+  4. Confirm that the _archive_ retention enforces at least 365 days. (Platform audit logs themselves are typically
+     retained online far shorter — for example GitHub retains audit-log events 180 days — so the 365-day evidence is
+     the exported archive's retention policy, not the platform query in step 1.)
 - **Expected Result:** All deployment actions generate comprehensive audit logs; logs stream to central SIEM; retention satisfies
   enterprise compliance standards.
 - **Evidence:** VCS deployment audit log outputs, SIEM log query results, and log retention configuration documentation.

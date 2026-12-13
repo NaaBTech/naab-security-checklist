@@ -122,7 +122,7 @@ Auditors and security engineers evaluating cloud logging and monitoring MUST:
   NIST SP 800-53 Rev. 5, AU-2, AU-3, AU-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-LOGGING-002 Centralized Tamper-Resistant Security Logging Architecture and Account Isolation
 
@@ -153,7 +153,7 @@ Auditors and security engineers evaluating cloud logging and monitoring MUST:
   NIST SP 800-53 Rev. 5, AU-4, AU-9, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-LOGGING-003 Audit Log Integrity Validation and Cryptographic Digest Verification
 
@@ -184,7 +184,7 @@ Auditors and security engineers evaluating cloud logging and monitoring MUST:
   NIST SP 800-53 Rev. 5, AU-9, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-LOGGING-004 Real-Time Threat Detection, SIEM Integration, and Security Analytics
 
@@ -216,7 +216,7 @@ Auditors and security engineers evaluating cloud logging and monitoring MUST:
   NIST SP 800-53 Rev. 5, AU-6, SI-4, IR-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-LOGGING-005 Alerting on Critical Cloud Security Events and Architectural Anti-patterns
 
@@ -248,7 +248,7 @@ Auditors and security engineers evaluating cloud logging and monitoring MUST:
   NIST SP 800-53 Rev. 5, AU-5, SI-4, IR-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-LOGGING-006 Application and Container Log Aggregation and Sanitization
 
@@ -280,7 +280,7 @@ Auditors and security engineers evaluating cloud logging and monitoring MUST:
   NIST SP 800-53 Rev. 5, AU-3, SI-10, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-LOGGING-007 Cloud Log Retention Lifecycle and Regulatory Archival Compliance
 
@@ -315,7 +315,7 @@ Auditors and security engineers evaluating cloud logging and monitoring MUST:
   NIST SP 800-53 Rev. 5, AU-4, AU-11, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ## 6. Assessment Summary
 
@@ -365,7 +365,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 - AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
 - Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
   MICROSOFT-PROPRIETARY
-- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices> — PROPRIETARY
 
 ---
 

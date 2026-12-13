@@ -144,8 +144,13 @@ Controls in this checklist bind across incident recovery teams, SRE/infrastructu
      load-balancer enablement:
 
      ```bash
-     systemctl is-active auditd rsyslog crowdstrike-falcon || true
+     systemctl is-active auditd rsyslog falcon-sensor
      ```
+
+     (The CrowdStrike Falcon sensor service unit is `falcon-sensor`; note that
+     `systemctl is-active` with multiple units or an `|| true` suffix can mask an
+     inactive service — check each unit's state individually and fail the gate on
+     any inactive result.)
 
   3. Audit closed recovery records to confirm both functional smoke tests and security baseline gates passed before traffic cutover.
 - **Expected Result:** Pre-cutover checklists and automated baseline verification confirm restored systems are patched, hardened,

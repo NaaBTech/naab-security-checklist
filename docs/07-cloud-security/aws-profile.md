@@ -254,7 +254,10 @@ Organization or the delegated administrator security account:
      `aws ssm get-document --name SSM-SessionManagerRunShell`
   4. Verify that session logging to CloudWatch Logs and S3 is enabled with KMS encryption.
   5. Verify that EC2 instances possess an IAM instance profile with `AmazonSSMManagedInstanceCore` policy attached:
-     `aws ssm describe-instance-information`
+     `aws ec2 describe-instances --query 'Reservations[*].Instances[*].IamInstanceProfile'`, then
+     `aws iam get-instance-profile --instance-profile-name <name>` and
+     `aws iam list-attached-role-policies --role-name <role>`. (`aws ssm describe-instance-information` reports agent
+     registration and platform data; it does not show instance profiles or attached policies.)
 - **Expected Result:** Zero inbound SSH/RDP rules exist; Session Manager is the exclusive administrative path; session logging and KMS
   encryption are enforced.
 - **Evidence:** Security group inspection JSON outputs showing empty port 22/3389 ingress and SSM document configuration settings.

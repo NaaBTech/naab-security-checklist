@@ -269,7 +269,10 @@ Security assessments for MongoDB instances must follow a structured procedure:
   3. Verify port listening state: execute `ss -tulpn | grep 27017` on the host; confirm binding is restricted to internal IP addresses.
   4. In `mongosh`, attempt to execute a `$where` JavaScript expression: `db.collection.find({ $where: "this.a > 1" });`.
   5. Verify that the query fails with an error indicating that JavaScript execution is disabled.
-  6. Verify that the default `test` database is dropped: `db.getSiblingDB("test").dropDatabase();`.
+  6. Verify that the default `test` database is absent by listing databases:
+     `db.getMongo().getDBNames()` and confirm `test` is not listed. (Listing is the
+     verification; dropping is a remediation action, performed deliberately under
+     change control — never as the check itself.)
 - **Expected Result:** MongoDB binds only to internal private IPs; server-side JavaScript is disabled; sample databases are absent.
 - **Evidence:** `mongod.conf` network and security settings, `ss` network socket listing, and failed `$where` query output.
 - **Remediation:** Set `net.bindIp` to internal IP addresses only, add `security.javascriptEnabled: false` under `security` in

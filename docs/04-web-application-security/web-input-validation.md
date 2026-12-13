@@ -51,11 +51,17 @@ Every control applies to every web application.
   code.
 - **Permissions:** read access to the source code.
 - **Preparation:** record the validation framework in use.
-- **Authorisation:** all verification procedures are passive.
+- **Authorisation:** mostly passive configuration/source review; the active tests
+  noted in individual controls (access attempts, tampering, invalid submissions)
+  require written authorisation and test accounts.
 
 ### Verification safety
 
-All controls are read-only.
+Configuration and source review is read-only. Active tests named in individual
+controls (for example attempting access with a lower-privileged or unauthorised
+test account, tampering with identifiers, submitting invalid input) MUST be
+performed only with authorisation, against test accounts, and in a test/staging
+environment where the application supports one.
 
 ## 5. Security Checklist
 
@@ -163,7 +169,7 @@ All controls are read-only.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Add length limits to all input fields.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
-  ASVS v5.0.0, V1.3.3, V4.2.5 — <https://asvs.owasp.org/>
+  ASVS v5.0.0, V1.3.3 — <https://asvs.owasp.org/>
 
 ### WEB-INPUT-006 Input Type Is Validated
 
@@ -204,7 +210,7 @@ All controls are read-only.
 - **Evidence:** The test result.
 - **Remediation:** Add encoding validation.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
-  ASVS v5.0.0, V1.1.1, V4.1.1 — <https://asvs.owasp.org/>
+  ASVS v5.0.0, V1.1.1 — <https://asvs.owasp.org/>
 
 ### WEB-INPUT-008 Validation Errors Are Handled Securely
 
@@ -255,7 +261,7 @@ All controls are read-only.
 | Metric | Count |
 |---|---|
 | Total controls | 8 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 8 / 0 |
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 

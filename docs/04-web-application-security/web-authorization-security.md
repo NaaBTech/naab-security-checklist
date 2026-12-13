@@ -51,11 +51,17 @@ Every control applies to every web application.
   code.
 - **Permissions:** read access to the source code.
 - **Preparation:** record the authorization model in use.
-- **Authorisation:** all verification procedures are passive.
+- **Authorisation:** mostly passive configuration/source review; the active tests
+  noted in individual controls (access attempts, tampering, invalid submissions)
+  require written authorisation and test accounts.
 
 ### Verification safety
 
-All controls are read-only.
+Configuration and source review is read-only. Active tests named in individual
+controls (for example attempting access with a lower-privileged or unauthorised
+test account, tampering with identifiers, submitting invalid input) MUST be
+performed only with authorisation, against test accounts, and in a test/staging
+environment where the application supports one.
 
 ## 5. Security Checklist
 
@@ -287,8 +293,8 @@ All controls are read-only.
 | Metric | Count |
 |---|---|
 | Total controls | 9 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 8 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

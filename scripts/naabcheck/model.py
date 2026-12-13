@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Data model, regular expressions and constants shared by the validator.
 
 Licensed under the Apache License, Version 2.0.
@@ -138,46 +139,95 @@ DOMAIN_CODES = (
 #: and subsequently widened to fifteen characters so descriptive Domain 04–09
 #: checklist identifiers (for example ``WEB-TENANTAUTHZ`` and ``DB-ENCTRANSIT``)
 #: remain valid without breaking the append-only scheme.
-CONTROL_ID_RE = re.compile(r"^[A-Z]{2,5}-[A-Z0-9]{2,15}-\d{3}$")
+# re.ASCII: ``\d`` must mean ASCII digits only — without the flag Python
+# matches Unicode decimal digits (e.g. Arabic-Indic), letting IDs that
+# violate the ASCII <NNN> scheme parse as controls.
+CONTROL_ID_RE = re.compile(r"^[A-Z]{2,5}-[A-Z0-9]{2,15}-\d{3}$", re.ASCII)
 
-#: A control identifier appearing anywhere in text.
-CONTROL_ID_TOKEN_RE = re.compile(r"\b([A-Z]{2,5}-[A-Z0-9]{2,15}-\d{3})\b")
+#: A control identifier appearing anywhere in text. The numeric suffix is
+#: matched permissively (``\d+``) so malformed long forms such as
+#: ``WEB-SESS-0011`` are still recognised as identifier-shaped tokens and
+#: reported as unknown references instead of escaping the scan.
+CONTROL_ID_TOKEN_RE = re.compile(r"\b([A-Z]{2,5}-[A-Z0-9]{2,15}-\d+)\b", re.ASCII)
 
 #: A checklist identifier: ``DOMAIN-TOPIC`` (no numeric suffix).
-CHECKLIST_ID_RE = re.compile(r"^[A-Z]{2,5}-[A-Z0-9]{2,15}$")
+CHECKLIST_ID_RE = re.compile(r"^[A-Z]{2,5}-[A-Z0-9]{2,15}$", re.ASCII)
 
 #: A heading that defines a control: ``DOMAIN-TOPIC-NNN Title``.
 #:
 #: This is matched against the heading *text* (the part after the ``###``
 #: marker), not against the raw Markdown line.
 CONTROL_HEADING_RE = re.compile(
-    r"^(?P<id>[A-Z]{2,5}-[A-Z0-9]{2,15}-\d{3})\s+(?P<title>.+?)\s*$"
+    r"^(?P<id>[A-Z]{2,5}-[A-Z0-9]{2,15}-\d{3})\s+(?P<title>.+?)\s*$", re.ASCII
 )
 
-#: A checklist metadata bullet: ``- **Checklist ID:** value``.
-METADATA_BULLET_RE = re.compile(r"^\s*[-*]\s+\*\*(?P<name>[^*]+?):\*\*\s*(?P<value>.*?)\s*$")
-
-#: A control field bullet: ``- **Requirement:** value``.
+#: A control field bullet: ``- **Requirement:** value`` (also used for
+#: checklist metadata bullets such as ``- **Checklist ID:** value``).
 FIELD_BULLET_RE = re.compile(r"^\s*[-*]\s+\*\*(?P<name>[^*]+?):\*\*\s*(?P<value>.*?)\s*$")
 
-#: An inline Markdown link: ``[text](target)``. Also matches images.
-INLINE_LINK_RE = re.compile(r"!?\[(?P<text>[^\]]*)\]\((?P<target>[^)\s]+)(?:\s+\"[^\"]*\")?\)")
+#: An inline Markdown link: ``[text](target)``. Also matches images, angle-
+#: bracket destinations (``[text](<a b.md>)``), one level of balanced
+#: parentheses in the target, and titles in double quotes, single quotes or
+#: parentheses.
+INLINE_LINK_RE = re.compile(
+    r"!?\[(?P<text>[^\]]*)\]\(\s*"
+    r"(?P<target><[^>\n]*>|[^\s()]+(?:\([^\s()]*\)[^\s()]*)*)"
+    r"(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^()]*\)))?\s*\)"
+)
 
-#: A reference-style link definition: ``[label]: target``.
-REF_LINK_DEF_RE = re.compile(r"^\s{0,3}\[(?P<label>[^\]]+)\]:\s*(?P<target>\S+)\s*$")
+#: An HTML anchor link: ``<a href="target">`` (quoted or unquoted value).
+HTML_LINK_RE = re.compile(
+    r"<a\s[^>]*?\bhref\s*=\s*(?:\"(?P<dq>[^\"]*)\"|'(?P<sq>[^']*)'|(?P<uq>[^\s>]+))", re.I
+)
+
+#: A reference-style link definition: ``[label]: target`` with an optional
+#: angle-bracket destination and an optional title in double quotes, single
+#: quotes or parentheses.
+REF_LINK_DEF_RE = re.compile(
+    r"^\s{0,3}\[(?P<label>[^\]]+)\]:\s*"
+    r"(?:<(?P<angle>[^>\n]*)>|(?P<target>\S+))"
+    r"(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^()]*\)))?\s*$"
+)
+
+#: A full or collapsed reference-style link usage: ``[text][label]`` or
+#: ``[label][]``. Shortcut references (``[label]`` alone) are deliberately not
+#: matched: they are indistinguishable from bracketed prose.
+REF_LINK_USE_RE = re.compile(r"\[([^\]\n]+)\]\[([^\]\n]*)\]")
 
 #: A bare URL in text. Commas are excluded because they are field separators in
 #: the CSV registries and would otherwise be swallowed into the URL.
-BARE_URL_RE = re.compile(r"(?<![(\w])https?://[^\s<>)\]\"',;]+")
+BARE_URL_RE = re.compile(r"(?<![\w])https?://[^\s<>)\]\"',;]+", re.IGNORECASE)
 
 #: A bracketed template slot, e.g. ``[Checklist Title]``.
 BRACKET_SLOT_RE = re.compile(r"\[(?P<slot>[^\]\n]{2,60})\]")
 
-#: An ASVS citation. Both the canonical joined form recommended by OWASP
-#: (``v5.0.0-V6.2.1``) and the comma-separated form used in prose
-#: (``v5.0.0, V6.2.1``) are recognised.
+#: An ASVS citation. Recognised forms, all case-insensitive for the ``ASVS``
+#: and version markers:
+#:
+#: * joined: ``ASVS v5.0.0-V6.2.1`` (the canonical OWASP form);
+#: * comma- or space-separated: ``ASVS v5.0.0, V6.2.1`` / ``ASVS v4.0.0 V9.9.9``;
+#: * bare: ``ASVS V6.2.1`` (no version named; the vendored version is implied);
+#: * versioned without a preceding ``ASVS`` word: ``v5.0.0, V6.2.1``.
+#:
+#: The requirement identifier always carries the ``V`` prefix, which keeps
+#: RFC section numbers and version numbers themselves from matching.
 ASVS_CITATION_RE = re.compile(
-    r"\bv(?P<version>\d+\.\d+\.\d+)[-,]\s*(?P<req>V\d+\.\d+\.\d+)\b"
+    # The ``ASVS`` word is case-insensitive. Two forms:
+    #  * versioned: ``ASVS v5.0.0-V6.2.1`` — the requirement may use either
+    #    case for its V (``v99.99.99`` is still a citation and must be
+    #    reported), separated by hyphen/en-dash/em-dash/comma/colon/space;
+    #  * bare: ``ASVS V6.2.1`` — uppercase V only, so a bare version mention
+    #    (``ASVS v5.0.0`` with no requirement) never matches as a citation.
+    # The requirement end forbids a following digit (not \b) so trailing
+    # word characters (``V99.99.99blah``) still count as a citation attempt.
+    r"(?i:\bASVS)\s*(?:"
+    r"[vV]?(?P<version>\d+\.\d+\.\d+)(?:\s*[-–—:,]\s*|\s+)(?P<req>[vV]\d+\.\d+\.\d+)(?!\d)"
+    r"|(?P<req_bare>V\d+\.\d+\.\d+)(?!\d)"
+    r")"
+    # Versioned form without a preceding ``ASVS`` word. The version marker
+    # is lowercase ``v`` only, so a comma-separated list of requirement
+    # identifiers (``V1.2.1, V1.2.2``) is never read as version + requirement.
+    r"|\bv(?P<version_bare>\d+\.\d+\.\d+)(?:\s*[-–—:,]\s*|\s+)(?P<req_bare2>[vV]\d+\.\d+\.\d+)(?!\d)"
 )
 
 #: A heading anchor as it appears in a link target (``#some-anchor``).
@@ -338,7 +388,7 @@ MAX_LINE_LENGTH = 140
 
 #: Placeholder markers that must not survive into published content. These are
 #: generic editorial markers rather than template slots, which are detected
-#: separately by :data:`BRACKET_SLOT_RE` and :data:`ANGLE_SLOT_RE`.
+#: separately by :data:`BRACKET_SLOT_RE`.
 PLACEHOLDER_TOKENS = (
     "TODO",
     "FIXME",
@@ -438,10 +488,24 @@ class Document:
     headings: list[tuple[int, str, int]] = field(default_factory=list)
     controls: list[Control] = field(default_factory=list)
     metadata: dict[str, Field] = field(default_factory=dict)
+    #: Metadata bullet names declared more than once (the first wins).
+    metadata_duplicates: list[str] = field(default_factory=list)
     links: list[tuple[str, int]] = field(default_factory=list)
     bare_urls: list[tuple[str, int]] = field(default_factory=list)
     reference_links: dict[str, str] = field(default_factory=dict)
+    #: ``(normalised label, line)`` for every full/collapsed reference usage.
+    reference_usages: list[tuple[str, int]] = field(default_factory=list)
+    #: True when a fenced code block is never closed; everything after the
+    #: opening fence is code, which almost always indicates a lost fence.
+    unterminated_fence: bool = False
     is_checklist: bool = False
+    #: Caches populated lazily by the checks (prose lines with code blanked,
+    #: fenced-code mask, heading anchors). Lines/headings never change
+    #: after parsing, so caching is safe within a validation run.
+    prose_cache: list[str] | None = field(default=None, repr=False)
+    mask_cache: list[bool] | None = field(default=None, repr=False)
+    anchors_cache: set[str] | None = field(default=None, repr=False)
+    mkdocs_anchors_cache: set[str] | None = field(default=None, repr=False)
 
     @property
     def heading_texts(self) -> list[str]:
@@ -457,16 +521,37 @@ class Document:
 
     def anchors(self) -> set[str]:
         """Return the GitHub-style heading anchors present in this document."""
+        if self.anchors_cache is not None:
+            return set(self.anchors_cache)
         from .parser import github_anchor
 
         seen: set[str] = set()
-        return {
+        self.anchors_cache = {
             github_anchor(text, seen)
             for _level, text, _line in sorted(
                 self.headings,
                 key=lambda item: item[2],
             )
         }
+        # Return a copy so a caller mutating the result cannot pollute
+        # the cached set for later calls.
+        return set(self.anchors_cache)
+
+    def mkdocs_anchors(self) -> set[str]:
+        """Return the MkDocs-rendered heading anchors in this document."""
+        if self.mkdocs_anchors_cache is not None:
+            return set(self.mkdocs_anchors_cache)
+        from .parser import mkdocs_anchor
+
+        seen: set[str] = set()
+        self.mkdocs_anchors_cache = {
+            mkdocs_anchor(text, seen)
+            for _level, text, _line in sorted(
+                self.headings,
+                key=lambda item: item[2],
+            )
+        }
+        return set(self.mkdocs_anchors_cache)
 
 
 @dataclass

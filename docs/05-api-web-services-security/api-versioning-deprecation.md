@@ -121,10 +121,11 @@ Evaluating API versioning and deprecation controls combines static contract anal
 ### API-VERSION-002 Standardized Deprecation Signaling via RFC 9745
 
 - **Requirement:** When an API version, endpoint, or resource representation is marked for deprecation, the API gateway or backend
-  service MUST include the standardized `Deprecation` HTTP response header (RFC 9745) on all responses from that endpoint. The header
-  value MUST be formatted as an HTTP-date (e.g., `Deprecation: Sun, 01 Jun 2025 00:00:00 GMT`) indicating the date of deprecation,
-  or as a boolean `true` (`@1`). Responses containing a `Deprecation` header MUST also include an accompanying `Link` header with
-  `rel="deprecation"` (and optionally `rel="successor-version"`) referencing human-readable or machine-readable migration documentation.
+  service MUST include the standardized `Deprecation` HTTP response header (RFC 9745) on all responses from that endpoint. The
+  header value MUST be a Date Structured Field (RFC 8941): an `@` followed by Unix epoch seconds (e.g.,
+  `Deprecation: @1688169599`) indicating the date of deprecation. An HTTP-date or a bare boolean is not valid RFC 9745 syntax.
+  Responses containing a `Deprecation` header SHOULD also include an accompanying `Link` header with `rel="deprecation"`
+  (and optionally `rel="successor-version"`) referencing human-readable or machine-readable migration documentation.
 - **Security Objective:** Provide standardized, machine-readable notification of API deprecation, enabling automated client tooling
   to detect obsolete dependencies and initiate migration workflows.
 - **Risk:** Without standardized deprecation headers, API consumers remain unaware that they are integrating against deprecated endpoints
@@ -134,8 +135,9 @@ Evaluating API versioning and deprecation controls combines static contract anal
 - **Verification Type:** Automated
 - **Verification Procedure:**
   1. Query an endpoint officially marked as deprecated in the API catalog.
-  2. Inspect HTTP response headers to confirm the presence of `Deprecation` with valid RFC 9745 formatting.
-  3. Verify that the response includes a `Link` header containing `rel="deprecation"` and a resolvable URL.
+  2. Inspect HTTP response headers to confirm the presence of `Deprecation` in valid RFC 9745 format (an `@` followed by
+     Unix epoch seconds).
+  3. Where a `Link` header with `rel="deprecation"` is present, verify the URL resolves to migration documentation.
   4. Confirm that the response body continues to return valid business data without functional degradation during the deprecation window.
 - **Expected Result:** Deprecated endpoints return RFC 9745 `Deprecation` headers and valid migration links on every response.
 - **Evidence:** HTTP response transcripts showing RFC 9745 headers on deprecated endpoints.

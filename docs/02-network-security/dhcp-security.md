@@ -232,9 +232,9 @@ segment's DHCP traffic and does not interfere with address assignment.
      logged — the statistics must show the drops, and the segment's clients must
      continue to receive their addresses from the authorised server.
   4. For IPv6 segments, confirm that router advertisements are filtered to the
-     authorised routers. On Cisco IOS, `show ipv6 nd` displays the neighbours learned
-     from router advertisements and the router list; read access in an operational role
-     is sufficient.
+     authorised routers. On Cisco IOS, `show ipv6 nd` displays the neighbour cache
+     (neighbours learned from router advertisements) and `show ipv6 routers` displays
+     the default-router list; read access in an operational role is sufficient.
 - **Expected Result:** An unauthorised server's offers and advertisements are rejected
   at the segment, and the clients continue to receive their configuration from the
   authorised source.
@@ -517,8 +517,8 @@ segment's DHCP traffic and does not interfere with address assignment.
 | Metric | Count |
 |---|---|
 | Total controls | 8 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 5 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 3 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

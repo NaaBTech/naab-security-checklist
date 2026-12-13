@@ -128,12 +128,15 @@ Applicability binds per requirement across the target environment:
   1. Scan all workflow YAML files in `.github/workflows/` for external action references (`uses:`).
   2. Verify that all external action references use a full 40-character hexadecimal commit hash (e.g., `@<commit-sha>`).
   3. Confirm that each pinned action includes an inline comment indicating the intended semantic version tag.
-  4. Verify that Dependabot or Renovate is configured with `pin-digests: true` to automate future SHA updates.
+  4. Verify that Dependabot (with the `github-actions` ecosystem) or Renovate is configured so SHA-pinned actions receive
+     automated update pull requests. (Dependabot maintains full-SHA pins automatically; there is no Dependabot `pin-digests`
+     option — `pinDigests` is a Renovate setting, applicable only when Renovate is the bot in use.)
 - **Expected Result:** All external actions are pinned to 40-character commit SHAs; zero mutable tags or branch references exist in
   workflow files; automated update bots track new releases.
 - **Evidence:** Workflow linting report or grep command output confirming all `uses:` directives reference full commit hashes.
-- **Remediation:** Replace all mutable tags (`@v1`, `@main`) with immutable 40-character commit SHAs. Configure Dependabot with
-  `pin-digests: true` in `.github/dependabot.yml`.
+- **Remediation:** Replace all mutable tags (`@v1`, `@main`) with immutable 40-character commit SHAs. Configure Dependabot
+  (`github-actions` ecosystem) or Renovate in `.github/dependabot.yml` (or `renovate.json`) so pinned actions receive update
+  pull requests.
 - **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   NIST SP 800-53 Rev. 5, SA-12, SR-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OpenSSF Scorecard — <https://securityscorecards.dev/>;

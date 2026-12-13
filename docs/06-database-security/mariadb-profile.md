@@ -144,7 +144,9 @@ Securing MariaDB requires addressing its distinct security primitives, configura
 - **Verification Procedure:**
   1. In MariaDB, execute `SHOW VARIABLES LIKE 'require_secure_transport';` and verify `ON`.
   2. Execute `SHOW VARIABLES LIKE 'tls_version';` and confirm only `TLSv1.2,TLSv1.3` (or `TLSv1.3`) are listed.
-  3. Attempt an unencrypted TCP connection using `mariadb -h <host> -u <user> --ssl-mode=DISABLED -p`; verify connection failure.
+  3. Attempt an unencrypted TCP connection using `mariadb -h <host> -u <user> --skip-ssl -p`
+     (the MariaDB client option; `--ssl-mode` is a MySQL client option and is rejected here);
+     verify connection failure.
   4. Query active connection status: `SHOW STATUS LIKE 'Ssl_cipher';` and `SHOW STATUS LIKE 'Ssl_version';` to confirm active encryption.
 - **Expected Result:** Unencrypted connection attempts are rejected; active connections negotiate TLS 1.2/1.3 with approved AEAD ciphers.
 - **Evidence:** Server variable outputs, status queries, and command output demonstrating rejected non-SSL connection attempts.
@@ -173,9 +175,13 @@ Securing MariaDB requires addressing its distinct security primitives, configura
   1. Inspect active key management plugins:
      `SELECT plugin_name, plugin_status FROM information_schema.plugins WHERE plugin_name LIKE '%key_management%';`
      and confirm `ACTIVE`.
-  2. Query `information_schema.innodb_tablespaces_encryption` to verify tablespace encryption status:
-     `SELECT name, encryption_scheme, key_version FROM information_schema.innodb_tablespaces_encryption WHERE encryption_scheme != 1;`.
-  3. Verify that zero user tablespaces return unencrypted status.
+  2. Query tablespace encryption status by joining the full tablespace list against the encryption view:
+     `SELECT t.name, e.encryption_scheme FROM information_schema.innodb_tablespaces t
+     LEFT JOIN information_schema.innodb_tablespaces_encryption e ON e.name = t.name
+     WHERE t.name NOT LIKE 'mysql\\_%' AND (e.encryption_scheme IS NULL OR e.encryption_scheme != 1);`.
+     (The encryption view alone is insufficient evidence: it contains metadata about *encrypted* tablespaces, and a
+     never-encrypted tablespace may have no row at all — zero rows there does not prove encryption.)
+  3. Verify that the joined query returns zero user tablespaces with missing or non-encrypted (`encryption_scheme != 1`) status.
   4. Query server configuration: `SHOW VARIABLES LIKE 'innodb_encrypt_tables';` (confirm `FORCE` or `ON`) and
      `SHOW VARIABLES LIKE 'innodb_encrypt_log';` (confirm `ON`).
   5. Inspect the file key file on the host OS; verify permissions are `0400` owned strictly by the `mysql` service account.
@@ -205,8 +211,10 @@ Securing MariaDB requires addressing its distinct security primitives, configura
   2. Inspect audit configuration variables: `SHOW VARIABLES LIKE 'server_audit_logging';` and confirm `ON`.
   3. Verify captured event classes: `SHOW VARIABLES LIKE 'server_audit_events';` and confirm it includes `CONNECT,QUERY_DDL,QUERY_DCL`.
   4. Verify output type: `SHOW VARIABLES LIKE 'server_audit_output_type';` (confirm `SYSLOG` or `FILE`).
-  5. Execute a test DDL sequence (`CREATE TABLE audit_chk (id int); DROP TABLE audit_chk;`); verify that the audit log immediately
-     records the user, client IP, statement, and timestamp.
+  5. Execute a test DDL sequence in a non-production test schema with a uniquely named object (for example
+     `CREATE TABLE audit_chk_<unique-id> (id int); DROP TABLE audit_chk_<unique-id>;` — never a fixed name, so a
+     pre-existing object of the same name cannot be dropped); verify that the audit log immediately records the user,
+     client IP, statement, and timestamp.
 - **Expected Result:** Server audit plugin is active, capturing connection, DDL, and DCL events with verified logging output.
 - **Evidence:** Audit plugin status queries, server audit variable outputs, and sample audit log extracts.
 - **Remediation:** Add `plugin_load_add = server_audit`, `server_audit_logging = ON`, and

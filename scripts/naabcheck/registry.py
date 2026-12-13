@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Loading of the source registry, control registry and vendored requirement list.
 
 Licensed under the Apache License, Version 2.0.
@@ -6,6 +7,7 @@ Licensed under the Apache License, Version 2.0.
 from __future__ import annotations
 
 import csv
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -45,11 +47,43 @@ class ControlRecord:
     successor_id: str
 
 
-def read_csv_rows(path: Path) -> list[dict[str, str]]:
+#: Column layout of ``references/source-registry.csv``.
+SOURCE_REGISTRY_FIELDS = (
+    "source_id",
+    "name",
+    "current_version",
+    "publication_date",
+    "verification_date",
+    "status",
+    "canonical_url",
+    "license",
+    "notes",
+)
+
+#: Column layout of ``references/control-registry.csv``.
+CONTROL_REGISTRY_FIELDS = (
+    "control_id",
+    "title",
+    "checklist_id",
+    "domain_code",
+    "status",
+    "first_published",
+    "last_reviewed",
+    "successor_id",
+)
+
+
+def read_csv_rows(
+    path: Path, expected_fields: tuple[str, ...] | None = None
+) -> list[dict[str, str]]:
     """Read a UTF-8 CSV file into a list of dictionaries.
 
     Raises :class:`FileNotFoundError` if the file does not exist and
-    :class:`ValueError` if it has no header row.
+    :class:`ValueError` if it has no header row, if the header has duplicate
+    or (when ``expected_fields`` is given) unexpected column names, or if a
+    row has extra fields. Each row carries a ``_line`` entry with its
+    physical line number in the file, so blank lines cannot shift reported
+    line numbers.
     """
     if not path.exists():
         raise FileNotFoundError(f"required file not found: {path}")
@@ -57,21 +91,52 @@ def read_csv_rows(path: Path) -> list[dict[str, str]]:
         reader = csv.DictReader(handle)
         if reader.fieldnames is None:
             raise ValueError(f"CSV file has no header row: {path}")
+        fieldnames = [(name or "").strip() for name in reader.fieldnames]
+        if len(set(fieldnames)) != len(fieldnames):
+            raise ValueError(f"CSV header in {path} has duplicate column names")
+        if expected_fields is not None and tuple(fieldnames) != tuple(expected_fields):
+            raise ValueError(
+                f"CSV header in {path} is {fieldnames!r}; "
+                f"expected {list(expected_fields)!r}"
+            )
         rows = []
-        for index, row in enumerate(reader, start=2):
-            if None in row:
-                raise ValueError(
-                    f"CSV row {index} in {path} has extra fields (check quoting)"
-                )
-            rows.append({(k or "").strip(): (v or "").strip() for k, v in row.items()})
+        try:
+            for row in reader:
+                if None in row:
+                    raise ValueError(
+                        f"CSV row {reader.line_num} in {path} has extra fields (check quoting)"
+                    )
+                truncated = [key for key, value in row.items() if value is None]
+                if truncated:
+                    # DictReader fills missing trailing fields with None. A
+                    # truncated row must fail loudly here instead of loading
+                    # with silently emptied dates/statuses downstream.
+                    raise ValueError(
+                        f"CSV row {reader.line_num} in {path} is truncated "
+                        f"(no value for {truncated}); check quoting"
+                    )
+                record = {(k or "").strip(): (v or "").strip() for k, v in row.items()}
+                record["_line"] = str(reader.line_num)
+                rows.append(record)
+        except csv.Error as error:
+            # csv.Error is not a ValueError subclass (e.g. field larger
+            # than csv.field_size_limit); normalise it so every caller's
+            # (ValueError) handling reports it as an unreadable registry
+            # instead of a traceback.
+            raise ValueError(f"CSV error in {path}: {error}") from error
         return rows
 
 
 def load_source_registry(root: Path) -> list[SourceRecord]:
     """Load the machine-readable source registry."""
-    rows = read_csv_rows(root / SOURCE_REGISTRY_CSV)
+    rows = read_csv_rows(root / SOURCE_REGISTRY_CSV, SOURCE_REGISTRY_FIELDS)
     records = []
     for row in rows:
+        if not row.get("source_id", ""):
+            raise ValueError(
+                f"source registry row {row.get('_line', '?')} in "
+                f"{SOURCE_REGISTRY_CSV} has an empty source_id"
+            )
         records.append(
             SourceRecord(
                 source_id=row.get("source_id", ""),
@@ -89,8 +154,13 @@ def load_source_registry(root: Path) -> list[SourceRecord]:
 
 
 def load_control_registry(root: Path) -> dict[str, ControlRecord]:
-    """Load the append-only control registry, keyed by control identifier."""
-    rows = read_csv_rows(root / CONTROL_REGISTRY_CSV)
+    """Load the append-only control registry, keyed by control identifier.
+
+    Raises :class:`ValueError` on a duplicate ``control_id``: the registry is
+    append-only, so a second row for the same identifier is corruption that
+    must be reported, not silently overwritten.
+    """
+    rows = read_csv_rows(root / CONTROL_REGISTRY_CSV, CONTROL_REGISTRY_FIELDS)
     registry: dict[str, ControlRecord] = {}
     for row in rows:
         record = ControlRecord(
@@ -103,27 +173,133 @@ def load_control_registry(root: Path) -> dict[str, ControlRecord]:
             last_reviewed=row.get("last_reviewed", ""),
             successor_id=row.get("successor_id", ""),
         )
-        if record.control_id:
-            registry[record.control_id] = record
+        if not record.control_id:
+            raise ValueError(
+                f"control registry row {row.get('_line', '?')} in "
+                f"{CONTROL_REGISTRY_CSV} has an empty control_id; a blank-ID "
+                "row is corruption, not a skippable record"
+            )
+        if record.control_id in registry:
+            raise ValueError(
+                f"duplicate control_id '{record.control_id}' in "
+                f"{CONTROL_REGISTRY_CSV} (row {row.get('_line', '?')}); "
+                "the append-only registry must hold one row per identifier"
+            )
+        registry[record.control_id] = record
     return registry
+
+
+def successor_cycle_ids(registry: dict[str, ControlRecord]) -> set[str]:
+    """Return the control IDs that are part of a successor cycle.
+
+    A successor chain must terminate: ``A -> B -> A`` (or longer loops)
+    is corruption exactly like a self-successor, and both gates must
+    reject it. Chains ending at a missing ID are reported separately
+    by the dangling-successor checks.
+    """
+    in_cycle: set[str] = set()
+    for start in registry:
+        seen: dict[str, int] = {}
+        node = start
+        step = 0
+        while node in registry and node not in seen:
+            seen[node] = step
+            step += 1
+            # getattr: callers may pass lightweight record doubles.
+            node = getattr(registry[node], "successor_id", "") or ""
+        if node in seen:
+            in_cycle.update(
+                member for member, index in seen.items() if index >= seen[node]
+            )
+    return in_cycle
 
 
 def load_asvs_requirements(root: Path) -> dict[str, str]:
     """Load the vendored ASVS requirement list.
 
-    Returns a mapping of requirement identifier to requirement description. An
-    empty mapping is returned when the vendored file is absent, which disables
-    the ASVS authenticity check rather than failing the whole run.
+    Returns a mapping of requirement identifier to requirement description.
+    Raises :class:`FileNotFoundError` when the vendored file is absent so
+    callers can distinguish "missing" (suppress dependent cascades, report
+    the root cause once) from "present but empty".
     """
     path = root / ASVS_REQUIREMENTS_CSV
     if not path.exists():
-        return {}
+        raise FileNotFoundError(f"required file not found: {path}")
     rows = read_csv_rows(path)
-    return {
-        row.get("req_id", ""): row.get("req_description", "")
-        for row in rows
-        if row.get("req_id")
-    }
+    requirements: dict[str, str] = {}
+    for row in rows:
+        req_id = row.get("req_id", "")
+        if not req_id:
+            continue
+        if req_id in requirements:
+            raise ValueError(
+                f"duplicate req_id '{req_id}' in {ASVS_REQUIREMENTS_CSV} "
+                f"(row {row.get('_line', '?')})"
+            )
+        requirements[req_id] = row.get("req_description", "")
+    return requirements
+
+
+def normalize_url(url: str) -> str:
+    """Normalise a URL for registry comparison.
+
+    Scheme and host are lower-cased, any fragment is dropped, and trailing
+    slashes are removed, so ``HTTPS://Example.ORG/a/#x`` and
+    ``https://example.org/a`` compare equal.
+    """
+    from urllib.parse import urlparse
+
+    try:
+        parsed = urlparse(url.strip())
+    except ValueError:
+        # urlparse raises on malformed bracketed hosts such as
+        # ``https://[::1/path``. Normalisation must never crash the
+        # validator; fall back to the raw (fragment-stripped) string so
+        # the URL is reported as unregistered/invalid downstream.
+        return url.strip().split("#", 1)[0]
+    if parsed.scheme and parsed.netloc:
+        scheme = parsed.scheme.lower()
+        try:
+            port = parsed.port
+        except ValueError:
+            return url.strip().split("#", 1)[0]
+        # Hostname comparison ignores case, a trailing root dot, and the
+        # default port (:443 on https is the same host).
+        host = (parsed.hostname or "").lower().rstrip(".")
+        if ":" in host:  # IPv6 literal
+            host = f"[{host}]"
+        is_default_port = (scheme == "https" and port == 443) or (
+            scheme == "http" and port == 80
+        )
+        netloc = host if is_default_port or port is None else f"{host}:{port}"
+        # Percent-decode only unreserved characters (RFC 3986 §2.3) and
+        # resolve dot segments, so /%61, /a/../a and /a compare equal while
+        # reserved encodings such as %2F stay distinct.
+        path = re.sub(
+            r"%([0-9A-Fa-f]{2})",
+            lambda m: chr(int(m.group(1), 16))
+            if chr(int(m.group(1), 16)) in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
+            else m.group(0),
+            parsed.path,
+        )
+        if path:
+            import posixpath
+
+            path = posixpath.normpath(path)
+            if path == ".":
+                path = ""
+        # Only the path's trailing slashes are insignificant. Stripping
+        # the whole rebuilt URL would also eat a significant trailing
+        # slash inside the query string and merge distinct URLs.
+        rebuilt = f"{scheme}://{netloc}{path.rstrip('/')}"
+        if parsed.query:
+            rebuilt += f"?{parsed.query}"
+        return rebuilt
+    base = url.strip().split("#", 1)[0]
+    if "?" in base:
+        head, query = base.split("?", 1)
+        return f"{head.rstrip('/')}?{query}"
+    return base.rstrip("/")
 
 
 def registered_urls(sources: list[SourceRecord]) -> set[str]:
@@ -131,9 +307,9 @@ def registered_urls(sources: list[SourceRecord]) -> set[str]:
     urls = set()
     for source in sources:
         if source.canonical_url:
-            urls.add(source.canonical_url.rstrip("/"))
+            urls.add(normalize_url(source.canonical_url))
         for match in _urls_in(source.notes):
-            urls.add(match.rstrip("/"))
+            urls.add(normalize_url(match))
     return urls
 
 
@@ -141,4 +317,7 @@ def _urls_in(text: str) -> set[str]:
     """Extract absolute HTTP(S) URLs from a free-text field."""
     import re
 
-    return set(re.findall(r"https?://[^\s<>)\]\"']+", text or ""))
+    found = re.findall(r"https?://[^\s<>)\]\"']+", text or "", re.IGNORECASE)
+    # Sentence punctuation glued to the end of a URL in prose ("see
+    # https://example.org/spec.") is not part of the URL.
+    return {url.rstrip(".,;:!?") for url in found}

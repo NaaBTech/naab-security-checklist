@@ -316,8 +316,9 @@ precondition.
 - **Remediation:** Configure session authentication and a prefix filter for each
   neighbour. Apply the filter in a maintenance window, because an over-restrictive
   filter applied first can black-hole traffic; verify the session state afterwards.
-- **References:** IETF RFC 2385, Protection of BGP Sessions via the TCP MD5 Signature
-  Option — <https://www.rfc-editor.org/info/rfc2385>
+- **References:** IETF RFC 5925, The TCP Authentication Option (TCP-AO) —
+  <https://www.rfc-editor.org/info/rfc5925> (obsoletes RFC 2385; TCP MD5 remains
+  widely deployed in practice but must not be presented as the current mechanism)
   IETF RFC 7454, BGP Operations and
   Security — <https://www.rfc-editor.org/info/rfc7454>
 
@@ -412,9 +413,10 @@ precondition.
 - **Verification Type:** Manual
 - **Verification Procedure:**
   1. Confirm configuration backups are being written to a store outside the device. On
-     Cisco IOS, `show archive config` and `show running-config | archive` display the
-     archive configuration and its retention; read access in an operational role is
-     sufficient.
+     Cisco IOS, `show archive config` and `show running-config | section archive`
+     display the archive configuration and its retention; read access in an
+     operational role is sufficient. (A bare `| archive` pipe matches only lines
+     containing the word, which proves nothing about the archive section.)
   2. Confirm the backup store's access control does not grant the device administrators
      write access without an independent record.
   3. Confirm a configuration comparison runs at a defined interval and reports
@@ -466,7 +468,7 @@ precondition.
 - **References:** NIST SP 800-41 Rev. 1, Section 4 —
   <https://csrc.nist.gov/pubs/sp/800/41/r1/final>
   NIST SP 800-41 Rev. 1, Section 6 —
-  <https://csrc.nist.gov/pubs/sp/800/34/r1/final>
+  <https://csrc.nist.gov/pubs/sp/800/41/r1/final>
 
 ### NET-DEV-011 Layer 2 VLANs Are Defined Explicitly and Unused VLANs Are Removed
 
@@ -490,10 +492,11 @@ precondition.
      the same. Both commands require read access in an operational role.
   2. For each VLAN, record its purpose, its owner and whether it is in use. A VLAN with
      no recorded purpose is a finding.
-  3. Confirm that the number of defined VLANs does not exceed the number the device
-     can run spanning tree instances for. A switch that has exhausted its spanning tree
-     instances runs some VLANs without spanning tree, which removes the loop protection
-     from those VLANs.
+  3. Confirm that every VLAN in use actually participates in a spanning tree. In MSTP,
+     VLANs beyond the instance count map onto shared instances and remain protected;
+     in PVST+ the instance limit is per-VLAN, so instance exhaustion prevents new VLANs
+     from running STP at all. Verify participation per VLAN (for example
+     `show spanning-tree vlan <id>`) rather than inferring it from counts.
   4. Confirm that the VLANs in use match the VLANs documented in the network
      architecture. A VLAN present on the device but absent from the design is
      unexplained.
@@ -594,9 +597,10 @@ precondition.
      by checking which ports are members of it and what it is used for.
   4. Confirm that no access port is assigned to the native VLAN of a trunk to which it
      is connected.
-  5. Where the native VLAN is required for a control-plane purpose such as a
-     management VLAN, record that purpose and confirm that it is not reachable from an
-     access port.
+  5. The requirement admits no management-traffic exception: if the native VLAN is
+     claimed to serve a control-plane purpose, record it as a deviation with its
+     justification, approvals, and compensating controls, and confirm it is not
+     reachable from any access port. An undocumented management use is a finding.
 - **Expected Result:** The native VLAN carries no user traffic, is consistent at both
   ends of every trunk, and is not assigned to an access port on a trunk.
 - **Evidence:** The per-interface native VLAN listing, the peer configuration, the
@@ -1027,8 +1031,8 @@ precondition.
 | Metric | Count |
 |---|---|
 | Total controls | 20 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 14 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 6 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_
@@ -1061,6 +1065,8 @@ applications and accounts actually in scope, and those explicitly excluded.
   <https://www.rfc-editor.org/info/rfc5709> — IETF Trust legal provisions
 - IETF RFC 6242, _Using the NETCONF Protocol over Secure Shell (SSH)_ (2011) —
   <https://www.rfc-editor.org/info/rfc6242> — IETF Trust legal provisions
+- IETF RFC 5925, _The TCP Authentication Option (TCP-AO)_ (2010) —
+  <https://www.rfc-editor.org/info/rfc5925> — IETF Trust legal provisions
 - IETF RFC 7454, _BGP Operations and Security_ (2015) —
   <https://www.rfc-editor.org/info/rfc7454> — IETF Trust legal provisions
 

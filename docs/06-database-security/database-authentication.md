@@ -125,7 +125,7 @@ Evaluating database authentication involves configuration inspection, credential
   the engine, and reset existing user passwords to re-hash them using the new cryptographic verifier.
 - **References:** CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; PostgreSQL Documentation —
   <https://www.postgresql.org/docs/>; MySQL Reference Manual — <https://dev.mysql.com/doc/refman/8.4/en/>;
-  OWASP ASVS v5.0.0, V6.1.1 — <https://asvs.owasp.org/>
+  OWASP ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
 
 ### DB-AUTH-002 Centralized Directory and Identity Provider Integration
 
@@ -181,16 +181,17 @@ Evaluating database authentication involves configuration inspection, credential
   `hostssl ... cert clientcert=verify-full`), distribute client certificates via automated PKI (e.g., cert-manager, Vault),
   and map certificate CNs to database roles.
 - **References:** PostgreSQL Documentation — <https://www.postgresql.org/docs/>; MySQL Reference Manual —
-  <https://dev.mysql.com/doc/refman/8.4/en/>; OWASP ASVS v5.0.0, V12.1.1 — <https://asvs.owasp.org/>;
+  <https://dev.mysql.com/doc/refman/8.4/en/>; OWASP ASVS v5.0.0, V12.3.5 — <https://asvs.owasp.org/>;
   IETF RFC 9846 — <https://www.rfc-editor.org/info/rfc9846>
 
-### DB-AUTH-004 Automated Password Complexity and Aging Policies
+### DB-AUTH-004 Automated Password Length, Screening and History Policies
 
 - **Requirement:** Where local native database passwords must be utilized (e.g., system maintenance or legacy integrations), the DBMS
-  MUST enforce automated password policy validation. Passwords MUST require a minimum length of 16 characters (or 14 characters with
-  complexity constraints including uppercase, lowercase, numbers, and symbols). The database engine MUST reject passwords matching
-  common dictionary terms or containing the username. Passwords MUST be subjected to periodic rotation, and the DBMS MUST maintain a
-  password history preventing reuse of the last 10 passwords.
+  MUST enforce automated password policy validation aligned with ASVS V6.2: a minimum length (16 characters recommended for local
+  database accounts; at least 15 where a second factor protects the account), rejection of common/breached passwords and of
+  passwords containing the username, and a password history preventing reuse of the last 10 passwords. Arbitrary composition
+  quotas (mandatory upper/lower/digit/symbol mixes) and periodic calendar-driven expiration MUST NOT be imposed — they drive
+  predictable incrementing passwords; rotation is triggered by suspected compromise (ASVS v5.0.0, V6.2.5, V6.2.10; IAM-PASSWORD-003).
 - **Security Objective:** Defend local database accounts against brute-force, dictionary, and password-guessing attacks.
 - **Risk:** Weak or short database passwords allow attackers scanning database ports to guess credentials within hours using automated
   dictionary tools.
@@ -199,16 +200,18 @@ Evaluating database authentication involves configuration inspection, credential
 - **Verification Type:** Automated
 - **Verification Procedure:**
   1. In MySQL, verify that `validate_password` component is installed and configured (`SHOW VARIABLES LIKE 'validate_password%';`).
-  2. In SQL Server, check that `CHECK_EXPIRATION` and `CHECK_POLICY` are set to `ON` for all SQL logins.
+  2. In SQL Server, check that `CHECK_POLICY` is `ON` for all SQL logins (length/history/lockout) and that
+     `CHECK_EXPIRATION` is `OFF` (no periodic calendar expiration; rotation on compromise only).
   3. In Oracle, verify that the default user profile enforces `PASSWORD_VERIFY_FUNCTION`.
   4. Attempt to create a test user with a short or common password (e.g., `Password123!`) and verify that the DBMS rejects the command.
   5. Attempt to reuse a recently used password during a password change operation and verify rejection.
 - **Expected Result:** Database engine automatically rejects weak, common, or recently reused passwords.
 - **Evidence:** Database password policy variable configuration extracts and SQL error logs demonstrating rejection of weak passwords.
 - **Remediation:** Enable native password validation plugins (e.g., `INSTALL COMPONENT 'file://component_validate_password';` in MySQL),
-  configure minimum length and complexity rules, and enforce password policy checks on all user accounts.
+  configure minimum length, breached-password screening, and history — without composition quotas or periodic expiration — and
+  enforce password policy checks on all user accounts.
 - **References:** CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-53 Rev. 5,
-  IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP ASVS v5.0.0, V6.2.1 —
+  IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP ASVS v5.0.0, V6.2.1, V6.2.5, V6.2.9, V6.2.10 —
   <https://asvs.owasp.org/>
 
 ### DB-AUTH-005 Machine Credential Vaulting and Dynamic Secret Generation
@@ -305,7 +308,7 @@ and is independent of the assessment result.
 | DB-AUTH-001 | Strong Password Hashing and Native Verifier Algorithms | Required | NOT-TESTED | | | | |
 | DB-AUTH-002 | Centralized Directory and Identity Provider Integration | Required | NOT-TESTED | | | | |
 | DB-AUTH-003 | Mutual TLS (mTLS) and X.509 Client Certificate Authentication | Recommended | NOT-TESTED | | | | |
-| DB-AUTH-004 | Automated Password Complexity and Aging Policies | Required | NOT-TESTED | | | | |
+| DB-AUTH-004 | Automated Password Length, Screening and History Policies | Required | NOT-TESTED | | | | |
 | DB-AUTH-005 | Machine Credential Vaulting and Dynamic Secret Generation | Recommended | NOT-TESTED | | | | |
 | DB-AUTH-006 | Brute-Force Authentication Throttling and Connection Delays | Required | NOT-TESTED | | | | |
 | DB-AUTH-007 | Secure Connection Pooling and Identity Preservation | Required | NOT-TESTED | | | | |

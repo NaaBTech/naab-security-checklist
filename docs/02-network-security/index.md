@@ -1,3 +1,7 @@
+---
+title: 02 Network Security
+---
+
 # 02 · Network Security
 
 **Status:** Draft
@@ -69,9 +73,9 @@ a checklist.
 
 The 163 controls of this domain are registered in the
 [control registry](../references/control-registry.csv) with the state `Draft`, which
-records that the control is written but has not been independently reviewed. Across the
-repository, 1 identifier allocated in advance for a later domain (`IAM-MFA-001`) remains
-`Reserved`; none has been reused.
+records that the control is written but has not been independently reviewed. No identifier
+currently remains `Reserved` anywhere in the repository (the advance allocation
+`IAM-MFA-001` was promoted when Domain 10 was authored), and none has been reused.
 
 ### Amendment to the planned topic list
 
@@ -90,7 +94,7 @@ neither was ever published.
 | **Priority distribution** | `Required`: 130 · `Recommended`: 32 · `Advanced`: 1 |
 | **Verification types** | `Automated`: 7 · `Hybrid`: 7 · `Manual`: 149 |
 | **Related environment profiles** | [`enterprise-network.md`](../profiles/enterprise-network.md), [`cisco-catalyst-switching.md`](../profiles/cisco-catalyst-switching.md) |
-| **Standards mappings** | [`nist-csf.csv`](../mappings/nist-csf.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv) |
+| **Standards mappings** | [`nist-csf.csv`](../mappings/nist-csf.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv), [`owasp-asvs.csv`](../mappings/owasp-asvs.csv), [`owasp-top10.csv`](../mappings/owasp-top10.csv), [`owasp-wstg.csv`](../mappings/owasp-wstg.csv) |
 
 ## Relevant Standards
 

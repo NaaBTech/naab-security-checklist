@@ -79,7 +79,7 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Object-level authorization is enforced.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Add object-level authorization checks.
-- **References:** OWASP ASVS v5.0.0, V8.3.3 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V8.2.2 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-OBJAUTHZ-002 Function-Level Authorization Is Checked
@@ -102,7 +102,7 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Function-level authorization is enforced.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Add function-level authorization checks.
-- **References:** OWASP ASVS v5.0.0, V8.3.3 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V8.2.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-OBJAUTHZ-003 Insecure Direct Object Reference Is Prevented
@@ -124,7 +124,7 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** IDOR is prevented.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Use unpredictable identifiers and enforce authorization.
-- **References:** OWASP ASVS v5.0.0, V8.3.3 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V8.2.2 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-OBJAUTHZ-004 Horizontal Access Control Is Enforced
@@ -146,7 +146,7 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Horizontal access is denied.
 - **Evidence:** The test result.
 - **Remediation:** Add ownership checks.
-- **References:** OWASP ASVS v5.0.0, V8.3.3 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V8.2.2 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-OBJAUTHZ-005 Vertical Access Control Is Enforced
@@ -168,7 +168,7 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Vertical access is denied.
 - **Evidence:** The test result.
 - **Remediation:** Add role checks.
-- **References:** OWASP ASVS v5.0.0, V8.3.3 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V8.2.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-OBJAUTHZ-006 Access-Control Parameter Tampering Is Prevented
@@ -190,7 +190,7 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Parameter tampering is prevented.
 - **Evidence:** The test result.
 - **Remediation:** Use server-side values for access control.
-- **References:** OWASP ASVS v5.0.0, V8.3.3 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V8.2.2 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-OBJAUTHZ-007 Forced Browsing Is Prevented
@@ -211,7 +211,7 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Forced browsing is prevented.
 - **Evidence:** The test result.
 - **Remediation:** Protect every URL with authorization.
-- **References:** OWASP ASVS v5.0.0, V8.3.3 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V8.2.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-OBJAUTHZ-008 Authorization Bypass Is Tested
@@ -233,8 +233,9 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Authorization is tested in the pipeline.
 - **Evidence:** The test suite and the pipeline configuration.
 - **Remediation:** Add authorization tests to the pipeline.
-- **References:** OWASP ASVS v5.0.0, V8.4.1 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SA-11 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> (ASVS 5.0.0 has no
+  authorization-testing requirement.)
 
 ### WEB-OBJAUTHZ-009 Authorization Errors Are Handled Securely
 
@@ -255,8 +256,9 @@ All controls are read-only. Active tests require authorisation.
 - **Expected Result:** Authorization errors are uniform and logged.
 - **Evidence:** The test result and the log entries.
 - **Remediation:** Unify authorization error responses and add logging.
-- **References:** OWASP ASVS v5.0.0, V8.4.2 — <https://asvs.owasp.org/>; NIST SP
-  800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-53 Rev. 5, SI-11 —
+  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> (ASVS 5.0.0 has no uniform
+  authorization-error requirement.)
 
 ## 6. Assessment Summary
 
@@ -287,7 +289,7 @@ All controls are read-only. Active tests require authorisation.
 | Metric | Count |
 |---|---|
 | Total controls | 9 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 9 / 0 |
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 

@@ -1,3 +1,7 @@
+---
+title: 04 Web Application Security
+---
+
 # 04 · Web Application Security
 
 **Status:** Draft
@@ -72,7 +76,7 @@ This domain does **not** cover the API-only surface; see
 | **Priority distribution** | `Required`: 288 · `Recommended`: 24 · `Advanced`: 0 |
 | **Verification types** | `Automated`: 1 · `Hybrid`: 10 · `Manual`: 301 |
 | **Related environment profiles** | [`internet-facing-web-application.md`](../profiles/internet-facing-web-application.md), [`saas-multi-tenant-platform.md`](../profiles/saas-multi-tenant-platform.md) |
-| **Standards mappings** | [`owasp-asvs.csv`](../mappings/owasp-asvs.csv), [`owasp-top10.csv`](../mappings/owasp-top10.csv), [`owasp-wstg.csv`](../mappings/owasp-wstg.csv) |
+| **Standards mappings** | [`nist-csf.csv`](../mappings/nist-csf.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv), [`owasp-asvs.csv`](../mappings/owasp-asvs.csv), [`owasp-top10.csv`](../mappings/owasp-top10.csv), [`owasp-wstg.csv`](../mappings/owasp-wstg.csv) |
 
 ## Relevant Standards
 

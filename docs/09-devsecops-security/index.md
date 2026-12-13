@@ -1,3 +1,7 @@
+---
+title: 09 DevSecOps and Software Development Security
+---
+
 # 09 · DevSecOps & Software Development Security
 
 **Status:** Draft
@@ -52,7 +56,7 @@ requirements of the resulting artefact are specified in
 | **Priority distribution** | `Required`: 93 · `Recommended`: 25 · `Advanced`: 1 |
 | **Verification types** | `Automated`: 101 · `Hybrid`: 0 · `Manual`: 18 |
 | **Related environment profiles** | [`cicd-environment.md`](../profiles/cicd-environment.md), [`public-api-service.md`](../profiles/public-api-service.md) |
-| **Standards mappings** | [`nist-ssdf.csv`](../mappings/nist-ssdf.csv), [`owasp-top10.csv`](../mappings/owasp-top10.csv) |
+| **Standards mappings** | [`nist-ssdf.csv`](../mappings/nist-ssdf.csv), [`owasp-top10.csv`](../mappings/owasp-top10.csv), [`nist-csf.csv`](../mappings/nist-csf.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv) |
 
 ## Relevant Standards
 

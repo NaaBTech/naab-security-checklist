@@ -49,7 +49,10 @@ receives a new identifier. An identifier is never reused.
 ## Validation
 
 <!--
-All three commands must pass. Tick each one only after running it locally.
+Every command below must pass. Tick each one only after running it locally.
+The full gate list is in AGENTS.md / CONTRIBUTING.md (including
+build-registry --check, build-nav --check, check-workflows.py,
+check-links.py and check-markdown.py).
 -->
 
 - [ ] `py -3 scripts/validate-checklists.py --strict` exits 0

@@ -206,9 +206,11 @@ token verifiers (API gateways, backend services, microservices) that parse and v
   is required by the threat model or applicable token profile, payloads MUST be protected using JSON Web Encryption (JWE, RFC 7516)
   alongside digital signatures (nested JWT). In architectures utilizing password-based encryption (PBES2, RFC 7518), implementations
   MUST enforce a context-dependent iteration count policy for the `p2c` (PBES2 count) parameter that balances offline brute-force
-  resistance with real-time API latency (exceeding the minimum 1,000 iterations mandated by RFC 7518 Section 4.8.1.2, typically
-  targeting 10,000 to 100,000 based on hardware benchmarks). Furthermore, verifiers MUST enforce a strict upper bound on accepted
-  `p2c` values (e.g., maximum 100,000) to prevent algorithmic denial-of-service (CPU exhaustion) attacks via maliciously crafted tokens.
+  resistance with real-time API latency. RFC 7518 Section 4.8.1.2 RECOMMENDS a minimum of 1,000 iterations; that is a protocol floor from
+  2015, not a current security target — where the PBES2 password is a human passphrase, use the iteration counts required for
+  password-based key derivation in CRY-HASHING-006. Verifiers MUST enforce a policy-configured upper bound on accepted `p2c` values,
+  set with headroom above the configured count, to prevent algorithmic denial-of-service (CPU exhaustion) attacks via maliciously
+  crafted tokens.
 - **Security Objective:** Protect sensitive data from disclosure to unauthorized parties inspecting base64url-encoded token payloads,
   and defend token decryptors against algorithmic CPU exhaustion attacks.
 - **Risk:** Because standard JWS tokens are merely base64url-encoded, any client, proxy, or log aggregator that observes the token
@@ -220,9 +222,11 @@ token verifiers (API gateways, backend services, microservices) that parse and v
   1. Decode and inspect sample production and staging JWT payloads across all token types.
   2. Verify that no passwords, API keys, unencrypted national identifiers, or sensitive health data appear in plaintext claims.
   3. Where tokens carry sensitive business attributes, verify that JWE encryption (RFC 7516) is implemented.
-  4. If PBES2 algorithms are used, verify that PBKDF2 iteration counts (`p2c`) meet or exceed RFC 7518 Section 4.8.1.2 requirements
-     (minimum 1,000) and satisfy documented operational latency and brute-force resistance policies.
-  5. Verify that token parsing middleware enforces an upper bound on accepted `p2c` values (e.g., <= 100,000) to prevent CPU exhaustion.
+  4. If PBES2 algorithms are used, verify that PBKDF2 iteration counts (`p2c`) meet the documented policy — at least the RFC 7518
+     Section 4.8.1.2 recommended minimum of 1,000, and the CRY-HASHING-006 counts where the password is a human passphrase — and
+     satisfy documented operational latency and brute-force resistance policies.
+  5. Verify that token parsing middleware enforces a policy-configured upper bound on accepted `p2c` values (with headroom above the
+     configured count) to prevent CPU exhaustion.
 - **Expected Result:** Plaintext JWTs contain only non-confidential claims, sensitive claims are encrypted using JWE, PBES2 iterations
   are bounded within safe operational limits, and excessive `p2c` values are rejected.
 - **Evidence:** Decoded token analysis reports and encryption algorithm configuration settings.

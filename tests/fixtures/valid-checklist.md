@@ -65,6 +65,15 @@ All checks in this fixture are passive.
 |---|---|---|---|---|---|---|---|
 | WEB-SESS-001 | Session Cookies Carry the Secure Attribute | Required | NOT-TESTED | | | | |
 
+**Summary**
+
+| Metric | Count |
+|---|---|
+| Total controls | 1 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+
 ## 7. References
 
 - OWASP ASVS v5.0.0, V7.2.1 — https://asvs.owasp.org/ — CC BY-SA 4.0

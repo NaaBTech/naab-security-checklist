@@ -157,7 +157,7 @@ All controls are read-only.
 - **Expected Result:** Authentication events are logged and reviewed.
 - **Evidence:** The logging configuration and the log entries.
 - **Remediation:** Add authentication event logging.
-- **References:** OWASP ASVS v5.0.0, V16.1.1 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V16.3.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AU-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-AUTH-005 Authentication Bypass Is Prevented
@@ -300,8 +300,8 @@ All controls are read-only.
 | Metric | Count |
 |---|---|
 | Total controls | 9 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 8 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

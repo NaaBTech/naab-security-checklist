@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Verify that the MkDocs navigation matches the documentation tree.
 
 Licensed under the Apache License, Version 2.0.
@@ -78,6 +79,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--root", type=Path, default=None, help="repository root")
     args = parser.parse_args(argv)
+
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except (ValueError, OSError):  # pragma: no cover - platform dependent
+                pass
 
     root = (args.root or REPO_ROOT).resolve()
 

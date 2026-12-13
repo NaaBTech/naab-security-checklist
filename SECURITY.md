@@ -86,8 +86,11 @@ raise it before merging.
 ## Security of the tooling
 
 The Python tooling under `scripts/` and `tests/` is licensed under the Apache License 2.0
-and is analysed by CodeQL on every push, pull request and schedule. The validator runs on
-every push and pull request with no secrets and with read-only repository permissions.
+and is analysed by CodeQL on every push, pull request and schedule **on public
+repositories** (the CodeQL job is explicitly skipped while the repository is private,
+because SARIF upload requires GitHub Advanced Security there; secret and vulnerability
+scanning via the reusable workflows runs regardless). The validator runs on every push
+and pull request with no secrets and with read-only repository permissions.
 
 If you believe you have found a vulnerability in the tooling, report it as described above
 and include the exact input that produces the incorrect behaviour.

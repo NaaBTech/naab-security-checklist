@@ -238,7 +238,7 @@ environment.
   work regardless of whether the account exists, and send any notification
   asynchronously. Where timing differs, add a constant-time delay or process
   both paths through the same code.
-- **References:** OWASP ASVS v5.0.0, V2.2.1 — <https://asvs.owasp.org/> NIST SP
+- **References:** OWASP ASVS v5.0.0, V6.3.8 — <https://asvs.owasp.org/> NIST SP
   800-53 Rev. 5, AC-7, Unsuccessful Logon Attempts —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> OWASP Cheat Sheet Series,
   Authentication —
@@ -425,7 +425,7 @@ environment.
 | Metric | Count |
 |---|---|
 | Total controls | 8 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 8 / 0 |
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 

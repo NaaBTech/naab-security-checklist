@@ -127,7 +127,7 @@ Auditors and security engineers evaluating cloud workload protection MUST:
   NIST SP 800-53 Rev. 5, SI-4, IR-4, RA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-WORKLOAD-002 Container Workload Security and Minimal Base Image Governance
 
@@ -160,7 +160,7 @@ Auditors and security engineers evaluating cloud workload protection MUST:
   NIST SP 800-53 Rev. 5, AC-3, AC-6, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-WORKLOAD-003 Container Registry Vulnerability Scanning and Cryptographic Image Signing
 
@@ -195,7 +195,7 @@ Auditors and security engineers evaluating cloud workload protection MUST:
   NIST SP 800-53 Rev. 5, SI-2, SI-7, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-WORKLOAD-004 Workload Network Micro-segmentation and Service Mesh Security
 
@@ -227,7 +227,7 @@ Auditors and security engineers evaluating cloud workload protection MUST:
   NIST SP 800-53 Rev. 5, SC-7, SC-8, AC-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-WORKLOAD-005 File Integrity Monitoring (FIM) and System Binary Protection
 
@@ -258,7 +258,7 @@ Auditors and security engineers evaluating cloud workload protection MUST:
   NIST SP 800-53 Rev. 5, SI-7, CM-3, AU-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-WORKLOAD-006 Automated Threat Remediation and Workload Quarantine Workflows
 
@@ -290,7 +290,7 @@ Auditors and security engineers evaluating cloud workload protection MUST:
   NIST SP 800-53 Rev. 5, IR-4, SI-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-WORKLOAD-007 Serverless Workload Integrity and Dependency Supply Chain Governance
 
@@ -322,7 +322,7 @@ Auditors and security engineers evaluating cloud workload protection MUST:
   NIST SP 800-53 Rev. 5, SA-10, SA-11, SR-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ## 6. Assessment Summary
 
@@ -372,7 +372,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 - AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
 - Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
   MICROSOFT-PROPRIETARY
-- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices> — PROPRIETARY
 
 ---
 

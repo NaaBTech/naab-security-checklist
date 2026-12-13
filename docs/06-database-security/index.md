@@ -1,3 +1,7 @@
+---
+title: 06 Database Security
+---
+
 # 06 · Database Security
 
 **Status:** Draft

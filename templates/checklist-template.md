@@ -99,7 +99,10 @@ verifiable security requirement.
 ## 6. Assessment Summary
 
 Record the outcome of assessing this checklist. Priority is the implementation expectation
-and is independent of the assessment result.
+and is independent of the assessment result. The **Summary** counts below the table must
+agree with the table row by row and priority by priority (in a newly authored checklist
+every row is `NOT-TESTED`, so each priority's fourth count equals its row count); the
+validator rejects a summary whose counts disagree with its own table.
 
 | Control ID | Control Title | Priority | Status | Finding / Observation | Evidence Ref. | Owner | Target Date |
 |---|---|---|---|---|---|---|---|
@@ -120,9 +123,9 @@ and is independent of the assessment result.
 
 | Metric | Count |
 |---|---|
-| Total controls | 0 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Total controls | 2 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

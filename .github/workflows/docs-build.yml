@@ -1,8 +1,10 @@
 # Build the documentation site and deploy it to GitHub Pages.
 #
-# The build is verified locally and in CI with `mkdocs build --strict`, which
-# treats warnings as errors. The deploy job runs only on `main`, never on a
-# pull request, so a pull request can never publish content.
+# The build job runs the full validation suite (checklist validator, tests,
+# registry and navigation checks) before building, so content that fails
+# validation can never be published by a passing MkDocs build alone. The
+# deploy job runs only on `main`, never on a pull request, so a pull request
+# can never publish content.
 #
 # Third-party actions are pinned to reviewed commit SHAs.
 
@@ -38,9 +40,15 @@ jobs:
           python-version: "3.12"
 
       - name: Install development dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Validate the repository (strict)
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements-dev.txt
+          python scripts/validate-checklists.py --strict
+          python -m pytest tests -q
+          python scripts/build-registry.py --check
+          python scripts/build-nav.py --check
+          python scripts/check-workflows.py
 
       - name: Build the site (strict)
         run: python -m mkdocs build --strict
@@ -54,7 +62,9 @@ jobs:
     name: Deploy to GitHub Pages
     needs: build
     # GitHub Pages is unavailable on private repositories on the Free plan.
-    if: github.event.repository.private == false
+    # The ref guard makes "deploy only from main" true by construction,
+    # including for manual `workflow_dispatch` runs from another branch.
+    if: github.repository_visibility == 'public' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # The deploy job needs to publish the artifact. It runs only after a

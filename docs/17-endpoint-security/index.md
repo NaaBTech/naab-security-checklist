@@ -1,3 +1,7 @@
+---
+title: 17 Endpoint Security
+---
+
 # 17 · Endpoint Security
 
 **Status:** Planned

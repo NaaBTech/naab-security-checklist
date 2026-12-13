@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Rendering of the human-readable source registry.
 
 Licensed under the Apache License, Version 2.0.
@@ -309,10 +310,19 @@ def _render_table(sources: list[SourceRecord]) -> list[str]:
         "|---|---|---|---|---|---|",
     ]
     for source in sources:
+        # A URL containing a space or a parenthesis would break the
+        # Markdown link; the angle-bracket destination form stays valid.
+        # A literal ">" inside the URL would close the angle form early,
+        # so percent-encode it; brackets in the link text are escaped so
+        # they cannot terminate the link label.
+        url = source.canonical_url.replace(">", "%3E")
+        if any(char in url for char in " ()<>"):
+            url = f"<{url}>"
+        link_name = _escape(source.name).replace("[", "\\[").replace("]", "\\]")
         lines.append(
             "| [{name}]({url}) | {version} | {published} | {verified} | `{status}` | {license} |".format(
-                name=_escape(source.name),
-                url=source.canonical_url,
+                name=link_name,
+                url=url,
                 version=_escape(source.current_version) or "—",
                 published=_escape(source.publication_date) or "—",
                 verified=_escape(source.verification_date) or "—",
@@ -324,8 +334,17 @@ def _render_table(sources: list[SourceRecord]) -> list[str]:
 
 
 def build_source_markdown(sources: list[SourceRecord]) -> str:
-    """Render the full human-readable source registry."""
-    by_name = {source.name: source for source in sources}
+    """Render the full human-readable source registry.
+
+    Sources are grouped by name, but every record is rendered: when two
+    sources share a name (the validator flags that as an error, but
+    generation must not hide it), both rows appear — keeping only the
+    last one per name would silently drop a registered source while
+    the footer still claimed it was listed.
+    """
+    by_name: dict[str, list[SourceRecord]] = {}
+    for source in sources:
+        by_name.setdefault(source.name, []).append(source)
 
     lines: list[str] = []
     lines.append("# Source Registry")
@@ -375,7 +394,9 @@ def build_source_markdown(sources: list[SourceRecord]) -> str:
 
     for group_name, member_names in PUBLISHER_GROUPS:
         group_sources = [
-            by_name[name] for name in member_names if name in by_name
+            record
+            for name in member_names
+            for record in by_name.get(name, [])
         ]
         if not group_sources:
             continue

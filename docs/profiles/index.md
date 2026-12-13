@@ -1,6 +1,12 @@
+---
+title: Technology and Environment Profiles
+---
+
 # Technology & Environment Profiles
 
-**Status:** In progress — all 13 composite environment profiles and 10 technology profiles are authored at `Draft / Authoring Complete`.
+**Status:** Draft / Authoring Complete — all 13 composite environment profiles and 10
+technology profiles are authored; independent technical review is pending for every profile
+(each profile file declares its own `Status` and `Review State`).
 
 ## What a profile is
 
@@ -93,12 +99,13 @@ Some controls only protect a system if another control is also in place. A profi
 these dependencies explicitly, in the form:
 
 ```text
-- **Depends on:** `NET-SEG-003` — network segmentation must be in place before
-  `NET-FW-004` can be verified, because the firewall's effectiveness depends on the
-  segmentation being correct.
-- **Apply in order:** `IAM-PAM-001` → `IAM-PRIV-002` → `SRV-PRIV-003`. Removing the
-  standing privilege before deploying the just-in-time mechanism leaves the
-  administrative path unprotected.
+- **Depends on:** `NET-SEG-003` (Production, Non-Production and Guest Environments Are
+  Separated) — segmentation must be in place before `NET-FW-001` (The Firewall Denies
+  Traffic by Default) can be verified, because the firewall's effectiveness depends on
+  the segmentation being correct.
+- **Apply in order:** `IAM-MFA-001` → `SRV-AUDIT-001`. Enforcing MFA for interactive
+  accounts before relying on operating-system audit records ensures authentication
+  changes made during enrolment are themselves audited.
 ```
 
 The order matters. A profile that lists controls without order can produce an assessment

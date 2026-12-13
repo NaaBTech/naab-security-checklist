@@ -235,7 +235,10 @@ Maintaining a secure, resilient database patching pipeline requires structured l
 - **Verification Procedure:**
   1. Inspect the database inventory: map running major versions against official vendor EOL roadmaps (e.g., PostgreSQL EOL schedule,
      MySQL release lifecycle, Microsoft SQL Server support lifecycle).
-  2. Verify that no production database runs an EOL version (e.g., PostgreSQL < 13, MySQL 5.7, SQL Server 2012/2014).
+  2. Verify that no production database runs an EOL version (examples as of late 2026:
+     PostgreSQL 14 or older — 13 reached EOL in November 2025 and 14 in November 2026 —
+     MySQL 5.7, and SQL Server 2016 or older; always confirm against the current vendor
+     lifecycle pages, since these examples age).
   3. Check the technology roadmap; confirm that upgrade projects are scheduled for any database version within 6 months of EOL.
   4. For any exception, verify that an active vendor extended security support contract is in place.
 - **Expected Result:** All database instances run actively supported major versions; EOL systems are retired or upgraded.

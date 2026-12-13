@@ -111,8 +111,9 @@ Auditors and security engineers evaluating cloud configuration governance MUST:
      `aws configservice describe-configuration-recorder-status`.
   2. Verify that `recording` is `true`, `lastStatus` is `SUCCESS`, and all supported resource types are included.
   3. Verify that configuration history is delivered to the central logging S3 bucket with Object Lock enabled.
-  4. In Azure, verify Azure Policy state tracking and Resource Graph change history retention:
-     `az policy state summarize`.
+  4. In Azure, verify change tracking and history retention separately from policy compliance:
+     `az policy state summarize` shows _compliance state_, not change history — for history use Azure Resource
+     Graph change tracking / Activity Log retention settings, and confirm the retention period meets policy.
   5. In GCP, verify real-time Cloud Asset Inventory feeds and export sinks:
      `gcloud asset feeds list --organization=<org-id>`.
 - **Expected Result:** Configuration recording is active in all regions; resource state changes are continuously captured and archived.
@@ -123,13 +124,15 @@ Auditors and security engineers evaluating cloud configuration governance MUST:
   NIST SP 800-53 Rev. 5, CM-2, CM-3, AU-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-CONFIG-002 Automated Drift Detection and Immutable Infrastructure Governance
 
 - **Requirement:** Organizations MUST provision and manage all production cloud infrastructure exclusively through declarative
-  Infrastructure as Code (IaC) frameworks (e.g., Terraform, OpenTofu, AWS CloudFormation, Azure Bicep, Google Cloud Deployment
-  Manager). Direct manual configuration changes ('clickOps') in production management consoles or through unauthenticated API calls
+  Infrastructure as Code (IaC) frameworks (e.g., Terraform, OpenTofu, AWS CloudFormation, Azure Bicep, Google Cloud
+  Infrastructure Manager). Google Cloud Deployment Manager MUST NOT be selected for new provisioning: Google
+  discontinued its support on 1 April 2026 (service turndown after 30 June 2027). Direct manual configuration changes
+  ('clickOps') in production management consoles or through unauthenticated API calls
   MUST be strictly prohibited by policy. Automated CI/CD pipelines MUST execute periodic scheduled drift detection scans to identify
   discrepancies between deployed cloud state and version-controlled IaC code bases.
 - **Security Objective:** Guarantee that production environments remain in an auditable, peer-reviewed, and repeatable baseline state,
@@ -155,7 +158,7 @@ Auditors and security engineers evaluating cloud configuration governance MUST:
   NIST SP 800-53 Rev. 5, CM-3, CM-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-CONFIG-003 Cloud Resource Tagging, Ownership Metadata, and Allocation Enforcement
 
@@ -188,7 +191,7 @@ Auditors and security engineers evaluating cloud configuration governance MUST:
   NIST SP 800-53 Rev. 5, CM-8, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-CONFIG-004 Automated Policy Remediations and Self-Healing Infrastructure
 
@@ -220,7 +223,7 @@ Auditors and security engineers evaluating cloud configuration governance MUST:
   NIST SP 800-53 Rev. 5, IR-4, SI-4, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-CONFIG-005 Golden Image Pipeline and Secure Baseline Machine Images
 
@@ -243,8 +246,13 @@ Auditors and security engineers evaluating cloud configuration governance MUST:
   3. Query active AMIs/images: `aws ec2 describe-images --owners self`, `az sig image-definition list`,
      `gcloud compute images list --no-standard-images`.
   4. Query running virtual machine instances and inspect their launch timestamps and source image IDs:
-     `aws ec2 describe-instances` and verify instance launch timestamps and image IDs.
-  5. Verify that zero running instances utilize base images older than the enterprise maximum allowed threshold (e.g., 30-60 days).
+     `aws ec2 describe-instances` and verify instance launch timestamps and image IDs. Instance launch time is not
+     image age: obtain the source image's creation date from the image record (for example the AMI `CreationDate`
+     from `describe-images`, or the gallery image version creation time) and the instance-refresh configuration
+     separately — neither launch timestamps nor image age alone evidence patch currency.
+  5. Verify that zero running instances were launched from base images older than the enterprise maximum allowed
+     threshold (e.g., 30-60 days by image creation date), and that instance refresh/replacement from current golden
+     images is configured and operating.
 - **Expected Result:** Compute instances run exclusively on approved, hardened, and signed golden images that are regularly rotated.
 - **Evidence:** Golden image pipeline configuration files, image build scan attestations, and instance fleet inventory reports.
 - **Remediation:** Establish an automated image builder pipeline; publish approved golden images to private organizational registries;
@@ -253,7 +261,7 @@ Auditors and security engineers evaluating cloud configuration governance MUST:
   NIST SP 800-53 Rev. 5, CM-2, CM-6, SI-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-CONFIG-006 Cryptographic Secrets Management and Cloud Secrets Store Integration
 
@@ -288,7 +296,7 @@ Auditors and security engineers evaluating cloud configuration governance MUST:
   NIST SP 800-53 Rev. 5, IA-5, SC-12, SC-13, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-CONFIG-007 Cloud Security Posture Management (CSPM) and Continuous Compliance Auditing
 
@@ -324,7 +332,7 @@ Auditors and security engineers evaluating cloud configuration governance MUST:
   NIST SP 800-53 Rev. 5, CA-2, CA-7, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ## 6. Assessment Summary
 
@@ -374,7 +382,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 - AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
 - Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
   MICROSOFT-PROPRIETARY
-- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices> — PROPRIETARY
 
 ---
 

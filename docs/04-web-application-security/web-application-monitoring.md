@@ -205,9 +205,9 @@ No control in this checklist generates traffic, sends payloads or modifies state
   set, assign an owner and a severity to each, configure routing and escalation in
   the monitoring platform, and record the false-positive rate and tune date for
   each alert. Review the catalogue on every significant application change.
-- **References:** OWASP ASVS v5.0.0, V16.3.1 — <https://asvs.owasp.org/>; OWASP
-  ASVS v5.0.0, V16.3.2 — <https://asvs.owasp.org/>; NIST SP 800-53 Rev. 5, IR-4
-  — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP Top 10:2025,
+- **References:** OWASP ASVS v5.0.0, V16.3.3 (defined security events are logged —
+  the alert sources this control routes) — <https://asvs.owasp.org/>; NIST SP 800-53
+  Rev. 5, IR-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP Top 10:2025,
   A09 Security Logging and Alerting Failures — <https://top10.owasp.org/2025/>
 
 ### WEB-APPMON-004 A Security Dashboard Is Maintained
@@ -355,8 +355,8 @@ No control in this checklist generates traffic, sends payloads or modifies state
 | Metric | Count |
 |---|---|
 | Total controls | 6 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 4 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

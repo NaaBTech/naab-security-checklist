@@ -202,7 +202,7 @@ delivery teams:
 - **Evidence:** Issue-tracker workflow state rules and five sampled closed tickets with verification test artifacts.
 - **Remediation:** Add a mandatory Security Verification workflow gate on PIR remediation tickets and define objective test evidence
   criteria before closing high-priority items.
-- **References:** NIST SP 800-61 Rev. 3, CSF 2.0 Profile (`ID.IM-03`, `CA-05`) —
+- **References:** NIST SP 800-61 Rev. 3, CSF 2.0 Profile (`ID.IM-03`) —
   <https://csrc.nist.gov/pubs/sp/800/61/r3/final>; NIST SP 800-53 Rev. 5, CA-5, IR-4 —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 

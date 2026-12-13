@@ -413,9 +413,9 @@ without explicit approval.
 - **Remediation:** Add tests for the forbidden paths as well as the permitted
   ones, run them in the pipeline, and gate deployment on their result. Record
   and review the coverage of the business logic layer.
-- **References:** OWASP ASVS v5.0.0, V2.1.1 — <https://asvs.owasp.org/> OWASP
-  ASVS v5.0.0, V2.4.1 — <https://asvs.owasp.org/>; NIST SP 800-218 (SSDF v1.1),
-  PW.7 — <https://csrc.nist.gov/pubs/sp/800/218/final>
+- **References:** NIST SP 800-218 (SSDF v1.1), PW.7 —
+  <https://csrc.nist.gov/pubs/sp/800/218/final> (testing practice; ASVS 5.0.0 has
+  no business-logic testing requirement.)
 
 ### WEB-BIZLOGIC-009 Business Logic Is Monitored
 
@@ -484,8 +484,8 @@ without explicit approval.
 | Metric | Count |
 |---|---|
 | Total controls | 9 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

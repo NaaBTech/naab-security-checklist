@@ -247,9 +247,13 @@ Evaluating database access control requires active permission enumeration, confi
 - **Verification Type:** Automated
 - **Verification Procedure:**
   1. Connect to the database with an administrative account and query account last-login metadata.
-  2. In MySQL, query `information_schema.user_attributes` or audit logs for last connection timestamp.
-  3. In SQL Server, query `sys.dm_exec_sessions` or server audit records.
-  4. In PostgreSQL, review connection logging records or `pg_stat_activity` tracking.
+  2. In MySQL, take the last connection timestamp from audit logs / `performance_schema` account/login records or the
+     identity provider logs — `information_schema.user_attributes` holds administrator-defined attributes, not login
+     history, and must not be used as a last-login source.
+  3. In SQL Server, take it from server audit records (the `sys.dm_exec_sessions` DMV shows only _current_ sessions;
+     a dormant account is invisible there by definition).
+  4. In PostgreSQL, review connection logging records (`log_connections` / pgaudit / server log aggregation) —
+     `pg_stat_activity` likewise shows only currently connected backends, never last-login times for dormant roles.
   5. Identify accounts with no authentication events within the past 90 days.
   6. Verify that identified dormant accounts are locked or flagged for decommissioning in identity management systems.
 - **Expected Result:** Dormant accounts exceeding 90 days of inactivity are systematically identified, locked, and deprovisioned.

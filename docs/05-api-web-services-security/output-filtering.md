@@ -191,7 +191,9 @@ Auditing property-level authorization vulnerabilities combines source code revie
   1. Identify API endpoints returning payment instrument, banking, or national identity information.
   2. Send requests to retrieve account profile or payment method details.
   3. Inspect response bodies to confirm that credit card numbers, bank accounts, and national IDs are properly masked or truncated.
-  4. Verify that unmasked secrets (e.g., CVVs, full card numbers) are never returned under any circumstances.
+  4. Verify that secrets that must never be returned (CVVs/CVCs and equivalent verification values) are never returned
+     under any circumstances, and that full PANs or other sensitive values appear only where the requirement's
+     documented authorization exception applies — masked or truncated everywhere else.
   5. Confirm that backend databases store masked representations or tokenize values before reaching presentation layers.
 - **Expected Result:** Sensitive identifiers are masked or truncated in all response bodies according to data protection standards.
 - **Evidence:** HTTP response samples demonstrating consistent masking of payment card and identity data.
@@ -231,7 +233,9 @@ Auditing property-level authorization vulnerabilities combines source code revie
 
 - **Requirement:** API endpoints that return authenticated, sensitive, personal, or confidential business data MUST include strict
   anti-caching HTTP response headers to prevent intermediate proxies, shared gateways, and client browsers from storing responses.
-  Responses MUST include `Cache-Control: no-store, private` and `Pragma: no-cache`. APIs MUST NOT set permissive caching directives
+  Responses MUST include `Cache-Control: no-store, private`. (`Pragma: no-cache` is an HTTP/1.0 compatibility header
+  deprecated by RFC 9111; include it only where HTTP/1.0 clients must be accommodated — `Cache-Control: no-store` is
+  the operative directive.) APIs MUST NOT set permissive caching directives
   (e.g., `public`, `max-age` with high values) on endpoints that return user-specific or authenticated data.
 - **Security Objective:** Prevent confidential data leakage through shared proxy caches, browser disk caches, and edge CDN storage.
 - **Risk:** If sensitive responses are cached by shared intermediate proxies or web browsers, subsequent users of a shared terminal
@@ -242,7 +246,9 @@ Auditing property-level authorization vulnerabilities combines source code revie
 - **Verification Procedure:**
   1. Send authenticated requests to sensitive API endpoints (e.g., user profiles, financial summaries, order histories).
   2. Inspect the HTTP response headers to confirm the presence of `Cache-Control: no-store, private`.
-  3. Confirm that no `ETag` or caching validation headers are served that permit intermediate caching of private data.
+  3. Confirm that no permissive caching directives (`public`, positive `max-age`/`Expires`) are served on the response.
+     (An `ETag` validator is inert under `no-store` and is not itself a caching invitation; a `Vary` header such as
+     `Vary: Authorization` is a legitimate shared-cache safeguard.)
   4. Review edge CDN and reverse proxy caching rules to ensure authenticated API routes are excluded from edge caching.
 - **Expected Result:** Sensitive API endpoints consistently return `Cache-Control: no-store, private`, preventing caching.
 - **Evidence:** HTTP response header captures across sensitive endpoints showing anti-caching directives.
@@ -275,8 +281,8 @@ Auditing property-level authorization vulnerabilities combines source code revie
 - **Evidence:** CI/CD build execution logs showing automated contract schema validation and secret-scanning passes.
 - **Remediation:** Integrate OpenAPI contract assertion libraries into automated end-to-end test suites, enforcing strict schema
   adherence and preventing deployment of endpoints with leaking fields.
-- **References:** NIST SP 800-218, PW.7 — <https://csrc.nist.gov/pubs/sp/800/218/final>; OWASP ASVS v5.0.0,
-  V13.3.1, V13.4.5 — <https://asvs.owasp.org/>
+- **References:** NIST SP 800-218, PW.7 — <https://csrc.nist.gov/pubs/sp/800/218/final>
+  (contract/secret scanning gates are testing practice, not an ASVS requirement.)
 
 ## 6. Assessment Summary
 

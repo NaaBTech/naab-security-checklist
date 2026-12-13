@@ -57,7 +57,7 @@ canonical URL and its license.
 | [NIST SP 800-63C-4 Federation and Assertions](https://csrc.nist.gov/pubs/sp/800/63/c/4/final) | 4 | 2025-07 | 2026-11-19 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-131A Transitioning Cryptographic Technologies](https://csrc.nist.gov/pubs/sp/800/131/a/r2/final) | 2 | 2018-11 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) | 1.0 | 2023-01-26 | 2026-11-12 | `under-review` | US-GOV-PUBLIC-DOMAIN |
-| [NIST AI RMF Generative AI Profile](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) | 1 | 2024-07-26 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST AI RMF Generative AI Profile](https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf) | 1 | 2024-07-26 | 2026-12-10 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [Systems Security and Privacy Engineering](https://csrc.nist.gov/pubs/sp/800/160/final) | 1 | — | 2026-11-12 | `draft` | US-GOV-PUBLIC-DOMAIN |
 | [Cybersecurity Supply Chain Risk Management Practices](https://csrc.nist.gov/pubs/sp/800/161/final) | 1 | — | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-41 Guidelines on Firewalls and Firewall Policy](https://csrc.nist.gov/pubs/sp/800/41/r1/final) | Rev. 1 | 2009-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
@@ -236,7 +236,7 @@ canonical URL and its license.
 | [Kubernetes Documentation](https://kubernetes.io/docs/home/) | — | — | 2026-11-12 | `stable` | CC-BY-4.0 |
 | [AWS Security Documentation](https://docs.aws.amazon.com/security/) | — | — | 2026-11-12 | `stable` | PROPRIETARY |
 | [Microsoft Azure Security Documentation](https://learn.microsoft.com/en-us/azure/security/) | — | — | 2026-11-12 | `stable` | MICROSOFT-PROPRIETARY |
-| [Google Cloud Security Documentation](https://cloud.google.com/security/docs) | — | — | 2026-11-12 | `stable` | PROPRIETARY |
+| [Google Cloud Security Documentation](https://cloud.google.com/security/best-practices) | — | — | 2026-12-10 | `stable` | PROPRIETARY |
 
 ## Database Vendors
 
@@ -246,7 +246,7 @@ canonical URL and its license.
 | [MySQL Reference Manual](https://dev.mysql.com/doc/refman/8.4/en/) | 8.4 LTS | 2024 | 2026-11-20 | `stable` | GPLv2 / Commercial |
 | [MariaDB Documentation](https://mariadb.com/kb/en/documentation/) | 11.4 LTS | 2024 | 2026-11-20 | `stable` | GPLv2 / CC BY-SA 3.0 |
 | [Microsoft SQL Server Security Documentation](https://learn.microsoft.com/en-us/sql/relational-databases/security/) | 2022 | 2022 | 2026-11-20 | `stable` | Microsoft Documentation License |
-| [Oracle Database Security Guide](https://docs.oracle.com/en/database/oracle/oracle-database/23/dbseg/) | 23ai | 2024 | 2026-11-20 | `stable` | Oracle License |
+| [Oracle Database Security Guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/) | 26ai | 2026 | 2026-12-10 | `stable` | Oracle License |
 | [MongoDB Security Documentation](https://www.mongodb.com/docs/manual/security/) | 8.0 | 2024 | 2026-11-20 | `stable` | SSPL / CC BY-NC-SA 3.0 |
 
 ## Network Equipment Vendors
@@ -268,6 +268,14 @@ canonical URL and its license.
 | [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring VLAN Trunks, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_vlan_trunks.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
 | [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring Private VLANs, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_private_vlans.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
 
+## Other registered sources
+
+| Source | Version | Published | Verified | Status | Licence |
+|---|---|---|---|---|---|
+| [Zensical — Migrate from MkDocs guide](https://zensical.org/docs/compatibility/mkdocs/migration/) | 0.1.6 | 2026-12-02 | 2026-12-11 | `stable` | MIT |
+| [IETF RFC 6265 HTTP State Management Mechanism](https://www.rfc-editor.org/info/rfc6265) | — | 2011-04 | 2026-12-11 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 5925 The TCP Authentication Option (TCP-AO)](https://www.rfc-editor.org/info/rfc5925) | — | 2010-07 | 2026-12-11 | `stable` | IETF-TRUST-LEGAL |
+
 ## Notes
 
 - Sources are cited by identifier and version, never reproduced. The full third-party
@@ -280,4 +288,4 @@ canonical URL and its license.
 - CIS Benchmarks are product- and date-specific. No benchmark version number is asserted
   anywhere in this repository unless it was verified on the CIS site at authoring time.
 
-*202 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
+*205 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*

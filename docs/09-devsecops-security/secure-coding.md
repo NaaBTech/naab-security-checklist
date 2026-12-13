@@ -120,8 +120,10 @@ Applicability binds per requirement across the target environment:
 - **Requirement:** New application development SHOULD utilize memory-safe programming languages (such as Rust,
   Go, Java, C#, or Python). Where unmanaged or systems programming languages (such as C or C++) are strictly
   required, source code MUST enforce explicit bounds checking on all buffer, string, and array operations.
-  Compilers MUST enable memory safety hardening flags (including AddressSanitizer, stack smashing protection,
-  and fortified sources), and manual pointer arithmetic MUST be strictly prohibited.
+  Production compilers MUST enable memory safety hardening flags (stack smashing protection, fortified sources,
+  PIE/RELRO as applicable). AddressSanitizer is a testing/fuzzing instrument (CI builds) with large runtime
+  overhead and fail-stop semantics — it MUST NOT be mandated in production binaries. Manual pointer arithmetic
+  MUST be strictly prohibited.
 - **Security Objective:** Prevent memory corruption vulnerabilities—including buffer overflows, use-after-free,
   and dangling pointers—that enable arbitrary remote code execution.
 - **Risk:** Unmanaged memory manipulation allows attackers to overwrite return addresses, corrupt heap structures,
@@ -130,18 +132,20 @@ Applicability binds per requirement across the target environment:
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. Inspect build configuration files (e.g., CMakeLists.txt, Makefile) for mandatory compiler hardening flags:
-     `grep -rn -E '(-fstack-protector-strong|-D_FORTIFY_SOURCE=2|-fsanitize=address)' .`
+  1. Inspect build configuration files (e.g., CMakeLists.txt, Makefile) for mandatory production compiler hardening
+     flags: `grep -rn -E '(-fstack-protector-strong|-D_FORTIFY_SOURCE=2)' .`
+     (AddressSanitizer flags are expected in CI/test builds, not production builds.)
   2. Audit source code for prohibited unsafe memory functions (such as strcpy, sprintf, gets, strcat):
      `grep -rn -E '\b(strcpy|sprintf|gets|strcat)\b' src/`
   3. Verify that zero prohibited memory manipulation functions exist without safe, bounds-checked alternatives
-     (e.g., strncpy, snprintf, or std::string).
+     (e.g., snprintf, std::string, or strlcpy where available). `strncpy` is not a safe alternative — it can leave
+     the destination unterminated and is prohibited alongside the functions above.
 - **Expected Result:** Compilers enforce stack protection and source fortification; unsafe legacy memory APIs
   are completely absent from code; bounds checks precede all pointer and array offsets.
 - **Evidence:** Compiler flags in build scripts and source code static analysis reports confirming absence of
   banned memory manipulation primitives.
-- **Remediation:** Replace unsafe C string functions with safe alternatives (snprintf, strlcpy) or migrate
-  critical unmanaged modules to memory-safe languages such as Rust.
+- **Remediation:** Replace unsafe C string functions with safe alternatives (snprintf, or strlcpy where the
+  platform provides it — glibc since 2.38) or migrate critical unmanaged modules to memory-safe languages such as Rust.
 - **References:** NIST SP 800-218 — <https://csrc.nist.gov/pubs/sp/800/218/final>;
   NIST SP 800-53 Rev. 5, SI-16 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V1.4.1 — <https://asvs.owasp.org/>
@@ -165,7 +169,8 @@ Applicability binds per requirement across the target environment:
      `grep -rn -i -E '\b(md5|sha1|des|rc4|ecb)\b' src/`
   2. Verify that random number generation utilizes CSPRNG interfaces (such as crypto/rand, secrets, or os.urandom):
      `grep -rn -E '(Math\.random|random\.random|rand\(\))' src/`
-  3. Verify that cryptographic key sizes meet minimum security thresholds (AES >= 128, RSA >= 2048, prefer 3072).
+  3. Verify that cryptographic key sizes meet the requirement's minimum security thresholds (AES >= 128,
+     RSA >= 3072 for new keys — RSA-2048 provides only ~112 bits and does not meet the 128-bit floor above).
 - **Expected Result:** Zero instances of weak hash or cipher algorithms exist in source; random generation utilizes
   approved CSPRNG interfaces exclusively; verified cryptographic libraries are imported.
 - **Evidence:** Source code search transcripts and automated crypto linter rule evaluation reports.

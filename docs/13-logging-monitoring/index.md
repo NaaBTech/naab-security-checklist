@@ -1,3 +1,7 @@
+---
+title: 13 Logging, Monitoring and SIEM
+---
+
 # 13 · Logging, Monitoring & SIEM
 
 **Status:** Draft
@@ -44,7 +48,7 @@ it does **not** cover the incident response process that consumes the detections
 | **Priority distribution** | `Required`: 48 · `Recommended`: 23 · `Advanced`: 1 |
 | **Verification types** | `Automated`: 42 · `Hybrid`: 13 · `Manual`: 17 |
 | **Related environment profiles** | [`security-operations-environment.md`](../profiles/security-operations-environment.md), [`enterprise-network.md`](../profiles/enterprise-network.md) |
-| **Standards mappings** | [`owasp-asvs.csv`](../mappings/owasp-asvs.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv) |
+| **Standards mappings** | [`owasp-asvs.csv`](../mappings/owasp-asvs.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv), [`nist-csf.csv`](../mappings/nist-csf.csv), [`owasp-top10.csv`](../mappings/owasp-top10.csv) |
 
 ## Relevant Standards
 

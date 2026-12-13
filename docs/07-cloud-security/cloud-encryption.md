@@ -122,7 +122,7 @@ Auditors and security engineers evaluating cloud encryption MUST:
   NIST SP 800-53 Rev. 5, SC-12, SC-13, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-ENCRYPTION-002 Automated Cryptographic Key Rotation and Lifecycle Governance
 
@@ -154,7 +154,7 @@ Auditors and security engineers evaluating cloud encryption MUST:
   NIST SP 800-53 Rev. 5, SC-12, SC-13, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-ENCRYPTION-003 Hardware Security Module (HSM) FIPS 140-2/3 Level 3 Dedicated Key Storage
 
@@ -184,7 +184,7 @@ Auditors and security engineers evaluating cloud encryption MUST:
   NIST SP 800-53 Rev. 5, SC-12, SC-13, IA-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-ENCRYPTION-004 Envelope Encryption Architecture and Data Encryption Key (DEK) Management
 
@@ -216,7 +216,7 @@ Auditors and security engineers evaluating cloud encryption MUST:
   NIST SP 800-53 Rev. 5, SC-12, SC-13, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-ENCRYPTION-005 Mandatory Transport Encryption and TLS 1.3/1.2 Protocol Hardening
 
@@ -248,7 +248,7 @@ Auditors and security engineers evaluating cloud encryption MUST:
   NIST SP 800-53 Rev. 5, SC-8, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-ENCRYPTION-006 Cross-Account Cryptographic Key Sharing and Boundary Governance
 
@@ -281,7 +281,7 @@ Auditors and security engineers evaluating cloud encryption MUST:
   NIST SP 800-53 Rev. 5, AC-3, SC-12, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-ENCRYPTION-007 Cryptographic Erasure and Key Revocation Procedures
 
@@ -314,7 +314,7 @@ Auditors and security engineers evaluating cloud encryption MUST:
   NIST SP 800-53 Rev. 5, MP-6, SC-12, IR-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ## 6. Assessment Summary
 
@@ -364,7 +364,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 - AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
 - Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
   MICROSOFT-PROPRIETARY
-- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices> — PROPRIETARY
 
 ---
 

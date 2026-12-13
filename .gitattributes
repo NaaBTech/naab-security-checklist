@@ -13,9 +13,19 @@
 *.css     text eol=lf
 *.ini     text eol=lf
 *.cfg     text eol=lf
+*.toml    text eol=lf
+*.json    text eol=lf
+*.svg     text eol=lf
+*.sh      text eol=lf
+*.ps1     text eol=lf
+*.bat     text eol=lf
+
+# Extensionless text files at the repository root.
+LICENSE   text eol=lf
+NOTICE    text eol=lf
 
 # The vendored ASVS requirement export is a byte-for-byte copy of the
-# upstream release asset and must not be modified.
+# tagged upstream source file and must not be modified.
 docs/references/vendor/asvs-5.0.0-requirements.csv -text
 
 # The licence texts are byte-for-byte copies of the published legal codes.
@@ -29,5 +39,12 @@ LICENSES/Apache-2.0.txt -text
 *.gif     binary
 *.ico     binary
 *.pdf     binary
+*.webp    binary
+*.avif    binary
 *.woff    binary
 *.woff2   binary
+*.ttf     binary
+*.otf     binary
+*.eot     binary
+*.zip     binary
+*.gz      binary

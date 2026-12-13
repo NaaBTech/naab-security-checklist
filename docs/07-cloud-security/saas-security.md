@@ -120,7 +120,7 @@ Auditors and security engineers evaluating SaaS security MUST:
   NIST SP 800-53 Rev. 5, CM-8, AC-2, SA-9 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-SAAS-002 Enterprise Single Sign-On (SSO) and Centralized Identity Federation
 
@@ -151,7 +151,7 @@ Auditors and security engineers evaluating SaaS security MUST:
   NIST SP 800-53 Rev. 5, AC-2, IA-2, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-SAAS-003 Third-Party SaaS OAuth App Permissions and API Token Scoping
 
@@ -183,7 +183,7 @@ Auditors and security engineers evaluating SaaS security MUST:
   NIST SP 800-53 Rev. 5, AC-3, AC-6, SA-9 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-SAAS-004 SaaS Data Loss Prevention (DLP) and File Sharing Governance
 
@@ -216,7 +216,7 @@ Auditors and security engineers evaluating SaaS security MUST:
   NIST SP 800-53 Rev. 5, AC-3, AC-4, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-SAAS-005 Cross-SaaS Threat Detection and Account Takeover (ATO) Protection
 
@@ -250,7 +250,7 @@ Auditors and security engineers evaluating SaaS security MUST:
   NIST SP 800-53 Rev. 5, SI-4, IR-4, AC-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-SAAS-006 SaaS Audit Log Ingestion and Centralized SIEM Forwarding
 
@@ -281,7 +281,7 @@ Auditors and security engineers evaluating SaaS security MUST:
   NIST SP 800-53 Rev. 5, AU-2, AU-6, AU-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-SAAS-007 SaaS Vendor Security Assessment and Decommissioning Offboarding
 
@@ -313,7 +313,7 @@ Auditors and security engineers evaluating SaaS security MUST:
   NIST SP 800-53 Rev. 5, SA-9, PS-4, AC-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ## 6. Assessment Summary
 
@@ -363,7 +363,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 - AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
 - Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
   MICROSOFT-PROPRIETARY
-- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices> — PROPRIETARY
 
 ---
 

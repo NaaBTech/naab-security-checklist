@@ -207,9 +207,11 @@ attribute.
 ### LNX-FS-005 The Default Umask Is Restrictive
 
 - **Requirement:** The default umask for interactive and non-interactive shells
-  is at least 027, and it is set in a location that applies to all accounts,
-  and it cannot be overridden by an unprivileged account to a less restrictive
-  value.
+  is at least 027, and it is set in a system-wide location that applies to all
+  accounts. (Umask is per-process: any user can relax it inside their own shell,
+  so system-wide configuration sets the secure default for new shells — it cannot
+  and need not prevent a user from changing their own session's umask with the
+  `umask` builtin. What must be prevented is a less restrictive _default_.)
 - **Security Objective:** A file that is created is not readable by every
   account by default.
 - **Risk:** A umask of 022 creates files that are readable by every account,
@@ -228,8 +230,10 @@ attribute.
   4. Confirm that the umask is set in a system-wide location, such as
      `/etc/profile`, `/etc/bash.bashrc` or a file under `/etc/profile.d/`, and
      that the file is not writable by an unprivileged user.
-  5. Confirm that the umask cannot be overridden to a less restrictive value by
-     an unprivileged account.
+  5. Confirm that no system-wide configuration sets a less restrictive default
+     (for example a permissive `umask` in `/etc/profile.d/` or a login.defs
+     `UMASK` override); a user relaxing the umask inside their own shell is
+     expected behaviour, not a finding.
 - **Expected Result:** The default umask is at least 027 in interactive and
   non-interactive shells, and it is set system-wide.
 - **Evidence:** The umask output and the configuration files.
@@ -375,8 +379,8 @@ attribute.
 | Metric | Count |
 |---|---|
 | Total controls | 8 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

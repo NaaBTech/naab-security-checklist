@@ -154,9 +154,14 @@ Securing Microsoft SQL Server requires configuring its distinct security feature
   3. Query active client connections:
      `SELECT session_id, encrypt_option, net_transport FROM sys.dm_exec_connections WHERE session_id = @@SPID;`
      and confirm `encrypt_option = 'TRUE'`.
-  4. Scan SQL Server listener port (default 1433) using `sslscan`; verify that TLS 1.0 and 1.1 are rejected and TLS 1.2/1.3 is accepted.
+  4. Verify the accepted TLS versions through client connections, not a plain TLS scan: SQL Server on port 1433 speaks
+     TDS prelogin before any TLS handshake, so tools such as `sslscan`/`testssl.sh` pointed directly at 1433 never complete
+     a handshake and prove nothing. Instead, after disabling each legacy protocol in Schannel, attempt a forced-encryption
+     client connection (for example `sqlcmd -S <host> -N -C` variants per the client in use) and confirm the legacy version
+     is refused while a TLS 1.2+ connection succeeds and reports `encrypt_option = 'TRUE'`.
 - **Expected Result:** `ForceEncryption` is `Yes`; active connections report `encrypt_option = 'TRUE'`; legacy TLS versions are disabled.
-- **Evidence:** Registry or `mssql-conf` settings, `sys.dm_exec_connections` query outputs, and `sslscan` report.
+- **Evidence:** Registry or `mssql-conf` settings, `sys.dm_exec_connections` query outputs, and the forced-encryption
+  connection test transcripts for each protocol version.
 - **Remediation:** Set `ForceEncryption = Yes` in SQL Server Configuration Manager, bind a valid enterprise CA certificate, and disable
   obsolete TLS versions in Windows Schannel.
 - **References:** CIS Benchmarks: Microsoft SQL Server Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;

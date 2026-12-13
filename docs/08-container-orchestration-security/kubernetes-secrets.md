@@ -186,9 +186,13 @@ Applicability binds per requirement across the target environment:
 - **Verification Procedure:**
   1. Verify that secret volumes on worker nodes are mounted on tmpfs (in-memory) filesystems:
      `df -hT | grep -E '(tmpfs.*secrets|secrets-store)'`
-  2. Verify that pod emptyDir volumes used for temporary secret caching explicitly specify 'medium: Memory':
-     `kubectl get pods -A -o json | jq -r '.items[] | select(.spec.volumes[]?.emptyDir != null and .spec.volumes[].emptyDir.medium
-     != "Memory") | "\(.metadata.namespace)/\(.metadata.name)"'`
+  2. Verify that pod emptyDir volumes used for temporary secret caching explicitly specify 'medium: Memory'. First
+     identify which emptyDir volumes stage secrets (their mount paths, for example under a secrets/cache directory —
+     ordinary scratch emptyDir such as a plain `/tmp` is out of scope for this step), for example:
+     `kubectl get pods -A -o json | jq -r '.items[] | .spec.volumes[]? | select(.emptyDir != null) |
+     "\(.metadata.namespace)/\(.metadata.name) \(.name) medium=\(.emptyDir.medium // "<default>")" '`
+     and cross-reference volume names against container `volumeMounts` mount paths. Every volume actually used to stage
+     secrets must report `medium=Memory`; a `medium` value on an unrelated scratch volume is not a finding.
   3. Confirm that node storage disks do not retain secret volume artifacts post-pod eviction.
 - **Expected Result:** Secret volumes are mounted exclusively on tmpfs (in-memory) filesystems; zero secret volume data is
   committed to physical node disks.

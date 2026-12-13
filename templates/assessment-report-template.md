@@ -60,11 +60,11 @@ not be safely tested. Explain the effect on confidence for each.]
 
 ### 4.1 Result by priority
 
-| Priority | Assessed | PASS | FAIL | PARTIAL | N/A |
-|---|---|---|---|---|---|
-| Required | 0 | 0 | 0 | 0 | 0 |
-| Recommended | 0 | 0 | 0 | 0 | 0 |
-| Advanced | 0 | 0 | 0 | 0 | 0 |
+| Priority | Assessed | PASS | FAIL | PARTIAL | NOT-TESTED | N/A |
+|---|---|---|---|---|---|---|
+| Required | 0 | 0 | 0 | 0 | 0 | 0 |
+| Recommended | 0 | 0 | 0 | 0 | 0 | 0 |
+| Advanced | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## 5. Findings
 

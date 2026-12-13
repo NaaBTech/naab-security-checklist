@@ -412,8 +412,11 @@ rollback that the change requires.
   2. Confirm that the keytab file permissions are restricted to the service account
      that requires it, and that the file is not in a directory served by a web server
      or a file share.
-  3. Confirm the service principal name registered for each service. On a Linux host,
-     `klist -s` lists the principals for which a service can obtain a ticket.
+  3. Confirm the service principal names registered for each service. On a Linux
+     host, `klist -k` lists the principals held in the local keytab; in Active
+     Directory, `setspn -L <host>` (or `setspn -Q <serviceclass>/<host>`) lists the
+     service principal names registered in the directory. (`klist -s` only tests
+     ticket-cache validity silently; it lists nothing.)
   4. Confirm the password policy for principal passwords and that the password
      lifetime is bounded relative to the ticket lifetime.
   5. Confirm the ticket lifetime and the renewal policy, and that the maximum
@@ -459,14 +462,16 @@ rollback that the change requires.
      available and negotiated; the command requires no privilege on the directory
      server and no credentials to read the root DSE.
   2. Confirm that the client configuration refuses an unencrypted bind that carries a
-     credential. On a Windows domain controller, `ldp.exe /d <dc> /c "bind simple
-     credentials=<password>"` would demonstrate the behaviour, and the secure channel
-     requirement is asserted by the domain controller's own configuration rather than
-     by each client.
-  3. Confirm the referral handling. On a client using OpenLDAP, the `referral` option
-     in `ldap.conf` and the `REFERRAL` directive in the client configuration determine
-     whether referrals are followed; confirm that unsigned referrals are not followed
-     or that signed referrals are validated.
+     credential. Demonstrate it by attempting a simple bind over plaintext
+     `ldap://` (for example `ldapsearch -x -H ldap://<dc> -D <user> -W -b '' -s base`
+     `(objectClass=*)`, or the Connect/Bind dialogs of the Windows `ldp.exe` GUI
+     against port 389) and confirming the server refuses it or requires
+     confidentiality; the secure channel requirement is asserted by the domain
+     controller's own configuration rather than by each client.
+  3. Confirm the referral handling. On an OpenLDAP client, `REFERRALS <on|off>` in
+     `ldap.conf` (default on) controls whether referrals are automatically
+     followed; confirm that referrals are not followed automatically, or that
+     followed referrals are validated (protected transport and trusted targets).
   4. Confirm that the directory server's own administrative operations, and the
      replication traffic between servers, are protected in the same way.
 - **Expected Result:** No credential is transmitted in cleartext, and a referral
@@ -609,7 +614,7 @@ rollback that the change requires.
 | Metric | Count |
 |---|---|
 | Total controls | 10 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 10 / 0 |
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 

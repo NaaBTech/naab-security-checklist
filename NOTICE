@@ -18,8 +18,9 @@ limitations under the License.
 SCOPE
 -----
 This NOTICE applies to the original tooling authored for this project, namely the Python
-scripts under scripts/ and the automated tests under tests/, which are licensed under the
-Apache License, Version 2.0.
+scripts under scripts/, the automated tests under tests/, and the project configuration and
+CI artefacts (.github/, mkdocs.yml, requirements-dev.txt, pytest.ini and the dotfiles listed
+in LICENSE), which are licensed under the Apache License, Version 2.0.
 
 The project-authored documentation under docs/ (including docs/profiles/, docs/mappings/,
 and docs/references/ excluding docs/references/vendor/), templates/, and the
@@ -37,7 +38,7 @@ This project redistributes one third-party artefact:
   Copyright the OWASP Foundation, Inc.
   Licensed under CC BY-SA 4.0.
   Retrieved 2026-11-12 from
-  https://github.com/OWASP/ASVS/releases/download/latest/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv
+  https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv
   Distributed unmodified. Attribution and redistribution terms are recorded in
   docs/references/vendor/README.md.
 

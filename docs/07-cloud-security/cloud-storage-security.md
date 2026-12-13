@@ -124,7 +124,7 @@ Auditors and security engineers evaluating cloud storage security MUST:
   NIST SP 800-53 Rev. 5, AC-3, AC-4, SC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-STORAGE-002 Object Storage Server-Side Encryption with Customer-Managed Keys (CMEK/BYOK)
 
@@ -157,13 +157,15 @@ Auditors and security engineers evaluating cloud storage security MUST:
   NIST SP 800-53 Rev. 5, SC-12, SC-13, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-STORAGE-003 Fine-Grained Object-Level Access Control and Bucket Policies
 
 - **Requirement:** Organizations MUST secure storage bucket access using declarative resource-based policies enforcing least privilege.
-  Bucket policies MUST: (1) deny all requests transmitted over insecure plaintext HTTP by mandating TLS 1.2+ via explicit `Deny` where
-  `aws:SecureTransport` is `false`; (2) disable legacy Access Control Lists (ACLs) by enforcing AWS S3 Object Ownership
+  Bucket policies MUST: (1) deny all requests transmitted over insecure plaintext HTTP via explicit `Deny` where
+  `aws:SecureTransport` is `false` (this HTTPS-mandating condition distinguishes HTTP from HTTPS only; where a minimum TLS
+  version is required, enforce it separately, for example with the `aws:TlsVersion` condition key at TLSv1.2 or higher);
+  (2) disable legacy Access Control Lists (ACLs) by enforcing AWS S3 Object Ownership
   `BucketOwnerEnforced` or GCP Uniform Bucket-Level Access; (3) restrict access strictly to authorized VPC Endpoints via condition keys
   (e.g., `aws:sourceVpce`); and (4) prohibit broad principal wildcards (`"Principal": "*"`) unless accompanied by strict condition blocks.
 - **Security Objective:** Restrict storage access strictly to authenticated, TLS-encrypted connections originating from approved private
@@ -175,7 +177,9 @@ Auditors and security engineers evaluating cloud storage security MUST:
 - **Verification Type:** Automated
 - **Verification Procedure:**
   1. In AWS, inspect bucket policy: `aws s3api get-bucket-policy --bucket <bucket-name>`.
-  2. Verify explicit `Deny` statement for `"Condition": {"Bool": {"aws:SecureTransport": "false"}}`.
+  2. Verify explicit `Deny` statement for `"Condition": {"Bool": {"aws:SecureTransport": "false"}}`; where a minimum TLS
+     version is mandated, also verify an `aws:TlsVersion` condition (for example `TlsVersion` >= `TLSv1.2`), since
+     `aws:SecureTransport` alone does not constrain the TLS version.
   3. Verify S3 Object Ownership: `aws s3api get-bucket-ownership-controls --bucket <bucket-name>` confirms `BucketOwnerEnforced`.
   4. In Azure, verify minimum TLS version: `az storage account show --name <account>` confirms `minimumTlsVersion` is `TLS1_2`.
   5. In GCP, verify Uniform Bucket-Level Access:
@@ -188,7 +192,7 @@ Auditors and security engineers evaluating cloud storage security MUST:
   NIST SP 800-53 Rev. 5, AC-3, AC-4, SC-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-STORAGE-004 Object Versioning, Immutability, and Write Once Read Many (WORM) Retention
 
@@ -219,7 +223,7 @@ Auditors and security engineers evaluating cloud storage security MUST:
   NIST SP 800-53 Rev. 5, SI-12, MP-6, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-STORAGE-005 Object Access Logging and Data Event Telemetry
 
@@ -251,7 +255,7 @@ Auditors and security engineers evaluating cloud storage security MUST:
   NIST SP 800-53 Rev. 5, AU-2, AU-3, AU-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-STORAGE-006 Automated Data Discovery, Classification, and Sensitive Data Scanning
 
@@ -282,7 +286,7 @@ Auditors and security engineers evaluating cloud storage security MUST:
   NIST SP 800-53 Rev. 5, RA-5, SC-28, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-STORAGE-007 Storage Lifecycle Policies and Cryptographic Decommissioning
 
@@ -313,7 +317,7 @@ Auditors and security engineers evaluating cloud storage security MUST:
   NIST SP 800-53 Rev. 5, MP-6, SI-12, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ## 6. Assessment Summary
 
@@ -363,7 +367,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 - AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
 - Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
   MICROSOFT-PROPRIETARY
-- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices> — PROPRIETARY
 
 ---
 

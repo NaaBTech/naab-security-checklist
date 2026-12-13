@@ -54,7 +54,7 @@ defined controls**. Seven domains (`01`, `11`, `16`–`20`) remain `Planned`.
 | Security documents | 248 | 225 checklists + 23 profiles (13 environment + 10 technology) |
 | Defined controls | 1,692 | `Required`: 1,423 · `Recommended`: 246 · `Advanced`: 23 |
 | Verification coverage | 1,692 | `Manual`: 837 · `Automated`: 732 · `Hybrid`: 123 |
-| Authoritative sources | 202 | Tracked in [source registry](references/source-registry.csv) |
+| Authoritative sources | 205 | Tracked in [source registry](references/source-registry.csv) |
 | Standards mapping rows | 424 | Across OWASP ASVS, Top 10, API Top 10, WSTG, NIST CSF, SP 800-53, SSDF |
 
 ### Quick navigation matrix by role

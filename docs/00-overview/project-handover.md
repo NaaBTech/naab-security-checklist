@@ -1,5 +1,7 @@
 # Project Handover — NaaB Security Checklist
 
+- **Last updated:** 2026-12-11
+
 ## A. Project Overview
 
 NaaB Security Checklist is an open-source repository of security checklists
@@ -25,7 +27,7 @@ auditors, developers, and AI agents.
 | 13 — Logging, Monitoring & SIEM | Draft / Authoring Complete | 12 | 0 | 12 | 72 |
 | 14 — Backup, Recovery & Disaster Recovery | Draft / Authoring Complete | 11 | 0 | 11 | 66 |
 | 15 — Incident Response | Draft / Authoring Complete | 12 | 0 | 12 | 72 |
-| Environment Profiles (`docs/profiles/`) | Draft / Authoring Complete | 0 | 13 | 13 | — |
+| Environment profiles in `docs/profiles/` (Cisco technology profile counted under Domain 02) | Draft / Authoring Complete | 0 | 13 | 13 | — |
 | Other domains (01, 11, 16–20) | Planned | 0 | 0 | 0 | 0 |
 | **Total** | | **225** | **23** | **248** | **1692** |
 
@@ -33,37 +35,97 @@ No domain is Published. All require independent technical review.
 
 ## C. Development History
 
+Complete chronological history (`git log --reverse`), reproduced verbatim.
+Early subjects use “Publish” loosely; every domain nevertheless remains at
+`Draft / Authoring Complete` (see §B) — passing automated validation has never
+promoted a checklist. Full commit bodies are available via `git show <hash>`.
+
 | Commit | Description |
 |---|---|
-| `8db9e6a` | Establish repository foundation (Phase 0 + Phase 1) |
-| `54a69f8` | Resolve Phase 1 preflight review findings |
+| `8db9e6a` | Establish the NaaB Security Checklist repository foundation |
+| `54a69f8` | Resolve the Phase 1 preflight review findings |
 | `278f098` | Publish Domain 02 — Network Security |
-| `46b5969` | Correct Domain 02 lifecycle + add Layer 2 switching coverage |
-| `bcea9c3` | Publish Domain 03 — Server & OS Security |
+| `46b5969` | Correct Domain 02 lifecycle and add Layer 2 switching coverage |
+| `bcea9c3` | Publish Domain 03 — Server & OS Security (partial: SRV, LNX, WND families) |
 | `784a5b4` | Publish Domain 04 — Web Application Security |
-| `e32e918` | Publish Domain 05 — API & Web Services Security |
-| `552beee` | Publish Domain 06 — Database Security |
-| `1aaa723` | Author Domain 07 Batch 1 (Architecture, Identity & Governance) |
-| `b9598e2` | Author Domain 07 Batch 2 (Infrastructure, Network & Workloads) |
-| `f7f3303` | Author Domain 07 Batch 3 (Data Protection, Operations & Exposure) |
-| `3e68dfc` | Author Domain 07 Batch 4 (Cloud Profiles & Governance) |
-| `1dcd361` | Align SCC baseline with Premium tier and clarify provider prerequisites |
-| `7521140` | Author Domain 08 Batch 1 (Docker, image, runtime, and isolation) |
-| `8ac7512` | Author Domain 08 Batch 2 (Network, registry, signing, vulnerability, supply chain) |
-| `0fad924` | Author Domain 08 Batch 3 (Kubernetes security, RBAC, PSS, admission control) |
-| `6ff656d` | Author Domain 08 Batch 4 (Network policies, secrets, audit logging, runtime threat detection) |
-| `17252e4` | Refine Domain 08 admission, PSS, SLSA, and runtime prerequisites |
-| `95f35e1` | Author Domain 09 Batch 1 (SSDLC, secure coding, source code, git repository) |
-| `748fd55` | Author Domain 09 Batch 2 (Code review, secrets scanning, CI/CD, build environment) |
-| `682494e` | Author Domain 09 Batch 3 (IaC, SAST, DAST, SCA security) |
-| `c04509d` | Author Domain 09 Batch 4 (Dependency, SBOM, artifact, release, supply chain) |
+| `d861a13` | chore: prepare repository for independent handover |
+| `57e9b09` | feat(domain-05): author Batch 1 protocol foundations and apply review refinements |
+| `4672e0d` | feat(domain-05): author Batch 2 access control and identity checklists |
+| `e32e918` | feat(domain-05): author Batch 3 token and federation checklists |
+| `597b7ae` | fix(tooling): support docs/mappings in check_mappings and update documentation state |
+| `8046df3` | fix(domain-05): apply Batch 3 technical corrections and register logout/JWA sources |
+| `5112219` | feat(domain-05): author Batch 4 traffic, data and lifecycle checklists (Domain 05 complete) |
+| `4869cc2` | feat(sources): register 6 vendor database documentation sources |
+| `7caf9fd` | feat(domain-06): author Batch 1 database access, authentication and network checklists |
+| `79049c5` | chore(registry): sync control registry section mappings |
+| `fd18a13` | feat(domain-06): author Batch 2 cryptography, hardening and injection protection checklists |
+| `c5071dd` | feat(domain-06): author Batch 3 operations, auditing, resilience and data lifecycle checklists |
+| `552beee` | feat(domain-06): author Batch 4 vendor technology profiles (Domain 06 complete) |
+| `ec3bbbe` | docs(status): sync documentation and project status for Domain 06 completion |
+| `98b258b` | feat(profiles): refine database vendor version scopes, classifications, and workflow permissions |
+| `1aaa723` | feat(domain-07): author Batch 1 architecture, identity, and governance checklists |
+| `b9598e2` | feat(domain-07): author Batch 2 network, compute, storage, and workload checklists |
+| `f7f3303` | feat(domain-07): author Batch 3 data protection, operations, and exposure checklists |
+| `7875136` | feat(domain-07): author Batch 4 AWS, Azure, and GCP provider hardening profiles |
+| `83839ff` | docs: sync current commit reference to 7875136 |
+| `38ee885` | ci(security): integrate reusable gitleaks and trivy workflows |
+| `522e32b` | Merge pull request #1 from ci/use-reusable-workflows |
+| `1dcd361` | fix(domain-07): align SCC baseline with Premium tier and clarify provider prerequisites |
+| `7521140` | feat(domain-08): author Batch 1 Docker, image, runtime, and isolation checklists |
+| `8ac7512` | feat(domain-08): author Batch 2 network, registry, signing, vulnerability, and supply chain checklists |
+| `0fad924` | feat(domain-08): author Batch 3 Kubernetes security, RBAC, PSS, and admission control checklists |
+| `6ff656d` | feat(domain-08): author Batch 4 network policies, secrets, audit logging, and runtime threat detection checklists |
+| `5a954a9` | docs(domain-08): synchronize project metrics, profiles count, and development history |
+| `17252e4` | refactor(domain-08): apply targeted refinements to admission, PSS, SLSA, vulnerability SLAs, and runtime prerequisites |
+| `aa12771` | docs: synchronize project status and development history with Domain 08 refinements |
+| `95f35e1` | feat(domain-09): author Batch 1 SSDLC, secure coding, source code, and git repository security checklists |
+| `748fd55` | feat(domain-09): author Batch 2 code review, secrets scanning, CI/CD, and build environment checklists |
+| `682494e` | feat(domain-09): author Batch 3 IaC, SAST, DAST, and SCA security checklists |
+| `c04509d` | feat(domain-09): author Batch 4 dependency, SBOM, artifact, release, and supply chain security checklists |
+| `3999d3c` | docs: synchronize project status, handover, and AGENTS metrics for Domain 09 completion |
+| `2fcf3ba` | fix(ci,docs): update broken OWASP URLs and gate GHAS/Pages jobs |
+| `b2c3509` | chore(ci,config): adopt org defaults, dependabot, and reusable workflows |
+| `6a0fe3c` | build: bump the codeql-actions group with 2 updates |
+| `57f5ba6` | build: bump actions/deploy-pages from 4.0.5 to 5.0.1 |
+| `932a9cc` | build: bump actions/upload-pages-artifact from 3.0.1 to 5.0.0 |
+| `48e3cda` | build: bump DavidAnson/markdownlint-cli2-action from 24.2.0 to 25.1.0 |
+| `c0fbcaa` | build: bump actions/checkout from 4.2.2 to 7.0.1 |
+| `51d794a` | build: bump pyyaml from 6.0.3 to 6.0.4 |
+| `aab5e2e` | build: bump mkdocs-material from 9.8.1 to 9.8.2 |
+| `86a3ac8` | fix(ci): remove release-drafter to respect write-permission allowlist |
+| `ab8d0e7` | Merge branch 'main' into dependabot/pip/mkdocs-material-9.8.2 |
+| `85273cc` | Merge branch 'main' into dependabot/pip/pyyaml-6.0.4 |
+| `4fc5fa3` | Merge branch 'main' into dependabot/github_actions/actions/checkout-7.0.1 |
+| `524def6` | Merge branch 'main' into dependabot/github_actions/DavidAnson/markdownlint-cli2-action-25.1.0 |
+| `c0cc28b` | Merge branch 'main' into dependabot/github_actions/actions/upload-pages-artifact-5.0.0 |
+| `31a0ed1` | Merge branch 'main' into dependabot/github_actions/actions/deploy-pages-5.0.1 |
+| `f372bdf` | Merge branch 'main' into dependabot/github_actions/codeql-actions-9cc24aa95a |
+| `45082f2` | Merge pull request #2 from NaaBTech/dependabot/github_actions/codeql-actions-9cc24aa95a |
+| `f89796a` | Merge pull request #3 from NaaBTech/dependabot/github_actions/actions/deploy-pages-5.0.1 |
+| `8ece7b7` | Merge pull request #4 from NaaBTech/dependabot/github_actions/actions/upload-pages-artifact-5.0.0 |
+| `0be590a` | Merge pull request #5 from NaaBTech/dependabot/github_actions/DavidAnson/markdownlint-cli2-action-25.1.0 |
+| `0d774a1` | Merge pull request #6 from NaaBTech/dependabot/github_actions/actions/checkout-7.0.1 |
+| `79f9c49` | Merge pull request #7 from NaaBTech/dependabot/pip/pyyaml-6.0.4 |
+| `b77b800` | Merge pull request #8 from NaaBTech/dependabot/pip/mkdocs-material-9.8.2 |
+| `7e28e22` | build: bump actions/setup-python from 5.4.0 to 7.1.0 |
+| `2e8d5aa` | Merge pull request #9 from NaaBTech/dependabot/github_actions/actions/setup-python-7.1.0 |
+| `d9b20de` | Audit and remediate tooling, schema, technical accuracy, citations, and docs |
+| `bf3ab90` | chore: align org workflows, SHA pins, security, and lint configs |
+| `55fca43` | docs: add standard workflow and metadata badges to README |
+| `7c01763` | chore(audit): harden workflows, pin latest .github reusables, and fix metadata/docs |
+| `6d94967` | chore(ci): pin latest NaaBTech/.github security reusable workflows |
+| `277f95e` | fix(audit): remediate citations, CLI checks, docs, and validator rules |
+| `c72d3d6` | feat: add Domains 10 and 12-15, environment profiles, mappings, and validator checks |
+| `65c0ec0` | chore(ci): update NaaBTech/.github workflow pin to 8e17d76864da17c8aab885d95f6cd80323c03a1e |
 
 ## D. Architecture and Key Decisions
 
-- **20 security domains**, each with its own namespace code.
+- **20 security domains** with 22 namespace codes (Domain 03 uses `SRV`, `LNX` and `WND`).
 - **Control ID scheme:** `<DOMAIN>-<TOPIC>-<NNN>` (e.g., `WEB-AUTH-001`).
 - **Append-only registry:** IDs are never reused, renamed, or deleted.
-- **Four-axis assessment model:** Priority, Status, Verification Type, Review State.
+- **Four-axis assessment model:** Priority, Risk, Applicability and Assessment
+  Status (`PASS`/`FAIL`/`PARTIAL`/`NOT-TESTED`/`N/A`), with Verification Type
+  recorded alongside and the publication lifecycle tracked separately.
 - **Lifecycle:** Draft → Authoring Complete → Technical Review → Published.
 - **Reference registry:** All cited URLs registered in `source-registry.csv`.
 - **ASVS mapping:** ASVS 5.0.0 is primary source for web app security.
@@ -83,10 +145,10 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 - Reserved identifiers: 0 (`IAM-MFA-001` promoted)
 - Total registered identifiers: 1692
 - Retired identifiers: 0
-- References: 202
+- References: 205
 - Mapping rows: 424 across 7 CSV files (`owasp-asvs.csv`, `owasp-top10.csv`, `owasp-api-top10.csv`,
   `owasp-wstg.csv`, `nist-csf.csv`, `nist-sp-800-53.csv`, `nist-ssdf.csv`)
-- Automated tests: 103
+- Automated tests: 244
 - Control registry: 1692 rows (1692 defined + 0 reserved)
 
 ## F. Known Limitations
@@ -94,8 +156,11 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 1. Seven domains remain planned (`01`, `11`, `16`–`20`).
 2. `owasp-masvs.csv`, `cis-controls.csv`, and `cis-benchmarks.csv` remain planned pending Domain 18 and
    CIS member-gated safeguard verification.
-3. Earlier Phase 0–3 bootstrap commits retain `.invalid` email attribution in Git history (current local
-   `git config user.email` is valid).
+3. Commit authorship in Git history is mixed: earlier Phase 0–3 bootstrap commits retain
+   `.invalid` email attribution, while recent commits use the maintainer's personal name and
+   email (`git config user.email`). Decide the publication identity deliberately before any
+   public push (see `GITHUB-PUBLICATION.md`); history rewriting is destructive and needs an
+   explicit maintainer decision.
 4. Repository remains private (`0.10.0-draft`) until all domains are complete and independent
    technical reviews promote checklists to `Published`.
 

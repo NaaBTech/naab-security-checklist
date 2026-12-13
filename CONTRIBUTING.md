@@ -20,7 +20,7 @@ By participating you agree to abide by the [Code of Conduct](CODE_OF_CONDUCT.md)
 | A tooling improvement | [`scripts/`](scripts/), [`tests/`](tests/) |
 | A profile | [`docs/profiles/`](docs/profiles/) |
 | A standards mapping | [`docs/mappings/`](docs/mappings/) |
-| A translation | The reserved locale directory in `mkdocs.yml` |
+| A translation | Not currently planned: the site is English-only and has no locale/i18n configuration; a translation would first need an explicit i18n decision in `mkdocs.yml` |
 
 **Corrections are as valuable as new content.** A published control that cites a superseded
 version or an inaccurate requirement is actively harmful, and fixing it is a high-impact
@@ -37,7 +37,12 @@ contribution.
    Find the exact section or requirement identifier. This is the step most often skipped
    and most often the source of defects.
 4. **Author the content** using the templates and the authoring guide.
-5. **Run the validator and the tests.** Both must pass.
+5. **Run the validator and the tests.** Both must pass. Prerequisites: Python 3.11+
+   (the floor is set by mkdocs-material 9.8.2, which requires >=3.11)
+   with `pip install -r requirements-dev.txt`, and — only for the Markdown lint
+   gate (`scripts/check-markdown.py`) — Node.js/`npx`, which fetches the pinned
+   `markdownlint-cli2` version at run time (CI uses the equivalent pinned GitHub
+   Action; keep the two pins in step when bumping either).
 6. **Open a pull request** using the pull request template. Complete every field.
 7. **Respond to review.** Technical review focuses on accuracy, verifiability and safety.
 
@@ -123,13 +128,19 @@ or no-derivatives licence, because it cannot be integrated into this project.
 py -3 -m pip install -r requirements-dev.txt
 py -3 scripts/validate-checklists.py --strict
 py -3 -m pytest tests -q
+py -3 scripts/build-registry.py --check
 py -3 scripts/build-nav.py --check
+py -3 scripts/check-workflows.py
+py -3 scripts/check-links.py
+py -3 -m mkdocs build --strict
 ```
 
 On Linux, macOS and GitHub Actions use `python3` in place of `py -3`.
 
-All three must pass. Fix every error. If a warning cannot be fixed, explain it in the pull
-request description.
+All of these must pass (the same gates CI runs — see `AGENTS.md`). Fix every error. If a
+warning cannot be fixed, explain it in the pull request description. Markdown linting
+(`py -3 scripts/check-markdown.py`) is also part of CI and should be run locally when you
+edit Markdown.
 
 ## What a reviewer checks
 

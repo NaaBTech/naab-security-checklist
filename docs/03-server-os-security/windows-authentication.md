@@ -138,32 +138,46 @@ restarts a service.
 
 ### WND-AUTH-003 Password Policy Meets the Organisation's Standard
 
-- **Requirement:** The password policy meets the organisation's standard, including
-  minimum length, complexity, age, and history, and the policy is applied through
-  Group Policy.
-- **Security Objective:** Accounts are protected by passwords that are long enough,
-  complex enough, and changed often enough to resist guessing and offline attack.
-- **Risk:** A password policy that is too weak allows passwords that can be guessed or
-  cracked. A policy that is not applied through Group Policy can be overridden locally.
+- **Requirement:** The password policy meets the organisation's standard and is
+  applied through Group Policy (default domain or fine-grained password policies),
+  aligned with NIST SP 800-63B-4 and Domain 10 (IAM-PASSWORD-001 to
+  IAM-PASSWORD-003): minimum length enforced (at least 8 characters with MFA,
+  15 recommended single-factor), passwords of at least 64 characters permitted,
+  breached and context-specific passwords screened out, password history enforced,
+  and no arbitrary character-composition quotas or periodic time-based expiration
+  — rotation is triggered by compromise, not by the calendar.
+- **Security Objective:** Accounts are protected by long, unique, unbreached
+  passwords that resist guessing and offline attack, without counterproductive
+  complexity quotas or predictable rotation habits.
+- **Risk:** A policy that is too short or permits breached passwords allows
+  passwords that can be guessed or cracked. Arbitrary complexity rules and forced
+  periodic expiration instead drive reuse and trivial incrementing (`Spring2026!`).
+  A policy that is not applied through Group Policy can be overridden locally.
 - **Applicability:** Applies to every Active Directory domain.
 - **Priority:** Required
 - **Verification Type:** Manual
 - **Verification Procedure:**
   1. Confirm the password policy. The default domain policy is reviewed and requires
-     administrative privilege.
-  2. Confirm that the minimum password length, complexity, maximum age, and history meet
-     the organisation's standard.
+     administrative privilege, for example `Get-ADDefaultDomainPasswordPolicy`
+     (`MinPasswordLength`, `PasswordHistoryCount`, `ComplexityEnabled`,
+     `MaxPasswordAge`) plus any fine-grained policies.
+  2. Confirm that minimum length, history, and breached-password screening meet
+     the organisation's standard, and that composition quotas and periodic
+     maximum-age expiration are not imposed as substitutes for length and
+     screening.
   3. Confirm that the policy is applied through Group Policy and is not overridden
      locally.
   4. Confirm that the policy is reviewed at a defined interval.
-- **Expected Result:** The password policy meets the standard and is applied through
-  Group Policy.
+- **Expected Result:** The password policy meets the standard (length, history,
+  and screening, without arbitrary complexity or calendar expiration) and is
+  applied through Group Policy.
 - **Evidence:** The password policy, the Group Policy configuration, and the review
   record.
 - **Remediation:** Set the password policy through Group Policy to meet the
-  organisation's standard, and review it at a defined interval. Apply the change with
-  a rollback, because increasing the minimum length can interrupt users whose passwords
-  do not meet the new requirement.
+  organisation's standard, relaxing composition and maximum-age rules where
+  length plus breached-password screening govern, and review it at a defined
+  interval. Apply the change with a rollback, because increasing the minimum
+  length can interrupt users whose passwords do not meet the new requirement.
 - **References:** NIST SP 800-53 Rev. 5, IA-5, Authenticator Management —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-63B-4, Digital
   Identity Guidelines — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>;
@@ -357,7 +371,7 @@ restarts a service.
 | Metric | Count |
 |---|---|
 | Total controls | 8 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 8 / 0 |
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 

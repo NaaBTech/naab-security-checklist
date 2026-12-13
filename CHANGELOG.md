@@ -10,6 +10,156 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ## [Unreleased]
 
+### Fixed
+
+- **Deep audit remediation (validator, registry builder, CI and content).** Hardened the
+  validator against silent-pass defects (malformed control headings, leading-slash link
+  traversal, BOM/frontmatter parsing, bare and line-wrapped ASVS citations, registry
+  title/checklist/domain/successor drift, retired-control handling, duplicate registry
+  rows, and assessment-summary count mismatches) and aligned `build-registry.py` to fail
+  cleanly on corrupt input, write atomically, and derive registry dates from checklist
+  metadata. Repaired the assessment-summary counts in Domains 02–04 (85 documents),
+  replaced dead or redirected canonical URLs (Google Cloud security hub, NIST AI 600-1
+  path case, Oracle Database Security Guide 23ai → 26ai), gated the Pages deploy on the
+  full validation suite, and corrected stale counts and statements across the status,
+  handover, roadmap, mapping and domain-index documents. Corrected the vendored ASVS
+  provenance URL to the byte-identical tagged source file (the generated release asset
+  differs), completed a non-deploying Zensical trial build (ADR-008), and made the
+  external link checker authenticate `github.com` probes so this private repository's
+  own URLs resolve truthfully in CI. Automated tests grew from 103 to 158.
+
+- **Follow-up deep-review remediation.** Repaired a broken Markdown-lint gate
+  (list numbering in `GITHUB-PUBLICATION.md`) left by the audit above; removed the
+  invalid `timeout-minutes` keys from the reusable-workflow caller jobs in
+  `security.yml` (GitHub rejects the whole file), made the Trivy gate fail on
+  CRITICAL/HIGH findings, restricted the Pages deploy to the `main` ref by
+  construction, added the strict MkDocs build to the pull-request validation
+  workflow, and hardened the workflow checker (caller-job key allow-list,
+  duplicate-YAML-key rejection, composite-action pinning, `steps` structure).
+  Made the control registry genuinely append-only in its dates: `--update` no
+  longer rewrites `first_published` or moves `last_reviewed` backwards (353
+  per-control review dates that an earlier regeneration had moved backwards
+  were restored from the committed registry), refuses to write on ambiguous
+  input, and `--check` now compares domain codes and date validity in step
+  with the validator. Stopped one unreadable registry from cascading into
+  thousands of secondary validator findings, stripped the GitHub probe token
+  on redirects, excluded inline-code contents from link/URL/citation
+  extraction, flagged empty link destinations, made internal-link resolution
+  case-exact on every platform, and fixed stale counts (handover test count,
+  `AGENTS.md` profile split, ASVS provenance wording, Zensical version).
+  Automated tests grew from 158 to 192.
+
+- **Round-2 deep-review remediation (content accuracy, hygiene, tooling).** Corrected
+  22 sampled content defects across the checklists: `X-Frame-Options`-only clickjacking
+  passes, the Windows password-policy contradiction with Domain 10, four ASVS citations
+  pointing at unrelated requirements, five procedures that could not be executed as
+  written (`klist -s`, invented `ldp.exe` CLI syntax, Dependabot `pin-digests`, invalid
+  Pod Security YAML, a fixed admission-config path), the RFC 7518 iteration "mandate"
+  that is a recommendation, SameSite=Lax and session-cookie expiration misdescriptions,
+  and stale Top 10:2021 URLs; registered RFC 6265 as a source (204 sources). Closed
+  tooling silent-pass/crash holes (invalid-UTF-8 and malformed-IPv6 handling, fenced-code
+  assessment summaries, bogus-`Reserved` registry rows, colon-in-title navigation order,
+  workflow structure validation, builder/validator alignment) and cut validator runtime
+  from ~8s to ~2.4s (cached prose/link resolution, precompiled placeholder patterns).
+  Removed the dead `markdown-it-py` pin and unused MkDocs plugins/extensions, classified
+  configuration/CI artefacts under Apache-2.0 in `LICENSE`/`NOTICE`, redacted a personal
+  workspace path from a published page, fixed template defects (summary counts, a reused
+  live control ID in the worked example, a missing `NOT-TESTED` column), documented the
+  Node.js prerequisite for the Markdown lint gate, and deleted the orphaned
+  `.yamllint.yml`. Automated tests grew from 192 to 211. All 242 external URLs were
+  probed: the only failures are this private repository's own URLs without a token.
+
+- **Round-3 deep-review remediation (content accuracy II, rendered-site QA, tooling
+  residuals).** Corrected 4 wrong-and-harmful content defects: CTR-DOCKER-003 mandated
+  the retired Docker Content Trust (Notary v1 shut down 8 Dec 2026) — replaced with
+  Cosign/Notation signature enforcement and the registry title resynchronised;
+  DEV-IAC-003 claimed Vault data sources keep secrets out of Terraform state (they do
+  not — ephemeral credentials plus state protection are now required); DB-MONGODB-006
+  gave `dropDatabase()` as a verification step and DB-BACKUP-002 attempted deletion of
+  a real protected backup (both are now read-only listing / disposable dummy-object
+  tests). Plus wrong-format Deprecation headers (RFC 9745 Structured Fields), seven
+  wrong-topic ASVS citations fixed or removed, WSUS deprecation flagged in
+  WND-PATCH-002, and further imprecise procedures corrected (TDS-aware TLS testing,
+  IMDS endpoint guidance, SNI on pinned-IP connections, NOEXEC limits, stale EOL
+  examples, secret-staging volume scoping, `show ipv6 routers`, nonexistent example
+  control IDs in the profiles index). Rendered-site QA over all 279 built pages found
+  zero broken links or anchors; the two latent issues were fixed — distinct `<title>`s
+  for the 23 domain/section index pages via front-matter titles (MD025 configured to
+  match), and a validator warning (`ANCHOR-SITE-SLUG`) for fragments that match GitHub
+  anchors but not MkDocs slugs. Closed remaining tooling gaps (link-cache invalidation
+  at run boundaries, builder/validator registry-integrity parity for orphan rows,
+  successor prescan, checklist/source date format and future checks, nav YAML title
+  quoting, broken-symlink accounting, ASVS-export missing-file cascade suppression),
+  aborted Markdown-lint batching on first timeout, and added subprocess CLI smoke
+  tests for every entry point. Automated tests grew from 211 to 223; validator runtime
+  remains ~2.4s.
+
+- **Round-4 deep-review remediation (content accuracy III, supply chain, tooling
+  residuals).** Fixed 8 wrong-and-harmful content defects: password complexity/rotation
+  mandates in DB-AUTH-004 and Oracle `PASSWORD_LIFE_TIME 90` (now aligned with ASVS
+  V6.2.5/V6.2.10 — length, screening, history, no calendar expiry); an admission-control
+  test that deployed an unsigned pod into the production namespace (now staging-only);
+  ECR tag immutability conflated with undeletability (overwrite vs delete separated,
+  destructive test moved to a disposable artifact); an unsigned-commit test pushing to
+  the wrong branch (now a disposable equivalent-ruleset repository); auto-escaping
+  presented as the SSTI remediation; unconditional retry/timeout mandates for third-party
+  APIs (now idempotency-aware per ASVS V13.1.3); and `chmod`-style execute-bit removal on
+  storage directories (now handler/`noexec`-mount based). Plus 10 nonexistent-command
+  fixes (Cisco `show authentication sessions`, RADIUS type-0 secrets, `netsh lan`,
+  MariaDB `--skip-ssl`, MySQL `SQL SECURITY` defaults, KMS rotation evidence,
+  `falcon-sensor` unit, fork-PR approval endpoint, ECR CloudTrail auditing, Deployment
+  Manager), 20+ wrong-topic ASVS citations corrected across the authorization/tenant
+  files and scattered controls, and imprecise guidance repaired (dormant-account
+  evidence sources, MariaDB encryption join, test-object hygiene, session-control
+  specifics, UUID entropy wording, deprecated `Pragma`/ETag/Vary handling, SNI vs
+  hostname verification, webhook dispatch-time SSRF testing, native-VLAN and
+  split-horizon consistency, TCP-AO over TCP MD5, Docker entrypoint-independent image
+  inspection, production sanitizer guidance, inverted RPO/drill logic, and safety-section
+  passive/active claims in eight checklists). Supply chain: corrected the documented
+  Python floor to 3.11+ (mkdocs-material 9.8.2 requires it), bumped the org
+  reusable-workflow pin to NaaBTech/.github HEAD `2381438b` and codeql-action to
+  v4.39.6, added a pinned `pip-audit` gate for transitive dependencies (pip-audit and a
+  full gitleaks history scan both clean), allowlisted generated `site/` output in
+  `.gitleaks.toml`, and added a 7-day Dependabot cooldown. Tooling residuals closed:
+  MkDocs-only anchor fragments are no longer false `BROKEN-ANCHOR`s, slug mirrors now
+  operate on rendered heading text with `toc.unique` semantics, link/prose caches are
+  invalidated at run boundaries, smoke tests assert content and exact exit codes in
+  `tmp_path` isolation, and `check-links`/`validate` gained external-probe and
+  cascade-suppression regression tests. Automated tests grew from 223 to 226.
+
+- **Round-5 (final) deep-review remediation (content sampling IV, adversarial
+  tooling).** A further ~320-control sample fixed 5 more wrong-and-harmful defects:
+  Linux password complexity/max-age mandates contradicting NIST SP 800-63B-4
+  (LNX-USERS-003, now length/screening/history only, with `pam_pwquality`/`pam_faillock`
+  replacing the removed `pam_cracklib`/`pam_tally2`); a 12-character password floor below
+  NIST's 15 for single-factor passwords (WEB-PWD-001); an egress test probing unroutable
+  TEST-NET space plus harvesting instance metadata from the database host
+  (DB-NETWORK-007, now controlled-endpoint and rule inspection); a second
+  production-namespace admission probe (CTR-SUPPLY-005); and a false KMS encryption-context
+  tenant-isolation claim (CLD-MULTITENANT-005 — context is caller-supplied, isolation now
+  rests on per-tenant keys and principal policies). Plus 13 wrong-but-benign command
+  defects (Suricata `host_key`, umask overrideability, MSSQL T-SQL syntax, CRI-O
+  capabilities evidence, GitHub audit-log query/retention, legacy RateLimit headers,
+  `Pragma` MUSTs, ACR health vs scanning, consent-request queries, GCP filter syntax,
+  Junos command names, RFC 9846-for-ECH) and ~24 imprecise items (bcrypt/Argon2id
+  parameter wording, Retry-After section and zero value, NFC/NFKC blanket normalisation,
+  test-object hygiene, IMDS endpoint guidance, SNI vs revocation, webhook dispatch-time
+  SSRF, cloud CLI argument errors, Docker entrypoint-blind verification,
+  sanitizer/`strncpy`/RSA-threshold guidance, inverted RPO drill logic, and stale
+  EOL/PAM references). Adversarial red-teaming of the validator closed 8 verified bypass
+  classes (wrong-level/context pseudo-controls, HTML-comment invisibility, ASVS citation
+  evasions including code-spanned fake IDs in References fields, duplicate/HTML
+  assessment-summary forgery, cross-document Checklist ID reuse, Unicode-digit control
+  IDs, builder registry corruption on whitespace-padded IDs, successor cycles) and
+  4 crash paths (malformed IPv6 canonical URLs, oversized CSV fields, deeply nested
+  composite-action and mkdocs YAML), plus smaller leniencies (uppercase bare URLs,
+  multiline/unquoted links, scheme-like targets, unverified nav anchors, dead/blanket
+  exclusion patterns — the latter now fail loudly, catching an uncommitted ADR — and
+  source duplicate-normalisation gaps). A clean-copy simulation (no `.git`/`site`/caches)
+  verified every gate passes standalone. Automated tests grew from 226 to 244.
+
+## [0.10.0-draft] — 2026-12-07
+
 ### Added
 
 - **Domains 10, 12, 13, 14, and 15 — Core Phase 3 Expansion (57 checklists, 342 controls; Draft / Authoring Complete).**
@@ -39,7 +189,7 @@ Version numbering applies to the **content release** of the knowledge base. The 
 - **Standards Mappings Expansion (`docs/mappings/`).** Added four new mapping CSVs (`owasp-top10.csv`
   49 rows, `owasp-api-top10.csv` 43 rows, `owasp-wstg.csv` 20 rows, `nist-ssdf.csv` 21 rows) and
   expanded `owasp-asvs.csv` (76 rows), `nist-csf.csv` (85 rows), and `nist-sp-800-53.csv` (130 rows)
-  to cover Domains 02–15 (**424 rows total** across 7 active mapping files).
+  to cover the authored domains (02–04, 06–10, 12–15; Domain 05 in the OWASP files) (**424 rows total** across 7 active mapping files).
 - **Authoritative Sources (`docs/references/source-registry.csv`).** Registered nine additional verified
   standards (`FIPS 140-3`, `NIST SP 800-57 Part 2 Rev. 1`, `SP 800-88 Rev. 2`, `SP 800-86`,
   `SP 800-101 Rev. 1`, `IETF RFC 4086`, `RFC 5280`, `W3C WebAuthn Level 3`, `FIDO CTAP2`), bringing
@@ -196,7 +346,7 @@ Version numbering applies to the **content release** of the knowledge base. The 
   - `NET-ARCH` Network Architecture Security — 9 controls
   - `NET-SEG` Network Segmentation and Isolation — 9 controls
   - `NET-FW` Firewall Security — 12 controls
-  - `NET-DEV` Router and Switch Security — 10 controls
+  - `NET-DEV` Router and Switch Security — 20 controls
   - `NET-VPN` VPN Security — 10 controls
   - `NET-REMOTE` Remote Access Security — 8 controls
   - `NET-WIRELESS` Wireless Network Security — 9 controls

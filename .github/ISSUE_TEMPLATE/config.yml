@@ -1,51 +1,26 @@
-# Instructions for using this issue tracker
+# Issue template configuration.
+#
+# Before opening an issue:
+#   1. Search the existing issues — a correction may already be reported.
+#   2. Check the relevant domain index — every planned checklist and its
+#      development status is listed there. If the checklist you are asking
+#      about already exists, the correction is a pull request, not an issue.
+#   3. Read SECURITY.md — if you have found a security vulnerability in this
+#      repository (content, tooling, CI configuration or site), do NOT open a
+#      public issue; use the private reporting channel described there.
+#
+# Choose the template that matches the report:
+#   New Security Checklist / New Security Control / Incorrect Security
+#   Recommendation / Outdated Reference / Documentation Improvement /
+#   Bug Report.
+#
+# A good report points at the exact location (file path, control identifier),
+# shows the upstream evidence, and says what the consequence is. Please do
+# not propose copying third-party text: this project summarises and cites,
+# it does not reproduce.
 
-## Before opening an issue
-
-1. **Search the existing issues.** A correction may already be reported or already fixed.
-2. **Check the domain index.** Every planned checklist and its development status is listed
-   on the relevant domain index page. If the checklist you are asking about already exists,
-   the correction is a pull request, not an issue.
-3. **Read `SECURITY.md`.** If you have found a *security vulnerability in this repository*
-   — in the content, the tooling, the CI configuration or the site — do **not** open a
-   public issue. Use the private reporting channel described there.
-
-## Which template to use
-
-| Template | Use it for |
-|---|---|
-| **New Security Checklist** | Proposing a checklist that does not yet exist. |
-| **New Security Control** | Proposing a control for a checklist that already exists. |
-| **Incorrect Security Recommendation** | A control states something wrong, unsafe or misleading. |
-| **Outdated Reference** | A cited source has been superseded, deprecated or moved. |
-| **Documentation Improvement** | Structure, wording, navigation, templates, tooling docs. |
-| **Bug Report** | A defect in the validator, link checker, site build or CI. |
-
-## What makes a good report
-
-- **Point at the exact location.** File path and, where applicable, the control identifier.
-- **Show the evidence.** The upstream source with its version, the configuration
-  reference, or a reproducible observation.
-- **Say what the consequence is.** A correction that prevents a reader from making a
-  materially wrong decision is prioritised over a wording improvement.
-- **Do not propose copying third-party text.** The project summarises and cites; it does
-  not reproduce.
-
-## Not an issue
-
-- A disagreement with the technical content that does not identify a specific error.
-- A request for a feature that duplicates existing coverage.
-- A finding about a vulnerability in a third-party product. Report that to the vendor.
-- A security vulnerability in this repository. Use the private channel in `SECURITY.md`.
-
-## Labels
-
-| Label | Meaning |
-|---|---|
-| `content: new-checklist` | A new checklist is proposed. |
-| `content: new-control` | A new control is proposed. |
-| `content: correction` | Existing guidance is wrong. |
-| `content: reference` | A source needs updating. |
-| `documentation` | Documentation change. |
-| `bug` | Tooling or build defect. |
-| `needs-triage` | Not yet reviewed. |
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability in this repository
+    url: https://github.com/NaaBTech/naab-security-checklist/security/advisories/new
+    about: Do not open a public issue for a vulnerability in this repository — use the private reporting channel described in SECURITY.md (Security tab → Report a vulnerability).

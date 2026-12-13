@@ -1,3 +1,7 @@
+---
+title: 10 Identity and Access Management
+---
+
 # 10 · Identity & Access Management
 
 **Status:** Draft
@@ -49,7 +53,7 @@ review state; awaiting independent technical review before promotion to `Publish
 | **Priority distribution** | `Required`: 49 · `Recommended`: 19 · `Advanced`: 4 |
 | **Verification types** | `Automated`: 34 · `Hybrid`: 34 · `Manual`: 4 |
 | **Related environment profiles** | [`cloud-environment.md`](../profiles/cloud-environment.md), [`internet-facing-web-application.md`](../profiles/internet-facing-web-application.md) |
-| **Standards mappings** | [`owasp-asvs.csv`](../mappings/owasp-asvs.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv) |
+| **Standards mappings** | [`owasp-asvs.csv`](../mappings/owasp-asvs.csv), [`nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv), [`nist-csf.csv`](../mappings/nist-csf.csv), [`owasp-top10.csv`](../mappings/owasp-top10.csv) |
 
 ## Relevant Standards
 

@@ -5,7 +5,7 @@ Complete, unmodified licence texts for every licence used by this repository.
 | File | Licence | Applies to |
 |---|---|---|
 | [`CC-BY-SA-4.0.txt`](CC-BY-SA-4.0.txt) | Creative Commons Attribution-ShareAlike 4.0 International | Project-authored documentation, checklists, profiles, mappings and templates; the vendored OWASP ASVS requirement export |
-| [`Apache-2.0.txt`](Apache-2.0.txt) | Apache License, Version 2.0 | Original Python scripts, validators and tooling under `scripts/` and `tests/` |
+| [`Apache-2.0.txt`](Apache-2.0.txt) | Apache License, Version 2.0 | Original Python scripts, validators and tooling under `scripts/` and `tests/`; project configuration and CI artefacts (`.github/`, `mkdocs.yml`, `requirements-dev.txt`, `pytest.ini`, listed dotfiles) |
 
 ## Notes
 
@@ -15,8 +15,9 @@ Complete, unmodified licence texts for every licence used by this repository.
 - The Apache License 2.0 includes an `APPENDIX` section with placeholders
   (`[yyyy] [name of copyright owner]`) because it is the unapplied template published by
   the Apache Software Foundation. The licence grants themselves are unaffected by the
-  placeholders; the actual copyright line for this project is stated in
-  [`../NOTICE`](../NOTICE) and in the source file headers.
+  placeholders; the actual copyright line for this project ("Copyright the NaaB Security
+  Checklist Maintainers") is stated in [`../NOTICE`](../NOTICE). Source headers carry the
+  SPDX identifier and licence name, from which the holder line in `NOTICE` applies.
 
 ## Third-party licences
 

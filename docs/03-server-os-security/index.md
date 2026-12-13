@@ -1,3 +1,7 @@
+---
+title: 03 Server and OS Security
+---
+
 # 03 · Server & OS Security
 
 **Status:** Draft

@@ -298,8 +298,9 @@ incident.
      segment. On Cisco IOS, IOS-XE and NX-OS, `show ip access-lists` shows the list
      applied to the management interface and `show running-config | include aaa` shows
      the authentication configuration; both require read access in an operational
-     role. On a Suricata 6.x or later host, the listen addresses are set in the
-     `af-packet` and `outputs` sections of `/etc/suricata/suricata.yaml`; confirm the
+     role. On a Suricata 6.x or later host, capture interfaces are set in the
+     `af-packet` section and log/management outputs in the `outputs` sections of
+     `/etc/suricata/suricata.yaml`; confirm the
      file's mode and owner with `stat -c '%a %U %G' /etc/suricata/suricata.yaml`,
      which prints the octal mode and the owning user and group and requires read
      access to the file's directory.
@@ -821,8 +822,8 @@ incident.
 | Metric | Count |
 |---|---|
 | Total controls | 9 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 8 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

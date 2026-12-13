@@ -85,7 +85,8 @@ Group:
 1. **Authentication Configuration:** Configure the Azure CLI using authenticated federated credentials or a managed identity:
    `az account show`
 2. **Management Group Scope:** To verify enterprise governance, commands must query at the management group scope using the
-   `--management-group-name` flag where applicable.
+   `--management-group` flag where applicable (the Azure CLI flag is `--management-group`, and `--scope` on policy
+   assignment/state commands).
 
 ### Verification safety
 
@@ -306,8 +307,9 @@ Group:
 - **Requirement:** Enterprise Azure networking MUST implement a centralized Secure Virtual Hub topology utilizing Azure Virtual WAN or a
   central hub virtual network. All outbound Internet traffic from spoke Virtual Networks MUST be forced through Azure Firewall Premium
   deployed within the secure hub using User Defined Routes (UDRs) specifying `0.0.0.0/0` with the firewall private IP as the next hop.
-  Azure Firewall Premium MUST have Transport Layer Security (TLS) inspection and Intrusion Detection and Prevention System (IDPS) enabled in
-  `Alert and Deny` mode. Spoke-to-Internet direct egress routes MUST be prohibited by policy.
+  Azure Firewall Premium MUST have Transport Layer Security (TLS) inspection enabled and Intrusion Detection and Prevention
+  System (IDPS) in `Deny` mode (the single-valued `intrusionDetection.mode` — `Alert` detects without prevention, so the
+  requirement is `Deny`, not "Alert and Deny"). Spoke-to-Internet direct egress routes MUST be prohibited by policy.
 - **Security Objective:** Provide centralized, high-throughput outbound traffic filtering, inspect encrypted egress communications for
   malicious activity, and prevent data exfiltration across all virtual networks.
 - **Risk:** Unrestricted outbound egress from spoke VNets allows compromised workloads to download malware, communicate with external
@@ -320,9 +322,11 @@ Group:
   1. Inspect Azure Firewall deployment and SKU:
      `az network firewall list --query "[].{name:name,sku:sku}"`
   2. Confirm that firewall tier is `Premium`.
-  3. Inspect Azure Firewall Policy for TLS inspection and IDPS mode:
+  3. Inspect Azure Firewall Policy for IDPS mode and TLS inspection:
      `az network firewall policy show --name <policy-name> --resource-group <rg-name> --query "intrusionDetection.mode"`
-  4. Verify that `intrusionDetection.mode` is set to `Deny` and transport security (TLS inspection) is configured.
+     and review the policy's TLS inspection settings (inspection enabled and certificate association present). The
+     `intrusionDetection.mode` query alone evidences only the IDPS mode, not TLS inspection.
+  4. Verify that `intrusionDetection.mode` is `Deny` and that TLS inspection is configured in the same policy.
   5. Check route tables associated with spoke subnets:
      `az network route-table route list --route-table-name <rt-name> --resource-group <rg-name>`
   6. Confirm that route `0.0.0.0/0` points to VirtualAppliance with the Azure Firewall private IP address.

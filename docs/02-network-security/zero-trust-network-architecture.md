@@ -70,13 +70,17 @@ verifies so that the gap is specific rather than general.
 - **Preparation:** confirm whether the environment claims a Zero Trust architecture and
   which of the properties in NIST SP 800-207 it asserts, so that each control is
   assessed against a stated claim rather than an assumption.
-- **Authorisation:** all procedures are passive. No control requires a test connection.
+- **Authorisation:** mostly passive configuration/telemetry review; NET-ZTNA-006
+  verifies separation by active connection tests, which require authorisation
+  naming the source workload and test window.
 
 ### Verification safety
 
-All controls are passive configuration and documentation review. Where a control verifies
-the effect of a policy decision, the verification is by reading the policy and the
-corresponding telemetry, not by generating traffic.
+Most controls are passive configuration and documentation review. NET-ZTNA-006 is
+the exception: it verifies the effect of a policy decision by generating test
+traffic (connection attempts from an authorised source workload, expected to be
+blocked) — perform it only with written authorisation, inside the agreed test
+window, and record the test matrix.
 
 ## 5. Security Checklist
 
@@ -388,8 +392,8 @@ corresponding telemetry, not by generating traffic.
 | Metric | Count |
 |---|---|
 | Total controls | 8 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

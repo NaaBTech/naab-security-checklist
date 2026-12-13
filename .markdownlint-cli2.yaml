@@ -84,8 +84,11 @@ config:
   MD026:
     punctuation: ".,;:!。，；：！"
 
-  # MD025 — only one top-level heading.
-  MD025: true
+  # MD025 — only one top-level heading. The front-matter `title:` used for
+  # page titles on index pages is not a heading; `front_matter_title` is set
+  # to a pattern that never matches so it is not counted as one.
+  MD025:
+    front_matter_title: ""
 
   # MD001 — heading levels should only increment by one at a time.
   MD001: true

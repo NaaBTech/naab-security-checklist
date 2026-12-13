@@ -1,3 +1,7 @@
+---
+title: 18 Mobile Security
+---
+
 # 18 · Mobile Security
 
 **Status:** Planned

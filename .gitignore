@@ -22,6 +22,16 @@ package-lock.json
 .DS_Store
 Thumbs.db
 
-# Local environment
-.env
-.env.local
+# Local environment (never committed; secret-free templates stay trackable)
+.env*
+!.env.example
+!.env.template
+!.env.sample
+
+# Tooling artefacts
+results.sarif
+coverage.xml
+.mypy_cache/
+.tox/
+dist/
+build/

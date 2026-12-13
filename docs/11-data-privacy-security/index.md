@@ -1,3 +1,7 @@
+---
+title: 11 Data Protection and Privacy
+---
+
 # 11 · Data Protection & Privacy
 
 **Status:** Planned
@@ -40,7 +44,7 @@ storage platforms, which are [06 · Database Security](../06-database-security/i
 |---|---|---|
 | NIST Privacy Framework | 1.0 | Privacy risk assessment and the Govern, Identify, Control, Communicate, Protect-Person data functions. |
 | NIST SP 800-53 Rev. 5 | Release 5.2.0 | PII Processing and Transparency (PT) and Media Protection (MP) families. |
-| NIST SP 800-88 | Rev. 1 | Guidelines for Media Sanitization — the basis for the secure disposal checklist. |
+| NIST SP 800-88 | Rev. 2 (2025) | Guidelines for Media Sanitization — the basis for the secure disposal checklist. |
 | NIST Privacy Engineering Program | — | Risk model for privacy-relevant data flows. |
 | OWASP ASVS | v5.0.0 | V14 Data Protection and V13.4 Unintended Information Leakage. |
 | OWASP Cheat Sheet Series | — | User Privacy Protection, Logging, Cryptographic Storage and Data Masking cheat sheets. |

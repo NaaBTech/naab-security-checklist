@@ -82,9 +82,10 @@ Applicability binds per requirement across the target environment:
 ### CTR-SIGNING-001 Cryptographic Container Image Signing in CI/CD Pipelines
 
 - **Requirement:** CI/CD release pipelines MUST cryptographically sign all produced container images upon successful build,
-  automated testing, and security scanning prior to pushing the image to production container repositories. Digital signatures
+  automated testing, and security scanning, before the image is promoted to production deployment. Digital signatures
   MUST be generated using industry-standard tooling (such as Sigstore Cosign or Notary Project Notation) bound immutably to the
-  image SHA-256 digest.
+  image SHA-256 digest; signatures attach to the pushed digest in the registry, so signing follows the push to the
+  pipeline's repository and precedes any production promotion/admission.
 - **Security Objective:** Guarantee that deployed container images originated from authorized build systems and have not undergone
   post-build alteration.
 - **Risk:** Unsigned container images permit unauthorized, modified, or malicious images to be injected into registries and
@@ -128,8 +129,9 @@ Applicability binds per requirement across the target environment:
      `kubectl get clusterpolicies,validatingwebhookconfigurations | grep -i -E '(sign|verify|policy-controller)'`
   2. Inspect the policy definition to verify it requires valid signatures for workload images:
      `kubectl get clusterpolicy check-image-signature -o yaml`
-  3. Attempt to deploy a test pod referencing an unsigned image:
-     `kubectl run test-unsigned --image=alpine:latest --namespace=production 2>&1`
+  3. Attempt to deploy a test pod referencing an unsigned image — in a staging or isolated test namespace only, never
+     production (see Prerequisites): `kubectl run test-unsigned --image=alpine:latest --namespace=staging-signing-test 2>&1`.
+     If the policy is in audit/monitor mode or misconfigured, a pod admitted by this test must be deleted immediately.
   4. Verify that the admission webhook intercepts and blocks the pod deployment with an admission rejection error.
 - **Expected Result:** Admission policy is active in Enforce mode; pod creation referencing unsigned images is denied by the
   admission controller.
@@ -203,8 +205,9 @@ Applicability binds per requirement across the target environment:
 ### CTR-SIGNING-005 OCI Signature and Attestation Digest Immutability
 
 - **Requirement:** Digital signatures, cryptographic certificates, and attestations pushed to container registries as OCI
-  companion artifacts (.sig, .att) MUST be linked immutably to the specific image SHA-256 digest and protected from deletion or
-  tampering by repository immutability rules.
+  companion artifacts (.sig, .att) MUST be linked immutably to the specific image SHA-256 digest and protected from
+  overwriting by repository tag immutability and from deletion by IAM/repository policy (tag immutability alone does
+  not prevent deletion).
 - **Security Objective:** Prevent malicious actors from detaching, overwriting, or deleting valid signatures associated with
   published images.
 - **Risk:** If signature artifacts can be deleted or overwritten in the registry, an attacker can trigger denial of service in
@@ -216,15 +219,19 @@ Applicability binds per requirement across the target environment:
   1. Inspect repository tag immutability policies to verify that companion signature tags (`*.sig`, `*.att`) are covered under
      immutability protections:
      `aws ecr describe-repositories --repository-names <repo-name> --query 'repositories[*].imageTagMutability'`
-  2. Attempt an authorized remote overwrite or deletion test against an immutable non-production companion signature artifact
-     using the registry API or CLI (for example, `aws ecr batch-delete-image --repository-name <repo-name> --image-ids
-     imageTag=sha256-<digest>.sig` when delete/immutability protections apply, or `oras push` overwriting the existing tag).
-  3. Verify that the remote registry rejects mutable tag overwrite or unauthorized deletion with an access/immutability error
-     and preserves write-once protections on signature artifacts.
-- **Expected Result:** Signature artifacts inherit repository tag immutability and cannot be modified or deleted post-publication.
+  2. On a disposable companion artifact in a non-production repository, attempt an authorized remote **overwrite** of the
+     existing signature tag (for example `oras push` of a new artifact under the same tag): tag immutability must reject
+     the overwrite (`ImageTagAlreadyExistsException`-style error). Note that tag immutability prevents overwriting —
+     it does **not** prevent deletion: `batch-delete-image` and lifecycle policies can still delete immutable-tagged
+     artifacts, so deletion must be separately restricted by IAM/repository policy.
+  3. Verify that deletion of a production companion signature artifact is denied for deployment roles by IAM/repository
+     policy (perform any destructive deletion test only on the disposable non-production artifact, never on a production
+     signature).
+- **Expected Result:** Signature artifacts cannot be overwritten under immutable tags post-publication, and their deletion
+  is restricted by IAM/repository policy independently of tag immutability.
 - **Evidence:** Repository immutability configuration settings and rejected artifact deletion logs.
 - **Remediation:** Ensure repository tag immutability rules apply across all tags, including companion artifact suffixes (`*.sig`
-  and `*.att`).
+  and `*.att`), and restrict artifact deletion to a break-glass registry-admin role via IAM/repository policy.
 - **References:** Sigstore Documentation — <https://docs.sigstore.dev/>; NIST SP 800-190 —
   <https://csrc.nist.gov/pubs/sp/800/190/final>; NIST SP 800-53 Rev. 5, SI-7 —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
@@ -271,8 +278,11 @@ Applicability binds per requirement across the target environment:
 - **Verification Procedure:**
   1. Review the key management policy documentation for container signing keys to verify documented rotation schedules and
      revocation procedures.
-  2. Verify that the previous signing key rotation occurred within the required annual interval:
-     `aws kms describe-key --key-id <signing-key-id> --query 'KeyMetadata.CreationDate'`
+  2. Verify that rotation actually occurred within the required annual interval. In AWS KMS, automatic rotation
+     generates new backing material under the **same** KeyId/ARN, so `KeyMetadata.CreationDate` never evidences
+     rotation — instead confirm rotation is enabled with its period
+     (`aws kms get-key-rotation-status --key-id <signing-key-id>`) and review CloudTrail `RotateKey` events (or the
+     equivalent key-version material dates in the KMS/HSM in use) for the last rotation date.
   3. Review the admission controller configuration to verify that both current and previous public keys are trusted during
      rotation grace periods.
 - **Expected Result:** Documented rotation and revocation procedures exist; keys are rotated at least annually; admission policies

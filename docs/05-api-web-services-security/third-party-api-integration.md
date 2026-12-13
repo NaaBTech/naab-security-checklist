@@ -175,11 +175,14 @@ Auditing third-party API integration security combines source code review, egres
 
 ### API-THIRDPARTY-004 Integration Resiliency, Timeouts, and Circuit Breakers
 
-- **Requirement:** All outbound HTTP clients communicating with third-party APIs MUST enforce explicit, bounded connection timeouts
-  (recommended <= 3 seconds) and read timeouts (recommended <= 10 seconds). Unlimited or unbounded timeouts MUST NOT be permitted.
-  Integrations MUST implement circuit breaker and exponential backoff retry patterns to detect third-party service degradation. When a
-  third-party API exhibits consecutive failures or severe latency, the circuit breaker MUST trip open, failing fast and returning
-  graceful fallback responses rather than blocking internal application threads.
+- **Requirement:** All outbound HTTP clients communicating with third-party APIs MUST enforce explicit, bounded timeouts
+  calibrated per integration (connect and read timeouts sized to the operation — a short default such as connect ≤3s /
+  read ≤10s suits interactive calls, while legitimately long operations need their own documented budget). Unlimited
+  timeouts MUST NOT be permitted. Circuit breakers that fail fast under consecutive failures MUST protect integrations.
+  Retries MUST be strictly limited and idempotency-aware: automatic exponential-backoff retries are permitted only for
+  idempotent operations (or with idempotency keys), never unconditionally — retrying a non-idempotent POST after a
+  timeout can duplicate charges and orders (cf. ASVS V13.1.3: short timeouts, and disable or strictly limit retries for
+  synchronous HTTP calls).
 - **Security Objective:** Prevent external third-party outages and latency spikes from cascading into internal microservice thread
   starvation, memory exhaustion, and complete application collapse.
 - **Risk:** Without strict timeouts, an external vendor outage causes internal HTTP worker threads to hang indefinitely waiting for
@@ -204,7 +207,12 @@ Auditing third-party API integration security combines source code review, egres
 
 - **Requirement:** All outbound connections to third-party APIs MUST enforce Transport Layer Security (TLS 1.2 or TLS 1.3) with strict
   certificate validation. Outbound HTTP clients MUST verify the remote server certificate against an authoritative system trust store,
-  validate hostname matching (SNI), and ensure the certificate has not expired or been revoked. Disabling certificate validation
+  verify the certificate's identity by RFC 9525 hostname verification (matching the
+  intended hostname against the certificate's SANs — sending SNI selects the virtual host
+  but is not itself proof of identity), and ensure the certificate is within its validity
+  period. Revocation checking (OCSP/CRL stapling) MUST be enforced where the platform
+  client supports it for the integration's risk tier; it is not assumed of general-purpose
+  clients by default. Disabling certificate validation
   (e.g., setting `rejectUnauthorized: false`, `verify=False`, or trusting all certificates) in production or non-production code MUST be
   strictly prohibited and enforced via automated static code analysis.
 - **Security Objective:** Defend outbound third-party communications against adversary-in-the-middle (AITM) eavesdropping and traffic
@@ -252,7 +260,7 @@ Auditing third-party API integration security combines source code review, egres
 - **Remediation:** Author and publish a Third-Party API Incident Response Playbook detailing credential rotation workflows, feature-flag
   disablement switches, and vendor notification contact lists.
 - **References:** NIST SP 800-161, IR-4 — <https://csrc.nist.gov/pubs/sp/800/161/final>;
-  OWASP ASVS v5.0.0, V15.2.5 — <https://asvs.owasp.org/>; NIST SP 800-61 Rev. 3 —
+  NIST SP 800-61 Rev. 3 —
   <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
 
 ## 6. Assessment Summary

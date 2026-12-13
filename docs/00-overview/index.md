@@ -228,10 +228,10 @@ distinct, and confusing them is a common source of error in assessment records.
 
 Identifiers cited in documentation or reserved ahead of domain authoring are recorded as
 **reservations** so no unrelated requirement can claim an identifier readers have already
-seen associated with a specific topic. After authoring Domains 02–09 (promoting earlier
-reservations such as `NET-FW-001`, `LNX-SSH-001`, `WEB-AUTH-001`, `DB-ACCESS-001`,
-`CLD-AWS-001`, and `CTR-IMAGE-001`), one reserved identifier remains (`IAM-MFA-001`) for
-upcoming Domain 10.
+seen associated with a specific topic. Domains 02–10 and 12–15 were authored under this
+scheme, promoting every earlier reservation (such as `NET-FW-001`, `LNX-SSH-001`,
+`WEB-AUTH-001`, `DB-ACCESS-001`, `CLD-AWS-001`, `CTR-IMAGE-001`, and `IAM-MFA-001` when
+Domain 10 was authored). No identifier currently remains `Reserved`.
 
 ### The append-only rule
 

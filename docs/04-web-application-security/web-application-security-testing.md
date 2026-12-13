@@ -216,11 +216,10 @@ data unless a production authorisation is on file.
   a remediation and re-test cycle before release. Where a finding cannot be
   remediated immediately, record it as an accepted risk with an expiry and a
   review date.
-- **References:** NIST SP 800-115 — <https://csrc.nist.gov/pubs/sp/800/115/final>
-  OWASP WSTG v4.2 —
-  <https://wstg.owasp.org/> OWASP ASVS v5.0.0,
-  V8.1.1 — <https://asvs.owasp.org/> NIST SP 800-53 Rev. 5, CA-8 —
-  <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+- **References:** NIST SP 800-115 — <https://csrc.nist.gov/pubs/sp/800/115/final>;
+  OWASP WSTG v4.2 — <https://wstg.owasp.org/>; NIST SP 800-53 Rev. 5, CA-8
+  (Penetration Testing) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
+  (ASVS 5.0.0 sets no penetration-test frequency requirement.)
 
 ### WEB-TESTING-004 Security Test Coverage
 
@@ -403,7 +402,7 @@ data unless a production authorisation is on file.
 | Metric | Count |
 |---|---|
 | Total controls | 7 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 

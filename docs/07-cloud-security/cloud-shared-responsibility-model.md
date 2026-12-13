@@ -94,8 +94,10 @@ Security assessments of shared responsibility governance must execute the follow
 - **Requirement:** Organizations MUST formalize, document, and maintain a Service Model Responsibility Matrix for every cloud service
   utilized across IaaS, PaaS, and SaaS environments. The matrix MUST delineate security boundaries between the CSP and the organization
   across physical security, hypervisor virtualization, OS patch management, network ingress/egress filtering, application runtime,
-  database configuration, identity governance, and data classification. System documentation MUST explicitly state that the CSP does not
-  manage customer data encryption, access privileges, or application-tier backups by default.
+  database configuration, identity governance, and data classification. System documentation MUST explicitly state the
+  defaults accurately: CSPs apply default encryption at rest with provider-managed keys on major services (for example
+  S3/EBS, Azure Storage/SQL, GCP services) — that default does not satisfy customer key-custody requirements, and the
+  customer retains responsibility for key choice (CMEK where required), access privileges, and application-tier backups.
 - **Security Objective:** Eliminate erroneous assumptions regarding CSP security responsibilities and establish clear accountability
   for customer-owned security controls across all deployed cloud assets.
 - **Risk:** Assuming that cloud providers automatically configure firewall rules, protect database ports, or back up application
@@ -118,7 +120,7 @@ Security assessments of shared responsibility governance must execute the follow
 - **References:** NIST SP 800-145 — <https://csrc.nist.gov/pubs/sp/800/145/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>;
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>;
   NIST SP 800-53 Rev. 5, SA-9, CA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### CLD-SHARED-002 Verification of Cloud Service Provider Compliance and Attestation
@@ -149,7 +151,7 @@ Security assessments of shared responsibility governance must execute the follow
 - **References:** NIST SP 800-53 Rev. 5, CA-2, SA-9 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-SHARED-003 Customer Control Responsibilities (CCR) Implementation in PaaS and SaaS
 
@@ -174,7 +176,9 @@ Security assessments of shared responsibility governance must execute the follow
      and verify TDE is active with customer key management.
   3. In GCP, verify Cloud SQL instances enforce private IP and SSL/TLS:
      `gcloud sql instances describe <instance> --format="json(settings.ipConfiguration, settings.dataDiskEncryptionConfiguration)"`.
-  4. Confirm that public IP addresses are disabled (`authorizedNetworks` is empty) and customer-managed keys are active.
+  4. Confirm that public IP addresses are disabled by checking `settings.ipConfiguration.ipv4Enabled` is `false`
+     (optionally with `privateNetwork` set) — an empty `authorizedNetworks` list does **not** disable the public IP
+     when `ipv4Enabled` is true — and that customer-managed keys are active.
 - **Expected Result:** PaaS and SaaS services have public endpoints disabled, use customer-managed encryption keys, and export audit logs.
 - **Evidence:** CLI query outputs confirming private network binding, CMEK association, and SIEM logging ingestion.
 - **Remediation:** Reconfigure PaaS resources to disable public endpoints, bind services to private VPC subnets via private endpoints,
@@ -183,15 +187,17 @@ Security assessments of shared responsibility governance must execute the follow
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; AWS Security Documentation —
   <https://docs.aws.amazon.com/security/>; Microsoft Azure Security Documentation —
   <https://learn.microsoft.com/en-us/azure/security/>; Google Cloud Security Documentation —
-  <https://cloud.google.com/security/docs>
+  <https://cloud.google.com/security/best-practices>
 
 ### CLD-SHARED-004 Hypervisor and Physical Hardware Isolation Assurance in IaaS
 
 - **Requirement:** Regulated and high-consequence workloads processing top-secret, classified, or sensitive financial data on IaaS
   MUST enforce physical hardware or cryptographic virtualization isolation. Security architects MUST evaluate multi-tenant virtualization
   risks and mandate Dedicated Hosts, Bare Metal instances, or Confidential Computing virtual machines utilizing hardware-based memory
-  encryption (e.g., AMD SEV-SNP, Intel TDX, or AWS Nitro Enclaves). These controls MUST ensure that host memory and CPU states cannot be
-  inspected by other cloud tenants or CSP hypervisor processes.
+  encryption (e.g., AMD SEV-SNP, Intel TDX). Dedicated tenancy and bare metal isolate tenants from each other but do **not**
+  by themselves prevent CSP hypervisor inspection of memory; only confidential-computing memory encryption (SEV-SNP/TDX)
+  provides that property, and mechanisms such as AWS Nitro Enclaves isolate workloads from the host OS rather than by
+  memory encryption.
 - **Security Objective:** Protect sensitive cryptographic keys and memory-resident data against cross-tenant side-channel attacks,
   hypervisor breakout vulnerabilities, and unauthorized physical host memory extraction.
 - **Risk:** Multi-tenant cloud hypervisors share CPU caches and memory buses among untrusted tenants; theoretical microarchitectural
@@ -205,8 +211,9 @@ Security assessments of shared responsibility governance must execute the follow
      or that the instance type is a bare metal instance (`.metal`).
   2. Verify that tenant isolation requirements are validated in workload architecture designs.
   3. In Azure, verify Confidential Computing VM settings:
-     `az vm show --resource-group <rg> --name <vm> --query "securityProfile.uefiSettings.secureBootEnabled"`
-     and verify `securityProfile.securityType` is `ConfidentialVM`.
+     `az vm show --resource-group <rg> --name <vm> --query "securityProfile"` and verify
+     `securityProfile.securityType` is `ConfidentialVM` together with its `uefiSettings` (secure boot / vTPM) — a
+     `secureBootEnabled` value alone does not establish confidential-computing type.
   4. In GCP, verify Confidential VM status:
      `gcloud compute instances describe <instance> --format="value(confidentialInstanceConfig.enableConfidentialCompute)"`
      and verify value is `TRUE`.
@@ -217,7 +224,7 @@ Security assessments of shared responsibility governance must execute the follow
 - **References:** NIST SP 800-53 Rev. 5, SC-39 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-SHARED-005 Cloud Incident Response Interface and Mutual Notification Handshake
 
@@ -250,16 +257,17 @@ Security assessments of shared responsibility governance must execute the follow
 - **References:** NIST SP 800-53 Rev. 5, IR-4, IR-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ### CLD-SHARED-006 Cryptographic Key Custody and KMS Boundary Separation
 
 - **Requirement:** Cloud storage, compute volumes, and database services MUST enforce customer key custody through Customer Managed
   Keys (CMK / CMEK) in cloud Key Management Services. Default provider-managed keys (where the CSP fully controls the key lifecycle,
   rotation, and access policy without customer visibility) MUST NOT be utilized for sensitive or confidential datasets. Key policies
-  MUST enforce strict separation of duties, restricting key administration permissions (`kms:*Key*`, `keyvault/keys/write`,
-  `cloudkms.cryptoKeys.create`) to designated security architects while granting cryptographic operation rights (`kms:Decrypt`,
-  `kms:GenerateDataKey`) strictly to authorized service identities.
+  MUST enforce strict separation of duties, restricting key administration permissions (`kms:*Key*`,
+  `Microsoft.KeyVault/vaults/keys/write` in ARM or the Key Vault data-plane Keys Write role,
+  `cloudkms.cryptoKeys.create`) to designated security architects while granting cryptographic operation rights
+  (`kms:Decrypt`, `kms:GenerateDataKey`) strictly to authorized service identities.
 - **Security Objective:** Decouple data confidentiality from cloud provider infrastructure access, ensuring that CSP staff and
   unauthorized cloud identities cannot access or decrypt customer data assets.
 - **Risk:** Provider-managed keys allow any identity with broad storage read permissions to transparently read decrypted data without
@@ -273,8 +281,8 @@ Security assessments of shared responsibility governance must execute the follow
   2. Verify that the key policy enforces explicit separation between key administrators and key users, and that `EnableKeyRotation`
      is set to `true`: `aws kms get-key-rotation-status --key-id <key-id>`.
   3. In Azure, verify Key Vault access policies and automated rotation:
-     `az keyvault key show --vault-name <vault> --name <key> --query "attributes"`
-     and confirm automated rotation policies are active.
+     `az keyvault key rotation-policy show --vault-name <vault> --name <key>`
+     and confirm an active rotation policy (the `attributes` of `az keyvault key show` evidence key state, not rotation policy).
   4. In GCP, verify Cloud KMS key ring policies and crypto key versions:
      `gcloud kms keys describe <key> --keyring <ring> --location <loc> --format="json(rotationPeriod,nextRotationTime)"`.
 - **Expected Result:** Storage and databases use customer-managed keys with automated annual rotation and strict IAM separation.
@@ -285,7 +293,7 @@ Security assessments of shared responsibility governance must execute the follow
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; AWS Security Documentation —
   <https://docs.aws.amazon.com/security/>; Microsoft Azure Security Documentation —
   <https://learn.microsoft.com/en-us/azure/security/>; Google Cloud Security Documentation —
-  <https://cloud.google.com/security/docs>
+  <https://cloud.google.com/security/best-practices>
 
 ### CLD-SHARED-007 Cloud Service Decommissioning and Cryptographic Data Sanitization
 
@@ -316,7 +324,7 @@ Security assessments of shared responsibility governance must execute the follow
 - **References:** NIST SP 800-53 Rev. 5, MP-6, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   AWS Security Documentation — <https://docs.aws.amazon.com/security/>;
   Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/>;
-  Google Cloud Security Documentation — <https://cloud.google.com/security/docs>
+  Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices>
 
 ## 6. Assessment Summary
 
@@ -365,7 +373,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 - AWS Security Documentation — <https://docs.aws.amazon.com/security/> — PROPRIETARY
 - Microsoft Azure Security Documentation — <https://learn.microsoft.com/en-us/azure/security/> —
   MICROSOFT-PROPRIETARY
-- Google Cloud Security Documentation — <https://cloud.google.com/security/docs> — PROPRIETARY
+- Google Cloud Security Documentation — <https://cloud.google.com/security/best-practices> — PROPRIETARY
 - NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
   — US-GOV-PUBLIC-DOMAIN
 

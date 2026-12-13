@@ -133,8 +133,10 @@ Applicability binds per requirement across the target environment:
 - **Verification Procedure:**
   1. Inspect labels on infrastructure and monitoring namespaces (such as ingress-nginx, monitoring, logging):
      `kubectl get ns -l kubernetes.io/metadata.name=ingress-nginx -o yaml | grep 'pod-security.kubernetes.io'`
-  2. Inspect the cluster-wide PodSecurityConfiguration file on control plane nodes for admission exemptions:
-     `grep -A 10 'exemptions:' /etc/kubernetes/admission/pod-security-config.yaml 2>/dev/null`
+  2. Inspect the cluster-wide Pod Security admission configuration for exemptions. On self-managed clusters this is the
+     file named by `--admission-control-config-file` on the kube-apiserver (the path is administrator-defined — do not assume
+     a fixed location), for example `grep -A 10 'exemptions:' <admission-config-file>`. On managed clusters (EKS, GKE, AKS)
+     the control-plane file is not directly readable; review the equivalent provider configuration and audit logs instead.
   3. Verify that exemptions do not use broad wildcards and that all listed usernames and namespaces are formally documented.
   4. Verify that any namespace using 'privileged' possesses documented architectural approval and compensating monitoring
      controls.
@@ -202,7 +204,7 @@ Applicability binds per requirement across the target environment:
 - **Expected Result:** All application containers specify allowPrivilegeEscalation: false and drop all default capabilities; zero
   unapproved capabilities are added.
 - **Evidence:** Command output of cluster pod security context evaluations for capability dropping and privilege escalation flags.
-- **Remediation:** Add 'securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: ("ALL") } }' to container
+- **Remediation:** Add `securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: ["ALL"] } }` to container
   definitions in application Helm charts or deployment manifests.
 - **References:** Kubernetes Documentation — <https://kubernetes.io/docs/home/>; CIS Kubernetes Benchmark —
   <https://www.cisecurity.org/cis-benchmarks/>; NIST SP 800-190 —

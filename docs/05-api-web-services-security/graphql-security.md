@@ -143,8 +143,9 @@ environments.
 ### API-GRAPHQL-004 Query Batching Abuse and Rate Limiting Are Enforced
 
 - **Requirement:** The GraphQL server MUST either disable array-based HTTP batching or enforce strict limits on the
-  maximum number of batched queries allowed in a single HTTP request (e.g., maximum 5 queries). When batching is enabled,
-  each sub-query MUST be counted individually against the client's rate-limiting quota.
+  maximum number of batched queries allowed in a single HTTP request (e.g., maximum 5 queries) — amount limiting applied
+  at the operation level. When batching is enabled, each sub-query MUST be counted individually against the client's
+  rate-limiting quota and query-cost budget.
 - **Security Objective:** Prevent batching attacks used to bypass perimeter rate limits, perform parallel brute-force
   guessing, or execute Denial of Service attacks.
 - **Risk:** Attackers can send a single HTTP POST request containing an array of hundreds of identical login or token-validation

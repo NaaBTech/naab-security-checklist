@@ -210,12 +210,15 @@ Applicability binds per requirement across the target environment:
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. Query the secrets manager inventory for all static secrets and verify automated rotation schedules (`RotationEnabled: true`,
-     `AutomaticallyAfterDays <= 90`) are configured:
+  1. Query the secrets manager inventory for all static secrets and verify automated rotation schedules
+     (`RotationEnabled: true` **and** `AutomaticallyAfterDays <= 90` — listing rotation-disabled secrets alone
+     evidences neither):
 
      ```bash
-     aws secretsmanager list-secrets --query "SecretList[?RotationEnabled==\`false\`].Name"
+     aws secretsmanager list-secrets --query "SecretList[?RotationEnabled==\`false\` || AutomaticallyAfterDays > \`90\`].Name"
      ```
+
+     Every secret returned must either be remediated or be a documented manual-rotation exception (step 3).
 
   2. Inspect rotation worker logs to confirm recent scheduled rotations succeeded without fallback to stale credentials.
   3. Verify that any third-party credential requiring manual vendor-portal rotation has automated expiry reminders and documented dual-key

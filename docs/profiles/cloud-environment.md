@@ -1,6 +1,7 @@
 # Cloud Environment — Environment Profile
 
 **Status:** Draft
+**Review State:** Authoring Complete
 
 ## Target environment
 
@@ -183,7 +184,7 @@ snapshots survive a compromised workload account.
 - Microsoft Azure Security Documentation —
   <https://learn.microsoft.com/en-us/azure/security/>
 - Google Cloud Security Documentation —
-  <https://cloud.google.com/security/docs>
+  <https://cloud.google.com/security/best-practices>
 - CIS Critical Security Controls v8.1 —
   <https://www.cisecurity.org/controls>
 

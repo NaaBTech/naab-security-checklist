@@ -50,11 +50,17 @@ Every control applies to every multi-tenant web application.
   code.
 - **Permissions:** read access to the source code.
 - **Preparation:** record the tenancy model and the authorization model.
-- **Authorisation:** all verification procedures are passive.
+- **Authorisation:** mostly passive configuration/source review; the active tests
+  noted in individual controls (access attempts, tampering, invalid submissions)
+  require written authorisation and test accounts.
 
 ### Verification safety
 
-All controls are read-only.
+Configuration and source review is read-only. Active tests named in individual
+controls (for example attempting access with a lower-privileged or unauthorised
+test account, tampering with identifiers, submitting invalid input) MUST be
+performed only with authorisation, against test accounts, and in a test/staging
+environment where the application supports one.
 
 ## 5. Security Checklist
 
@@ -97,7 +103,7 @@ All controls are read-only.
 - **Expected Result:** Cross-tenant access is denied.
 - **Evidence:** The test result.
 - **Remediation:** Add tenant isolation to every data access.
-- **References:** OWASP ASVS v5.0.0, V8.1.2 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V8.4.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-TENANTAUTHZ-003 Queries Are Tenant-Scoped
@@ -118,7 +124,7 @@ All controls are read-only.
 - **Expected Result:** Queries are tenant-scoped.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Move tenant scoping into the data access layer.
-- **References:** OWASP ASVS v5.0.0, V8.1.3 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V8.4.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-TENANTAUTHZ-004 Privilege Escalation Is Prevented
@@ -160,7 +166,7 @@ All controls are read-only.
 - **Expected Result:** Role escalation is prevented.
 - **Evidence:** The test result.
 - **Remediation:** Enforce server-side role assignment.
-- **References:** OWASP ASVS v5.0.0, V8.2.2 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V8.2.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-TENANTAUTHZ-006 Administrative Privilege Is Separated
@@ -182,7 +188,7 @@ All controls are read-only.
 - **Expected Result:** Administrative privilege is separated.
 - **Evidence:** The account configuration and the source code.
 - **Remediation:** Separate administrative accounts.
-- **References:** OWASP ASVS v5.0.0, V8.2.3 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V8.4.2 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-TENANTAUTHZ-007 Least Privilege Is Enforced
@@ -203,7 +209,7 @@ All controls are read-only.
 - **Expected Result:** Least privilege is enforced.
 - **Evidence:** The permission review records.
 - **Remediation:** Reduce permissions to the minimum.
-- **References:** OWASP ASVS v5.0.0, V8.2.4 — <https://asvs.owasp.org/>; NIST SP
+- **References:** OWASP ASVS v5.0.0, V8.2.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-TENANTAUTHZ-008 Authorization Is Monitored
@@ -256,8 +262,8 @@ All controls are read-only.
 | Metric | Count |
 |---|---|
 | Total controls | 8 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_

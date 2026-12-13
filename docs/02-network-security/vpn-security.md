@@ -215,9 +215,9 @@ discovered only when a user cannot reach something.
   maintenance window, because a mistyped subnet list breaks inter-site traffic that may
   be business critical.
 - **References:** NIST SP 800-207, Section 3 —
-  <https://csrc.nist.gov/pubs/sp/800/207/final>; IETF RFC 6980, Security Implications of
-  IPv6 Fragmentation with IPv6 Neighbor Discovery —
-  <https://www.rfc-editor.org/info/rfc6980>
+  <https://csrc.nist.gov/pubs/sp/800/207/final>; IETF RFC 4301, Security
+  Architecture for the Internet Protocol —
+  <https://www.rfc-editor.org/info/rfc4301>
 
 ### NET-VPN-005 Partner and Third-Party Tunnels Are Time-Bounded and Individually Scoped
 
@@ -470,9 +470,9 @@ discovered only when a user cannot reach something.
 | Metric | Count |
 |---|---|
 | Total controls | 10 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 9 / 0 |
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 1 / 0 |
 
 **Assessor:** _To be completed during the assessment_
 **Assessment date:** _To be completed during the assessment_
@@ -502,8 +502,8 @@ applications and accounts actually in scope, and those explicitly excluded.
 - IETF RFC 5905, _Network Time Protocol Version 4: Protocol and Algorithms
   Specification_ (2010) — <https://www.rfc-editor.org/info/rfc5905> — IETF Trust legal
   provisions
-- IETF RFC 6980, _Security Implications of IPv6 Fragmentation with IPv6 Neighbor
-  Discovery_ (2013) — <https://www.rfc-editor.org/info/rfc6980> — IETF Trust legal provisions
+- IETF RFC 4301, _Security Architecture for the Internet Protocol_ (2005) —
+  <https://www.rfc-editor.org/info/rfc4301> — IETF Trust legal provisions
 - IETF RFC 9846, _The Transport Layer Security (TLS) Protocol Version 1.3_ (2026) —
   <https://www.rfc-editor.org/info/rfc9846> — IETF Trust legal provisions
 

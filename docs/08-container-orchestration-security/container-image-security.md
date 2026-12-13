@@ -99,9 +99,18 @@ Assessments require access to source repositories, build manifests (`Dockerfile`
 - **Verification Procedure:**
   1. Inspect the base image declaration in the `Dockerfile`:
      `cat Dockerfile | grep -i "^FROM"`
-  2. Inspect the installed packages and shell availability inside the built image:
-     `docker run --rm <image-name> which bash || true`
-     `docker run --rm <image-name> which apt-get || true`
+  2. Inspect the built image's filesystem (entrypoint-independent — a bare
+     `docker run <image> which bash` passes `which bash` to the image ENTRYPOINT
+     and executes nothing on entrypoint/shell-less images):
+
+     ```bash
+     docker create --name ctr-inspect <image-name>
+     docker export ctr-inspect | tar -tf - | grep -E '(^|/)(bash|apt-get)$'
+     docker rm ctr-inspect
+     ```
+
+     Where the image does contain a shell, `docker run --rm --entrypoint /bin/sh <image-name> -c 'which bash apt-get || true'`
+     is an acceptable equivalent.
   3. Verify that the image does not contain standard package managers (`apt`, `yum`, `apk`) or interactive shells in distroless builds.
   4. Measure image size and layer count:
      `docker image inspect <image-name> --format "{{.Size}} bytes, {{len .RootFS.Layers}} layers"`
@@ -132,8 +141,11 @@ Assessments require access to source repositories, build manifests (`Dockerfile`
      `docker image inspect <image-name> --format "{{.Config.User}}"`
   2. Verify that the `User` field is populated with a non-zero numeric UID (e.g. `10001` or `1000:1000`).
   3. Verify that the user is not `root`, `0`, or empty.
-  4. Run a temporary container and verify the runtime user ID:
-     `docker run --rm <image-name> id`
+  4. Where the image contains a shell, verify the runtime user ID with an
+     entrypoint override: `docker run --rm --entrypoint /bin/sh <image-name> -c id`.
+     (A bare `docker run <image-name> id` passes `id` to the ENTRYPOINT and
+     proves nothing; on shell-less images the `Config.User` evidence in steps
+     1–3 is the verification.)
   5. Confirm that the effective UID (`euid`) is non-zero.
 - **Expected Result:** `Config.User` is non-empty and non-zero; the container process executes with an unprivileged numeric UID.
 - **Evidence:** Image inspection JSON output showing `.Config.User` and `id` command output transcript.
@@ -193,9 +205,15 @@ Assessments require access to source repositories, build manifests (`Dockerfile`
   2. Verify that at least two build stages exist (e.g. `FROM golang:1.24 AS builder` and `FROM gcr.io/distroless/static:nonroot`).
   3. Verify that the final stage copies only the built application binary:
      `cat Dockerfile | grep -i "COPY --from="`
-  4. Inspect the final image filesystem to verify that compilers and development tools are absent:
-     `docker run --rm <image-name> which gcc || true`
-     `docker run --rm <image-name> which make || true`
+  4. Inspect the final image filesystem to verify that compilers and development tools are absent, using an
+     entrypoint-independent method (export the rootfs and list it):
+
+     ```bash
+     docker create --name ctr-inspect <image-name>
+     docker export ctr-inspect | tar -tf - | grep -E '(^|/)(gcc|g\+\+|make|cc)$'
+     docker rm ctr-inspect
+     ```
+
 - **Expected Result:** Multi-stage build is implemented; compilers and build SDKs are absent from the runtime image.
 - **Evidence:** Build manifest structure and command output confirming absence of build utilities.
 - **Remediation:** Refactor Dockerfile to use multi-stage builds, compiling in a heavy build image and copying only runtime artifacts to a
@@ -248,8 +266,19 @@ Assessments require access to source repositories, build manifests (`Dockerfile`
 - **Priority:** Required
 - **Verification Type:** Automated
 - **Verification Procedure:**
-  1. Scan the container image for setuid and setgid binaries:
-     `docker run --rm <image-name> find / -xdev -perm /6000 -type f 2>/dev/null`
+  1. Scan the container image for setuid and setgid binaries without relying on an
+     entrypoint or shell inside the image — export and extract the rootfs, then search it:
+
+     ```bash
+     mkdir -p /tmp/rootfs-scan
+     docker create --name ctr-inspect <image-name>
+     docker export ctr-inspect | tar -xf - -C /tmp/rootfs-scan
+     find /tmp/rootfs-scan -xdev -perm /6000 -type f 2>/dev/null
+     docker rm ctr-inspect
+     ```
+
+     (Where the image does contain a shell, `docker run --rm --entrypoint /bin/sh <image-name> -c 'find / -xdev -perm /6000 -type f'`
+     is an equivalent.)
   2. Verify that zero unexpected setuid/setgid binaries exist in the output.
   3. If setuid binaries are present, verify that each binary is documented and strictly necessary.
 - **Expected Result:** Zero unapproved setuid or setgid binaries are present on the container filesystem.

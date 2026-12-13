@@ -174,7 +174,12 @@ or consume (receive) inbound webhook event payloads across production and stagin
   4. Verify that the registration is rejected under the default-deny policy.
   5. Attempt to register a webhook targeting cloud metadata addresses (e.g., host `169.254.169.254` or IPv6 metadata).
   6. Verify that dispatch attempts to reserved and metadata addresses are blocked.
-  7. Test with a domain configured for DNS rebinding (resolving first to public IP, then to `127.0.0.1`) and verify that connection
+  7. Dispatch-time test (registration-time rejection does not prove the requirement): register a test domain that
+     resolves to a public IP at registration time but to a private/metadata address at delivery time, trigger a
+     dispatch, and verify the dispatcher re-validates the resolved addresses at connect time and refuses the connection
+     (or connects only to the pre-validated IP with the original Host header and TLS SNI, verifying the certificate
+     against the original hostname).
+  8. Test rebinding with a domain resolving first to a public IP, then to `127.0.0.1`, and verify that the connection
      is pinned to the pre-validated IP.
 - **Expected Result:** Outbound webhooks to private, loopback, link-local, and cloud metadata IPs are blocked by default,
   and DNS rebinding is mitigated.

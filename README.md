@@ -292,6 +292,7 @@ whole tree.
 |---|---|---|
 | Project-authored documentation, checklists, profiles, mappings, templates, repository documentation | `docs/`, `docs/profiles/`, `docs/mappings/`, `docs/references/` (except `docs/references/vendor/`), `templates/`, root Markdown files | **CC BY-SA 4.0** |
 | Original Python scripts, validators and tooling | `scripts/`, `tests/` | **Apache-2.0** |
+| Project configuration and CI artefacts | `.github/`, `mkdocs.yml`, `requirements-dev.txt`, `pytest.ini`, listed dotfiles | **Apache-2.0** |
 | Vendored OWASP ASVS 5.0.0 requirement export | `docs/references/vendor/` | **CC BY-SA 4.0** (upstream terms, unmodified) |
 | Referenced external standards | not redistributed | **their respective licences** |
 
@@ -311,10 +312,11 @@ traceability record, not an audit result.
 ## Documentation website
 
 Built with **MkDocs** and the **Material for MkDocs** theme, with client-side search,
-generated navigation, syntax highlighting, and a reserved locale directory so future
-translations — including Persian — can be added without restructuring the English content
-tree. Markdown remains the single source of truth; no content is duplicated into
-website-only files.
+generated navigation, and syntax highlighting. File names and identifiers are
+language-neutral so a future translation — including Persian — can be added without
+restructuring the English content tree (no locale directory exists today; see
+`CONTRIBUTING.md`). Markdown remains the single source of truth; no content is duplicated
+into website-only files.
 
 ```text
 py -3 -m pip install -r requirements-dev.txt
@@ -337,16 +339,20 @@ naab-security-checklist/
 ├── NOTICE                     # Apache-2.0 notice and third-party scope
 ├── THIRD_PARTY_NOTICES.md     # external sources, licences, redistribution terms
 ├── LICENSES/                  # complete licence texts
+├── GITHUB-PUBLICATION.md      # GitHub/Pages publication guide
 ├── mkdocs.yml                 # documentation site configuration
 ├── requirements-dev.txt       # development dependencies
 ├── pytest.ini                 # test runner configuration
 ├── templates/                 # checklist, control, report and memo templates
 ├── scripts/                   # validator, link checker, build helpers
+│   └── naabcheck/             # shared validation library
 ├── tests/                     # automated tests
+│   └── fixtures/              # deliberately imperfect validator fixtures
 ├── .github/                   # issue templates, PR template, CI workflows
 └── docs/                      # documentation site source
     ├── index.md               # site home
     ├── 00-overview/           # scope, assessment model, authoring guide, roadmap
+    │   └── decisions/         # architecture decision records (ADR-001…008)
     ├── 01-governance-risk/    # 20 security domains
     ├── 02-network-security/
     │   …
@@ -412,6 +418,10 @@ py -3 -m pytest tests -q
 | `links.yml` | schedule, manual | External link liveness |
 | `docs-build.yml` | push to `main`, manual | Strict documentation build and Pages deploy |
 | `codeql.yml` | push, pull request, schedule | CodeQL analysis of the Python tooling |
+| `security.yml` | push, pull request, schedule | Secret scanning, vulnerability scanning and workflow lint (reusable workflows) |
+| `scorecard.yml` | push to `main`, schedule | OpenSSF Scorecard supply-chain analysis (public repositories) |
+| `first-interaction.yml` | issue or pull request opened | Welcome message for first-time contributors |
+| `labeler.yml` | pull request | Automatic pull-request labels from changed files |
 
 All workflows run with minimal permissions (`contents: read` by default), third-party
 actions are pinned to reviewed commit SHAs, and no pull request can execute code with
@@ -458,7 +468,7 @@ The foundation, thirteen security domains, twenty-three profiles, and seven stan
   `nist-ssdf.csv`) active.
 
 The control registry contains **1,692** registered identifiers (`1,692` Draft controls, `0`
-remaining reserved identifiers), backed by **202** verified authoritative sources (`Required`:
+remaining reserved identifiers), backed by **205** verified authoritative sources (`Required`:
 1,423 · `Recommended`: 246 · `Advanced`: 23; `Manual`: 837 · `Automated`: 732 · `Hybrid`: 123).
 Every authored control carries all eleven required fields, a verification procedure, expected
 result, evidence requirement, remediation guidance, and traceable reference. All checklists and

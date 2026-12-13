@@ -24,7 +24,7 @@ satisfies the template satisfies the validator.
 Place the file in the domain directory with a lowercase, hyphen-separated name:
 
 ```text
-docs/04-web-application-security/session-management.md
+docs/04-web-application-security/web-session-management.md
 ```
 
 Add the checklist to the domain index with its identifier and status.
@@ -180,6 +180,14 @@ checklists aggregate into one report.
 
 Use the five allowed statuses exactly: `PASS`, `FAIL`, `PARTIAL`, `NOT-TESTED`, `N/A`.
 Do not introduce alternatives such as "OK", "Passed", "Not Applicable" or "Deferred".
+
+The **Summary** metric lines beneath the recording table must agree with the table itself:
+per priority, the five counts are the numbers of rows in that priority with each status,
+and the total equals the number of controls. In a newly authored checklist every row is
+`NOT-TESTED`, so each priority's `NOT-TESTED` count equals its row count — copying the
+template's zeroed metric lines into a finished checklist is an error the validator rejects
+(`ASSESSMENT-COUNT-MISMATCH`). Every summary row must also carry a non-empty Status cell;
+use `NOT-TESTED` until the control is assessed.
 
 `N/A` requires a written justification in the finding or the note column. The justification
 must state why the requirement does not bind in the environment assessed.

@@ -135,8 +135,12 @@ or a group.
 
 ### LNX-USERS-003 Password Policy Is Enforced
 
-- **Requirement:** Passwords meet the organisation's complexity, length and age
-  requirements, and the policy is enforced by the system rather than by guidance.
+- **Requirement:** Passwords meet the organisation's length and screening
+  requirements (minimum length, breached/common-password screening, and history),
+  enforced by the system (PAM) rather than by guidance. Arbitrary character-composition
+  quotas and periodic calendar-driven expiration MUST NOT be imposed (NIST SP 800-63B-4
+  SHALL NOT clauses; see IAM-PASSWORD-003) — passwords expire on compromise evidence, not
+  by age, so accounts are not forced into predictable incrementing passwords.
 - **Security Objective:** A password that is guessed or recovered offline is not
   sufficient to obtain access.
 - **Risk:** A password policy that is documented but not enforced is a policy
@@ -150,23 +154,27 @@ or a group.
   1. Confirm the password ageing settings for each account. `chage -l <user>`
      reports the minimum age, maximum age and warning days for an account and
      requires read access to the shadow database.
-  2. Confirm the complexity settings in the PAM configuration. On distributions
-     using `pam_pwquality`, the settings are in `/etc/security/pwquality.conf`
-     and in `/etc/pam.d/`; on distributions using `pam_cracklib`, the settings
-     are in the PAM configuration files.
-  3. Confirm that the minimum password length, the complexity requirements and
-     the password history are set to the values the baseline requires.
-  4. Confirm that the maximum password age is set, and that no account is exempt.
+  2. Confirm the password-quality settings in the PAM configuration. On current
+     distributions use `pam_pwquality` (settings in `/etc/security/pwquality.conf`
+     and `/etc/pam.d/`) or `pam_passwdqc`. `pam_cracklib` was removed in Linux-PAM 1.5.0
+     and must not be specified for new deployments.
+  3. Confirm that the minimum length, breached/common-password screening, and
+     password history are set to the values the baseline requires, and that no
+     arbitrary composition quotas are configured.
+  4. Confirm that no periodic maximum-password-age expiration is imposed (accounts
+     change passwords on compromise evidence), and that no account is silently exempt
+     from the length/screening/history policy.
   5. Confirm that the policy applies to all accounts, including system accounts
      that have a password.
-- **Expected Result:** Password ageing and complexity are enforced for every
-  account.
+- **Expected Result:** Password length, screening, and history are enforced for
+  every account, without composition quotas or calendar expiration.
 - **Evidence:** The password ageing output for a sample of accounts, the PAM
   configuration, and the baseline.
-- **Remediation:** Set the ageing and complexity parameters in the PAM
-  configuration, and apply the maximum age to the existing accounts. Apply the
-  change with a rollback, because forcing a password change on every account at
-  once can lock users out.
+- **Remediation:** Set the length, screening, and history parameters in the PAM
+  configuration (`pam_pwquality`/`pam_passwdqc`), remove composition quotas and
+  periodic maximum-age settings, and apply the policy to existing accounts. Apply
+  the change with a rollback, because raising the minimum length can lock users
+  whose current passwords no longer qualify.
 - **References:** NIST SP 800-53 Rev. 5, IA-5, Authenticator Management —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-123, Section 3.5
   — <https://csrc.nist.gov/pubs/sp/800/123/final>
@@ -331,10 +339,11 @@ or a group.
 - **Priority:** Required
 - **Verification Type:** Manual
 - **Verification Procedure:**
-  1. Confirm the lockout settings in the PAM configuration. On distributions
-     using `pam_faillock`, the settings are in `/etc/security/faillock.conf` and
-     in `/etc/pam.d/`; on distributions using `pam_tally2`, the settings are in
-     the PAM configuration files.
+  1. Confirm the lockout settings in the PAM configuration. On current
+     distributions use `pam_faillock` (settings in `/etc/security/faillock.conf`
+     and in `/etc/pam.d/`). `pam_tally2` was removed in Linux-PAM 1.5.0 —
+     configurations still referencing it silently apply no lockout and must be
+     migrated.
   2. Confirm that the number of failed attempts before lockout is set to the
      value the baseline requires.
   3. Confirm that the lockout duration is set, and that it is not zero.
@@ -381,7 +390,7 @@ or a group.
 | Metric | Count |
 |---|---|
 | Total controls | 8 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 8 / 0 |
 | Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 

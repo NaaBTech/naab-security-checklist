@@ -17,11 +17,58 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  # Caller jobs declare their permissions explicitly: what a reusable
+  # workflow may do is capped by its caller. GitHub does not support
+  # `timeout-minutes` on reusable-workflow caller jobs (supported keys are
+  # only name/uses/with/secrets/strategy/needs/if/concurrency/permissions),
+  # so the upstreams' own internal timeouts (10 minutes) bound each scan.
+  # The reusable workflows themselves are pinned by full commit SHA
+  # (enforced by scripts/check-workflows.py); bump the pin deliberately,
+  # never to a floating ref such as @main. Current pin: NaaBTech/.github
+  # HEAD 2381438b (2026-12-10) — upstream has no tags, so Dependabot
+  # cannot propose this bump; check it deliberately at each review.
   secrets:
-    uses: NaaBTech/.github/.github/workflows/reusable-gitleaks.yml@8e17d76864da17c8aab885d95f6cd80323c03a1e  # main
+    uses: NaaBTech/.github/.github/workflows/reusable-gitleaks.yml@2381438b07529a8c68bff8e1c5f89acc551a493b
+    permissions:
+      contents: read
 
   vulnerabilities:
-    uses: NaaBTech/.github/.github/workflows/reusable-trivy.yml@8e17d76864da17c8aab885d95f6cd80323c03a1e  # main
+    uses: NaaBTech/.github/.github/workflows/reusable-trivy.yml@2381438b07529a8c68bff8e1c5f89acc551a493b
+    permissions:
+      contents: read
+    with:
+      # Fail the check on CRITICAL/HIGH findings instead of advising only:
+      # a scanner that can never fail the workflow provides no gate.
+      exit-code: '1'
 
   workflow_lint:
-    uses: NaaBTech/.github/.github/workflows/reusable-actionlint.yml@8e17d76864da17c8aab885d95f6cd80323c03a1e  # main
+    uses: NaaBTech/.github/.github/workflows/reusable-actionlint.yml@2381438b07529a8c68bff8e1c5f89acc551a493b
+    permissions:
+      contents: read
+
+  # Python dependencies are exact-pinned in requirements-dev.txt but their
+  # transitives resolve fresh at install time (no lockfile/hashes), so a
+  # known-vulnerable transitive would otherwise enter CI unnoticed until
+  # the next Trivy run. pip-audit over the requirements file is the gate.
+  python_dependencies:
+    name: Python dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install pip-audit
+        run: python -m pip install "pip-audit==2.10.1"
+
+      - name: Audit Python dependencies
+        run: pip-audit -r requirements-dev.txt

@@ -222,7 +222,7 @@ the agreed scope.
   sent automatically by the browser.
 - **References:** OWASP ASVS v5.0.0, V3.4.2 — <https://asvs.owasp.org/>;
   SRC-OWASP-TOP10, A01 Broken Access Control —
-  <https://top10.owasp.org/A01_2021-Broken_Access_Control/>
+  <https://top10.owasp.org/2025/>
 
 ### WEB-CORS-004 Preflight Requests Are Handled and Cached Safely
 
@@ -306,7 +306,7 @@ the agreed scope.
   any change adding authentication also reviews CORS.
 - **References:** OWASP ASVS v5.0.0, V3.4.2 — <https://asvs.owasp.org/>;
   SRC-OWASP-TOP10, A01 Broken Access Control —
-  <https://top10.owasp.org/A01_2021-Broken_Access_Control/>
+  <https://top10.owasp.org/2025/>
 
 ### WEB-CORS-006 Origin Validation Is Robust Against Bypass
 
@@ -383,7 +383,7 @@ the agreed scope.
   record the result and the tester.
 - **References:** OWASP ASVS v5.0.0, V3.4.2, V3.5.1 — <https://asvs.owasp.org/>;
   SRC-OWASP-TOP10, A05 Security Misconfiguration —
-  <https://top10.owasp.org/A05_2021-Security_Misconfiguration/>
+  <https://top10.owasp.org/2025/>
 
 ### WEB-CORS-008 The Null Origin Is Not Trusted
 
@@ -461,7 +461,7 @@ the agreed scope.
   request-derived origin values.
 - **References:** OWASP ASVS v5.0.0, V3.4.2 — <https://asvs.owasp.org/>;
   SRC-OWASP-TOP10, A05 Security Misconfiguration —
-  <https://top10.owasp.org/A05_2021-Security_Misconfiguration/>
+  <https://top10.owasp.org/2025/>
 
 ## 6. Assessment Summary
 
@@ -492,8 +492,8 @@ the agreed scope.
 | Metric | Count |
 |---|---|
 | Total controls | 9 |
-| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
-| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
+| Required — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 7 / 0 |
+| Recommended — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 2 / 0 |
 | Advanced — PASS / FAIL / PARTIAL / NOT-TESTED / N/A | 0 / 0 / 0 / 0 / 0 |
 
 **Assessor:** _To be completed during the assessment_
