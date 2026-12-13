@@ -20,11 +20,11 @@ This profile does **not** cover:
   [Kubernetes Cluster](kubernetes-cluster.md).
 - Database engine hardening, covered by
   [06 · Database Security](../06-database-security/index.md).
-- Enterprise governance, third-party vendor risk management, and data privacy
-  classification in
-  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) (planned)
-  and [11 · Data Protection & Privacy](../11-data-privacy-security/index.md)
-  (planned), whose controls are not yet authored.
+- Enterprise governance and third-party vendor risk management in
+  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) (planned), whose
+  controls are not yet authored (data privacy classification, URL/field sensitivity, and
+  schema minimization controls are drawn from
+  [11 · Data Protection & Privacy](../11-data-privacy-security/index.md)).
 
 The authoritative requirement, verification procedure, evidence, and remediation
 for each control live in its defining checklist. **This profile never restates
@@ -42,8 +42,8 @@ gateways and authorization layers interact, and in what order to verify them.
 | [12 · Cryptography & Secrets Management](../12-cryptography-secrets/index.md) | Authored | TLS protocol baseline and Encrypted Client Hello adoption (`CRY-TLS`). |
 | [13 · Logging, Monitoring & SIEM](../13-logging-monitoring/index.md) | Authored | Credential/token redaction in logs and alert enrichment (`LOG-SECURITY`, `LOG-ALERTS`). |
 | [15 · Incident Response](../15-incident-response/index.md) | Authored | Automated SOAR containment playbooks with human approval gates (`IR-CONTAINMENT`). |
+| [11 · Data Protection & Privacy](../11-data-privacy-security/index.md) | Authored | API URL query sensitivity prohibition, DTO field masking, and schema-level data minimization. |
 | [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned | API governance, third-party consumer agreements, and risk acceptance (controls not yet authored). |
-| [11 · Data Protection & Privacy](../11-data-privacy-security/index.md) | Planned | Data classification and personal data minimization in API payloads (controls not yet authored). |
 
 ## Required baseline controls
 
@@ -64,6 +64,9 @@ gateways and authorization layers interact, and in what order to verify them.
 | [`API-OAUTH2-001`](../05-api-web-services-security/oauth2-security.md) | Enforce PKCE for OAuth 2.0 Authorization Code flows | Reject authorization code requests from public/mobile clients lacking `S256` PKCE. |
 | [`API-VERSION-001`](../05-api-web-services-security/api-versioning-deprecation.md) | Maintain an explicit immutable API versioning strategy | Version endpoints cleanly and retire deprecated versions to prevent zombie APIs. |
 | [`CRY-TLS-001`](../12-cryptography-secrets/tls-configuration.md) | Enforce the organizational TLS baseline | Require TLS 1.2/1.3 across public listeners and disable plaintext HTTP APIs. |
+| [`DPB-SENSITIVE-002`](../11-data-privacy-security/sensitive-data-protection.md) | Prohibit sensitive data in URLs and query strings | Require bearer tokens, API keys, and PII to travel in headers or request bodies rather than query strings. |
+| [`DPB-MASKING-001`](../11-data-privacy-security/data-masking.md) | Mask and minimize sensitive fields in API responses | Enforce explicit response DTO schemas that omit or mask sensitive fields not required by the caller. |
+| [`DPB-DESIGN-002`](../11-data-privacy-security/privacy-by-design.md) | Minimize personal data across schemas and telemetry | Strip unnecessary personal attributes at API schema and telemetry layers before storage or forwarding. |
 | [`LOG-SECURITY-005`](../13-logging-monitoring/security-logging.md) | Redact credentials and tokens from logs | Scrub `Authorization` headers, API keys, and PII before central log shipping. |
 
 ## Recommended additional controls
@@ -172,6 +175,12 @@ outbound event callbacks.
   constraints and confidential client authentication.
 - [`IAM-ABAC`](../10-identity-access-security/attribute-based-access-control.md)
   — multi-hop subject identity preservation.
+- [`DPB-SENSITIVE`](../11-data-privacy-security/sensitive-data-protection.md) — URL and
+  query-string sensitive data prohibition.
+- [`DPB-MASKING`](../11-data-privacy-security/data-masking.md) — API response masking
+  and field minimization.
+- [`DPB-DESIGN`](../11-data-privacy-security/privacy-by-design.md) — schema and API
+  contract data minimization.
 - [`CRY-TLS`](../12-cryptography-secrets/tls-configuration.md) — organizational
   TLS baseline and ECH adoption.
 - [`LOG-SECURITY`](../13-logging-monitoring/security-logging.md) — structured

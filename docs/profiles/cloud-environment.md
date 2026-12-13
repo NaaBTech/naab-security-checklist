@@ -22,10 +22,11 @@ This profile does **not** cover:
   [Windows Production Server](windows-production-server.md).
 - Kubernetes cluster and container runtime orchestration internals (`08`), or database
   engine controls (`production-database.md`).
-- Organisational risk governance (`01`), data privacy residency/PII law (`11`) and
-  cloud provider physical datacentre facilities (`19`, owned by the CSP under the shared
-  responsibility model), which belong to planned domains whose checklists are not yet
-  authored.
+- Organisational risk governance (`01`) and cloud provider physical datacentre facilities
+  (`19`, owned by the CSP under the shared responsibility model), which belong to planned
+  domains whose checklists are not yet authored (legal compliance interpretation under privacy
+  laws sits outside this technical profile, while privacy engineering controls are drawn
+  from Domain `11`).
 
 Requirements live in their defining checklists across the authored domains. **This
 profile never restates control text.** It links back to each authoritative control and
@@ -38,12 +39,12 @@ coordinates multi-domain cloud governance, workload identity, telemetry and cont
 | 07 · Cloud Security | Authored | Landing zones, SCPs, federated cloud IAM, VPC/VNet isolation, IMDSv2, storage, CMEK and logging. |
 | 09 · DevSecOps Security | Authored | Static IaC scanning, drift detection and policy-as-code guardrails. |
 | 10 · Identity & Access Management | Authored | Workload identity federation and sender-constrained OAuth/OIDC tokens. |
+| 11 · Data Protection & Privacy | Authored | Formal data classification, cryptographic cloud volume erasure, and tenant decommissioning sanitization. |
 | 12 · Cryptography & Secrets | Authored | Dual-control split knowledge for root KMS/master key ceremonies. |
 | 13 · Logging, Monitoring & SIEM | Authored | Threat intelligence enrichment across ingested cloud telemetry. |
 | 14 · Backup & Disaster Recovery | Authored | Logically air-gapped vaults and multi-provider/multi-region vault diversity. |
 | 15 · Incident Response | Authored | Cloud control-plane lockdown and cross-domain incident linking. |
 | 01 · Governance & Risk | Planned | Cloud exception governance and vendor risk acceptance tracking. |
-| 11 · Data Privacy & Security | Planned | Cross-border data residency, GDPR/DPA mapping and PII classification. |
 | 19 · Physical Security | Planned | CSP physical facility attestation consumed via shared responsibility reviews. |
 
 ## Required baseline controls
@@ -64,6 +65,8 @@ coordinates multi-domain cloud governance, workload identity, telemetry and cont
 | [`CLD-EXPOSURE-004`](../07-cloud-security/cloud-resource-exposure.md) | 07 · `CLD-EXPOSURE` | Continuously detect unauthenticated public storage | Monitor CSPM and asset inventories for public buckets, snapshots or unauthenticated endpoints. |
 | [`DEV-IAC-001`](../09-devsecops-security/infrastructure-as-code-security.md) | 09 · `DEV-IAC` | Run static security scanning on IaC templates | Gate Terraform, Bicep or CloudFormation merges on policy checks before `apply` reaches the cloud. |
 | [`IAM-MACHINE-001`](../10-identity-access-security/machine-identities.md) | 10 · `IAM-MACHINE` | Eliminate static machine secrets via federation | Bind CI/CD pipelines and cross-cloud workloads via short-lived OIDC tokens instead of stored keys. |
+| [`DPB-CLASS-001`](../11-data-privacy-security/data-classification.md) | 11 · `DPB-CLASS` | Establish formal data classification taxonomy and handling matrix | Classify cloud storage buckets, volumes, and PII datasets into sensitivity tiers enforcing handling rules. |
+| [`DPB-DISPOSAL-002`](../11-data-privacy-security/secure-data-disposal.md) | 11 · `DPB-DISPOSAL` | Verify cryptographic erasure for cloud volumes and managed DBs | Confirm KMS key destruction and snapshot purging eliminate recovery paths when cloud storage retires. |
 | [`BDR-IMMUTABLE-002`](../14-backup-disaster-recovery/immutable-and-offline-backups.md) | 14 · `BDR-IMMUTABLE` | Isolate backup vaults in logically air-gapped accounts | Store cloud snapshots and object backups in a separate vault account with WORM locks. |
 | [`IR-CONTAINMENT-004`](../15-incident-response/incident-containment.md) | 15 · `IR-CONTAINMENT` | Lock down cloud control plane and quarantine keys | Pre-stage IAM deny-all quarantine policies, session revocation and KMS key disable runbooks. |
 
@@ -78,6 +81,7 @@ coordinates multi-domain cloud governance, workload identity, telemetry and cont
 | [`CLD-BACKUP-007`](../07-cloud-security/cloud-backup-recovery.md) | 07 · `CLD-BACKUP` | Automate DR orchestration and IaC failover | Codify multi-region VPC, DNS and backup restore steps to meet recovery objectives reproducibly. |
 | [`DEV-IAC-004`](../09-devsecops-security/infrastructure-as-code-security.md) | 09 · `DEV-IAC` | Run automated IaC drift detection | Reconcile live cloud state against Git IaC state continuously to catch console hotfixes. |
 | [`DEV-IAC-005`](../09-devsecops-security/infrastructure-as-code-security.md) | 09 · `DEV-IAC` | Enforce Policy as Code across cloud deployments | Validate OPA/Sentinel/Checkov policies on deployment plans before provisioning resources. |
+| [`DPB-DISPOSAL-005`](../11-data-privacy-security/secure-data-disposal.md) | 11 · `DPB-DISPOSAL` | Verify processor and cloud tenant decommissioning sanitization | Obtain contractual and technical sanitization verification when retiring SaaS or cloud sub-tenants. |
 | [`LOG-MONITORING-005`](../13-logging-monitoring/security-monitoring.md) | 13 · `LOG-MONITORING` | Enrich cloud telemetry with threat intelligence | Correlate VPC Flow Logs, DNS logs and IAM API calls against known malicious ASNs and IOCs. |
 
 ## Advanced controls
@@ -159,6 +163,10 @@ snapshots survive a compromised workload account.
   workload identities.
 - [`IAM-SSO`](../10-identity-access-security/single-sign-on.md) — sender-constrained
   tokens.
+- [`DPB-CLASS`](../11-data-privacy-security/data-classification.md) — formal data
+  classification taxonomy and handling matrix.
+- [`DPB-DISPOSAL`](../11-data-privacy-security/secure-data-disposal.md) — cloud volume
+  cryptographic erasure and tenant decommissioning verification.
 - [`CRY-KM`](../12-cryptography-secrets/encryption-key-management.md) — split-knowledge
   master key governance.
 - [`LOG-MONITORING`](../13-logging-monitoring/security-monitoring.md) — threat-intel

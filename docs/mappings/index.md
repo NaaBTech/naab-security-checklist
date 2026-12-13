@@ -21,12 +21,12 @@ not a claim of equivalence.
 
 | File | External standard | Version | Rows | State |
 |---|---|---|---|---|
-| [`owasp-asvs.csv`](owasp-asvs.csv) | OWASP Application Security Verification Standard | v5.0.0 | 76 | Domains 02, 04, 05, 10, 12–14 |
+| [`owasp-asvs.csv`](owasp-asvs.csv) | OWASP Application Security Verification Standard | v5.0.0 | 86 | Domains 02, 04, 05, 10–14 |
 | [`owasp-top10.csv`](owasp-top10.csv) | OWASP Top 10 | 2025 | 49 | Domains 02, 04, 05, 09, 10, 12, 13 |
 | [`owasp-api-top10.csv`](owasp-api-top10.csv) | OWASP API Security Top 10 | 2023 | 43 | Domain 05 |
 | [`owasp-wstg.csv`](owasp-wstg.csv) | OWASP Web Security Testing Guide | v4.2 | 20 | Domains 02, 04 |
-| [`nist-csf.csv`](nist-csf.csv) | NIST Cybersecurity Framework | 2.0 | 85 | Domains 02–04, 06–10, 12–15 |
-| [`nist-sp-800-53.csv`](nist-sp-800-53.csv) | NIST SP 800-53 | Rev. 5, Release 5.2.0 | 130 | Domains 02–04, 06–10, 12–15 |
+| [`nist-csf.csv`](nist-csf.csv) | NIST Cybersecurity Framework | 2.0 | 95 | Domains 02–04, 06–15 |
+| [`nist-sp-800-53.csv`](nist-sp-800-53.csv) | NIST SP 800-53 | Rev. 5, Release 5.2.0 | 140 | Domains 02–04, 06–15 |
 | [`nist-ssdf.csv`](nist-ssdf.csv) | NIST SP 800-218 Secure Software Development Framework | 1.1 | 21 | Domain 09 |
 | `owasp-masvs.csv` | OWASP Mobile Application Security Verification Standard | v2.1.0 | — | Planned (awaits Domain 18) |
 | `cis-controls.csv` | CIS Critical Security Controls | v8.1 | — | Planned |
@@ -34,7 +34,7 @@ not a claim of equivalence.
 
 A mapping file is created **when the controls it references exist**. A file written before
 its internal controls were authored would contain rows pointing at nothing, which the
-validator rejects. The seven active mapping files (**424 traceability rows total**) cover
+validator rejects. The seven active mapping files (**454 traceability rows total**) cover
 representative baselines across the thirteen authored security domains (`02`–`10`, `12`–`15`);
 the MASVS mapping will follow with Domain 18 (Mobile Security) and CIS safeguard identifier tables
 await member-gated verification.

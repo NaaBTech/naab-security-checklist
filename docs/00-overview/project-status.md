@@ -20,13 +20,14 @@
 | 08 — Container & Orchestration Security | Draft / Authoring Complete | 17 | 0 | 17 | 119 |
 | 09 — DevSecOps & Software Development Security | Draft / Authoring Complete | 17 | 0 | 17 | 119 |
 | 10 — Identity & Access Management | Draft / Authoring Complete | 12 | 0 | 12 | 72 |
+| 11 — Data Protection & Privacy | Draft / Authoring Complete | 10 | 0 | 10 | 60 |
 | 12 — Cryptography & Secrets Management | Draft / Authoring Complete | 10 | 0 | 10 | 60 |
 | 13 — Logging, Monitoring & SIEM | Draft / Authoring Complete | 12 | 0 | 12 | 72 |
 | 14 — Backup, Recovery & Disaster Recovery | Draft / Authoring Complete | 11 | 0 | 11 | 66 |
 | 15 — Incident Response | Draft / Authoring Complete | 12 | 0 | 12 | 72 |
 | Environment profiles in `docs/profiles/` (Cisco technology profile counted under Domain 02) | Draft / Authoring Complete | 0 | 13 | 13 | — |
-| Remaining domains (01, 11, 16–20) | Planned | 0 | 0 | 0 | 0 |
-| **Total** | | **225** | **23** | **248** | **1692** |
+| Remaining domains (01, 16–20) | Planned | 0 | 0 | 0 | 0 |
+| **Total** | | **235** | **23** | **258** | **1752** |
 
 All authored domains and profiles are at `Draft / Authoring Complete`. None are `Published`.
 Independent technical review is required before publication, and the repository remains
@@ -34,31 +35,31 @@ private (`0.10.0-draft`) until remaining planned domains and reviews conclude.
 
 ## Registry
 
-- Defined controls: 1692 (`Required`: 1423 · `Recommended`: 246 · `Advanced`: 23)
-- Verification types: `Manual`: 837 · `Automated`: 732 · `Hybrid`: 123
+- Defined controls: 1752 (`Required`: 1463 · `Recommended`: 265 · `Advanced`: 24)
+- Verification types: `Manual`: 864 · `Automated`: 744 · `Hybrid`: 144
 - Reserved identifiers: 0 (`IAM-MFA-001` promoted)
-- Total registered: 1692
+- Total registered: 1752
 - Duplicate IDs: 0
 - Retired IDs: 0
 
-## Validation Status (last run: 2026-12-11)
+## Validation Status (last run: 2026-12-13)
 
 | Check | Result |
 |---|---|
-| `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings; 311 docs) |
+| `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings; 321 docs) |
 | `pytest` | 244 passed |
-| Markdown lint | 0 issues (304 applicable files) |
-| Internal links | 2356 resolve |
-| Registry consistency | 1692 defined / 1692 registered, consistent; 205 sources synced |
-| Navigation | 289 documents consistent |
+| Markdown lint | 0 issues (314 applicable files) |
+| Internal links | 2434 resolve |
+| Registry consistency | 1752 defined / 1752 registered, consistent; 210 sources synced |
+| Navigation | 299 documents consistent |
 | Workflows | valid |
 | `mkdocs build --strict` | built successfully |
 
 ## Known Limitations
 
-- Seven security domains remain `Planned`: `01` (GRC), `11` (Data Protection & Privacy),
-  `16` (Email/DNS), `17` (Endpoint), `18` (Mobile), `19` (Physical), `20` (AI Security).
-- Standards mapping CSVs cover representative baselines (`424` rows across 7 files);
+- Six security domains remain `Planned`: `01` (GRC), `16` (Email/DNS),
+  `17` (Endpoint), `18` (Mobile), `19` (Physical), `20` (AI Security).
+- Standards mapping CSVs cover representative baselines (`454` rows across 7 files);
   `owasp-masvs.csv` awaits Domain 18 and `cis-controls.csv` / `cis-benchmarks.csv` await CIS
   safeguard verification.
 - Direct Python dependencies are exact-pinned in `requirements-dev.txt`, but transitives
@@ -73,9 +74,8 @@ private (`0.10.0-draft`) until remaining planned domains and reviews conclude.
 
 ## Recommended Next Task
 
-Phase 3 (continued): Domain 11 — Data Protection & Privacy (`11-data-privacy-security/`),
-followed by Domains `16`–`20`, Domain `01`, and independent technical review of Domains `02`–`10`
-and `12`–`15`.
+Phase 3 (continued): Domain 16 — Email, DNS & Domain Security (`16-email-dns-domain-security/`),
+followed by Domains `17`–`20`, Domain `01`, and independent technical review of Domains `02`–`15`.
 
 ## Key Files
 

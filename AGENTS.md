@@ -31,7 +31,7 @@ docs/           Documentation and checklists
   08-container-orchestration-security/ Domain 08 (17 checklists, 119 controls)
   09-devsecops-security/ Domain 09 (17 checklists, 119 controls)
   10-identity-access-security/ Domain 10 (12 checklists, 72 controls)
-  11-data-privacy-security/ (planned)
+  11-data-privacy-security/ Domain 11 (10 checklists, 60 controls)
   12-cryptography-secrets/ Domain 12 (10 checklists, 60 controls)
   13-logging-monitoring/ Domain 13 (12 checklists, 72 controls)
   14-backup-disaster-recovery/ Domain 14 (11 checklists, 66 controls)
@@ -124,14 +124,14 @@ python3 scripts/check-workflows.py
 10. Request approval before major architectural changes.
 11. Never assume previous conversation context is available.
 12. Domains 04 and 05 are complete. Present a completion report before starting
-    each subsequent domain (next: Domain 11).
+    each subsequent domain (next: Domain 16).
 
 ## Current State
 
 - **Branch:** `main`
-- **Domains complete:** 02, 03, 04, 05, 06, 07, 08, 09, 10, 12, 13, 14, 15 (all at Draft/Authoring Complete)
-- **Domain in progress:** None (Domains 10, 12–15 complete)
-- **Total security documents:** 248 (225 checklists + 23 profiles: 13 environment, 10 technology)
-- **Total controls:** 1692 defined (1692 registered in append-only registry)
+- **Domains complete:** 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15 (all at Draft/Authoring Complete)
+- **Domain in progress:** None (Domains 10–15 complete)
+- **Total security documents:** 258 (235 checklists + 23 profiles: 13 environment, 10 technology)
+- **Total controls:** 1752 defined (1752 registered in append-only registry)
 - **Reserved identifiers:** 0
-- **Next task:** Phase 3 (continued) — Domain 11: Data Protection & Privacy
+- **Next task:** Phase 3 (continued) — Domain 16: Email, DNS & Domain Security

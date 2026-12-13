@@ -10,6 +10,20 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ## [Unreleased]
 
+### Added
+
+- **Domain 11 — Data Protection & Privacy (`Draft / Authoring Complete`):** Authored 10
+  checklists totaling 60 verifiable controls (`DPB-CLASS`, `DPB-DLP`, `DPB-SENSITIVE`,
+  `DPB-PRIVACY`, `DPB-RETENTION`, `DPB-DISPOSAL`, `DPB-MASKING`, `DPB-ANON`, `DPB-DESIGN`,
+  `DPB-PIA`), registered 5 new authoritative sources (`SRC-NIST-PRIVACY` for NIST Privacy
+  Framework v1.1 CSWP 40, `SRC-NIST-SP800-122`, `SRC-NIST-IR8062`, `SRC-NIST-SP800-226`, and
+  `SRC-EU-GDPR` bringing sources to 210), added 30 Domain 11 mapping rows across
+  `owasp-asvs.csv`, `nist-csf.csv`, and `nist-sp-800-53.csv` (454 mapping rows total), and
+  integrated Domain 11 controls across 5 composite environment profiles (`cloud-environment`,
+  `internet-facing-web-application`, `production-database`, `public-api-service`, and
+  `saas-multi-tenant-platform`), bringing repository totals to 235 checklists, 23 profiles,
+  258 security documents, and 1,752 defined and registered controls (`0` Reserved).
+
 ### Fixed
 
 - **Deep audit remediation (validator, registry builder, CI and content).** Hardened the

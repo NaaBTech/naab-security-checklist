@@ -80,6 +80,10 @@ canonical URL and its license.
 | [NIST SP 800-88 Guidelines for Media Sanitization](https://csrc.nist.gov/pubs/sp/800/88/r2/final) | Rev. 2 | 2025-09 | 2026-12-07 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-86 Guide to Integrating Forensic Techniques into Incident Response](https://csrc.nist.gov/pubs/sp/800/86/final) | — | 2006-08 | 2026-12-07 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-101 Guidelines on Mobile Device Forensics](https://csrc.nist.gov/pubs/sp/800/101/r1/final) | Rev. 1 | 2014-05 | 2026-12-07 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST Privacy Framework](https://csrc.nist.gov/pubs/cswp/40/nist-privacy-framework-11/final) | 1.1 | 2026-12-08 | 2026-12-13 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-122 Guide to Protecting the Confidentiality of Personally Identifiable Information (PII)](https://csrc.nist.gov/pubs/sp/800/122/final) | — | 2010-04 | 2026-12-13 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NISTIR 8062 An Introduction to Privacy Engineering and Risk Management in Federal Systems](https://csrc.nist.gov/pubs/ir/8062/final) | — | 2017-01 | 2026-12-13 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-226 Guidelines for Evaluating Differential Privacy Guarantees](https://csrc.nist.gov/pubs/sp/800/226/final) | — | 2025-03 | 2026-12-13 | `stable` | US-GOV-PUBLIC-DOMAIN |
 
 ## Center for Internet Security (CIS)
 
@@ -268,6 +272,12 @@ canonical URL and its license.
 | [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring VLAN Trunks, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_vlan_trunks.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
 | [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring Private VLANs, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_private_vlans.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
 
+## Statutory and Regulatory Texts (Reference Only)
+
+| Source | Version | Published | Verified | Status | Licence |
+|---|---|---|---|---|---|
+| [Regulation (EU) 2016/679 (General Data Protection Regulation)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679) | — | 2016-05-04 | 2026-12-13 | `stable` | EUR-LEX-PUBLIC-TEXT |
+
 ## Other registered sources
 
 | Source | Version | Published | Verified | Status | Licence |
@@ -288,4 +298,4 @@ canonical URL and its license.
 - CIS Benchmarks are product- and date-specific. No benchmark version number is asserted
   anywhere in this repository unless it was verified on the CIS site at authoring time.
 
-*205 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
+*210 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*

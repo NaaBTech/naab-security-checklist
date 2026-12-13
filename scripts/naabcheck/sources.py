@@ -72,6 +72,10 @@ PUBLISHER_GROUPS = (
             "NIST SP 800-88 Guidelines for Media Sanitization",
             "NIST SP 800-86 Guide to Integrating Forensic Techniques into Incident Response",
             "NIST SP 800-101 Guidelines on Mobile Device Forensics",
+            "NIST Privacy Framework",
+            "NIST SP 800-122 Guide to Protecting the Confidentiality of Personally Identifiable Information (PII)",
+            "NISTIR 8062 An Introduction to Privacy Engineering and Risk Management in Federal Systems",
+            "NIST SP 800-226 Guidelines for Evaluating Differential Privacy Guarantees",
         ),
     ),
     (
@@ -259,6 +263,12 @@ PUBLISHER_GROUPS = (
             "Cisco Catalyst 9300 VLAN Configuration Guide, Configuring VLANs, Cisco IOS XE Dublin 17.12.x",
             "Cisco Catalyst 9300 VLAN Configuration Guide, Configuring VLAN Trunks, Cisco IOS XE Dublin 17.12.x",
             "Cisco Catalyst 9300 VLAN Configuration Guide, Configuring Private VLANs, Cisco IOS XE Dublin 17.12.x",
+        ),
+    ),
+    (
+        "Statutory and Regulatory Texts (Reference Only)",
+        (
+            "Regulation (EU) 2016/679 (General Data Protection Regulation)",
         ),
     ),
 )

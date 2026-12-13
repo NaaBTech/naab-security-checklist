@@ -346,6 +346,16 @@ nav:
       - User Lifecycle Management Checklist: 10-identity-access-security/user-lifecycle-management.md
   - 11 · Data Protection & Privacy:
       - Overview: 11-data-privacy-security/index.md
+      - Data Anonymization and Pseudonymization Checklist: 11-data-privacy-security/data-anonymization-and-pseudonymization.md
+      - Data Classification Checklist: 11-data-privacy-security/data-classification.md
+      - Data Loss Prevention Checklist: 11-data-privacy-security/data-loss-prevention.md
+      - Data Masking Checklist: 11-data-privacy-security/data-masking.md
+      - Data Retention Checklist: 11-data-privacy-security/data-retention.md
+      - Personal Data Protection Checklist: 11-data-privacy-security/personal-data-protection.md
+      - Privacy by Design Checklist: 11-data-privacy-security/privacy-by-design.md
+      - Privacy Impact Assessment Checklist: 11-data-privacy-security/privacy-impact-assessment.md
+      - Secure Data Disposal Checklist: 11-data-privacy-security/secure-data-disposal.md
+      - Sensitive Data Protection Checklist: 11-data-privacy-security/sensitive-data-protection.md
   - 12 · Cryptography & Secrets Management:
       - Overview: 12-cryptography-secrets/index.md
       - Certificate Management Checklist: 12-cryptography-secrets/certificate-management.md

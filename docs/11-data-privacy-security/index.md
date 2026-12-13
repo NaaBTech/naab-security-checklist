@@ -1,81 +1,83 @@
----
-title: 11 Data Protection and Privacy
----
-
 # 11 · Data Protection & Privacy
 
-**Status:** Planned
+**Status:** Draft
 
 ## Scope
 
-This domain covers how data is understood, handled, protected, retained and disposed of:
-classification, loss prevention, protection of sensitive data, personal data protection,
-retention, secure disposal, masking, anonymisation and pseudonymisation, privacy by design
-and privacy impact assessment.
+This domain defines verifiable security and privacy engineering controls across the full data
+lifecycle: formal classification, data loss prevention (DLP), sensitive and personal data
+safeguards, retention, media sanitization, masking, anonymization, privacy by design, and
+Privacy Impact Assessments (PIAs). All 10 checklists are authored at `Draft / Authoring Complete`
+and await independent technical review before publication.
 
-The domain covers the *data* rather than the *system*. A control here states a property of
-the data — that it is classified, minimised, masked at the point of presentation, retained
-for a defined period and irreversibly destroyed at the end of that period — and identifies
-where it must be enforced.
+Specifically, Domain 11 covers:
 
-It does **not** cover the encryption mechanisms themselves, which are
-[12 · Cryptography & Secrets Management](../12-cryptography-secrets/index.md), nor the
-storage platforms, which are [06 · Database Security](../06-database-security/index.md) and
-[07 · Cloud Security](../07-cloud-security/index.md).
+- Formal data sensitivity taxonomies, authoritative discovery inventories, and labelling gates
+- Network, SaaS, endpoint, shadow AI, and bulk-export Data Loss Prevention controls
+- Technical protection levels for URLs, proxy/client caches, trackers, file metadata, and logs
+- Personal data processing records, purpose/consent enforcement, DSR workflows, and transfers
+- Automated retention schedules, tamper-resistant legal holds, and purge verification sweeps
+- NIST SP 800-88 Rev. 2 Clear, Purge, and Destroy media sanitization and cryptographic erasure
+- Dynamic, deterministic, and irreversible static masking before non-production environment use
+- Cryptographic pseudonymization, k-anonymity/re-identification risk testing, and DP evaluation
+- Privacy-by-design defaults, schema minimization, unlinkability, and AI training privacy gates
+- Mandatory PIA/DPIA trigger thresholds, data flow mapping, scoring, and mitigation tracking
 
 ## Planned Checklists
 
-| Checklist | Checklist ID | Status |
-|---|---|---|
-| Data Classification | `DPB-CLASS` | Planned |
-| Data Loss Prevention | `DPB-DLP` | Planned |
-| Sensitive Data Protection | `DPB-SENSITIVE` | Planned |
-| Personal Data Protection | `DPB-PRIVACY` | Planned |
-| Data Retention | `DPB-RETENTION` | Planned |
-| Secure Data Disposal | `DPB-DISPOSAL` | Planned |
-| Data Masking | `DPB-MASKING` | Planned |
-| Data Anonymization and Pseudonymization | `DPB-ANON` | Planned |
-| Privacy by Design | `DPB-DESIGN` | Planned |
-| Privacy Impact Assessment | `DPB-PIA` | Planned |
+| ID | Topic | Status | Review State | Controls | Checklist |
+|---|---|---|---|---:|---|
+| `DPB-CLASS` | Data Classification | Draft | Authoring Complete | 6 | [View](data-classification.md) |
+| `DPB-DLP` | Data Loss Prevention | Draft | Authoring Complete | 6 | [View](data-loss-prevention.md) |
+| `DPB-SENSITIVE` | Sensitive Data Protection | Draft | Authoring Complete | 7 | [View](sensitive-data-protection.md) |
+| `DPB-PRIVACY` | Personal Data Protection | Draft | Authoring Complete | 6 | [View](personal-data-protection.md) |
+| `DPB-RETENTION` | Data Retention | Draft | Authoring Complete | 6 | [View](data-retention.md) |
+| `DPB-DISPOSAL` | Secure Data Disposal | Draft | Authoring Complete | 6 | [View](secure-data-disposal.md) |
+| `DPB-MASKING` | Data Masking | Draft | Authoring Complete | 6 | [View](data-masking.md) |
+| `DPB-ANON` | Anonymization & Pseudonymization | Draft | Authoring Complete | 6 | [View](data-anonymization-and-pseudonymization.md) |
+| `DPB-DESIGN` | Privacy by Design | Draft | Authoring Complete | 6 | [View](privacy-by-design.md) |
+| `DPB-PIA` | Privacy Impact Assessment | Draft | Authoring Complete | 5 | [View](privacy-impact-assessment.md) |
+
+### Summary & Quick Navigation
+
+- **Domain coverage:** 10 security documents · 60 controls
+- **Priority breakdown:** `Required`: 40 · `Recommended`: 19 · `Advanced`: 1
+- **Verification breakdown:** `Manual`: 27 · `Automated`: 12 · `Hybrid`: 21
+- **Profiles:** [Web App](../profiles/internet-facing-web-application.md),
+  [Public API](../profiles/public-api-service.md),
+  [SaaS Multi-Tenant](../profiles/saas-multi-tenant-platform.md),
+  [Cloud](../profiles/cloud-environment.md),
+  [Production Database](../profiles/production-database.md)
+- **Mappings:** [OWASP ASVS](../mappings/owasp-asvs.csv),
+  [NIST SP 800-53](../mappings/nist-sp-800-53.csv),
+  [NIST CSF 2.0](../mappings/nist-csf.csv)
 
 ## Relevant Standards
 
-| Source | Version | Relevance |
+| Standard | Version | Scope |
 |---|---|---|
-| NIST Privacy Framework | 1.0 | Privacy risk assessment and the Govern, Identify, Control, Communicate, Protect-Person data functions. |
-| NIST SP 800-53 Rev. 5 | Release 5.2.0 | PII Processing and Transparency (PT) and Media Protection (MP) families. |
-| NIST SP 800-88 | Rev. 2 (2025) | Guidelines for Media Sanitization — the basis for the secure disposal checklist. |
-| NIST Privacy Engineering Program | — | Risk model for privacy-relevant data flows. |
-| OWASP ASVS | v5.0.0 | V14 Data Protection and V13.4 Unintended Information Leakage. |
-| OWASP Cheat Sheet Series | — | User Privacy Protection, Logging, Cryptographic Storage and Data Masking cheat sheets. |
-| CIS Controls | v8.1 | Data loss prevention, data retention and destruction safeguards. |
-| ISO/IEC 27701 | — | Referenced for the privacy information management context; confirm the current edition at authoring time. |
-| GDPR / applicable privacy legislation | — | Jurisdiction-specific obligations are referenced by name and are **not** restated or paraphrased here. |
+| NIST Privacy Framework | v1.1 (CSWP 40, Dec 2026) | Organizational privacy risk and data governance. |
+| ISO/IEC 27701 | 2025 | Privacy Information Management System (PIMS) baseline. |
+| NIST SP 800-122 | Apr 2010 | Guide to Protecting Confidentiality of PII. |
+| NISTIR 8062 | Jan 2017 | Privacy engineering objectives (predictability, manageability, disassociability). |
+| NIST SP 800-226 | Mar 2025 | Guidelines for Evaluating Differential Privacy Guarantees. |
+| NIST SP 800-88 | Rev. 2 (Sep 2025) | Media sanitization (Clear, Purge, Destroy) and cryptographic erase. |
+| Regulation (EU) 2016/679 (GDPR) | 2016 | Technical safeguard capabilities (not legal advice). |
+| OWASP ASVS | v5.0.0 | Data protection documentation, caching, and privacy controls (`V14`). |
+| NIST SP 800-53 | Rev. 5 (Rel. 5.2.0) | Security and privacy controls (`PT`, `RA-8`, `MP-6`, `SI-12`). |
 
 ## Development Notes
 
-- **Jurisdiction-specific law is referenced, not reproduced.** The checklists state the
-  control outcome and cite the applicable regulation by name. Legal text is never copied,
-  and the checklists are explicitly not legal advice.
-- **Anonymisation and pseudonymisation are distinguished.** Pseudonymisation keeps the data
-  linkable and is therefore a security control with a residual re-identification risk;
-  anonymisation intends to make re-identification infeasible. The controls state the
-  threat model each one does and does not address.
-- **Retention is a security control.** Over-retention expands the blast radius of a breach.
-  The retention checklist requires a defined period, an enforced deletion mechanism, and
-  evidence that deletion actually runs.
-- **De-identification is verified, not asserted.** The verification procedure for masking
-  and anonymisation requires demonstrating that the released dataset does not permit
-  re-identification for the stated adversary, rather than relying on the transformation
-  having been applied.
+- Every checklist in Domain 11 uses the project's canonical 11-field control structure with
+  authoritative references verified in [source-registry.md](../references/source-registry.md).
+- Technical safeguards for GDPR, NIST Privacy Framework v1.1, and ISO/IEC 27701:2025 are framed
+  as verifiable engineering capabilities rather than legal compliance determinations.
+- Cryptographic primitives, database-native TDE/RLS, IAM consent scopes, and backup vault
+  immutability cross-reference Domains `06`, `10`, `12`, and `14` to avoid duplicating controls.
 
 ## Related Domains
 
-- [06 · Database Security](../06-database-security/index.md) — sensitive data protection at
-  the data layer.
-- [12 · Cryptography & Secrets Management](../12-cryptography-secrets/index.md) —
-  cryptographic protection of data at rest and in transit.
-- [14 · Backup, Recovery & Disaster Recovery](../14-backup-disaster-recovery/index.md) —
-  retention and disposal of backup media.
-- [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) — risk assessment
-  that consumes the privacy impact assessment.
+- [06 · Database Security](../06-database-security/index.md) — database-native encryption, RLS, and masking
+- [10 · Identity & Access Security](../10-identity-access-security/index.md) — consent scopes and access governance
+- [12 · Cryptography & Secrets Management](../12-cryptography-secrets/index.md) — cryptographic algorithms and key custody
+- [14 · Backup & Disaster Recovery](../14-backup-disaster-recovery/index.md) — backup vault retention and sanitization

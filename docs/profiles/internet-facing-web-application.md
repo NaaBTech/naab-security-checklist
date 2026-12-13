@@ -22,10 +22,10 @@ This profile does **not** cover:
   [07 · Cloud Security](../07-cloud-security/index.md) and
   [Kubernetes Cluster](kubernetes-cluster.md).
 - Enterprise governance, policy, and risk acceptance workflows in
-  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) (planned)
-  and personal data privacy obligations in
-  [11 · Data Protection & Privacy](../11-data-privacy-security/index.md)
-  (planned), whose controls are not yet authored.
+  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) (planned), whose
+  controls are not yet authored (broad GDPR/privacy legal governance sits outside this
+  technical profile, while technical sensitive-data and masking controls are drawn from
+  [11 · Data Protection & Privacy](../11-data-privacy-security/index.md)).
 
 The authoritative requirement, verification procedure, evidence, and remediation
 for each control live in its defining checklist. **This profile never restates
@@ -43,8 +43,8 @@ application, how they fit together at runtime, and in what order to verify them.
 | [12 · Cryptography & Secrets Management](../12-cryptography-secrets/index.md) | Authored | Secrets vaulting, credential peppering, and modern TLS privacy extensions (`CRY-*`). |
 | [13 · Logging, Monitoring & SIEM](../13-logging-monitoring/index.md) | Authored | Centralized tamper-resistant logging and threat coverage mapping (`LOG-CENTRAL`, `LOG-DETECTION`). |
 | [15 · Incident Response](../15-incident-response/index.md) | Authored | Threat intelligence matching and anomaly hunting for exposed web tiers (`IR-DETECTION`). |
+| [11 · Data Protection & Privacy](../11-data-privacy-security/index.md) | Authored | URL/cache sensitive data protection, anti-caching hygiene, UI masking, and file metadata stripping. |
 | [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned | Policy, risk classification, and exception approval governance (controls not yet authored). |
-| [11 · Data Protection & Privacy](../11-data-privacy-security/index.md) | Planned | Data classification, PII minimization, retention, and disposal rules (controls not yet authored). |
 
 ## Required baseline controls
 
@@ -65,6 +65,10 @@ application, how they fit together at runtime, and in what order to verify them.
 | [`WEB-BROWSERSEC-001`](../04-web-application-security/web-browser-security.md) | Configure a restrictive Content Security Policy | Disable `unsafe-inline` scripts and restrict `script-src` and `frame-ancestors`. |
 | [`API-GATEWAY-001`](../05-api-web-services-security/api-gateway-security.md) | Enforce centralized gateway policy and ingress routing | Route SPA/BFF API traffic through a single policy point for auth and throttling. |
 | [`CRY-SECRETS-001`](../12-cryptography-secrets/secrets-management.md) | Store application secrets in a centralized vault | Keep session signing keys, DB credentials, and API keys out of source and environment files. |
+| [`DPB-SENSITIVE-002`](../11-data-privacy-security/sensitive-data-protection.md) | Prohibit sensitive data in URLs and query strings | Prevent session tokens, secrets, and PII from leaking via browser history, server logs, or `Referer` headers. |
+| [`DPB-SENSITIVE-003`](../11-data-privacy-security/sensitive-data-protection.md) | Exclude sensitive responses from reverse-proxy caches | Enforce cache-key segregation and Web Cache Deception safeguards on dynamic authenticated routes. |
+| [`DPB-SENSITIVE-004`](../11-data-privacy-security/sensitive-data-protection.md) | Enforce anti-caching headers and browser storage hygiene | Set `Cache-Control: no-store` on sensitive views and clear authenticated browser state on logout. |
+| [`DPB-MASKING-001`](../11-data-privacy-security/data-masking.md) | Mask and minimize sensitive fields in UI and API responses | Return only needed attributes and mask payment, tax, and national ID fields by default in browser views. |
 | [`LOG-CENTRAL-001`](../13-logging-monitoring/centralized-logging.md) | Aggregate logs to an out-of-band central store | Forward edge WAF, proxy, auth, and application security logs off-host in real time. |
 
 ## Recommended additional controls
@@ -78,6 +82,7 @@ application, how they fit together at runtime, and in what order to verify them.
 | [`WEB-COOKIE-006`](../04-web-application-security/web-cookie-security.md) | Use `__Host-` and `__Secure-` cookie prefixes | Prevent subdomain cookie injection by binding session cookies with `__Host-`. |
 | [`WEB-FILEUPLOAD-006`](../04-web-application-security/web-file-upload-security.md) | Guard image decoders against pixel floods | Enforce dimension and memory bounds before decoding user-uploaded images. |
 | [`IAM-SSO-004`](../10-identity-access-security/single-sign-on.md) | Enforce assurance level (`acr`) at relying parties | Require verified MFA assurance claims when federating enterprise or customer logins. |
+| [`DPB-SENSITIVE-006`](../11-data-privacy-security/sensitive-data-protection.md) | Strip sensitive metadata from user-submitted files | Remove EXIF geolocation and document author metadata from uploaded media before public serving. |
 | [`LOG-DETECTION-005`](../13-logging-monitoring/detection-engineering.md) | Map detections to threat techniques and prioritize gaps | Cover OWASP Top 10 attack patterns (XSS, SQLi, IDOR, ATO) in SIEM rules. |
 
 ## Advanced controls
@@ -174,6 +179,10 @@ invisible behind load balancers.
   gateway routing and ingress policy enforcement.
 - [`IAM-SSO`](../10-identity-access-security/single-sign-on.md) — federated SSO
   and sender-constrained tokens.
+- [`DPB-SENSITIVE`](../11-data-privacy-security/sensitive-data-protection.md) — URL,
+  proxy cache, anti-caching header, and uploaded metadata protections.
+- [`DPB-MASKING`](../11-data-privacy-security/data-masking.md) — presentation-layer
+  masking and field minimization.
 - [`CRY-SECRETS`](../12-cryptography-secrets/secrets-management.md) — secrets
   vaulting and runtime secret protection.
 - [`CRY-HASHING`](../12-cryptography-secrets/password-hashing.md) — memory-hard

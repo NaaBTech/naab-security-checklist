@@ -23,13 +23,14 @@ auditors, developers, and AI agents.
 | 08 — Container & Orchestration Security | Draft / Authoring Complete | 17 | 0 | 17 | 119 |
 | 09 — DevSecOps & Software Development Security | Draft / Authoring Complete | 17 | 0 | 17 | 119 |
 | 10 — Identity & Access Management | Draft / Authoring Complete | 12 | 0 | 12 | 72 |
+| 11 — Data Protection & Privacy | Draft / Authoring Complete | 10 | 0 | 10 | 60 |
 | 12 — Cryptography & Secrets Management | Draft / Authoring Complete | 10 | 0 | 10 | 60 |
 | 13 — Logging, Monitoring & SIEM | Draft / Authoring Complete | 12 | 0 | 12 | 72 |
 | 14 — Backup, Recovery & Disaster Recovery | Draft / Authoring Complete | 11 | 0 | 11 | 66 |
 | 15 — Incident Response | Draft / Authoring Complete | 12 | 0 | 12 | 72 |
 | Environment profiles in `docs/profiles/` (Cisco technology profile counted under Domain 02) | Draft / Authoring Complete | 0 | 13 | 13 | — |
-| Other domains (01, 11, 16–20) | Planned | 0 | 0 | 0 | 0 |
-| **Total** | | **225** | **23** | **248** | **1692** |
+| Other domains (01, 16–20) | Planned | 0 | 0 | 0 | 0 |
+| **Total** | | **235** | **23** | **258** | **1752** |
 
 No domain is Published. All require independent technical review.
 
@@ -138,22 +139,22 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 
 ## E. Current Statistics
 
-- Security checklist documents: 225
+- Security checklist documents: 235
 - Profiles: 23 (13 composite environment profiles + 10 technology profiles)
-- Total security documents: 248
-- Defined controls: 1692
+- Total security documents: 258
+- Defined controls: 1752
 - Reserved identifiers: 0 (`IAM-MFA-001` promoted)
-- Total registered identifiers: 1692
+- Total registered identifiers: 1752
 - Retired identifiers: 0
-- References: 205
-- Mapping rows: 424 across 7 CSV files (`owasp-asvs.csv`, `owasp-top10.csv`, `owasp-api-top10.csv`,
+- References: 210
+- Mapping rows: 454 across 7 CSV files (`owasp-asvs.csv`, `owasp-top10.csv`, `owasp-api-top10.csv`,
   `owasp-wstg.csv`, `nist-csf.csv`, `nist-sp-800-53.csv`, `nist-ssdf.csv`)
 - Automated tests: 244
-- Control registry: 1692 rows (1692 defined + 0 reserved)
+- Control registry: 1752 rows (1752 defined + 0 reserved)
 
 ## F. Known Limitations
 
-1. Seven domains remain planned (`01`, `11`, `16`–`20`).
+1. Six domains remain planned (`01`, `16`–`20`).
 2. `owasp-masvs.csv`, `cis-controls.csv`, and `cis-benchmarks.csv` remain planned pending Domain 18 and
    CIS member-gated safeguard verification.
 3. Commit authorship in Git history is mixed: earlier Phase 0–3 bootstrap commits retain
@@ -166,8 +167,8 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 
 ## G. Next Development Steps
 
-1. Independent technical review of Domains 02–10 and 12–15 (`Authoring Complete` → `Technical Review` → `Published`).
-2. Phase 3 (continued): Domain 11 — Data Protection & Privacy (`11-data-privacy-security/`), then Domains `16`–`20` and `01`.
+1. Independent technical review of Domains 02–15 (`Authoring Complete` → `Technical Review` → `Published`).
+2. Phase 3 (continued): Domain 16 — Email, DNS & Domain Security (`16-email-dns-domain-security/`), then Domains `17`–`20` and `01`.
 3. Continue expanding cross-standard mappings (`cis-*`, `owasp-masvs.csv`) as remaining domains are authored.
 
 ## H. How to Start With a New Agent
@@ -178,7 +179,7 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 4. Run the full validation suite.
 5. Read `docs/00-overview/registry-reconciliation.md` for historical Domain 02–04 reconciliation details.
 6. Read `docs/00-overview/contributing-checklist.md` for authoring standards.
-7. Proceed to Domain 11 (`11-data-privacy-security/`) for continued Phase 3 development.
+7. Proceed to Domain 16 (`16-email-dns-domain-security/`) for continued Phase 3 development.
 
 ## Key Files
 

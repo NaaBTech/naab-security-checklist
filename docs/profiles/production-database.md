@@ -25,9 +25,10 @@ This profile does **not** cover:
   [Production Server](production-server.md),
   [Linux Production Server](linux-production-server.md) and
   [Windows Production Server](windows-production-server.md).
-- Organisational governance (`01`), statutory data privacy, PII retention law and consent
-  (`11`), and physical media vaulting (`19`), which belong to planned domains whose
-  checklists are not yet authored.
+- Organisational governance (`01`) and physical media vaulting (`19`), which belong to
+  planned domains whose checklists are not yet authored (legal statutory privacy
+  determinations remain outside this profile, while data retention, masking, and
+  cryptographic erasure controls are drawn from Domain `11`).
 
 Requirements live in their defining checklists across the authored domains. **This
 profile never restates control text.** It links back to each authoritative control and
@@ -42,12 +43,12 @@ backup integrity and recovery.
 | 03 · Server OS Security | Authored | Minimal host footprint for self-hosted database nodes. |
 | 06 · Database Security | Authored | Network isolation, auth, least privilege, TDE/TLS, replication, auditing, masking and backup. |
 | 10 · Identity & Access Management | Authored | Dual-control approval for high-impact DBA and schema operations. |
+| 11 · Data Protection & Privacy | Authored | Automated data retention lifecycles, irreversible static masking, and cryptographic disposal. |
 | 12 · Cryptography & Secrets | Authored | Split-knowledge master key custody for TDE and KMS integrations. |
 | 13 · Logging, Monitoring & SIEM | Authored | Cryptographic log chaining and signing for database audit streams. |
 | 14 · Backup & Disaster Recovery | Authored | Logical consistency verification, quiesced capture and cryptographic erasure. |
 | 15 · Incident Response | Authored | Verified clean backup selection and integrity validation prior to restore. |
 | 01 · Governance & Risk | Planned | Data classification policy governance and exception approvals. |
-| 11 · Data Privacy & Security | Planned | Regulatory PII minimisation, data subject rights and statutory retention mandates. |
 | 19 · Physical Security | Planned | Physical datacentre isolation and off-site cold storage security. |
 
 ## Required baseline controls
@@ -68,6 +69,9 @@ backup integrity and recovery.
 | [`DB-AUDIT-001`](../06-database-security/database-auditing.md) | 06 · `DB-AUDIT` | Configure and activate native database audit facility | Enable `pgaudit`, SQL Server Audit or equivalent native audit logging shipped off-host. |
 | [`DB-BACKUP-002`](../06-database-security/database-backup-security.md) | 06 · `DB-BACKUP` | Enforce immutable WORM storage for database backups | Protect full backups and WAL/redo log archives with object lock against DBA or root deletion. |
 | [`DB-DATA-003`](../06-database-security/sensitive-data-protection.md) | 06 · `DB-DATA` | Mask and de-identify sensitive data for non-production | Never restore unmasked production dumps into development, QA or staging databases. |
+| [`DPB-RETENTION-002`](../11-data-privacy-security/data-retention.md) | 11 · `DPB-RETENTION` | Enforce automated lifecycle expiration across production stores | Purge or archive expired personal and operational records per approved schedules. |
+| [`DPB-DISPOSAL-002`](../11-data-privacy-security/secure-data-disposal.md) | 11 · `DPB-DISPOSAL` | Verify cryptographic erasure for managed databases and volumes | Confirm KMS key destruction and snapshot purging eliminate recovery paths on retirement. |
+| [`DPB-MASKING-004`](../11-data-privacy-security/data-masking.md) | 11 · `DPB-MASKING` | Apply irreversible static masking before non-prod seeding | Scrub PII and sensitive fields irreversibly before provisioning non-production clones. |
 | [`BDR-INTEGRITY-004`](../14-backup-disaster-recovery/backup-integrity-verification.md) | 14 · `BDR-INTEGRITY` | Validate database logical consistency post-backup | Run automated restore-and-integrity checks (`DBCC CHECKDB` / `pg_amcheck`) on backup copies. |
 | [`IR-RECOVERY-001`](../15-incident-response/incident-recovery.md) | 15 · `IR-RECOVERY` | Validate clean backup selection before restoration | Verify point-in-time recovery targets predate initial compromise before cutting over traffic. |
 
@@ -164,6 +168,12 @@ attributable.
   non-production copies.
 - [`IAM-PAM`](../10-identity-access-security/privileged-access-management.md) —
   dual-control approval workflows.
+- [`DPB-RETENTION`](../11-data-privacy-security/data-retention.md) — automated lifecycle
+  expiration across production stores.
+- [`DPB-DISPOSAL`](../11-data-privacy-security/secure-data-disposal.md) — cryptographic
+  erasure verification for managed databases and volumes.
+- [`DPB-MASKING`](../11-data-privacy-security/data-masking.md) — irreversible static
+  masking for non-production seeding.
 - [`CRY-KM`](../12-cryptography-secrets/encryption-key-management.md) — split-knowledge
   master key custody.
 - [`LOG-INTEGRITY`](../13-logging-monitoring/log-integrity.md) — cryptographic audit log
