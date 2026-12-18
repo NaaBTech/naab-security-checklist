@@ -62,6 +62,8 @@ canonical URL and its license.
 | [Cybersecurity Supply Chain Risk Management Practices](https://csrc.nist.gov/pubs/sp/800/161/final) | 1 | — | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-41 Guidelines on Firewalls and Firewall Policy](https://csrc.nist.gov/pubs/sp/800/41/r1/final) | Rev. 1 | 2009-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-81-2 Secure Domain Name System (DNS) Deployment Guide](https://csrc.nist.gov/pubs/sp/800/81/2/final) | Rev. 2 | 2021-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-81 Rev. 3 Secure Domain Name System (DNS) Deployment Guide](https://csrc.nist.gov/pubs/sp/800/81/r3/final) | Rev. 3 | 2026-03 | 2026-12-18 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-177 Rev. 1 Trustworthy Email](https://csrc.nist.gov/pubs/sp/800/177/r1/final) | Rev. 1 | 2019-02 | 2026-12-18 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-119 Guidelines for the Secure Deployment of IPv6](https://csrc.nist.gov/pubs/sp/800/119/final) | — | 2011-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-153 Guidelines for Securing Wireless Local Area Networks](https://csrc.nist.gov/pubs/sp/800/153/final) | — | 2012-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-115 Technical Guide to Information Security Testing and Assessment](https://csrc.nist.gov/pubs/sp/800/115/final) | — | 2008-10 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
@@ -197,6 +199,31 @@ canonical URL and its license.
 | [IETF RFC 5425 Transport Layer Security (TLS) Transport Mapping for Syslog](https://www.rfc-editor.org/info/rfc5425) | — | 2009-03 | 2026-11-12 | `stable` | IETF-TRUST-LEGAL |
 | [IETF RFC 4086 Randomness Requirements for Security](https://www.rfc-editor.org/info/rfc4086) | — | 2005-06 | 2026-12-07 | `stable` | IETF-TRUST-LEGAL |
 | [IETF RFC 5280 Internet X.509 Public Key Infrastructure Certificate and CRL Profile](https://www.rfc-editor.org/info/rfc5280) | — | 2008-05 | 2026-12-07 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 5321 Simple Mail Transfer Protocol](https://www.rfc-editor.org/info/rfc5321) | — | 2008-10 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 3207 SMTP Service Extension for Secure SMTP over Transport Layer Security](https://www.rfc-editor.org/info/rfc3207) | — | 2002-02 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 6409 Message Submission for Mail](https://www.rfc-editor.org/info/rfc6409) | — | 2011-11 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8314 Cleartext Considered Obsolete: Use of Transport Layer Security (TLS) for Email Submission and Access](https://www.rfc-editor.org/info/rfc8314) | — | 2018-01 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8301 Cryptographic Algorithm and Key Usage Update to DomainKeys Identified Mail (DKIM)](https://www.rfc-editor.org/info/rfc8301) | — | 2018-01 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8463 A New Cryptographic Signature Method for DomainKeys Identified Mail (DKIM)](https://www.rfc-editor.org/info/rfc8463) | — | 2018-09 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 9989 Domain-Based Message Authentication, Reporting, and Conformance (DMARC)](https://www.rfc-editor.org/info/rfc9989) | — | 2026-05 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 9990 Domain-Based Message Authentication, Reporting, and Conformance (DMARC) Aggregate Reporting](https://www.rfc-editor.org/info/rfc9990) | — | 2026-05 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 9991 Domain-Based Message Authentication, Reporting, and Conformance (DMARC) Failure Reporting](https://www.rfc-editor.org/info/rfc9991) | — | 2026-05 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8461 SMTP MTA Strict Transport Security (MTA-STS)](https://www.rfc-editor.org/info/rfc8461) | — | 2018-09 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8460 SMTP TLS Reporting](https://www.rfc-editor.org/info/rfc8460) | — | 2018-09 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 7672 SMTP Security via Opportunistic DNS-Based Authentication of Named Entities (DANE) Transport Layer Security (TLS)](https://www.rfc-editor.org/info/rfc7672) | — | 2015-10 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8617 The Authenticated Received Chain (ARC) Protocol](https://www.rfc-editor.org/info/rfc8617) | — | 2019-07 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8601 Message Header Field for Indicating Message Authentication Status](https://www.rfc-editor.org/info/rfc8601) | — | 2019-05 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 9499 DNS Terminology](https://www.rfc-editor.org/info/rfc9499) | — | 2024-03 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 9156 DNS Query Name Minimisation to Improve Privacy](https://www.rfc-editor.org/info/rfc9156) | — | 2021-11 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 9250 DNS over Dedicated QUIC Connections](https://www.rfc-editor.org/info/rfc9250) | — | 2022-05 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 9364 DNS Security Extensions (DNSSEC)](https://www.rfc-editor.org/info/rfc9364) | — | 2023-02 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 8624 Algorithm Implementation Requirements and Usage Guidance for DNSSEC](https://www.rfc-editor.org/info/rfc8624) | — | 2019-06 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 9904 DNSSEC Cryptographic Algorithm Recommendation Update Process](https://www.rfc-editor.org/info/rfc9904) | — | 2025-11 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 9905 Deprecating the Use of SHA-1 in DNSSEC Signature Algorithms](https://www.rfc-editor.org/info/rfc9905) | — | 2025-11 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 5155 DNS Security (DNSSEC) Hashed Authenticated Denial of Existence](https://www.rfc-editor.org/info/rfc5155) | — | 2008-03 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 9276 Guidance for NSEC3 Parameter Settings](https://www.rfc-editor.org/info/rfc9276) | — | 2022-08 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 7344 Automating DNSSEC Delegation Trust Maintenance](https://www.rfc-editor.org/info/rfc7344) | — | 2014-09 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
+| [IETF RFC 9162 Certificate Transparency Version 2.0](https://www.rfc-editor.org/info/rfc9162) | — | 2021-12 | 2026-12-18 | `stable` | IETF-TRUST-LEGAL |
 
 ## IEEE, OASIS, OpenID, and Open Standards
 
@@ -272,6 +299,13 @@ canonical URL and its license.
 | [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring VLAN Trunks, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_vlan_trunks.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
 | [Cisco Catalyst 9300 VLAN Configuration Guide, Configuring Private VLANs, Cisco IOS XE Dublin 17.12.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg/configuring_private_vlans.html) | 17.12.x | — | 2026-11-16 | `stable` | VENDOR-DOCUMENTATION |
 
+## Domain Governance and Messaging Security Bodies
+
+| Source | Version | Published | Verified | Status | Licence |
+|---|---|---|---|---|---|
+| [ICANN SSAC SAC044 A Registrant's Guide to Protecting Domain Name Registration Accounts](https://www.icann.org/en/system/files/files/sac-044-en.pdf) | — | 2010-11 | 2026-12-18 | `stable` | ICANN-PUBLIC |
+| [M3AAWG Published Documents and Best Practices](https://m3aawg.org/published-documents) | — | — | 2026-12-18 | `stable` | M3AAWG-PUBLIC |
+
 ## Statutory and Regulatory Texts (Reference Only)
 
 | Source | Version | Published | Verified | Status | Licence |
@@ -298,4 +332,4 @@ canonical URL and its license.
 - CIS Benchmarks are product- and date-specific. No benchmark version number is asserted
   anywhere in this repository unless it was verified on the CIS site at authoring time.
 
-*210 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
+*239 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*

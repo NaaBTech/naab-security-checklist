@@ -43,6 +43,7 @@ application, how they fit together at runtime, and in what order to verify them.
 | [12 · Cryptography & Secrets Management](../12-cryptography-secrets/index.md) | Authored | Secrets vaulting, credential peppering, and modern TLS privacy extensions (`CRY-*`). |
 | [13 · Logging, Monitoring & SIEM](../13-logging-monitoring/index.md) | Authored | Centralized tamper-resistant logging and threat coverage mapping (`LOG-CENTRAL`, `LOG-DETECTION`). |
 | [15 · Incident Response](../15-incident-response/index.md) | Authored | Threat intelligence matching and anomaly hunting for exposed web tiers (`IR-DETECTION`). |
+| [16 · Email, DNS & Domain Security](../16-email-dns-domain-security/index.md) | Authored | DNSSEC signing, TLD Registry Locks, subdomain takeover prevention, and Certificate Transparency monitoring (`EDM-*`). |
 | [11 · Data Protection & Privacy](../11-data-privacy-security/index.md) | Authored | URL/cache sensitive data protection, anti-caching hygiene, UI masking, and file metadata stripping. |
 | [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned | Policy, risk classification, and exception approval governance (controls not yet authored). |
 
@@ -69,6 +70,11 @@ application, how they fit together at runtime, and in what order to verify them.
 | [`DPB-SENSITIVE-003`](../11-data-privacy-security/sensitive-data-protection.md) | Exclude sensitive responses from reverse-proxy caches | Enforce cache-key segregation and Web Cache Deception safeguards on dynamic authenticated routes. |
 | [`DPB-SENSITIVE-004`](../11-data-privacy-security/sensitive-data-protection.md) | Enforce anti-caching headers and browser storage hygiene | Set `Cache-Control: no-store` on sensitive views and clear authenticated browser state on logout. |
 | [`DPB-MASKING-001`](../11-data-privacy-security/data-masking.md) | Mask and minimize sensitive fields in UI and API responses | Return only needed attributes and mask payment, tax, and national ID fields by default in browser views. |
+| [`EDM-DNSSEC-001`](../16-email-dns-domain-security/dnssec-security.md) | Sign public zones with DNSSEC and match parent DS | Authenticate web domain resolution end-to-end against cache poisoning. |
+| [`EDM-HIJACK-001`](../16-email-dns-domain-security/domain-hijacking-protection.md) | Enforce EPP client and TLD server Registry Locks | Lock mission-critical web domains against unauthorized NS or registrar transfer edits. |
+| [`EDM-HIJACK-003`](../16-email-dns-domain-security/domain-hijacking-protection.md) | Eliminate dangling subdomains and cloud takeover paths | Sweep public CNAME/A/NS records pointing to unclaimed cloud PaaS or storage resources. |
+| [`EDM-CT-001`](../16-email-dns-domain-security/certificate-transparency-monitoring.md) | Monitor CT logs continuously across domain trees | Detect unexpected precertificate and WebPKI cert issuance across owned apex trees. |
+| [`EDM-CT-002`](../16-email-dns-domain-security/certificate-transparency-monitoring.md) | Serve valid multi-log SCTs on public TLS endpoints | Ensure edge TLS certificates satisfy client Certificate Transparency log diversity policies. |
 | [`LOG-CENTRAL-001`](../13-logging-monitoring/centralized-logging.md) | Aggregate logs to an out-of-band central store | Forward edge WAF, proxy, auth, and application security logs off-host in real time. |
 
 ## Recommended additional controls
@@ -195,6 +201,12 @@ invisible behind load balancers.
   detection rule engineering and threat mapping.
 - [`IR-DETECTION`](../15-incident-response/incident-detection.md) — threat
   intelligence matching and anomaly hunting.
+- [`EDM-DNSSEC`](../16-email-dns-domain-security/dnssec-security.md) — public DNSSEC
+  signing and chain validation.
+- [`EDM-HIJACK`](../16-email-dns-domain-security/domain-hijacking-protection.md) — TLD
+  Registry Locks and subdomain takeover elimination.
+- [`EDM-CT`](../16-email-dns-domain-security/certificate-transparency-monitoring.md) —
+  precertificate log monitoring and public SCT compliance.
 
 ## Sources
 

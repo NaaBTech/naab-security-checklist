@@ -36,7 +36,8 @@ docs/           Documentation and checklists
   13-logging-monitoring/ Domain 13 (12 checklists, 72 controls)
   14-backup-disaster-recovery/ Domain 14 (11 checklists, 66 controls)
   15-incident-response/ Domain 15 (12 checklists, 72 controls)
-  16-..20-     Remaining domains (planned)
+  16-email-dns-domain-security/ Domain 16 (13 checklists, 77 controls)
+  17-..20-     Remaining domains (planned)
   mappings/     Standards mapping CSVs (ASVS, OWASP Top 10/API/WSTG, CSF, 800-53, SSDF)
   profiles/     Environment profiles (13) + the Cisco technology profile here;
                 6 database and 3 cloud technology profiles live in Domains 06/07
@@ -124,14 +125,14 @@ python3 scripts/check-workflows.py
 10. Request approval before major architectural changes.
 11. Never assume previous conversation context is available.
 12. Domains 04 and 05 are complete. Present a completion report before starting
-    each subsequent domain (next: Domain 16).
+    each subsequent domain (next: Domain 17).
 
 ## Current State
 
 - **Branch:** `main`
-- **Domains complete:** 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15 (all at Draft/Authoring Complete)
-- **Domain in progress:** None (Domains 10–15 complete)
-- **Total security documents:** 258 (235 checklists + 23 profiles: 13 environment, 10 technology)
-- **Total controls:** 1752 defined (1752 registered in append-only registry)
+- **Domains complete:** 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16 (all at Draft/Authoring Complete)
+- **Domain in progress:** None (Domains 10–16 complete)
+- **Total security documents:** 271 (248 checklists + 23 profiles: 13 environment, 10 technology)
+- **Total controls:** 1829 defined (1829 registered in append-only registry)
 - **Reserved identifiers:** 0
-- **Next task:** Phase 3 (continued) — Domain 16: Email, DNS & Domain Security
+- **Next task:** Phase 3 (continued) — Domain 17: Endpoint Security

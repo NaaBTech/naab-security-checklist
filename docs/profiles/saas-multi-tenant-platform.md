@@ -42,6 +42,7 @@ database, cloud, IAM, cryptography, backup, and incident response layers.
 | [13 · Logging, Monitoring & SIEM](../13-logging-monitoring/index.md) | Authored | Unrepudiated actor attribution and field-level PII/tenant segregation in logs (`LOG-AUDIT`, `LOG-ACCESS`). |
 | [14 · Backup & Disaster Recovery](../14-backup-disaster-recovery/index.md) | Authored | Sensitive data minimization in restores and cryptographic erasure verification (`BDR-SECURITY`, `BDR-ENCRYPTION`). |
 | [15 · Incident Response](../15-incident-response/index.md) | Authored | Cross-domain incident linking across impacted tenants and services (`IR-CLASSIFICATION`). |
+| [16 · Email, DNS & Domain Security](../16-email-dns-domain-security/index.md) | Authored | Domain DMARC `p=reject` enforcement, Registry Locks, tenant custom-domain takeover prevention, and CT alerting (`EDM-*`). |
 | [11 · Data Protection & Privacy](../11-data-privacy-security/index.md) | Authored | Data classification, statutory retention enforcement, erasure propagation, and tenant decommissioning sanitization. |
 | [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned | Enterprise risk acceptance, customer SLA governance, and compliance audits (controls not yet authored). |
 
@@ -67,6 +68,10 @@ database, cloud, IAM, cryptography, backup, and incident response layers.
 | [`DPB-CLASS-001`](../11-data-privacy-security/data-classification.md) | Define formal data classification taxonomy and matrix | Classify tenant datasets, exports, and logs by sensitivity tier before onboarding customers. |
 | [`DPB-PRIVACY-005`](../11-data-privacy-security/personal-data-protection.md) | Propagate verified erasure and rectification across stores | Ensure tenant deletion or subject erasure requests purge primary stores, search indices, and caches. |
 | [`DPB-RETENTION-002`](../11-data-privacy-security/data-retention.md) | Enforce automated lifecycle expiration across stores | Purge expired tenant data per contractual and statutory retention schedules automatically. |
+| [`EDM-DMARC-002`](../16-email-dns-domain-security/dmarc-security.md) | Enforce DMARC progression toward p=reject | Protect transactional platform mail and multi-tenant sender domains against direct spoofing. |
+| [`EDM-HIJACK-001`](../16-email-dns-domain-security/domain-hijacking-protection.md) | Enforce EPP client and TLD server Registry Locks | Lock shared SaaS platform domains against unauthorized transfers or NS changes. |
+| [`EDM-HIJACK-003`](../16-email-dns-domain-security/domain-hijacking-protection.md) | Eliminate dangling subdomains and takeover paths | Audit wildcards and decommissioned tenant CNAME targets continuously for takeover risk. |
+| [`EDM-CT-003`](../16-email-dns-domain-security/certificate-transparency-monitoring.md) | Triage unauthorized SAN and wildcard certs in CT logs | Detect unauthorized CA/ACME issuance across platform and custom-domain trees promptly. |
 | [`LOG-AUDIT-004`](../13-logging-monitoring/audit-trails.md) | Record complete, unrepudiated actor attribution | Log both the acting user/support principal and the target tenant ID on every action. |
 
 ## Recommended additional controls
@@ -191,6 +196,12 @@ simplifies verifiable backup expiry (`BDR-ENCRYPTION-006`).
   cryptographic erasure verification for backups.
 - [`IR-CLASSIFICATION`](../15-incident-response/incident-classification.md) —
   cross-domain multi-tenant incident linking.
+- [`EDM-DMARC`](../16-email-dns-domain-security/dmarc-security.md) — enforced platform and
+  sender-domain DMARC policies.
+- [`EDM-HIJACK`](../16-email-dns-domain-security/domain-hijacking-protection.md) — Registry
+  Locks and dangling tenant subdomain takeover prevention.
+- [`EDM-CT`](../16-email-dns-domain-security/certificate-transparency-monitoring.md) — CT log
+  monitoring for unauthorized SAN/wildcard issuance.
 
 ## Sources
 

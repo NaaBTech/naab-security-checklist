@@ -12,6 +12,19 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **Domain 16 — Email, DNS & Domain Security (`Draft / Authoring Complete`):** Authored 13
+  checklists totaling 77 verifiable controls (`EDM-SERVER`, `EDM-SPF`, `EDM-DKIM`, `EDM-DMARC`,
+  `EDM-SMTP`, `EDM-GATEWAY`, `EDM-AUTH`, `EDM-PHISHING`, `EDM-DNS`, `EDM-DNSSEC`, `EDM-DOMAIN`,
+  `EDM-HIJACK`, `EDM-CT`), registered 29 authoritative sources (`NIST SP 800-81 Rev. 3`,
+  `NIST SP 800-177 Rev. 1`, `RFC 9989`/`9990`/`9991` DMARCbis, `RFC 9904`/`9905` DNSSEC SHA-1
+  deprecation, `RFC 9162` CT v2.0, `RFC 8461`/`8460`/`7672`/`8617`/`8601`/`8301`/`8314`,
+  `ICANN SAC044`, and `M3AAWG`, bringing total sources to 239), added 22 Domain 16 mapping rows
+  across `owasp-asvs.csv`, `nist-csf.csv`, and `nist-sp-800-53.csv` (476 mapping rows total),
+  and integrated Domain 16 controls across 4 composite environment profiles (`enterprise-network`,
+  `internet-facing-web-application`, `public-api-service`, and `saas-multi-tenant-platform`),
+  bringing repository totals to 248 checklists, 23 profiles, 271 security documents, and 1,829
+  defined and registered controls (`0` Reserved).
+
 - **Domain 11 — Data Protection & Privacy (`Draft / Authoring Complete`):** Authored 10
   checklists totaling 60 verifiable controls (`DPB-CLASS`, `DPB-DLP`, `DPB-SENSITIVE`,
   `DPB-PRIVACY`, `DPB-RETENTION`, `DPB-DISPOSAL`, `DPB-MASKING`, `DPB-ANON`, `DPB-DESIGN`,

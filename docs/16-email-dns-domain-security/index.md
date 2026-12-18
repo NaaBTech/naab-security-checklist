@@ -4,84 +4,95 @@ title: 16 Email, DNS and Domain Security
 
 # 16 · Email, DNS & Domain Security
 
-**Status:** Planned
+**Status:** Draft
 
 ## Scope
 
-This domain covers the security of the internet-facing naming and mail infrastructure that
-makes a service reachable and trustworthy: the mail server and its listeners, the sender,
-domain and message authentication mechanisms — SPF, DKIM and DMARC — SMTP security and relay
-control, mail gateway behaviour, phishing protection, DNS configuration and resolver
-security, DNSSEC, domain registration and registrar security, domain hijacking prevention,
-and certificate transparency monitoring.
+This domain covers the security of internet-facing naming, registrar custody, public PKI issuance
+visibility, and mail infrastructure across a shared trust path: DNS resolves names, Certificate
+Transparency records issued WebPKI certificates, registrars anchor domain authority, and mail
+authentication determines which senders are authorized. All 13 checklists are authored at
+`Draft / Authoring Complete` pending independent technical review.
 
-These three technologies are grouped because they share a single trust path: DNS resolves the
-name, the certificate proves the name, and the mail domain determines which senders are
-authorised. A compromise at any link in that path lets an adversary impersonate the
-organisation to its customers.
+Specifically, Domain 16 covers:
 
-It does **not** cover phishing awareness training, which is
-[01 · Governance, Risk & Compliance](../01-governance-risk/index.md), nor the full TLS
-configuration surface, which is [12 · Cryptography & Secrets Management](../12-cryptography-secrets/index.md).
+- Mail server plane isolation, encrypted submission (`RFC 8314`), and audit logging (`EDM-SERVER`)
+- SPF record validity, lookup limits, fail enforcement, and parked-domain defense (`EDM-SPF`)
+- DKIM cryptography (`RFC 8301`, `RFC 8463`), oversigning, selector custody, and rotation (`EDM-DKIM`)
+- DMARCbis (`RFC 9989`/`9990`/`9991`) policy enforcement, `sp=`/`np=`, and reporting (`EDM-DMARC`)
+- Inter-MTA SMTP relay denial, `STARTTLS`, `MTA-STS`, `TLSRPT`, and `DANE` (`EDM-SMTP`)
+- Secure Email Gateway filtering, attachment/URL sandboxing, `ARC`, and fail-closed health (`EDM-GATEWAY`)
+- Unified sender inventory, cross-protocol alignment, `ARC`, `Authentication-Results`, and `BIMI` (`EDM-AUTH`)
+- Executive/VIP impersonation, IDN homographs, cousin monitoring, clawback, and S/MIME (`EDM-PHISHING`)
+- Authoritative public DNS anycast, RRL, QNAME minimization, DoT/DoH/DoQ, and PDNS (`EDM-DNS`)
+- Public DNSSEC zone signing, modern algorithms (`RFC 9905`), rollovers, and `RFC 9276` `NSEC3` (`EDM-DNSSEC`)
+- Domain portfolio governance, registrar FIDO2 MFA, out-of-band recovery, and retirement (`EDM-DOMAIN`)
+- EPP Registry Locks, `AuthInfo` custody, subdomain takeover defense, and DNS IaC control (`EDM-HIJACK`)
+- Certificate Transparency (`RFC 9162`) precertificate monitoring, SCTs, and mis-issuance IR (`EDM-CT`)
+
+It does **not** cover phishing awareness training (`01`), base TLS cipher suites (`12`), or
+internal enterprise resolver isolation and DHCP DNSSEC options (`NET-DNS` in Domain `02`).
 
 ## Planned Checklists
 
-| Checklist | Checklist ID | Status |
-|---|---|---|
-| Email Server Security | `EDM-SERVER` | Planned |
-| SPF | `EDM-SPF` | Planned |
-| DKIM | `EDM-DKIM` | Planned |
-| DMARC | `EDM-DMARC` | Planned |
-| SMTP Security | `EDM-SMTP` | Planned |
-| Mail Gateway Security | `EDM-GATEWAY` | Planned |
-| Email Authentication | `EDM-AUTH` | Planned |
-| Phishing Protection | `EDM-PHISHING` | Planned |
-| DNS Configuration Security | `EDM-DNS` | Planned |
-| DNSSEC | `EDM-DNSSEC` | Planned |
-| Domain Registration Security | `EDM-DOMAIN` | Planned |
-| Domain Hijacking Protection | `EDM-HIJACK` | Planned |
-| Certificate Transparency Monitoring | `EDM-CT` | Planned |
+| ID | Topic | Status | Review State | Controls | Checklist |
+|---|---|---|---|---:|---|
+| `EDM-SERVER` | Email Server Security | Draft | Authoring Complete | 6 | [View](email-server-security.md) |
+| `EDM-SPF` | SPF Security | Draft | Authoring Complete | 6 | [View](spf-security.md) |
+| `EDM-DKIM` | DKIM Security | Draft | Authoring Complete | 6 | [View](dkim-security.md) |
+| `EDM-DMARC` | DMARC Security | Draft | Authoring Complete | 6 | [View](dmarc-security.md) |
+| `EDM-SMTP` | SMTP Security | Draft | Authoring Complete | 6 | [View](smtp-security.md) |
+| `EDM-GATEWAY` | Mail Gateway Security | Draft | Authoring Complete | 6 | [View](mail-gateway-security.md) |
+| `EDM-AUTH` | Email Authentication Architecture | Draft | Authoring Complete | 6 | [View](email-authentication.md) |
+| `EDM-PHISHING` | Phishing Protection | Draft | Authoring Complete | 6 | [View](phishing-protection.md) |
+| `EDM-DNS` | Public & Authoritative DNS Security | Draft | Authoring Complete | 6 | [View](dns-configuration-security.md) |
+| `EDM-DNSSEC` | DNSSEC Security | Draft | Authoring Complete | 6 | [View](dnssec-security.md) |
+| `EDM-DOMAIN` | Domain Registration Security | Draft | Authoring Complete | 6 | [View](domain-registration-security.md) |
+| `EDM-HIJACK` | Domain Hijacking Protection | Draft | Authoring Complete | 6 | [View](domain-hijacking-protection.md) |
+| `EDM-CT` | Certificate Transparency Monitoring | Draft | Authoring Complete | 5 | [View](certificate-transparency-monitoring.md) |
+
+### Summary & Quick Navigation
+
+- **Domain coverage:** 13 security documents · 77 controls
+- **Priority breakdown:** `Required`: 52 · `Recommended`: 22 · `Advanced`: 3
+- **Verification breakdown:** `Manual`: 21 · `Automated`: 31 · `Hybrid`: 25
+- **Profiles:** [Enterprise Network](../profiles/enterprise-network.md),
+  [Internet-Facing Web App](../profiles/internet-facing-web-application.md),
+  [Public API Service](../profiles/public-api-service.md),
+  [SaaS Multi-Tenant](../profiles/saas-multi-tenant-platform.md)
+- **Mappings:** [OWASP ASVS](../mappings/owasp-asvs.csv),
+  [NIST SP 800-53](../mappings/nist-sp-800-53.csv),
+  [NIST CSF 2.0](../mappings/nist-csf.csv)
 
 ## Relevant Standards
 
 | Source | Version | Relevance |
 |---|---|---|
-| IETF RFC 7208 | Apr 2014 | Sender Policy Framework (SPF) record syntax and evaluation. |
-| IETF RFC 6376 / RFC 8301 | 2011 / 2018 | DomainKeys Identified Mail (DKIM) signatures and cryptographic algorithm/key usage update. |
-| IETF RFC 7489 | Mar 2015 | DMARC record format and policy evaluation. **Confirm the successor RFC status at authoring time.** |
-| IETF RFC 4033 / RFC 4034 | 2005 | DNSSEC protocol and resource records. |
-| IETF RFC 4035 | 2005 | DNSSEC operational requirements, including the protocol and algorithm registries. |
-| IETF RFC 7671 | Sep 2015 | DANE — DNSSEC-based authentication of named entities (updates RFC 6698). |
-| IETF RFC 6962 | Jun 2013 | Certificate Transparency — the base for log monitoring and the SCT requirement. |
-| IETF RFC 6962-bis / CT policy | current | Certificate Transparency evolution — **confirm the current status at authoring time**. |
-| IETF RFC 5321 / RFC 5322 | 2008 / 2009 | SMTP and message format specifications. |
-| IETF RFC 1034 / RFC 1035 | 1987 | DNS domain names concepts and implementation specifications. |
-| OWASP ASVS | v5.0.0 | V12.2 HTTPS Communication with External Facing Services. |
-| OWASP Cheat Sheet Series | — | DNS Security, Email Security, and Authentication cheat sheets. |
-| M3AAWG | current | Messaging security best practices, where referenced. |
+| IETF RFC 7208 | Apr 2014 | Sender Policy Framework (SPF) syntax, 10-lookup bound, evaluation. |
+| IETF RFC 6376 / 8301 / 8463 | 2011 / 2018 | DKIM signing, SHA-1 deprecation, 2048-bit RSA & Ed25519 keys. |
+| IETF RFC 9989 / 9990 / 9991 | May 2026 | DMARCbis Standards Track core, `rua`, and `ruf` (obsoletes RFC 7489). |
+| IETF RFC 5321 / 3207 / 6409 / 8314 | 2002–2018 | SMTP, STARTTLS, submission, and mandatory TLS for MUAs. |
+| IETF RFC 8461 / 8460 / 7672 | 2015–2018 | MTA-STS, SMTP TLS Reporting (TLSRPT), and DANE for SMTP. |
+| IETF RFC 8617 / 8601 | May–Jul 2019 | ARC indirect forwarding custody and Authentication-Results stripping. |
+| NIST SP 800-177 | Rev. 1 (Feb 2019) | Trustworthy Email architecture covering SPF, DKIM, DMARC, TLS, S/MIME. |
+| NIST SP 800-81 | Rev. 3 (Mar 2026) | Secure DNS Deployment Guide (supersedes Rev. 2; PDNS, DoT/DoH/DoQ, ZTA). |
+| IETF RFC 9364 / 9904 / 9905 / 9276 | 2022–2025 | DNSSEC BCP, SHA-1 deprecation (`RFC 9905`), `NSEC3` `RFC 9276` guidance. |
+| IETF RFC 9162 / 8659 | 2019–2021 | Certificate Transparency v2.0 (Experimental; obsoletes 6962) and CAA. |
+| ICANN SSAC SAC044 | Nov 2010 | Domain registration account security, Registry Locks, out-of-band recovery. |
+| M3AAWG Published Documents | Current | Operational anti-phishing, sender alignment, and registrar abuse BCPs. |
 
 ## Development Notes
 
-- **The three mail authentication mechanisms are verified independently and then together.**
-  SPF alone is forgeable through forwarding; DKIM alone does not stop a look-alike domain.
-  DMARC alignment is what ties them together. The checklists verify the mechanism, the record
-  syntax, the policy and the reporting, and the alignment requirement separately.
-- **Record syntax is quoted from the RFC.** Where a DNS TXT record format is specified, it is
-  taken from the defining RFC with the section cited, rather than paraphrased, because a
-  paraphrase of a record syntax is a common source of deployment error.
-- **DMARC policy progression is treated as a measured state, not a target.** The checklist
-  records the current policy, the reporting aggregate period and the forensic reporting
-  configuration, and requires evidence of the reports being acted on before a stronger
-  policy is recommended.
-- **DNSSEC is verified by chain of trust, not by record inspection.** The verification
-  procedure validates the delegation chain to the trust anchor and confirms that the
-  resolver performs validation.
+- DMARC guidance adopts `RFC 9989`/`9990`/`9991` (DMARCbis Standards Track, May 2026) while
+  documenting legacy `RFC 7489` interoperability during organizational migration.
+- DNS deployment and DNSSEC requirements follow `NIST SP 800-81 Rev. 3` (March 2026) and
+  `RFC 9905` (deprecating SHA-1 DNSSEC signing algorithms).
+- Authoritative vs. recursive resolver process separation (`NET-DNS`) and PKI/ACME key mechanics
+  (`CRY-PKI`, `CRY-CERT`) live in Domains `02` and `12` to preserve a single source of truth.
 
 ## Related Domains
 
-- [02 · Network Security](../02-network-security/index.md) — DNS resolution and the mail
-  path across the network.
-- [12 · Cryptography & Secrets Management](../12-cryptography-secrets/index.md) — DKIM
-  signing keys and certificate management.
-- [07 · Cloud Security](../07-cloud-security/index.md) — DNS and mail services delivered
-  through cloud providers.
+- [02 · Network Security](../02-network-security/index.md) — internal resolvers, TSIG, and query logging
+- [07 · Cloud Security](../07-cloud-security/index.md) — managed cloud DNS zones and cloud email endpoints
+- [12 · Cryptography & Secrets Management](../12-cryptography-secrets/index.md) — PKI root CAs, ACME, and keys
+- [15 · Incident Response](../15-incident-response/index.md) — phishing clawback and domain hijack IR playbooks

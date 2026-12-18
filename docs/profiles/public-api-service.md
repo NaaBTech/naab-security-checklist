@@ -42,6 +42,7 @@ gateways and authorization layers interact, and in what order to verify them.
 | [12 · Cryptography & Secrets Management](../12-cryptography-secrets/index.md) | Authored | TLS protocol baseline and Encrypted Client Hello adoption (`CRY-TLS`). |
 | [13 · Logging, Monitoring & SIEM](../13-logging-monitoring/index.md) | Authored | Credential/token redaction in logs and alert enrichment (`LOG-SECURITY`, `LOG-ALERTS`). |
 | [15 · Incident Response](../15-incident-response/index.md) | Authored | Automated SOAR containment playbooks with human approval gates (`IR-CONTAINMENT`). |
+| [16 · Email, DNS & Domain Security](../16-email-dns-domain-security/index.md) | Authored | Public DNSSEC signing, subdomain takeover prevention, and Certificate Transparency monitoring (`EDM-*`). |
 | [11 · Data Protection & Privacy](../11-data-privacy-security/index.md) | Authored | API URL query sensitivity prohibition, DTO field masking, and schema-level data minimization. |
 | [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned | API governance, third-party consumer agreements, and risk acceptance (controls not yet authored). |
 
@@ -67,6 +68,9 @@ gateways and authorization layers interact, and in what order to verify them.
 | [`DPB-SENSITIVE-002`](../11-data-privacy-security/sensitive-data-protection.md) | Prohibit sensitive data in URLs and query strings | Require bearer tokens, API keys, and PII to travel in headers or request bodies rather than query strings. |
 | [`DPB-MASKING-001`](../11-data-privacy-security/data-masking.md) | Mask and minimize sensitive fields in API responses | Enforce explicit response DTO schemas that omit or mask sensitive fields not required by the caller. |
 | [`DPB-DESIGN-002`](../11-data-privacy-security/privacy-by-design.md) | Minimize personal data across schemas and telemetry | Strip unnecessary personal attributes at API schema and telemetry layers before storage or forwarding. |
+| [`EDM-DNSSEC-001`](../16-email-dns-domain-security/dnssec-security.md) | Sign public API domains with DNSSEC | Protect public API DNS answers from forgery or cache poisoning. |
+| [`EDM-HIJACK-003`](../16-email-dns-domain-security/domain-hijacking-protection.md) | Eliminate dangling API subdomains and endpoints | Sweep unused CNAME/A targets pointing to decommissioned cloud API gateways or apps. |
+| [`EDM-CT-001`](../16-email-dns-domain-security/certificate-transparency-monitoring.md) | Monitor CT logs continuously for API domains | Alert promptly on unrecognized precertificates targeting API hostnames. |
 | [`LOG-SECURITY-005`](../13-logging-monitoring/security-logging.md) | Redact credentials and tokens from logs | Scrub `Authorization` headers, API keys, and PII before central log shipping. |
 
 ## Recommended additional controls
@@ -189,6 +193,12 @@ outbound event callbacks.
   enrichment and deduplication.
 - [`IR-CONTAINMENT`](../15-incident-response/incident-containment.md) —
   automated containment playbooks.
+- [`EDM-DNSSEC`](../16-email-dns-domain-security/dnssec-security.md) — DNSSEC zone signing
+  for API domains.
+- [`EDM-HIJACK`](../16-email-dns-domain-security/domain-hijacking-protection.md) —
+  dangling API subdomain takeover prevention.
+- [`EDM-CT`](../16-email-dns-domain-security/certificate-transparency-monitoring.md) — CT log
+  monitoring across API trees.
 
 ## Sources
 

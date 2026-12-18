@@ -37,6 +37,7 @@ network estate.
 | 12 · Cryptography & Secrets | Authored | Internal PKI root isolation and encrypted transport baselines. |
 | 13 · Logging, Monitoring & SIEM | Authored | Cross-source network/identity correlation and threat-intel enrichment. |
 | 15 · Incident Response | Authored | Pre-authorised segment quarantine, threat hunting and automated SOAR containment. |
+| 16 · Email, DNS & Domain Security | Authored | Public authoritative DNS resilience, Protective DNS, public DNSSEC signing, and registrar locks. |
 | 01 · Governance & Risk | Planned | Network architecture exception board and risk acceptance records. |
 | 17 · Endpoint Security | Planned | Managed endpoint posture telemetry consumed by 802.1X/ZTNA policy engines. |
 | 19 · Physical Security | Planned | Locked wiring closets, guarded data-centre cages and physical port access controls. |
@@ -60,6 +61,9 @@ network estate.
 | [`IAM-MFA-002`](../10-identity-access-security/multi-factor-authentication.md) | 10 · `IAM-MFA` | Require FIDO2/WebAuthn MFA for high-risk access | Mandate phishing-resistant hardware MFA for firewall, core router, NAC and VPN administrators. |
 | [`CRY-PKI-001`](../12-cryptography-secrets/public-key-infrastructure.md) | 12 · `CRY-PKI` | Isolate offline root Certificate Authority | Keep the enterprise root CA air-gapped while issuing device and 802.1X certs from intermediates. |
 | [`LOG-CORRELATION-001`](../13-logging-monitoring/security-event-correlation.md) | 13 · `LOG-CORRELATION` | Correlate identity and network session events | Join DHCP, NAC/RADIUS, VPN and firewall logs in the SIEM to attribute traffic to identities. |
+| [`EDM-DNS-001`](../16-email-dns-domain-security/dns-configuration-security.md) | 16 · `EDM-DNS` | Deploy authoritative DNS anycast and ASN diversity | Eliminate single-provider/subnet DNS outages across public nameservers. |
+| [`EDM-DNSSEC-001`](../16-email-dns-domain-security/dnssec-security.md) | 16 · `EDM-DNSSEC` | Sign public zones with DNSSEC and match parent DS | Authenticate public organizational domains end-to-end from the root trust anchor. |
+| [`EDM-HIJACK-001`](../16-email-dns-domain-security/domain-hijacking-protection.md) | 16 · `EDM-HIJACK` | Enforce EPP client and TLD server Registry Locks | Prevent unauthorized registrar transfers and NS/DS re-delegation on critical domains. |
 | [`IR-CONTAINMENT-001`](../15-incident-response/incident-containment.md) | 15 · `IR-CONTAINMENT` | Maintain pre-authorised segment quarantine procedures | Pre-stage tested ACLs, BGP blackholes and NAC CoA disconnect playbooks for rapid isolation. |
 
 ## Recommended additional controls
@@ -72,6 +76,7 @@ network estate.
 | [`NET-MON-006`](../02-network-security/network-traffic-monitoring.md) | 02 · `NET-MON` | Feed flow/packet telemetry into detection engineering | Use NetFlow/IPFIX baselines to detect beaconing, DNS tunnelling and lateral east-west scans. |
 | [`NET-ZTNA-005`](../02-network-security/zero-trust-network-architecture.md) | 02 · `NET-ZTNA` | Continuously re-evaluate session context on change | Trigger RADIUS CoA or ZTNA session revocation when endpoint posture degrades mid-session. |
 | [`NET-WIRELESS-006`](../02-network-security/wireless-network-security.md) | 02 · `NET-WIRELESS` | Limit radio coverage and assess physical boundary | Tune AP transmit power to curb signal bleed outside controlled corporate perimeter walls. |
+| [`EDM-DNS-005`](../16-email-dns-domain-security/dns-configuration-security.md) | 16 · `EDM-DNS` | Enforce Protective DNS and block port-53 bypass | Filter corporate/VPN egress resolution for C2/DGA domains and deny direct external port 53. |
 | [`LOG-MONITORING-005`](../13-logging-monitoring/security-monitoring.md) | 13 · `LOG-MONITORING` | Enrich telemetry ingestion with threat intelligence | Match firewall, DNS query and proxy logs against vetted IOC feeds in near real time. |
 | [`IR-DETECTION-005`](../15-incident-response/incident-detection.md) | 15 · `IR-DETECTION` | Automate alert routing, enrichment and deduplication | Enrich network alerts with IPAM owner, switch port and MAC/802.1X identity before triage. |
 
@@ -163,6 +168,12 @@ segmentation. Correlating DHCP lease assignments, RADIUS sessions and firewall l
   quarantine and SOAR playbooks.
 - [`IR-DETECTION`](../15-incident-response/incident-detection.md) — alert enrichment and
   threat hunting.
+- [`EDM-DNS`](../16-email-dns-domain-security/dns-configuration-security.md) — authoritative DNS
+  anycast diversity and Protective DNS filtering.
+- [`EDM-DNSSEC`](../16-email-dns-domain-security/dnssec-security.md) — authoritative DNSSEC
+  signing and delegation verification.
+- [`EDM-HIJACK`](../16-email-dns-domain-security/domain-hijacking-protection.md) — EPP
+  Registry Locks preventing NS/DS hijacking.
 
 ## Sources
 

@@ -411,6 +411,19 @@ nav:
       - Post-Incident Review Checklist: 15-incident-response/post-incident-review.md
   - 16 · Email, DNS & Domain Security:
       - Overview: 16-email-dns-domain-security/index.md
+      - Certificate Transparency Monitoring Checklist: 16-email-dns-domain-security/certificate-transparency-monitoring.md
+      - DKIM Security Checklist: 16-email-dns-domain-security/dkim-security.md
+      - DMARC Security Checklist: 16-email-dns-domain-security/dmarc-security.md
+      - Public and Authoritative DNS Security Checklist: 16-email-dns-domain-security/dns-configuration-security.md
+      - DNSSEC Security Checklist: 16-email-dns-domain-security/dnssec-security.md
+      - Domain Hijacking Protection Checklist: 16-email-dns-domain-security/domain-hijacking-protection.md
+      - Domain Registration Security Checklist: 16-email-dns-domain-security/domain-registration-security.md
+      - Email Authentication Architecture Checklist: 16-email-dns-domain-security/email-authentication.md
+      - Email Server Security Checklist: 16-email-dns-domain-security/email-server-security.md
+      - Mail Gateway Security Checklist: 16-email-dns-domain-security/mail-gateway-security.md
+      - Phishing Protection Checklist: 16-email-dns-domain-security/phishing-protection.md
+      - SMTP Security Checklist: 16-email-dns-domain-security/smtp-security.md
+      - SPF Security Checklist: 16-email-dns-domain-security/spf-security.md
   - 17 · Endpoint Security:
       - Overview: 17-endpoint-security/index.md
   - 18 · Mobile Security:
