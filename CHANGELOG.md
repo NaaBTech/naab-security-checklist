@@ -12,6 +12,17 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **Domain 18 — Mobile Security (`Draft / Authoring Complete`):** Authored 11 checklists
+  totaling 66 verifiable controls (`MOB-ANDROID`, `MOB-IOS`, `MOB-APP`, `MOB-AUTH`,
+  `MOB-STORAGE`, `MOB-IPC`, `MOB-NETWORK`, `MOB-CRYPTO`, `MOB-RUNTIME`, `MOB-TESTING`,
+  `MOB-MDM`), registered 6 new authoritative sources (`OWASP Mobile Top 10:2024`, Android
+  Developers Security, AOSP Platform Security, Google Play Integrity API, Apple App Attest, and
+  Apple App Attest server validation; updated `OWASP MASTG` to `v2.0.0`, bringing total sources
+  to 251), added `docs/mappings/owasp-masvs.csv` (43 rows covering all 24 MASVS v2.1.0 controls)
+  plus 20 representative Domain 18 rows across `nist-csf.csv` and `nist-sp-800-53.csv` (559
+  mapping rows total across 8 CSVs), bringing repository totals to 270 checklists, 23 profiles,
+  293 security documents, and 1,961 defined and registered controls (`0` Reserved).
+
 - **Domain 17 — Endpoint Security (`Draft / Authoring Complete`):** Authored 11 checklists
   totaling 66 verifiable controls (`END-DESKTOP`, `END-LAPTOP`, `END-HARDEN`, `END-EDR`,
   `END-FIREWALL`, `END-ENCRYPT`, `END-USB`, `END-APPCONTROL`, `END-PATCH`, `END-MONITOR`,

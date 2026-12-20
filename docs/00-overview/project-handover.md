@@ -1,6 +1,6 @@
 # Project Handover — NaaB Security Checklist
 
-- **Last updated:** 2026-12-11
+- **Last updated:** 2026-12-20
 
 ## A. Project Overview
 
@@ -30,9 +30,10 @@ auditors, developers, and AI agents.
 | 15 — Incident Response | Draft / Authoring Complete | 12 | 0 | 12 | 72 |
 | 16 — Email, DNS & Domain Security | Draft / Authoring Complete | 13 | 0 | 13 | 77 |
 | 17 — Endpoint Security | Draft / Authoring Complete | 11 | 0 | 11 | 66 |
+| 18 — Mobile Security | Draft / Authoring Complete | 11 | 0 | 11 | 66 |
 | Environment profiles in `docs/profiles/` (Cisco technology profile counted under Domain 02) | Draft / Authoring Complete | 0 | 13 | 13 | — |
-| Other domains (01, 18–20) | Planned | 0 | 0 | 0 | 0 |
-| **Total** | | **259** | **23** | **282** | **1895** |
+| Other domains (01, 19–20) | Planned | 0 | 0 | 0 | 0 |
+| **Total** | | **270** | **23** | **293** | **1961** |
 
 No domain is Published. All require independent technical review.
 
@@ -141,24 +142,24 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 
 ## E. Current Statistics
 
-- Security checklist documents: 259
+- Security checklist documents: 270
 - Profiles: 23 (13 composite environment profiles + 10 technology profiles)
-- Total security documents: 282
-- Defined controls: 1895
+- Total security documents: 293
+- Defined controls: 1961
 - Reserved identifiers: 0 (`IAM-MFA-001` promoted)
-- Total registered identifiers: 1895
+- Total registered identifiers: 1961
 - Retired identifiers: 0
-- References: 245
-- Mapping rows: 496 across 7 CSV files (`owasp-asvs.csv`, `owasp-top10.csv`, `owasp-api-top10.csv`,
-  `owasp-wstg.csv`, `nist-csf.csv`, `nist-sp-800-53.csv`, `nist-ssdf.csv`)
+- References: 251
+- Mapping rows: 559 across 8 CSV files (`owasp-asvs.csv`, `owasp-top10.csv`, `owasp-api-top10.csv`,
+  `owasp-wstg.csv`, `owasp-masvs.csv`, `nist-csf.csv`, `nist-sp-800-53.csv`, `nist-ssdf.csv`)
 - Automated tests: 244
-- Control registry: 1895 rows (1895 defined + 0 reserved)
+- Control registry: 1961 rows (1961 defined + 0 reserved)
 
 ## F. Known Limitations
 
-1. Four domains remain planned (`01`, `18`–`20`).
-2. `owasp-masvs.csv`, `cis-controls.csv`, and `cis-benchmarks.csv` remain planned pending Domain 18 and
-   CIS member-gated safeguard verification.
+1. Three domains remain planned (`01`, `19`–`20`).
+2. `cis-controls.csv` and `cis-benchmarks.csv` remain planned pending CIS member-gated safeguard
+   verification.
 3. Commit authorship in Git history is mixed: earlier Phase 0–3 bootstrap commits retain
    `.invalid` email attribution, while recent commits use the maintainer's personal name and
    email (`git config user.email`). Decide the publication identity deliberately before any
@@ -169,9 +170,9 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 
 ## G. Next Development Steps
 
-1. Independent technical review of Domains 02–17 (`Authoring Complete` → `Technical Review` → `Published`).
-2. Phase 3 (continued): Domain 18 — Mobile Security (`18-mobile-security/`), then Domains `19`–`20` and `01`.
-3. Continue expanding cross-standard mappings (`cis-*`, `owasp-masvs.csv`) as remaining domains are authored.
+1. Independent technical review of Domains 02–18 (`Authoring Complete` → `Technical Review` → `Published`).
+2. Phase 3 (continued): Domain 19 — Physical Security (`19-physical-security/`), then Domain `20` and `01`.
+3. Continue expanding cross-standard mappings (`cis-*`) as remaining domains are authored.
 
 ## H. How to Start With a New Agent
 
@@ -181,7 +182,7 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 4. Run the full validation suite.
 5. Read `docs/00-overview/registry-reconciliation.md` for historical Domain 02–04 reconciliation details.
 6. Read `docs/00-overview/contributing-checklist.md` for authoring standards.
-7. Proceed to Domain 18 (`18-mobile-security/`) for continued Phase 3 development.
+7. Proceed to Domain 19 (`19-physical-security/`) for continued Phase 3 development.
 
 ## Key Files
 

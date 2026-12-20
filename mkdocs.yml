@@ -439,6 +439,17 @@ nav:
       - Workstation Hardening Checklist: 17-endpoint-security/workstation-hardening.md
   - 18 · Mobile Security:
       - Overview: 18-mobile-security/index.md
+      - Android Security Checklist: 18-mobile-security/android-security.md
+      - iOS Security Checklist: 18-mobile-security/ios-security.md
+      - Mobile Application Security Checklist: 18-mobile-security/mobile-application-security.md
+      - Mobile Application Testing Checklist: 18-mobile-security/mobile-application-testing.md
+      - Mobile Authentication Checklist: 18-mobile-security/mobile-authentication.md
+      - Mobile Cryptography Checklist: 18-mobile-security/mobile-cryptography.md
+      - Mobile Data Storage Checklist: 18-mobile-security/mobile-data-storage.md
+      - Mobile Device Management Checklist: 18-mobile-security/mobile-device-management.md
+      - Mobile Network Communication Checklist: 18-mobile-security/mobile-network-communication.md
+      - Mobile Runtime Protection Checklist: 18-mobile-security/mobile-runtime-protection.md
+      - Secure Inter-Process Communication Checklist: 18-mobile-security/secure-ipc.md
   - 19 · Physical Security:
       - Overview: 19-physical-security/index.md
   - 20 · Artificial Intelligence Security:

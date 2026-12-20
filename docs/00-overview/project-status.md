@@ -4,8 +4,8 @@
 
 - **Branch:** `main`
 - **Last updated:** 2026-12-20
-- **Working tree:** Phases 2–3 operational domains (`02`–`17`), 13 composite profiles,
-  10 technology profiles, and 7 standards mapping files authored (private pre-release `0.10.0-draft`)
+- **Working tree:** Phases 2–3 operational domains (`02`–`18`), 13 composite profiles,
+  10 technology profiles, and 8 standards mapping files authored (private pre-release `0.10.0-draft`)
 
 ## Domain Completion
 
@@ -27,9 +27,10 @@
 | 15 — Incident Response | Draft / Authoring Complete | 12 | 0 | 12 | 72 |
 | 16 — Email, DNS & Domain Security | Draft / Authoring Complete | 13 | 0 | 13 | 77 |
 | 17 — Endpoint Security | Draft / Authoring Complete | 11 | 0 | 11 | 66 |
+| 18 — Mobile Security | Draft / Authoring Complete | 11 | 0 | 11 | 66 |
 | Environment profiles in `docs/profiles/` (Cisco technology profile counted under Domain 02) | Draft / Authoring Complete | 0 | 13 | 13 | — |
-| Remaining domains (01, 18–20) | Planned | 0 | 0 | 0 | 0 |
-| **Total** | | **259** | **23** | **282** | **1895** |
+| Remaining domains (01, 19–20) | Planned | 0 | 0 | 0 | 0 |
+| **Total** | | **270** | **23** | **293** | **1961** |
 
 All authored domains and profiles are at `Draft / Authoring Complete`. None are `Published`.
 Independent technical review is required before publication, and the repository remains
@@ -37,10 +38,10 @@ private (`0.10.0-draft`) until remaining planned domains and reviews conclude.
 
 ## Registry
 
-- Defined controls: 1895 (`Required`: 1564 · `Recommended`: 303 · `Advanced`: 28)
-- Verification types: `Manual`: 900 · `Automated`: 806 · `Hybrid`: 189
+- Defined controls: 1961 (`Required`: 1615 · `Recommended`: 316 · `Advanced`: 30)
+- Verification types: `Manual`: 918 · `Automated`: 835 · `Hybrid`: 208
 - Reserved identifiers: 0 (`IAM-MFA-001` promoted)
-- Total registered: 1895
+- Total registered: 1961
 - Duplicate IDs: 0
 - Retired IDs: 0
 
@@ -48,22 +49,20 @@ private (`0.10.0-draft`) until remaining planned domains and reviews conclude.
 
 | Check | Result |
 |---|---|
-| `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings; 345 docs) |
+| `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings; 357 docs) |
 | `pytest` | 244 passed |
-| Markdown lint | 0 issues (338 applicable files) |
-| Internal links | 2623 resolve |
-| Registry consistency | 1895 defined / 1895 registered, consistent; 245 sources synced |
-| Navigation | 323 documents consistent |
+| Markdown lint | 0 issues (349 applicable files) |
+| Internal links | 2679 resolve |
+| Registry consistency | 1961 defined / 1961 registered, consistent; 251 sources synced |
+| Navigation | 334 documents consistent |
 | Workflows | valid |
 | `mkdocs build --strict` | built successfully |
 
 ## Known Limitations
 
-- Four security domains remain `Planned`: `01` (GRC),
-  `18` (Mobile), `19` (Physical), `20` (AI Security).
-- Standards mapping CSVs cover representative baselines (`496` rows across 7 files);
-  `owasp-masvs.csv` awaits Domain 18 and `cis-controls.csv` / `cis-benchmarks.csv` await CIS
-  safeguard verification.
+- Three security domains remain `Planned`: `01` (GRC), `19` (Physical), `20` (AI Security).
+- Standards mapping CSVs cover representative baselines (`559` rows across 8 files, including
+  `owasp-masvs.csv`); `cis-controls.csv` / `cis-benchmarks.csv` await CIS safeguard verification.
 - Direct Python dependencies are exact-pinned in `requirements-dev.txt`, but transitives
   resolve fresh at install time (no hashed lockfile yet); the scheduled `pip-audit` job in
   the Security workflow is the detection gate for known-vulnerable transitives.
@@ -76,8 +75,8 @@ private (`0.10.0-draft`) until remaining planned domains and reviews conclude.
 
 ## Recommended Next Task
 
-Phase 3 (continued): Domain 18 — Mobile Security (`18-mobile-security/`),
-followed by Domains `19`–`20`, Domain `01`, and independent technical review of Domains `02`–`17`.
+Phase 3 (continued): Domain 19 — Physical Security (`19-physical-security/`),
+followed by Domain `20`, Domain `01`, and independent technical review of Domains `02`–`18`.
 
 ## Key Files
 

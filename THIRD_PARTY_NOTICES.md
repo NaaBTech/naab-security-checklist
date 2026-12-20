@@ -45,8 +45,9 @@ all carry identical terms, and the licence was confirmed per project rather than
 | OWASP API Security Top 10 | <https://api-security.owasp.org/> | 2023 | CC BY-SA 4.0 | Risk identifiers (`API1:2023`–`API10:2023`) referenced. Descriptive content is not copied. |
 | OWASP Web Security Testing Guide | <https://wstg.owasp.org/> | v4.2 | CC BY-SA 4.0 | Test-case identifiers cited in the form `WSTG-v42-<category>-<number>`. Test procedure text is not reproduced. |
 | OWASP Mobile Application Security Verification Standard | <https://mas.owasp.org/> | 2.1.0 (2024-01-18) | CC BY-SA 4.0 | Requirement identifiers (`MASVS-STORAGE-1`, `MASVS-AUTH-2`, …) referenced. Requirement text is not reproduced. |
-| OWASP Mobile Application Security Testing Guide | <https://mas.owasp.org/MASTG/> | version confirmed at authoring time | CC BY-SA 4.0 | Referenced as a testing-methodology source. |
-| OWASP Mobile Application Security Weakness Enumeration | <https://mas.owasp.org/MASWE/> | version confirmed at authoring time | CC BY-SA 4.0 | Referenced as a weakness taxonomy. |
+| OWASP Mobile Application Security Testing Guide | <https://mas.owasp.org/MASTG/> | 2.0.0 (verified 2026-12-20) | CC BY-SA 4.0 | Referenced as a testing-methodology source (modular atomic tests `MASTG-TEST-XXXX`). |
+| OWASP Mobile Application Security Weakness Enumeration | <https://mas.owasp.org/MASWE/> | continuously updated (verified 2026-12-20) | CC BY-SA 4.0 | Referenced as a weakness taxonomy (`MASWE-XXXX`). |
+| OWASP Mobile Top 10 | <https://owasp.org/www-project-mobile-top-10/> | 2024 (verified 2026-12-20) | CC BY-SA 4.0 | Risk-awareness reference only. Category names (`M1`–`M10`) and identifiers are referenced; category descriptions are not copied. |
 | OWASP Top 10 for LLM and GenAI Applications | <https://genai.owasp.org/llm-top-10/> | 2025 | CC BY-SA 4.0 | Risk identifiers (`LLM01:2025`–`LLM10:2025`) referenced. Descriptive content is not copied. |
 | OWASP Cheat Sheet Series | <https://cheatsheetseries.owasp.org/> | continuously updated; no single version | CC BY-SA 4.0 | Individual cheat sheets are cited by title and URL as supporting guidance. |
 | OWASP Top 10 Proactive Controls | <https://owasp.org/www-project-proactive-controls/> | 2018 | CC BY-SA 4.0 | Cited as a design-time control catalog by identifier. |

@@ -41,21 +41,21 @@ The four axes are kept separate on purpose:
 
 ## Current state
 
-The knowledge base has **16 authored domains** (`02`–`17`) at `Draft / Authoring
-Complete`, **13 composite environment profiles**, **10 technology profiles**, and **7 standards
-mapping CSVs** (`496` traceability rows), totalling **282 security documents** and **1,895
-defined controls**. Four domains (`01`, `18`–`20`) remain `Planned`.
+The knowledge base has **17 authored domains** (`02`–`18`) at `Draft / Authoring
+Complete`, **13 composite environment profiles**, **10 technology profiles**, and **8 standards
+mapping CSVs** (`559` traceability rows), totalling **293 security documents** and **1,961
+defined controls**. Three domains (`01`, `19`–`20`) remain `Planned`.
 
 ### Knowledge base summary
 
 | Metric | Value | Breakdown |
 |---|---|---|
-| Authored security domains | 16 of 20 | Domains 02–17 (`Draft / Authoring Complete`) |
-| Security documents | 282 | 259 checklists + 23 profiles (13 environment + 10 technology) |
-| Defined controls | 1,895 | `Required`: 1,564 · `Recommended`: 303 · `Advanced`: 28 |
-| Verification coverage | 1,895 | `Manual`: 900 · `Automated`: 806 · `Hybrid`: 189 |
-| Authoritative sources | 245 | Tracked in [source registry](references/source-registry.csv) |
-| Standards mapping rows | 496 | Across OWASP ASVS, Top 10, API Top 10, WSTG, NIST CSF, SP 800-53, SSDF |
+| Authored security domains | 17 of 20 | Domains 02–18 (`Draft / Authoring Complete`) |
+| Security documents | 293 | 270 checklists + 23 profiles (13 environment + 10 technology) |
+| Defined controls | 1,961 | `Required`: 1,615 · `Recommended`: 316 · `Advanced`: 30 |
+| Verification coverage | 1,961 | `Manual`: 918 · `Automated`: 835 · `Hybrid`: 208 |
+| Authoritative sources | 251 | Tracked in [source registry](references/source-registry.csv) |
+| Standards mapping rows | 559 | Across OWASP ASVS, Top 10, API Top 10, WSTG, MASVS, NIST CSF, SP 800-53, SSDF |
 
 ### Quick navigation matrix by role
 

@@ -72,11 +72,11 @@ have been confirmed against the original source, and whose controls are verified
 
 ## Phase 3 — Advanced Security Domains
 
-**Status: in progress.** Eleven domains (07 Cloud, 08 Container & Orchestration, 09 DevSecOps,
+**Status: in progress.** Twelve domains (07 Cloud, 08 Container & Orchestration, 09 DevSecOps,
 10 IAM, 11 Data Protection & Privacy, 12 Cryptography, 13 Logging & SIEM, 14 Backup & DR,
-15 Incident Response, 16 Email, DNS & Domain Security, 17 Endpoint Security) are authored at
-`Draft / Authoring Complete` (1,895 cumulative controls across Domains 02–17); four domains
-(01, 18–20) remain planned, starting with Domain 18 (Mobile Security).
+15 Incident Response, 16 Email, DNS & Domain Security, 17 Endpoint Security, 18 Mobile Security)
+are authored at `Draft / Authoring Complete` (1,961 cumulative controls across Domains 02–18);
+three domains (01, 19–20) remain planned, starting with Domain 19 (Physical Security).
 
 **Domain accounting.** The knowledge base has **20 security domains** in total. **5** are
 developed at full depth in Phase 2 and **15** follow in Phase 3. No domain is merged into
@@ -103,8 +103,8 @@ page, and the two phases together account for all 20.
 | 15 · Incident Response | [`../15-incident-response/index.md`](../15-incident-response/index.md) | Draft / Authoring Complete (12 checklists, 72 controls) |
 | 16 · Email, DNS & Domain Security | [`../16-email-dns-domain-security/index.md`](../16-email-dns-domain-security/index.md) | Draft / Authoring Complete (13 checklists, 77 controls) |
 | 17 · Endpoint Security | [`../17-endpoint-security/index.md`](../17-endpoint-security/index.md) | Draft / Authoring Complete (11 checklists, 66 controls) |
-| 18 · Mobile Security | [`../18-mobile-security/index.md`](../18-mobile-security/index.md) | Planned (next) |
-| 19 · Physical Security | [`../19-physical-security/index.md`](../19-physical-security/index.md) | Planned |
+| 18 · Mobile Security | [`../18-mobile-security/index.md`](../18-mobile-security/index.md) | Draft / Authoring Complete (11 checklists, 66 controls) |
+| 19 · Physical Security | [`../19-physical-security/index.md`](../19-physical-security/index.md) | Planned (next) |
 | 20 · Artificial Intelligence Security | [`../20-ai-security/index.md`](../20-ai-security/index.md) | Planned |
 
 Domains 10 (Identity & Access Management), 13 (Logging, Monitoring & SIEM) and 14 (Backup,
@@ -115,9 +115,9 @@ establishes the control identifiers and reference patterns they will follow.
 ## Phase 4 — Profiles and Standards Mappings
 
 **Status: in progress.** All 13 composite environment profiles and 10 technology profiles are
-authored at `Draft / Authoring Complete`; 7 standards mapping files (`496` rows) cover the
-authored domains (02–04, 06–17, plus Domain 05 in the OWASP files; `owasp-masvs.csv`,
-`cis-controls.csv`, and `cis-benchmarks.csv` remain planned).
+authored at `Draft / Authoring Complete`; 8 standards mapping files (`559` rows) cover the
+authored domains (02–04, 06–18, plus Domain 05 in the OWASP files and Domain 18 in
+`owasp-masvs.csv`; `cis-controls.csv` and `cis-benchmarks.csv` remain planned).
 
 ### Environment and technology profiles
 

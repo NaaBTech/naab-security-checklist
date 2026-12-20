@@ -4,7 +4,10 @@ title: 18 Mobile Security
 
 # 18 · Mobile Security
 
-**Status:** Planned
+**Status:** Draft
+
+*Draft / Authoring Complete — 11 checklists, 66 verifiable controls (awaiting independent technical
+review). Last updated: 2026-12-20.*
 
 ## Scope
 
@@ -32,28 +35,40 @@ developer's direct control.
 
 ## Planned Checklists
 
-| Checklist | Checklist ID | Status |
-|---|---|---|
-| Android Security | `MOB-ANDROID` | Planned |
-| iOS Security | `MOB-IOS` | Planned |
-| Mobile Application Security | `MOB-APP` | Planned |
-| Mobile Authentication | `MOB-AUTH` | Planned |
-| Mobile Data Storage | `MOB-STORAGE` | Planned |
-| Secure Inter-Process Communication | `MOB-IPC` | Planned |
-| Mobile Network Communication | `MOB-NETWORK` | Planned |
-| Mobile Cryptography | `MOB-CRYPTO` | Planned |
-| Mobile Runtime Protection | `MOB-RUNTIME` | Planned |
-| Mobile Application Testing | `MOB-TESTING` | Planned |
-| Mobile Device Management | `MOB-MDM` | Planned |
+| Checklist | Checklist ID | Controls | Status |
+|---|---|---:|---|
+| [Android Security](android-security.md) | `MOB-ANDROID` | 6 | Draft / Authoring Complete |
+| [iOS Security](ios-security.md) | `MOB-IOS` | 6 | Draft / Authoring Complete |
+| [Mobile Application Security](mobile-application-security.md) | `MOB-APP` | 6 | Draft / Authoring Complete |
+| [Mobile Authentication](mobile-authentication.md) | `MOB-AUTH` | 6 | Draft / Authoring Complete |
+| [Mobile Data Storage](mobile-data-storage.md) | `MOB-STORAGE` | 6 | Draft / Authoring Complete |
+| [Secure Inter-Process Communication](secure-ipc.md) | `MOB-IPC` | 6 | Draft / Authoring Complete |
+| [Mobile Network Communication](mobile-network-communication.md) | `MOB-NETWORK` | 6 | Draft / Authoring Complete |
+| [Mobile Cryptography](mobile-cryptography.md) | `MOB-CRYPTO` | 6 | Draft / Authoring Complete |
+| [Mobile Runtime Protection](mobile-runtime-protection.md) | `MOB-RUNTIME` | 6 | Draft / Authoring Complete |
+| [Mobile Application Testing](mobile-application-testing.md) | `MOB-TESTING` | 6 | Draft / Authoring Complete |
+| [Mobile Device Management](mobile-device-management.md) | `MOB-MDM` | 6 | Draft / Authoring Complete |
+
+### Summary & Quick Navigation
+
+- **Totals:** 11 checklists · 66 controls (`Required`: 51 · `Recommended`: 13 · `Advanced`: 2)
+- **Verification types:** `Automated`: 29 · `Hybrid`: 19 · `Manual`: 18
+- **Standards mapping:** [`../mappings/owasp-masvs.csv`](../mappings/owasp-masvs.csv) (43 rows across
+  all 24 MASVS v2.1.0 controls), plus representative Domain 18 rows in `nist-csf.csv` and
+  `nist-sp-800-53.csv`.
+- **Quick start:** Start with `MOB-ANDROID` / `MOB-IOS` for OS platform floors, `MOB-APP` /
+  `MOB-AUTH` / `MOB-STORAGE` / `MOB-NETWORK` / `MOB-CRYPTO` / `MOB-IPC` for core app security,
+  `MOB-RUNTIME` for resilience, `MOB-TESTING` for MASTG v2.0.0 verification, and `MOB-MDM` for
+  enterprise device fleet governance.
 
 ## Relevant Standards
 
 | Source | Version | Relevance |
 |---|---|---|
 | OWASP MASVS | v2.1.0 | Primary source. MASVS-STORAGE, MASVS-CRYPTO, MASVS-AUTH, MASVS-NETWORK, MASVS-PLATFORM, MASVS-CODE, MASVS-RESILIENCE, MASVS-PRIVACY. |
-| OWASP MASTG | version confirmed at authoring time | Mobile application security testing methodology. |
-| OWASP MASWE | version confirmed at authoring time | Mobile weakness enumeration. |
-| OWASP Mobile Top 10 | current | Risk-awareness reference. |
+| OWASP MASTG | v2.0.0 (verified 2026-12-20) | Mobile application security testing methodology (modular atomic tests `MASTG-TEST-XXXX`). |
+| OWASP MASWE | continuously updated (verified 2026-12-20) | Mobile weakness enumeration (`MASWE-XXXX`). |
+| OWASP Mobile Top 10 | 2024 (verified 2026-12-20) | Risk-awareness reference (`M1`–`M10`). |
 | Android Security documentation | current API level | Android platform permissions, Keystore, network security configuration, Verified Boot, app signing. |
 | Apple Platform Security | current OS version | iOS data protection classes, keychain, Secure Enclave, ATS, App Attest. |
 | NIST SP 800-124 Rev. 2 | — | Enterprise mobile device management guidance. |

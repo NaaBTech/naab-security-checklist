@@ -30,8 +30,9 @@ canonical URL and its license.
 | [OWASP API Security Top 10](https://api-security.owasp.org/) | 2023 | — | 2026-11-12 | `stable` | CC-BY-SA-4.0 |
 | [OWASP Web Security Testing Guide](https://wstg.owasp.org/) | v4.2 | — | 2026-11-12 | `stable` | CC-BY-SA-4.0 |
 | [OWASP Mobile Application Security Verification Standard](https://mas.owasp.org/) | 2.1.0 | 2024-01-18 | 2026-11-12 | `stable` | CC-BY-SA-4.0 |
-| [OWASP Mobile Application Security Testing Guide](https://mas.owasp.org/MASTG/) | — | — | 2026-11-12 | `stable` | CC-BY-SA-4.0 |
-| [OWASP Mobile Application Security Weakness Enumeration](https://mas.owasp.org/MASWE/) | — | — | 2026-11-12 | `stable` | CC-BY-SA-4.0 |
+| [OWASP Mobile Application Security Testing Guide](https://mas.owasp.org/MASTG/) | 2.0.0 | — | 2026-12-20 | `stable` | CC-BY-SA-4.0 |
+| [OWASP Mobile Application Security Weakness Enumeration](https://mas.owasp.org/MASWE/) | — | — | 2026-12-20 | `stable` | CC-BY-SA-4.0 |
+| [OWASP Mobile Top 10](https://owasp.org/www-project-mobile-top-10/) | 2024 | — | 2026-12-20 | `stable` | CC-BY-SA-4.0 |
 | [OWASP Top 10 for LLM and GenAI Applications](https://genai.owasp.org/llm-top-10/) | 2025 | — | 2026-11-12 | `stable` | CC-BY-SA-4.0 |
 | [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) | — | — | 2026-11-12 | `stable` | CC-BY-SA-4.0 |
 | [OWASP Top 10 Proactive Controls](https://owasp.org/www-project-proactive-controls/) | 2018 | — | 2026-11-12 | `stable` | CC-BY-SA-4.0 |
@@ -269,6 +270,11 @@ canonical URL and its license.
 | [Kernel.org and Linux Distribution Security Documentation](https://www.kernel.org/doc/html/latest/) | — | — | 2026-11-12 | `stable` | VARIOUS-VENDOR |
 | [Microsoft Windows Security Documentation](https://learn.microsoft.com/en-us/windows/security/) | — | — | 2026-11-12 | `stable` | MICROSOFT-PROPRIETARY |
 | [Apple Platform Security Guide](https://support.apple.com/guide/security/welcome/web) | — | — | 2026-12-20 | `stable` | APPLE-PROPRIETARY |
+| [Apple DeviceCheck — Establishing Your App's Integrity](https://developer.apple.com/documentation/DeviceCheck/establishing-your-app-s-integrity) | — | — | 2026-12-20 | `stable` | APPLE-PROPRIETARY |
+| [Apple DeviceCheck — Validating Apps That Connect to Your Server](https://developer.apple.com/documentation/DeviceCheck/validating-apps-that-connect-to-your-server) | — | — | 2026-12-20 | `stable` | APPLE-PROPRIETARY |
+| [Android Developers Security and Privacy Documentation](https://developer.android.com/privacy-and-security) | — | — | 2026-12-20 | `stable` | ANDROID-PROPRIETARY |
+| [Android Open Source Project Platform Security Documentation](https://source.android.com/docs/security) | — | — | 2026-12-20 | `stable` | ANDROID-PROPRIETARY |
+| [Google Play Integrity API Documentation](https://developer.android.com/google/play/integrity) | — | — | 2026-12-20 | `stable` | ANDROID-PROPRIETARY |
 | [Docker Documentation](https://docs.docker.com/) | — | — | 2026-11-12 | `stable` | APACHE-2.0 |
 | [Kubernetes Documentation](https://kubernetes.io/docs/home/) | — | — | 2026-11-12 | `stable` | CC-BY-4.0 |
 | [AWS Security Documentation](https://docs.aws.amazon.com/security/) | — | — | 2026-11-12 | `stable` | PROPRIETARY |
@@ -338,4 +344,4 @@ canonical URL and its license.
 - CIS Benchmarks are product- and date-specific. No benchmark version number is asserted
   anywhere in this repository unless it was verified on the CIS site at authoring time.
 
-*245 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
+*251 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
