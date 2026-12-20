@@ -452,6 +452,15 @@ nav:
       - Secure Inter-Process Communication Checklist: 18-mobile-security/secure-ipc.md
   - 19 · Physical Security:
       - Overview: 19-physical-security/index.md
+      - Access Control Systems Checklist: 19-physical-security/access-control-systems.md
+      - CCTV and Monitoring Checklist: 19-physical-security/cctv-and-monitoring.md
+      - Data Center Physical Security Checklist: 19-physical-security/data-center-physical-security.md
+      - Environmental Controls Checklist: 19-physical-security/environmental-controls.md
+      - Hardware Protection Checklist: 19-physical-security/hardware-protection.md
+      - Physical Access Logging Checklist: 19-physical-security/physical-access-logging.md
+      - Secure Equipment Disposal Checklist: 19-physical-security/secure-equipment-disposal.md
+      - Server Room Security Checklist: 19-physical-security/server-room-security.md
+      - Visitor Management Checklist: 19-physical-security/visitor-management.md
   - 20 · Artificial Intelligence Security:
       - Overview: 20-ai-security/index.md
 - Technology & Environment Profiles:

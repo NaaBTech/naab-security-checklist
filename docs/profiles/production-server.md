@@ -42,7 +42,7 @@ records how the controls combine on a production host.
 | 15 · Incident Response | Authored | Host containment, artifact sweeping and automated recovery validation. |
 | 17 · Endpoint Security | Authored | Endpoint EDR/XDR parity patterns available separately in Domain `17` where server/workstation tooling overlaps. |
 | 01 · Governance & Risk | Planned | Risk acceptance, asset criticality tiers and policy exception governance. |
-| 19 · Physical Security | Planned | Rack locks, out-of-band console rooms and hardware tamper controls. |
+| [19 · Physical Security](../19-physical-security/index.md) | Authored | Rack locks, console rooms, and hardware tamper controls (`PHY-SERVERROOM`, `PHY-HARDWARE`). |
 
 ## Required baseline controls
 

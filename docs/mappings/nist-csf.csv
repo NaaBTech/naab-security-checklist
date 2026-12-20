@@ -124,3 +124,13 @@ MOB-CRYPTO-001,NIST Cybersecurity Framework,PR.DS-01,2.0,Partial,PR.DS-01 protec
 MOB-RUNTIME-001,NIST Cybersecurity Framework,DE.CM-09,2.0,Related,DE.CM-09 monitors runtime environments for adverse events whereas this control enforces server-verified Play Integrity and App Attest client attestation.
 MOB-MDM-004,NIST Cybersecurity Framework,PR.AA-03,2.0,Partial,PR.AA-03 verifies user and device identities; this control binds live mobile MDM posture and Per-App VPN/ZTNA to IdP Conditional Access.
 MOB-MDM-005,NIST Cybersecurity Framework,RS.MI-01,2.0,Partial,RS.MI-01 governs incident containment actions; this control mandates remote lock; token revocation; selective BYOD wipe; and full wipe SLAs for mobile devices.
+PHY-DATACENTER-001,NIST Cybersecurity Framework,PR.IR-02,2.0,Partial,PR.IR-02 protects technology assets from environmental threats; this control covers data center site hazard selection and exterior perimeter defense.
+PHY-DATACENTER-002,NIST Cybersecurity Framework,PR.AA-06,2.0,Partial,PR.AA-06 manages and enforces physical access commensurate with risk; this control establishes layered facility security zones and isolated cages.
+PHY-SERVERROOM-001,NIST Cybersecurity Framework,PR.AA-06,2.0,Partial,PR.AA-06 enforces physical access controls; this control specifies reinforced solid-core doors and full slab-to-slab walls for server rooms.
+PHY-ACS-002,NIST Cybersecurity Framework,PR.AA-06,2.0,Partial,PR.AA-06 enforces risk-tiered physical access; this control mandates individual multi-factor physical authentication for restricted zones.
+PHY-ACS-003,NIST Cybersecurity Framework,PR.AA-06,2.0,Partial,PR.AA-06 covers physical access enforcement and escorts; this control deploys mantraps/turnstiles and anti-tailgating controls.
+PHY-CCTV-001,NIST Cybersecurity Framework,PR.AA-06,2.0,Partial,PR.AA-06 covers monitoring physical access; this control mandates camera coverage of all critical entry points without blind spots.
+PHY-ENV-001,NIST Cybersecurity Framework,PR.IR-02,2.0,Partial,PR.IR-02 protects assets from environmental/utility threats; this control covers redundant power; UPS backup; and generator load testing.
+PHY-ENV-003,NIST Cybersecurity Framework,PR.IR-02,2.0,Partial,PR.IR-02 protects assets from environmental threats; this control covers early-warning fire detection and clean-agent IT suppression.
+PHY-VISITOR-004,NIST Cybersecurity Framework,PR.AA-06,2.0,Partial,PR.AA-06 calls for escorting guests in critical areas; this control enforces continuous line-of-sight visitor escorting in restricted rooms.
+PHY-ACCESSLOG-004,NIST Cybersecurity Framework,PR.PS-04,2.0,Partial,PR.PS-04 ensures log generation for continuous monitoring; this control forwards physical access telemetry to SIEM for anomaly correlation.

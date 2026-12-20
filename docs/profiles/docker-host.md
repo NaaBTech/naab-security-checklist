@@ -40,7 +40,7 @@ coordinates host OS, Docker daemon, container isolation, supply-chain and runtim
 | 15 · Incident Response | Authored | Containment blast-radius guardrails and cross-artifact forensic timelines. |
 | 17 · Endpoint Security | Authored | End-user workstation EDR covered separately in Domain `17`; host container telemetry relies on Domain `08`/`03`. |
 | 01 · Governance & Risk | Planned | Container exception governance and base-image policy waivers. |
-| 19 · Physical Security | Planned | Physical server hardware and local console tamper protections. |
+| [19 · Physical Security](../19-physical-security/index.md) | Authored | Physical server hardware and local console tamper protections (`PHY-SERVERROOM`, `PHY-HARDWARE`). |
 
 ## Required baseline controls
 

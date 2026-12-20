@@ -22,7 +22,7 @@ This profile does **not** cover:
 - Host OS kernel hardening outside container-node specifics, covered by
   [03 · Server & OS Security](../03-server-os-security/index.md).
 - Physical server room and hardware rack protections for self-hosted bare-metal
-  nodes in [19 · Physical Security](../19-physical-security/index.md) (planned)
+  nodes in [19 · Physical Security](../19-physical-security/index.md)
   and enterprise governance in
   [01 · Governance, Risk & Compliance](../01-governance-risk/index.md)
   (planned), whose controls are not yet authored.
@@ -43,7 +43,7 @@ control plane, admission, network policy, secrets, identity, and runtime layers.
 | [13 · Logging, Monitoring & SIEM](../13-logging-monitoring/index.md) | Authored | Collector buffering and outage spool resilience for cluster telemetry (`LOG-CENTRAL`). |
 | [15 · Incident Response](../15-incident-response/index.md) | Authored | Automated containment playbooks and canary recovery validation (`IR-CONTAINMENT`, `IR-RECOVERY`). |
 | [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned | Cluster risk governance, compliance mapping, and exception workflows (controls not yet authored). |
-| [19 · Physical Security](../19-physical-security/index.md) | Planned | Physical datacenter and hardware controls for on-premises cluster nodes (controls not yet authored). |
+| [19 · Physical Security](../19-physical-security/index.md) | Authored | Physical datacenter and hardware controls for on-premises nodes (`PHY-DATACENTER`, `PHY-HARDWARE`). |
 
 ## Required baseline controls
 

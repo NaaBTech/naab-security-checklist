@@ -41,7 +41,7 @@ network estate.
 | 16 · Email, DNS & Domain Security | Authored | Public authoritative DNS resilience, Protective DNS, public DNSSEC signing, and registrar locks. |
 | 17 · Endpoint Security | Authored | Default-deny host firewall lateral isolation and MDM/EDR posture telemetry consumed by 802.1X/ZTNA policy engines. |
 | 01 · Governance & Risk | Planned | Network architecture exception board and risk acceptance records. |
-| 19 · Physical Security | Planned | Locked wiring closets, guarded data-centre cages and physical port access controls. |
+| [19 · Physical Security](../19-physical-security/index.md) | Authored | Locked closets, cages, and physical port access controls (`PHY-SERVERROOM`, `PHY-ACS`). |
 
 ## Required baseline controls
 

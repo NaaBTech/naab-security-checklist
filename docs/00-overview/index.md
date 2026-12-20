@@ -67,7 +67,7 @@ planned for it, the standards it draws on, and its honest development status.
 | 16 | [Email, DNS & Domain Security](../16-email-dns-domain-security/index.md) | Draft |
 | 17 | [Endpoint Security](../17-endpoint-security/index.md) | Draft |
 | 18 | [Mobile Security](../18-mobile-security/index.md) | Draft |
-| 19 | [Physical Security](../19-physical-security/index.md) | Planned |
+| 19 | [Physical Security](../19-physical-security/index.md) | Draft |
 | 20 | [Artificial Intelligence Security](../20-ai-security/index.md) | Planned |
 
 **Development status values**

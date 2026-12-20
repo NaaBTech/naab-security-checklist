@@ -12,6 +12,16 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **Domain 19 — Physical Security (`Draft / Authoring Complete`):** Authored 9 checklists
+  totaling 54 verifiable controls (`PHY-DATACENTER`, `PHY-SERVERROOM`, `PHY-ACS`, `PHY-CCTV`,
+  `PHY-ENV`, `PHY-HARDWARE`, `PHY-DISPOSAL`, `PHY-VISITOR`, `PHY-ACCESSLOG`) aligned with
+  NIST SP 800-53 Rev. 5 (`PE-*`, `MP-2`–`MP-6`), NIST SP 800-88 Rev. 2, NIST SP 800-34 Rev. 1,
+  and NIST CSF 2.0 (`PR.AA-06`, `PR.IR-02`, `PR.PS-04`), added 21 representative Domain 19
+  mapping rows across `nist-csf.csv` and `nist-sp-800-53.csv` (580 mapping rows total across
+  8 CSVs), updated Domain 19 cross-references across 9 environment profiles, and brought
+  repository totals to 279 checklists, 23 profiles, 302 security documents, and 2,015 defined
+  and registered controls (`0` Reserved).
+
 - **Domain 18 — Mobile Security (`Draft / Authoring Complete`):** Authored 11 checklists
   totaling 66 verifiable controls (`MOB-ANDROID`, `MOB-IOS`, `MOB-APP`, `MOB-AUTH`,
   `MOB-STORAGE`, `MOB-IPC`, `MOB-NETWORK`, `MOB-CRYPTO`, `MOB-RUNTIME`, `MOB-TESTING`,

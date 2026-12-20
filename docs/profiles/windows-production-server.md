@@ -39,7 +39,7 @@ logging, ransomware recovery and incident containment.
 | 15 · Incident Response | Authored | Identity suspension, containment guardrails and isolated responder jump hosts. |
 | 17 · Endpoint Security | Authored | Dedicated workstation and PAW endpoint posture policies live separately in Domain `17`. |
 | 01 · Governance & Risk | Planned | Organisational baseline exceptions and risk acceptance sign-off. |
-| 19 · Physical Security | Planned | Server room access, TPM physical presence and BitLocker hardware locks. |
+| [19 · Physical Security](../19-physical-security/index.md) | Authored | Server room access and hardware tamper locks (`PHY-SERVERROOM`, `PHY-HARDWARE`). |
 
 ## Required baseline controls
 

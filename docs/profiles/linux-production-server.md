@@ -40,7 +40,7 @@ incident response.
 | 15 · Incident Response | Authored | Clean-image rebuild enforcement and forensic timeline reconstruction. |
 | 17 · Endpoint Security | Authored | End-user Linux EDR/desktop hardening covered separately in Domain `17`. |
 | 01 · Governance & Risk | Planned | Policy exception tracking and risk acceptance workflows. |
-| 19 · Physical Security | Planned | BIOS/UEFI physical tamper protection and local console locks. |
+| [19 · Physical Security](../19-physical-security/index.md) | Authored | Rack/console locks and hardware tamper protections (`PHY-SERVERROOM`, `PHY-HARDWARE`). |
 
 ## Required baseline controls
 

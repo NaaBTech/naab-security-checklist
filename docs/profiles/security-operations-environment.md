@@ -20,7 +20,7 @@ This profile does **not** cover:
   below).
 - Physical access control, CCTV, hardware cages, and secure media disposal for
   on-premises SOC facilities and forensic evidence lockers in
-  [19 · Physical Security](../19-physical-security/index.md) (planned) and
+  [19 · Physical Security](../19-physical-security/index.md) and
   governance/legal compliance frameworks in
   [01 · Governance, Risk & Compliance](../01-governance-risk/index.md)
   (planned), whose controls are not yet authored.
@@ -40,7 +40,7 @@ detection engineering, incident containment, forensics, and resilient recovery.
 | [14 · Backup & Disaster Recovery](../14-backup-disaster-recovery/index.md) | Authored | Logically air-gapped immutable vaults preserving SOC tooling and clean recovery artifacts (`BDR-IMMUTABLE`). |
 | [17 · Endpoint Security](../17-endpoint-security/index.md) | Authored | Endpoint forensic telemetry, EDR network containment, and dedicated SOC PAW isolation (`END-EDR`, `END-MONITOR`, `END-DESKTOP`). |
 | [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned | Regulatory reporting governance, legal retention mandates, and SOC program charters (controls not yet authored). |
-| [19 · Physical Security](../19-physical-security/index.md) | Planned | Physical SOC room access control, evidence locker security, and media disposal (controls not yet authored). |
+| [19 · Physical Security](../19-physical-security/index.md) | Authored | SOC room access, evidence storage, and media disposal (`PHY-ACS`, `PHY-DISPOSAL`, `PHY-ACCESSLOG`). |
 
 ## Required baseline controls
 

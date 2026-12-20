@@ -4,7 +4,10 @@ title: 19 Physical Security
 
 # 19 · Physical Security
 
-**Status:** Planned
+**Status:** Draft
+
+*Draft / Authoring Complete — 9 checklists, 54 verifiable controls (awaiting independent technical
+review). Last updated: 2026-12-20.*
 
 ## Scope
 
@@ -24,23 +27,35 @@ which are [03 · Server & OS Security](../03-server-os-security/index.md).
 
 ## Planned Checklists
 
-| Checklist | Checklist ID | Status |
-|---|---|---|
-| Data Center Physical Security | `PHY-DATACENTER` | Planned |
-| Server Room Security | `PHY-SERVERROOM` | Planned |
-| Access Control Systems | `PHY-ACS` | Planned |
-| CCTV and Monitoring | `PHY-CCTV` | Planned |
-| Environmental Controls | `PHY-ENV` | Planned |
-| Hardware Protection | `PHY-HARDWARE` | Planned |
-| Secure Equipment Disposal | `PHY-DISPOSAL` | Planned |
-| Visitor Management | `PHY-VISITOR` | Planned |
-| Physical Access Logging | `PHY-ACCESSLOG` | Planned |
+| Checklist | Checklist ID | Controls | Status |
+|---|---|---:|---|
+| [Data Center Physical Security](data-center-physical-security.md) | `PHY-DATACENTER` | 6 | Draft / Authoring Complete |
+| [Server Room Security](server-room-security.md) | `PHY-SERVERROOM` | 6 | Draft / Authoring Complete |
+| [Access Control Systems](access-control-systems.md) | `PHY-ACS` | 6 | Draft / Authoring Complete |
+| [CCTV and Monitoring](cctv-and-monitoring.md) | `PHY-CCTV` | 6 | Draft / Authoring Complete |
+| [Environmental Controls](environmental-controls.md) | `PHY-ENV` | 6 | Draft / Authoring Complete |
+| [Hardware Protection](hardware-protection.md) | `PHY-HARDWARE` | 6 | Draft / Authoring Complete |
+| [Secure Equipment Disposal](secure-equipment-disposal.md) | `PHY-DISPOSAL` | 6 | Draft / Authoring Complete |
+| [Visitor Management](visitor-management.md) | `PHY-VISITOR` | 6 | Draft / Authoring Complete |
+| [Physical Access Logging](physical-access-logging.md) | `PHY-ACCESSLOG` | 6 | Draft / Authoring Complete |
+
+### Summary & Quick Navigation
+
+- **Totals:** 9 checklists · 54 controls (`Required`: 46 · `Recommended`: 8 · `Advanced`: 0)
+- **Verification types:** `Manual`: 35 · `Automated`: 11 · `Hybrid`: 8
+- **Standards mapping:** Representative Domain 19 rows in [`../mappings/nist-csf.csv`](../mappings/nist-csf.csv)
+  (`PR.AA-06`, `PR.IR-02`, `PR.PS-04`) and [`../mappings/nist-sp-800-53.csv`](../mappings/nist-sp-800-53.csv)
+  (`PE-*`, `MP-6`).
+- **Quick start:** Start with `PHY-DATACENTER` / `PHY-SERVERROOM` for facility boundaries,
+  `PHY-ACS` / `PHY-VISITOR` / `PHY-CCTV` / `PHY-ACCESSLOG` for entry control and monitoring,
+  `PHY-ENV` for power/fire/HVAC/water resilience, and `PHY-HARDWARE` / `PHY-DISPOSAL` for asset
+  custody and end-of-life sanitization.
 
 ## Relevant Standards
 
 | Source | Version | Relevance |
 |---|---|---|
-| NIST SP 800-53 Rev. 5 | Release 5.2.0 | PE (Physical and Environmental Protection) family: PE-1 Physical Access Control, PE-2 Physical Access Authorizations, PE-3 Access Control, PE-5 Non-Standard Entry Points, PE-6 Monitoring Physical Entry, PE-8 Access After Separation, PE-20 Tamper Protection, PE-22 Co-located Equipment; and the MP (Media Protection) family for equipment disposal. |
+| NIST SP 800-53 Rev. 5 | Release 5.2.0 | PE (Physical and Environmental Protection) family: PE-1 Policy and Procedures, PE-2 Physical Access Authorizations, PE-3 Physical Access Control, PE-4 Access Control for Transmission, PE-5 Access Control for Output Devices, PE-6 Monitoring Physical Access, PE-8 Visitor Access Records, PE-9 Power Equipment and Cabling, PE-10 Emergency Shutoff, PE-11 Emergency Power, PE-12 Emergency Lighting, PE-13 Fire Protection, PE-14 Temperature and Humidity Controls, PE-15 Water Damage Protection, PE-16 Delivery and Removal, PE-17 Alternate Work Site, PE-18 Location of System Components, PE-20 Asset Monitoring and Tracking, PE-22 Component Marking, PE-23 Facility Location; and the MP (Media Protection) family (`MP-2`–`MP-6`) for storage, transport, and equipment disposal. |
 | NIST SP 800-88 Rev. 2 | 2025 | Media sanitisation for equipment and media disposal. |
 | CIS Controls | v8.1 | Physical access control and media protection safeguards. |
 | TIA-942 and EN 50600 | current revision | Data centre facility design and security tiers — referenced by name; the standards themselves are licensed and are not reproduced. |

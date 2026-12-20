@@ -45,7 +45,7 @@ coordinates multi-domain cloud governance, workload identity, telemetry and cont
 | 14 · Backup & Disaster Recovery | Authored | Logically air-gapped vaults and multi-provider/multi-region vault diversity. |
 | 15 · Incident Response | Authored | Cloud control-plane lockdown and cross-domain incident linking. |
 | 01 · Governance & Risk | Planned | Cloud exception governance and vendor risk acceptance tracking. |
-| 19 · Physical Security | Planned | CSP physical facility attestation consumed via shared responsibility reviews. |
+| [19 · Physical Security](../19-physical-security/index.md) | Authored | CSP physical facility attestation consumed via shared responsibility reviews (`PHY-DATACENTER-005`). |
 
 ## Required baseline controls
 
