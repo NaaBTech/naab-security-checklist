@@ -18,7 +18,8 @@ This profile does **not** cover:
   [Public API Service](public-api-service.md), and
   [Kubernetes Cluster](kubernetes-cluster.md).
 - Developer workstation endpoint protection, covered by
-  [17 · Endpoint Security](../17-endpoint-security/index.md) (planned).
+  [17 · Endpoint Security](../17-endpoint-security/index.md) (authored independently from
+  server-side runners, with compliance and sandbox controls cross-linked below).
 - Enterprise SSDLC policy governance, third-party vendor intake approvals, and
   risk acceptance workflows in
   [01 · Governance, Risk & Compliance](../01-governance-risk/index.md)
@@ -38,8 +39,8 @@ commit to release gate, and in what order to verify them.
 | [10 · Identity & Access Management](../10-identity-access-security/index.md) | Authored | Privileged session brokering, dual-control approvals, and hardware-backed signing keys (`IAM-PAM`, `IAM-MACHINE`). |
 | [12 · Cryptography & Secrets Management](../12-cryptography-secrets/index.md) | Authored | Ephemeral OIDC workload secrets and post-quantum cryptographic agility (`CRY-SECRETS`, `CRY-ALGO`). |
 | [13 · Logging, Monitoring & SIEM](../13-logging-monitoring/index.md) | Authored | Privileged and pipeline administrative action auditing (`LOG-AUDIT`). |
+| [17 · Endpoint Security](../17-endpoint-security/index.md) | Authored | Developer workstation FDE, isolated compilation sandboxes, and MDM compliance gates (`END-ENCRYPT`, `END-APPCONTROL`, `END-COMPLIANCE`). |
 | [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned | Organizational SSDLC policy approval, vendor intake governance, and compliance tracking (controls not yet authored). |
-| [17 · Endpoint Security](../17-endpoint-security/index.md) | Planned | Developer workstation hardening and local commit-signing token security (controls not yet authored). |
 
 ## Required baseline controls
 
@@ -60,6 +61,8 @@ commit to release gate, and in what order to verify them.
 | [`DEV-ARTIFACT-001`](../09-devsecops-security/artifact-integrity.md) | Store build outputs in immutable artifact repositories | Prevent overwriting or mutating published package versions and container digests. |
 | [`DEV-RELEASE-001`](../09-devsecops-security/release-deployment-security.md) | Enforce binary authorization at deployment | Verify artifact signatures and SLSA provenance before permitting production rollout. |
 | [`CRY-SECRETS-003`](../12-cryptography-secrets/secrets-management.md) | Use dynamic short-lived credentials and workload federation | Eliminate long-lived deployment PATs and static cloud keys from CI secret stores. |
+| [`END-ENCRYPT-001`](../17-endpoint-security/disk-encryption.md) | Verify live FDE across developer workstations | Protect cached source trees, SSH keys, and local signing tokens on developer endpoints. |
+| [`END-COMPLIANCE-002`](../17-endpoint-security/device-compliance.md) | Gate repository and pipeline access on live posture | Require compliant encrypted, patched, EDR-healthy endpoints before issuing Git/CI SSO tokens. |
 | [`LOG-AUDIT-001`](../13-logging-monitoring/audit-trails.md) | Audit privileged account and administrative actions | Stream Git org, runner pool, secret store, and pipeline admin events to the central SIEM. |
 
 ## Recommended additional controls
@@ -74,6 +77,7 @@ commit to release gate, and in what order to verify them.
 | [`DEV-SAST-007`](../09-devsecops-security/static-application-security-testing.md) | Run incremental diff SAST with fast PR feedback | Surface high-confidence static findings on changed lines before peer review sign-off. |
 | [`CTR-SIGNING-004`](../08-container-orchestration-security/image-signing-verification.md) | Use keyless OIDC signing for container images | Sign container digests using ephemeral Sigstore certificates bound to workflow OIDC claims. |
 | [`IAM-PAM-004`](../10-identity-access-security/privileged-access-management.md) | Proxy and record privileged administrative sessions | Broker emergency CI/CD admin and runner-host access through audited session proxies. |
+| [`END-APPCONTROL-006`](../17-endpoint-security/application-control.md) | Isolate developer build toolchains in sandboxes | Contain compiler/toolchain execution in signed dev drives or VMs without disabling allowlisting fleet-wide. |
 
 ## Advanced controls
 
@@ -168,6 +172,12 @@ entire chain.
   cryptographic agility and post-quantum readiness.
 - [`LOG-AUDIT`](../13-logging-monitoring/audit-trails.md) — administrative and
   pipeline audit trails.
+- [`END-ENCRYPT`](../17-endpoint-security/disk-encryption.md) — developer
+  workstation full-disk encryption verification.
+- [`END-APPCONTROL`](../17-endpoint-security/application-control.md) — isolated
+  developer build sandboxes.
+- [`END-COMPLIANCE`](../17-endpoint-security/device-compliance.md) — Conditional
+  Access endpoint posture gating for Git/CI logins.
 
 ## Sources
 

@@ -12,6 +12,18 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **Domain 17 — Endpoint Security (`Draft / Authoring Complete`):** Authored 11 checklists
+  totaling 66 verifiable controls (`END-DESKTOP`, `END-LAPTOP`, `END-HARDEN`, `END-EDR`,
+  `END-FIREWALL`, `END-ENCRYPT`, `END-USB`, `END-APPCONTROL`, `END-PATCH`, `END-MONITOR`,
+  `END-COMPLIANCE`), registered 6 authoritative sources (`NIST SP 800-111`, `NIST SP 800-124
+  Rev. 2`, `NIST SP 800-167`, `NIST SP 800-83 Rev. 1`, `NIST SP 800-193`, and `Apple Platform
+  Security Guide`, bringing total sources to 245), added 20 Domain 17 mapping rows across
+  `nist-csf.csv` and `nist-sp-800-53.csv` (496 mapping rows total), and integrated Domain 17
+  across composite environment profiles (`cicd-environment`, `enterprise-network`,
+  `security-operations-environment`, plus updated server profile cross-references), bringing
+  repository totals to 259 checklists, 23 profiles, 282 security documents, and 1,895 defined
+  and registered controls (`0` Reserved).
+
 - **Domain 16 — Email, DNS & Domain Security (`Draft / Authoring Complete`):** Authored 13
   checklists totaling 77 verifiable controls (`EDM-SERVER`, `EDM-SPF`, `EDM-DKIM`, `EDM-DMARC`,
   `EDM-SMTP`, `EDM-GATEWAY`, `EDM-AUTH`, `EDM-PHISHING`, `EDM-DNS`, `EDM-DNSSEC`, `EDM-DOMAIN`,

@@ -86,6 +86,11 @@ canonical URL and its license.
 | [NIST SP 800-122 Guide to Protecting the Confidentiality of Personally Identifiable Information (PII)](https://csrc.nist.gov/pubs/sp/800/122/final) | — | 2010-04 | 2026-12-13 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NISTIR 8062 An Introduction to Privacy Engineering and Risk Management in Federal Systems](https://csrc.nist.gov/pubs/ir/8062/final) | — | 2017-01 | 2026-12-13 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-226 Guidelines for Evaluating Differential Privacy Guarantees](https://csrc.nist.gov/pubs/sp/800/226/final) | — | 2025-03 | 2026-12-13 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-111 Guide to Storage Encryption Technologies for End User Devices](https://csrc.nist.gov/pubs/sp/800/111/final) | — | 2007-11 | 2026-12-20 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-124 Rev. 2 Guidelines for Managing the Security of Mobile Devices in the Enterprise](https://csrc.nist.gov/pubs/sp/800/124/r2/final) | Rev. 2 | 2023-05 | 2026-12-20 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-167 Guide to Application Whitelisting](https://csrc.nist.gov/pubs/sp/800/167/final) | — | 2015-10 | 2026-12-20 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-83 Rev. 1 Guide to Malware Incident Prevention and Handling for Desktops and Laptops](https://csrc.nist.gov/pubs/sp/800/83/r1/final) | Rev. 1 | 2013-07 | 2026-12-20 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-193 Platform Firmware Resiliency Guidelines](https://csrc.nist.gov/pubs/sp/800/193/final) | — | 2018-05 | 2026-12-20 | `stable` | US-GOV-PUBLIC-DOMAIN |
 
 ## Center for Internet Security (CIS)
 
@@ -263,6 +268,7 @@ canonical URL and its license.
 |---|---|---|---|---|---|
 | [Kernel.org and Linux Distribution Security Documentation](https://www.kernel.org/doc/html/latest/) | — | — | 2026-11-12 | `stable` | VARIOUS-VENDOR |
 | [Microsoft Windows Security Documentation](https://learn.microsoft.com/en-us/windows/security/) | — | — | 2026-11-12 | `stable` | MICROSOFT-PROPRIETARY |
+| [Apple Platform Security Guide](https://support.apple.com/guide/security/welcome/web) | — | — | 2026-12-20 | `stable` | APPLE-PROPRIETARY |
 | [Docker Documentation](https://docs.docker.com/) | — | — | 2026-11-12 | `stable` | APACHE-2.0 |
 | [Kubernetes Documentation](https://kubernetes.io/docs/home/) | — | — | 2026-11-12 | `stable` | CC-BY-4.0 |
 | [AWS Security Documentation](https://docs.aws.amazon.com/security/) | — | — | 2026-11-12 | `stable` | PROPRIETARY |
@@ -332,4 +338,4 @@ canonical URL and its license.
 - CIS Benchmarks are product- and date-specific. No benchmark version number is asserted
   anywhere in this repository unless it was verified on the CIS site at authoring time.
 
-*239 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
+*245 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*

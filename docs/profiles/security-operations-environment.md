@@ -16,7 +16,8 @@ This profile does **not** cover:
   or CI/CD runners), covered by their dedicated environment profiles.
 - Standard corporate endpoint management outside dedicated SOC/responder
   workstations, covered by [17 · Endpoint Security](../17-endpoint-security/index.md)
-  (planned).
+  (responder host telemetry, EDR containment, and PAW hardware isolation are cross-linked
+  below).
 - Physical access control, CCTV, hardware cages, and secure media disposal for
   on-premises SOC facilities and forensic evidence lockers in
   [19 · Physical Security](../19-physical-security/index.md) (planned) and
@@ -37,6 +38,7 @@ detection engineering, incident containment, forensics, and resilient recovery.
 | [15 · Incident Response](../15-incident-response/index.md) | Authored | Playbooks, triage, containment, forensics, tamper-evident evidence preservation, and out-of-band communications (`IR-*`). |
 | [10 · Identity & Access Management](../10-identity-access-security/index.md) | Authored | Just-in-time administrative elevation and hardened Privileged Access Workstations (`IAM-PAM`). |
 | [14 · Backup & Disaster Recovery](../14-backup-disaster-recovery/index.md) | Authored | Logically air-gapped immutable vaults preserving SOC tooling and clean recovery artifacts (`BDR-IMMUTABLE`). |
+| [17 · Endpoint Security](../17-endpoint-security/index.md) | Authored | Endpoint forensic telemetry, EDR network containment, and dedicated SOC PAW isolation (`END-EDR`, `END-MONITOR`, `END-DESKTOP`). |
 | [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned | Regulatory reporting governance, legal retention mandates, and SOC program charters (controls not yet authored). |
 | [19 · Physical Security](../19-physical-security/index.md) | Planned | Physical SOC room access control, evidence locker security, and media disposal (controls not yet authored). |
 
@@ -59,6 +61,8 @@ detection engineering, incident containment, forensics, and resilient recovery.
 | [`IR-EVIDENCE-001`](../15-incident-response/evidence-preservation.md) | Cryptographically hash and seal forensic evidence | Generate SHA-256/SHA-512 hashes immediately upon disk, memory, or log export acquisition. |
 | [`IR-COMMUNICATION-001`](../15-incident-response/incident-communication.md) | Establish out-of-band crisis communication channels | Maintain independent messaging, conferencing, and runbook mirrors outside corporate SSO/email. |
 | [`IAM-PAM-002`](../10-identity-access-security/privileged-access-management.md) | Enforce just-in-time elevation and zero standing access | Grant SOC and containment privileges on demand with short TTLs rather than permanent admin rights. |
+| [`END-EDR-005`](../17-endpoint-security/antivirus-and-edr.md) | Maintain EDR host network containment and live triage | Isolate compromised endpoints off- and on-network immediately while retaining SOC live-response access. |
+| [`END-MONITOR-001`](../17-endpoint-security/endpoint-monitoring.md) | Collect full endpoint process, PowerShell, and persistence logs | Capture process command lines, ScriptBlock logs, and persistence events across endpoints. |
 | [`BDR-IMMUTABLE-002`](../14-backup-disaster-recovery/immutable-and-offline-backups.md) | Isolate recovery vaults behind logical air gaps | Protect SIEM configs, playbooks, and clean golden images from compromised corporate admin planes. |
 
 ## Recommended additional controls
@@ -83,6 +87,7 @@ detection engineering, incident containment, forensics, and resilient recovery.
 | [`IR-CONTAINMENT-006`](../15-incident-response/incident-containment.md) | Run SOAR containment playbooks with human approval gates | Automate high-speed host/token containment while requiring analyst sign-off on destructive steps. |
 | [`IR-FORENSICS-006`](../15-incident-response/digital-forensics.md) | Reconstruct cross-artifact forensic timelines | Unify disk, memory, cloud audit, and network evidence into verified attack timelines. |
 | [`IR-PLANNING-006`](../15-incident-response/incident-response-planning.md) | Maintain isolated responder tooling and jump hosts | Deploy pre-staged, identity-independent jump infrastructure for clean-room incident response. |
+| [`END-DESKTOP-005`](../17-endpoint-security/desktop-security.md) | Isolate Tier-0/SOC workflows on dedicated PAWs | Operate SIEM, EDR, and IR admin consoles exclusively from dedicated email-blocked PAWs. |
 
 ## Implementation notes
 
@@ -170,6 +175,12 @@ executing high-impact isolation or account revocation actions.
   — just-in-time elevation and hardened PAWs.
 - [`BDR-IMMUTABLE`](../14-backup-disaster-recovery/immutable-and-offline-backups.md)
   — logically air-gapped recovery vaults.
+- [`END-DESKTOP`](../17-endpoint-security/desktop-security.md) — dedicated Privileged
+  Access Workstations (`PAWs`) for Tier-0/SOC consoles.
+- [`END-EDR`](../17-endpoint-security/antivirus-and-edr.md) — EDR host network
+  containment and live forensic triage.
+- [`END-MONITOR`](../17-endpoint-security/endpoint-monitoring.md) — endpoint command-
+  line, ScriptBlock, and persistence audit telemetry.
 
 ## Sources
 

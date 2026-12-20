@@ -19,8 +19,9 @@ This profile does **not** cover:
 - General non-container Linux host baselines on their own, covered in
   [Linux Production Server](linux-production-server.md).
 - Application-layer vulnerabilities inside containerised code (`04` and `05`).
-- Organisational governance (`01`), workstation EDR (`17`) and physical host security
-  (`19`), which belong to planned domains whose checklists are not yet authored.
+- End-user workstation EDR (`17`, authored separately in
+  [17 · Endpoint Security](../17-endpoint-security/index.md)), organisational governance (`01`) and
+  physical host security (`19`), where Domains `01` and `19` remain planned.
 
 Requirements live in their defining checklists across the authored domains. **This
 profile never restates control text.** It links back to each authoritative control and
@@ -37,8 +38,8 @@ coordinates host OS, Docker daemon, container isolation, supply-chain and runtim
 | 12 · Cryptography & Secrets | Authored | Secure runtime secret injection avoiding plaintext environment variables. |
 | 13 · Logging, Monitoring & SIEM | Authored | Cryptographic chaining and signing for host and container audit logs. |
 | 15 · Incident Response | Authored | Containment blast-radius guardrails and cross-artifact forensic timelines. |
+| 17 · Endpoint Security | Authored | End-user workstation EDR covered separately in Domain `17`; host container telemetry relies on Domain `08`/`03`. |
 | 01 · Governance & Risk | Planned | Container exception governance and base-image policy waivers. |
-| 17 · Endpoint Security | Planned | Host EDR agent coordination alongside container runtime sensors. |
 | 19 · Physical Security | Planned | Physical server hardware and local console tamper protections. |
 
 ## Required baseline controls

@@ -21,9 +21,9 @@ This profile does **not** cover:
   [Docker Host](docker-host.md).
 - Cloud account governance, landing zones and shared-responsibility boundaries, covered
   in [Cloud Environment](cloud-environment.md).
-- Organisational governance (`01`), endpoint workstation controls (`17`) and physical
-  facility security (`19`), which belong to planned domains whose checklists are not yet
-  authored.
+- End-user workstation controls (covered separately in
+  [17 · Endpoint Security](../17-endpoint-security/index.md)), alongside organisational governance
+  (`01`) and physical facility security (`19`), whose checklists remain planned.
 
 Requirements live in their defining checklists across the authored domains. **This
 profile never restates control text.** It links back to each authoritative control and
@@ -40,8 +40,8 @@ records how the controls combine on a production host.
 | 13 · Logging, Monitoring & SIEM | Authored | Telemetry coverage, authenticated time sync and cryptographic log chaining. |
 | 14 · Backup & Disaster Recovery | Authored | 3-2-1-1-0 backup topology and snapshot anomaly inspection. |
 | 15 · Incident Response | Authored | Host containment, artifact sweeping and automated recovery validation. |
+| 17 · Endpoint Security | Authored | Endpoint EDR/XDR parity patterns available separately in Domain `17` where server/workstation tooling overlaps. |
 | 01 · Governance & Risk | Planned | Risk acceptance, asset criticality tiers and policy exception governance. |
-| 17 · Endpoint Security | Planned | Host EDR/XDR parity where endpoint tooling overlaps with server fleets. |
 | 19 · Physical Security | Planned | Rack locks, out-of-band console rooms and hardware tamper controls. |
 
 ## Required baseline controls

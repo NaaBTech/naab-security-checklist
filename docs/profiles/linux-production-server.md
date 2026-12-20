@@ -18,8 +18,9 @@ This profile does **not** cover:
   [Docker Host](docker-host.md).
 - Database engine configuration and query-layer controls, covered in
   [Production Database](production-database.md).
-- Organisational governance (`01`), endpoint EDR management (`17`) and physical console
-  security (`19`), which belong to planned domains whose checklists are not yet authored.
+- End-user Linux workstation endpoint controls (covered separately in
+  [17 · Endpoint Security](../17-endpoint-security/index.md)), alongside organisational governance
+  (`01`) and physical console security (`19`), whose checklists remain planned.
 
 Requirements live in their defining checklists across the authored domains. **This
 profile never restates control text.** It links back to each authoritative control and
@@ -37,8 +38,8 @@ incident response.
 | 13 · Logging, Monitoring & SIEM | Authored | Centralised syslog/auditd forwarding and cryptographic log integrity. |
 | 14 · Backup & Disaster Recovery | Authored | Compliance-mode WORM backups and rebuild-from-code recovery. |
 | 15 · Incident Response | Authored | Clean-image rebuild enforcement and forensic timeline reconstruction. |
+| 17 · Endpoint Security | Authored | End-user Linux EDR/desktop hardening covered separately in Domain `17`. |
 | 01 · Governance & Risk | Planned | Policy exception tracking and risk acceptance workflows. |
-| 17 · Endpoint Security | Planned | Linux EDR agent parity and kernel eBPF sensor governance. |
 | 19 · Physical Security | Planned | BIOS/UEFI physical tamper protection and local console locks. |
 
 ## Required baseline controls

@@ -426,6 +426,17 @@ nav:
       - SPF Security Checklist: 16-email-dns-domain-security/spf-security.md
   - 17 · Endpoint Security:
       - Overview: 17-endpoint-security/index.md
+      - Antivirus and EDR Security Checklist: 17-endpoint-security/antivirus-and-edr.md
+      - Application Control Checklist: 17-endpoint-security/application-control.md
+      - Desktop Security Checklist: 17-endpoint-security/desktop-security.md
+      - Device Compliance Security Checklist: 17-endpoint-security/device-compliance.md
+      - Endpoint Disk Encryption Checklist: 17-endpoint-security/disk-encryption.md
+      - Endpoint Firewall Security Checklist: 17-endpoint-security/endpoint-firewall.md
+      - Endpoint Monitoring Checklist: 17-endpoint-security/endpoint-monitoring.md
+      - Endpoint Patch Management Checklist: 17-endpoint-security/endpoint-patch-management.md
+      - Laptop Security Checklist: 17-endpoint-security/laptop-security.md
+      - USB and Removable Media Security Checklist: 17-endpoint-security/usb-and-removable-media.md
+      - Workstation Hardening Checklist: 17-endpoint-security/workstation-hardening.md
   - 18 · Mobile Security:
       - Overview: 18-mobile-security/index.md
   - 19 · Physical Security:

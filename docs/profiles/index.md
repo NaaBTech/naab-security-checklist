@@ -52,8 +52,7 @@ eventually exists in two versions, and the reader cannot tell which one was asse
 ## Authored environment profiles
 
 The following thirteen composite environment profiles assemble existing controls across authored
-domains (`02`–`16`) and note any remaining planned-domain dependencies (`01`, `17`, `19`)
-explicitly:
+domains (`02`–`17`) and note any remaining planned-domain dependencies (`01`, `19`) explicitly:
 
 | Profile | Covers | Primary domains | Status |
 |---|---|---|---|
@@ -62,14 +61,14 @@ explicitly:
 | [`public-api-service.md`](public-api-service.md) | Documented, publicly consumed APIs | 02, 05, 09, 10, 11, 12, 13, 15, 16 | Draft / Authoring Complete |
 | [`linux-production-server.md`](linux-production-server.md) | Linux production hosts | 02, 03 (`LNX`, `SRV`), 10, 12, 13, 14, 15 | Draft / Authoring Complete |
 | [`windows-production-server.md`](windows-production-server.md) | Windows Server production hosts | 02, 03 (`WND`), 10, 12, 13, 14, 15 | Draft / Authoring Complete |
-| [`enterprise-network.md`](enterprise-network.md) | Enterprise internal and edge networks | 02, 10, 12, 13, 15, 16 | Draft / Authoring Complete |
+| [`enterprise-network.md`](enterprise-network.md) | Enterprise internal and edge networks | 02, 10, 12, 13, 15, 16, 17 | Draft / Authoring Complete |
 | [`cloud-environment.md`](cloud-environment.md) | Public cloud landing zones and workloads | 07, 09, 10, 11, 12, 13, 14, 15 | Draft / Authoring Complete |
 | [`saas-multi-tenant-platform.md`](saas-multi-tenant-platform.md) | Multi-tenant SaaS applications and platforms | 04, 05, 06, 07, 10, 11, 12, 13, 14, 15, 16 | Draft / Authoring Complete |
 | [`docker-host.md`](docker-host.md) | Hosts running Docker Engine containers | 03 (`LNX`), 08, 09, 10, 12, 13, 15 | Draft / Authoring Complete |
 | [`kubernetes-cluster.md`](kubernetes-cluster.md) | Managed and self-hosted Kubernetes clusters | 02, 08, 10, 12, 13, 15 | Draft / Authoring Complete |
 | [`production-database.md`](production-database.md) | Production relational and NoSQL databases | 02, 03, 06, 10, 11, 12, 13, 14, 15 | Draft / Authoring Complete |
-| [`cicd-environment.md`](cicd-environment.md) | Source control, build, and deployment pipelines | 08, 09, 10, 12, 13 | Draft / Authoring Complete |
-| [`security-operations-environment.md`](security-operations-environment.md) | SIEM, detection engineering, and IR tooling | 10, 13, 14, 15 | Draft / Authoring Complete |
+| [`cicd-environment.md`](cicd-environment.md) | Source control, build, and deployment pipelines | 08, 09, 10, 12, 13, 17 | Draft / Authoring Complete |
+| [`security-operations-environment.md`](security-operations-environment.md) | SIEM, detection engineering, and IR tooling | 10, 13, 14, 15, 17 | Draft / Authoring Complete |
 
 ## Authored technology profiles
 

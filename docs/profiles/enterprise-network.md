@@ -19,9 +19,10 @@ This profile does **not** cover:
 - Server operating system hardening, covered in [Production Server](production-server.md),
   [Linux Production Server](linux-production-server.md) and
   [Windows Production Server](windows-production-server.md).
-- Organisational governance (`01`), endpoint posture agents (`17`) and physical security of
-  IDF/MDF wiring closets, jacks and data centres (`19`), which belong to planned domains
-  whose checklists are not yet authored.
+- Organisational governance (`01`) and physical security of IDF/MDF wiring closets, jacks and
+  data centres (`19`), which belong to planned domains whose checklists are not yet
+  authored (managed endpoint firewall and device posture integration controls are drawn
+  from [17 · Endpoint Security](../17-endpoint-security/index.md)).
 
 Requirements live in their defining checklists across the authored domains. **This
 profile never restates control text.** It links back to each authoritative control and
@@ -38,8 +39,8 @@ network estate.
 | 13 · Logging, Monitoring & SIEM | Authored | Cross-source network/identity correlation and threat-intel enrichment. |
 | 15 · Incident Response | Authored | Pre-authorised segment quarantine, threat hunting and automated SOAR containment. |
 | 16 · Email, DNS & Domain Security | Authored | Public authoritative DNS resilience, Protective DNS, public DNSSEC signing, and registrar locks. |
+| 17 · Endpoint Security | Authored | Default-deny host firewall lateral isolation and MDM/EDR posture telemetry consumed by 802.1X/ZTNA policy engines. |
 | 01 · Governance & Risk | Planned | Network architecture exception board and risk acceptance records. |
-| 17 · Endpoint Security | Planned | Managed endpoint posture telemetry consumed by 802.1X/ZTNA policy engines. |
 | 19 · Physical Security | Planned | Locked wiring closets, guarded data-centre cages and physical port access controls. |
 
 ## Required baseline controls
@@ -64,6 +65,8 @@ network estate.
 | [`EDM-DNS-001`](../16-email-dns-domain-security/dns-configuration-security.md) | 16 · `EDM-DNS` | Deploy authoritative DNS anycast and ASN diversity | Eliminate single-provider/subnet DNS outages across public nameservers. |
 | [`EDM-DNSSEC-001`](../16-email-dns-domain-security/dnssec-security.md) | 16 · `EDM-DNSSEC` | Sign public zones with DNSSEC and match parent DS | Authenticate public organizational domains end-to-end from the root trust anchor. |
 | [`EDM-HIJACK-001`](../16-email-dns-domain-security/domain-hijacking-protection.md) | 16 · `EDM-HIJACK` | Enforce EPP client and TLD server Registry Locks | Prevent unauthorized registrar transfers and NS/DS re-delegation on critical domains. |
+| [`END-FIREWALL-002`](../17-endpoint-security/endpoint-firewall.md) | 17 · `END-FIREWALL` | Enforce default-deny inbound host firewall policy | Block peer-to-peer workstation SMB/RDP/WinRM lateral movement inside user VLANs. |
+| [`END-COMPLIANCE-005`](../17-endpoint-security/device-compliance.md) | 17 · `END-COMPLIANCE` | Synchronize compliance signals with NAC and ZTNA | Quarantine endpoints dynamically via RADIUS CoA or ZTNA blocks when EDR/MDM risk rises. |
 | [`IR-CONTAINMENT-001`](../15-incident-response/incident-containment.md) | 15 · `IR-CONTAINMENT` | Maintain pre-authorised segment quarantine procedures | Pre-stage tested ACLs, BGP blackholes and NAC CoA disconnect playbooks for rapid isolation. |
 
 ## Recommended additional controls
@@ -174,6 +177,10 @@ segmentation. Correlating DHCP lease assignments, RADIUS sessions and firewall l
   signing and delegation verification.
 - [`EDM-HIJACK`](../16-email-dns-domain-security/domain-hijacking-protection.md) — EPP
   Registry Locks preventing NS/DS hijacking.
+- [`END-FIREWALL`](../17-endpoint-security/endpoint-firewall.md) — default-deny inbound
+  host firewall isolation on user subnets.
+- [`END-COMPLIANCE`](../17-endpoint-security/device-compliance.md) — MDM/EDR posture
+  synchronization with 802.1X NAC and ZTNA engines.
 
 ## Sources
 

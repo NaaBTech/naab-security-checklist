@@ -78,6 +78,11 @@ PUBLISHER_GROUPS = (
             "NIST SP 800-122 Guide to Protecting the Confidentiality of Personally Identifiable Information (PII)",
             "NISTIR 8062 An Introduction to Privacy Engineering and Risk Management in Federal Systems",
             "NIST SP 800-226 Guidelines for Evaluating Differential Privacy Guarantees",
+            "NIST SP 800-111 Guide to Storage Encryption Technologies for End User Devices",
+            "NIST SP 800-124 Rev. 2 Guidelines for Managing the Security of Mobile Devices in the Enterprise",
+            "NIST SP 800-167 Guide to Application Whitelisting",
+            "NIST SP 800-83 Rev. 1 Guide to Malware Incident Prevention and Handling for Desktops and Laptops",
+            "NIST SP 800-193 Platform Firmware Resiliency Guidelines",
         ),
     ),
     (
@@ -255,6 +260,7 @@ PUBLISHER_GROUPS = (
         (
             "Kernel.org and Linux Distribution Security Documentation",
             "Microsoft Windows Security Documentation",
+            "Apple Platform Security Guide",
             "Docker Documentation",
             "Kubernetes Documentation",
             "AWS Security Documentation",

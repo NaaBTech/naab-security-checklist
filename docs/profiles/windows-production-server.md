@@ -17,9 +17,9 @@ This profile does **not** cover:
   [Linux Production Server](linux-production-server.md).
 - Microsoft SQL Server database engine hardening, covered in
   [Production Database](production-database.md).
-- End-user Windows workstations and laptop endpoints (`17`), organisational governance
-  (`01`) and physical server room controls (`19`), which belong to planned domains whose
-  checklists are not yet authored.
+- End-user Windows workstations and laptop endpoints (`17`, covered separately in
+  [17 · Endpoint Security](../17-endpoint-security/index.md)), alongside organisational governance
+  (`01`) and physical server room controls (`19`), whose checklists remain planned.
 
 Requirements live in their defining checklists across the authored domains. **This
 profile never restates control text.** It links back to each authoritative control and
@@ -37,8 +37,8 @@ logging, ransomware recovery and incident containment.
 | 13 · Logging, Monitoring & SIEM | Authored | Behavioural event correlation and cryptographic log integrity. |
 | 14 · Backup & Disaster Recovery | Authored | Tier-zero Active Directory forest clean-room recovery readiness. |
 | 15 · Incident Response | Authored | Identity suspension, containment guardrails and isolated responder jump hosts. |
+| 17 · Endpoint Security | Authored | Dedicated workstation and PAW endpoint posture policies live separately in Domain `17`. |
 | 01 · Governance & Risk | Planned | Organisational baseline exceptions and risk acceptance sign-off. |
-| 17 · Endpoint Security | Planned | Dedicated workstation/PAW endpoint posture policies. |
 | 19 · Physical Security | Planned | Server room access, TPM physical presence and BitLocker hardware locks. |
 
 ## Required baseline controls
