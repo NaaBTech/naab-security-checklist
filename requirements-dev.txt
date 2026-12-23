@@ -11,7 +11,7 @@ mkdocs-material==9.8.2
 
 # YAML parsing (required, not optional): used by the workflow, navigation
 # and configuration validation in scripts/naabcheck/.
-PyYAML==6.0.4
+PyYAML==6.0.5
 
 # Test runner
 pytest==9.2.0
