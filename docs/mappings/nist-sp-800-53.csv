@@ -180,3 +180,10 @@ PHY-ENV-003,NIST SP 800-53 Security and Privacy Controls,PE-13,5.2.0,Direct,Both
 PHY-ENV-004,NIST SP 800-53 Security and Privacy Controls,PE-14,5.2.0,Direct,Both require monitoring and maintaining temperature and humidity within safe operating thresholds with automated alerting.
 PHY-DISPOSAL-002,NIST SP 800-53 Security and Privacy Controls,MP-6,5.2.0,Direct,Both require risk-tiered sanitization (Clear/Purge/Destroy) matched to physical media technology per NIST SP 800-88 Rev. 2 prior to disposal.
 PHY-VISITOR-002,NIST SP 800-53 Security and Privacy Controls,PE-8,5.2.0,Partial,PE-8 requires maintaining visitor access records; this control mandates photo-ID checks and privacy-preserving electronic check-in logs.
+AIS-ACCESS-001,NIST SP 800-53 Security and Privacy Controls,IA-2,5.2.0,Partial,IA-2 enforces authentication; this control mandates strong authentication across all model serving and admin endpoints.
+AIS-ACCESS-002,NIST SP 800-53 Security and Privacy Controls,AC-6,5.2.0,Partial,AC-6 enforces least privilege; this control separates inference; fine-tuning; publishing; and platform admin AI roles.
+AIS-ACCESS-003,NIST SP 800-53 Security and Privacy Controls,SC-7,5.2.0,Partial,SC-7 controls communications boundaries; this control isolates model-serving engines inside private encrypted networks.
+AIS-TRAINING-004,NIST SP 800-53 Security and Privacy Controls,SC-28,5.2.0,Partial,SC-28 protects data at rest; this control enforces KMS encryption; immutability; and least privilege on training datasets.
+AIS-TOOLS-004,NIST SP 800-53 Security and Privacy Controls,CM-7,5.2.0,Related,CM-7 restricts least functionality whereas this control isolates AI-generated code execution inside ephemeral egress-blocked sandboxes.
+AIS-EVAL-002,NIST SP 800-53 Security and Privacy Controls,CA-8,5.2.0,Related,CA-8 governs penetration testing generally whereas this control enforces RoE; staging isolation; and provider compliance for AI red teaming.
+AIS-EVAL-003,NIST SP 800-53 Security and Privacy Controls,CA-8,5.2.0,Partial,CA-8 mandates adversarial testing; this control executes AI red teaming mapped to MITRE ATLAS and OWASP LLM/ASI risks.

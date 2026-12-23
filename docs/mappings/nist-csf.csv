@@ -134,3 +134,10 @@ PHY-ENV-001,NIST Cybersecurity Framework,PR.IR-02,2.0,Partial,PR.IR-02 protects 
 PHY-ENV-003,NIST Cybersecurity Framework,PR.IR-02,2.0,Partial,PR.IR-02 protects assets from environmental threats; this control covers early-warning fire detection and clean-agent IT suppression.
 PHY-VISITOR-004,NIST Cybersecurity Framework,PR.AA-06,2.0,Partial,PR.AA-06 calls for escorting guests in critical areas; this control enforces continuous line-of-sight visitor escorting in restricted rooms.
 PHY-ACCESSLOG-004,NIST Cybersecurity Framework,PR.PS-04,2.0,Partial,PR.PS-04 ensures log generation for continuous monitoring; this control forwards physical access telemetry to SIEM for anomaly correlation.
+AIS-LLM-001,NIST Cybersecurity Framework,ID.AM-02,2.0,Partial,ID.AM-02 maintains software/service inventories; this control catalogs deployed AI models; endpoints; owners; and data-sensitivity tiers.
+AIS-LLM-005,NIST Cybersecurity Framework,PR.PS-04,2.0,Partial,PR.PS-04 requires continuous monitoring logs; this control captures privacy-redacted inference metadata and guardrail verdicts.
+AIS-ACCESS-001,NIST Cybersecurity Framework,PR.AA-03,2.0,Partial,PR.AA-03 authenticates users and services; this control enforces strong auth on all model inference and admin endpoints.
+AIS-ACCESS-004,NIST Cybersecurity Framework,PR.DS-01,2.0,Partial,PR.DS-01 protects stored data; this control encrypts and restricts access to proprietary model weights and adapters.
+AIS-RAG-001,NIST Cybersecurity Framework,PR.AA-05,2.0,Partial,PR.AA-05 enforces least-privilege authorizations; this control applies retrieval-time source ACL pre-filtering in RAG.
+AIS-SUPPLY-002,NIST Cybersecurity Framework,GV.SC-07,2.0,Partial,GV.SC-07 manages third-party/supply chain risk; this control pins immutable model digests and verifies signatures.
+AIS-EVAL-006,NIST Cybersecurity Framework,DE.CM-09,2.0,Partial,DE.CM-09 monitors runtime computing environments; this control tracks post-launch AI guardrail; refusal; and cost drift.

@@ -12,6 +12,18 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **Domain 20 — Artificial Intelligence Security (`Draft / Authoring Complete`):** Authored 13
+  checklists totaling 78 verifiable controls (`AIS-LLM`, `AIS-PROMPT`, `AIS-INDIRECT`, `AIS-RAG`,
+  `AIS-AGENT`, `AIS-TOOLS`, `AIS-ACCESS`, `AIS-TRAINING`, `AIS-DISCLOSURE`, `AIS-SUPPLY`,
+  `AIS-OUTPUT`, `AIS-ABUSE`, `AIS-EVAL`) aligned with OWASP Top 10 for LLM Applications (2025),
+  OWASP GenAI Security Project (`ASI01`–`ASI10`), NIST AI RMF 1.0 (under revision), NIST AI 600-1,
+  NIST SP 800-218A, and MITRE ATLAS; registered 2 new sources (`MITRE ATLAS` and `OWASP GenAI
+  Security Project`, bringing total sources to 253); added `docs/mappings/owasp-llm-top10.csv`
+  (37 rows covering `LLM01:2025`–`LLM10:2025`) plus 14 representative rows across `nist-csf.csv`
+  and `nist-sp-800-53.csv` (631 mapping rows total across 9 CSVs); and brought repository totals
+  to 292 checklists, 23 profiles, 315 security documents, and 2,093 defined and registered controls
+  (`0` Reserved).
+
 - **Domain 19 — Physical Security (`Draft / Authoring Complete`):** Authored 9 checklists
   totaling 54 verifiable controls (`PHY-DATACENTER`, `PHY-SERVERROOM`, `PHY-ACS`, `PHY-CCTV`,
   `PHY-ENV`, `PHY-HARDWARE`, `PHY-DISPOSAL`, `PHY-VISITOR`, `PHY-ACCESSLOG`) aligned with

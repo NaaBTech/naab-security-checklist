@@ -40,7 +40,7 @@ docs/           Documentation and checklists
   17-endpoint-security/ Domain 17 (11 checklists, 66 controls)
   18-mobile-security/   Domain 18 (11 checklists, 66 controls)
   19-physical-security/ Domain 19 (9 checklists, 54 controls)
-  20-ai-security/       Remaining domain (planned)
+  20-ai-security/       Domain 20 (13 checklists, 78 controls)
   mappings/     Standards mapping CSVs (ASVS, OWASP Top 10/API/WSTG, CSF, 800-53, SSDF)
   profiles/     Environment profiles (13) + the Cisco technology profile here;
                 6 database and 3 cloud technology profiles live in Domains 06/07
@@ -128,14 +128,14 @@ python3 scripts/check-workflows.py
 10. Request approval before major architectural changes.
 11. Never assume previous conversation context is available.
 12. Domains 04 and 05 are complete. Present a completion report before starting
-    each subsequent domain (next: Domain 20).
+    each subsequent domain (next: Domain 01).
 
 ## Current State
 
 - **Branch:** `main`
-- **Domains complete:** 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 (all at Draft/Authoring Complete)
-- **Domain in progress:** None (Domains 10–19 complete)
-- **Total security documents:** 302 (279 checklists + 23 profiles: 13 environment, 10 technology)
-- **Total controls:** 2015 defined (2015 registered in append-only registry)
+- **Domains complete:** 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 (all at Draft/Authoring Complete)
+- **Domain in progress:** None (Domains 02–20 complete; only Domain 01 remains planned)
+- **Total security documents:** 315 (292 checklists + 23 profiles: 13 environment, 10 technology)
+- **Total controls:** 2093 defined (2093 registered in append-only registry)
 - **Reserved identifiers:** 0
-- **Next task:** Phase 3 (continued) — Domain 20: Artificial Intelligence Security
+- **Next task:** Phase 3 (final domain) — Domain 01: Governance, Risk & Compliance

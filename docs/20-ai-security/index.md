@@ -4,7 +4,10 @@ title: 20 Artificial Intelligence Security
 
 # 20 · Artificial Intelligence Security
 
-**Status:** Planned
+**Status:** Draft
+
+*Draft / Authoring Complete — 13 checklists, 78 verifiable controls (awaiting independent technical
+review). Last updated: 2026-12-23.*
 
 ## Scope
 
@@ -33,21 +36,33 @@ which are [09 · DevSecOps & Software Development Security](../09-devsecops-secu
 
 ## Planned Checklists
 
-| Checklist | Checklist ID | Status |
-|---|---|---|
-| LLM Application Security | `AIS-LLM` | Planned |
-| Prompt Injection | `AIS-PROMPT` | Planned |
-| Indirect Prompt Injection | `AIS-INDIRECT` | Planned |
-| Retrieval-Augmented Generation (RAG) Security | `AIS-RAG` | Planned |
-| AI Agent Security | `AIS-AGENT` | Planned |
-| Tool and Function Calling Security | `AIS-TOOLS` | Planned |
-| Model Access Control | `AIS-ACCESS` | Planned |
-| Training Data Protection | `AIS-TRAINING` | Planned |
-| Sensitive Information Disclosure | `AIS-DISCLOSURE` | Planned |
-| Model Supply Chain Security | `AIS-SUPPLY` | Planned |
-| AI Output Validation | `AIS-OUTPUT` | Planned |
-| AI Abuse and Resource Consumption | `AIS-ABUSE` | Planned |
-| Model Evaluation and Red Teaming | `AIS-EVAL` | Planned |
+| Checklist | Checklist ID | Controls | Status |
+|---|---|---:|---|
+| [LLM Application Security](llm-application-security.md) | `AIS-LLM` | 6 | Draft / Authoring Complete |
+| [Prompt Injection](prompt-injection.md) | `AIS-PROMPT` | 6 | Draft / Authoring Complete |
+| [Indirect Prompt Injection](indirect-prompt-injection.md) | `AIS-INDIRECT` | 6 | Draft / Authoring Complete |
+| [Retrieval-Augmented Generation (RAG) Security](rag-security.md) | `AIS-RAG` | 6 | Draft / Authoring Complete |
+| [AI Agent Security](ai-agent-security.md) | `AIS-AGENT` | 6 | Draft / Authoring Complete |
+| [Tool and Function Calling Security](tool-and-function-calling-security.md) | `AIS-TOOLS` | 6 | Draft / Authoring Complete |
+| [Model Access Control](model-access-control.md) | `AIS-ACCESS` | 6 | Draft / Authoring Complete |
+| [Training Data Protection](training-data-protection.md) | `AIS-TRAINING` | 6 | Draft / Authoring Complete |
+| [Sensitive Information Disclosure](sensitive-information-disclosure.md) | `AIS-DISCLOSURE` | 6 | Draft / Authoring Complete |
+| [Model Supply Chain Security](model-supply-chain-security.md) | `AIS-SUPPLY` | 6 | Draft / Authoring Complete |
+| [AI Output Validation](ai-output-validation.md) | `AIS-OUTPUT` | 6 | Draft / Authoring Complete |
+| [AI Abuse and Resource Consumption](ai-abuse-and-resource-consumption.md) | `AIS-ABUSE` | 6 | Draft / Authoring Complete |
+| [Model Evaluation and Red Teaming](model-evaluation-and-red-teaming.md) | `AIS-EVAL` | 6 | Draft / Authoring Complete |
+
+### Summary & Quick Navigation
+
+- **Totals:** 13 checklists · 78 controls (`Required`: 66 · `Recommended`: 11 · `Advanced`: 1)
+- **Verification types:** `Automated`: 40 · `Hybrid`: 21 · `Manual`: 17
+- **Standards mapping:** [`../mappings/owasp-llm-top10.csv`](../mappings/owasp-llm-top10.csv)
+  (37 rows covering all 10 `LLM01:2025`–`LLM10:2025` risks), plus representative Domain 20 rows in
+  `nist-csf.csv` and `nist-sp-800-53.csv`.
+- **Quick start:** Start with `AIS-LLM` for inventory and trust boundaries, `AIS-PROMPT` /
+  `AIS-INDIRECT` / `AIS-OUTPUT` for prompt-to-sink defenses, `AIS-RAG` / `AIS-AGENT` / `AIS-TOOLS`
+  for retrieval and autonomous action boundaries, `AIS-ACCESS` / `AIS-TRAINING` / `AIS-DISCLOSURE` /
+  `AIS-SUPPLY` for models and data, and `AIS-ABUSE` / `AIS-EVAL` for consumption and red teaming.
 
 ## Relevant Standards
 

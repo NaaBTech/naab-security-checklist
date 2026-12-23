@@ -49,6 +49,7 @@ all carry identical terms, and the licence was confirmed per project rather than
 | OWASP Mobile Application Security Weakness Enumeration | <https://mas.owasp.org/MASWE/> | continuously updated (verified 2026-12-20) | CC BY-SA 4.0 | Referenced as a weakness taxonomy (`MASWE-XXXX`). |
 | OWASP Mobile Top 10 | <https://owasp.org/www-project-mobile-top-10/> | 2024 (verified 2026-12-20) | CC BY-SA 4.0 | Risk-awareness reference only. Category names (`M1`–`M10`) and identifiers are referenced; category descriptions are not copied. |
 | OWASP Top 10 for LLM and GenAI Applications | <https://genai.owasp.org/llm-top-10/> | 2025 | CC BY-SA 4.0 | Risk identifiers (`LLM01:2025`–`LLM10:2025`) referenced. Descriptive content is not copied. |
+| OWASP GenAI Security Project | <https://genai.owasp.org/> | continuously updated (verified 2026-12-23) | CC BY-SA 4.0 | Umbrella reference for Agentic Security Initiative (`ASI01`–`ASI10`) and AI security guidance; identifiers referenced only. |
 | OWASP Cheat Sheet Series | <https://cheatsheetseries.owasp.org/> | continuously updated; no single version | CC BY-SA 4.0 | Individual cheat sheets are cited by title and URL as supporting guidance. |
 | OWASP Top 10 Proactive Controls | <https://owasp.org/www-project-proactive-controls/> | 2018 | CC BY-SA 4.0 | Cited as a design-time control catalog by identifier. |
 

@@ -68,7 +68,7 @@ planned for it, the standards it draws on, and its honest development status.
 | 17 | [Endpoint Security](../17-endpoint-security/index.md) | Draft |
 | 18 | [Mobile Security](../18-mobile-security/index.md) | Draft |
 | 19 | [Physical Security](../19-physical-security/index.md) | Draft |
-| 20 | [Artificial Intelligence Security](../20-ai-security/index.md) | Planned |
+| 20 | [Artificial Intelligence Security](../20-ai-security/index.md) | Draft |
 
 **Development status values**
 

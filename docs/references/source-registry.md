@@ -34,6 +34,7 @@ canonical URL and its license.
 | [OWASP Mobile Application Security Weakness Enumeration](https://mas.owasp.org/MASWE/) | — | — | 2026-12-20 | `stable` | CC-BY-SA-4.0 |
 | [OWASP Mobile Top 10](https://owasp.org/www-project-mobile-top-10/) | 2024 | — | 2026-12-20 | `stable` | CC-BY-SA-4.0 |
 | [OWASP Top 10 for LLM and GenAI Applications](https://genai.owasp.org/llm-top-10/) | 2025 | — | 2026-11-12 | `stable` | CC-BY-SA-4.0 |
+| [OWASP GenAI Security Project](https://genai.owasp.org/) | — | — | 2026-12-23 | `stable` | CC-BY-SA-4.0 |
 | [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) | — | — | 2026-11-12 | `stable` | CC-BY-SA-4.0 |
 | [OWASP Top 10 Proactive Controls](https://owasp.org/www-project-proactive-controls/) | 2018 | — | 2026-11-12 | `stable` | CC-BY-SA-4.0 |
 | [OWASP Top 10 CI/CD Security Risks](https://owasp.org/www-project-top-10-ci-cd-security-risks/) | 2022 | 2022 | 2026-11-22 | `stable` | CC-BY-SA-4.0 |
@@ -260,6 +261,7 @@ canonical URL and its license.
 | [in-toto Supply Chain Security Framework](https://in-toto.io/) | 1.0 | 2021-08 | 2026-11-22 | `stable` | Apache-2.0 |
 | [OpenSSF Scorecard](https://securityscorecards.dev/) | v5.0 | 2024 | 2026-11-22 | `stable` | Apache-2.0 |
 | [Falco Documentation](https://falco.org/docs/) | — | — | 2026-11-22 | `stable` | APACHE-2.0 |
+| [MITRE ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems)](https://atlas.mitre.org/) | — | — | 2026-12-23 | `stable` | APACHE-2.0 |
 | [Git Documentation](https://git-scm.com/doc) | — | — | 2026-11-22 | `stable` | GPLv2 |
 | [GitHub Documentation](https://docs.github.com/) | — | — | 2026-11-22 | `stable` | CC-BY-4.0 |
 
@@ -344,4 +346,4 @@ canonical URL and its license.
 - CIS Benchmarks are product- and date-specific. No benchmark version number is asserted
   anywhere in this repository unless it was verified on the CIS site at authoring time.
 
-*251 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
+*253 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*

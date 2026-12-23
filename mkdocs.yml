@@ -463,6 +463,19 @@ nav:
       - Visitor Management Checklist: 19-physical-security/visitor-management.md
   - 20 · Artificial Intelligence Security:
       - Overview: 20-ai-security/index.md
+      - AI Abuse and Resource Consumption Checklist: 20-ai-security/ai-abuse-and-resource-consumption.md
+      - AI Agent Security Checklist: 20-ai-security/ai-agent-security.md
+      - AI Output Validation Checklist: 20-ai-security/ai-output-validation.md
+      - Indirect Prompt Injection Checklist: 20-ai-security/indirect-prompt-injection.md
+      - LLM Application Security Checklist: 20-ai-security/llm-application-security.md
+      - Model Access Control Checklist: 20-ai-security/model-access-control.md
+      - Model Evaluation and Red Teaming Checklist: 20-ai-security/model-evaluation-and-red-teaming.md
+      - Model Supply Chain Security Checklist: 20-ai-security/model-supply-chain-security.md
+      - Prompt Injection Checklist: 20-ai-security/prompt-injection.md
+      - Retrieval-Augmented Generation (RAG) Security Checklist: 20-ai-security/rag-security.md
+      - Sensitive Information Disclosure Checklist: 20-ai-security/sensitive-information-disclosure.md
+      - Tool and Function Calling Security Checklist: 20-ai-security/tool-and-function-calling-security.md
+      - Training Data Protection Checklist: 20-ai-security/training-data-protection.md
 - Technology & Environment Profiles:
   - CI/CD Environment — Environment Profile: profiles/cicd-environment.md
   - Cisco Catalyst Switching — Technology Profile: profiles/cisco-catalyst-switching.md
