@@ -158,7 +158,7 @@ This checklist specifies verifiable mobile authentication controls aligned with 
   `BIOMETRIC_STRONG` / `.biometryCurrentSet` and fall back gracefully to full online sign-in.
 - **References:** OWASP MASVS v2.1.0 (`MASVS-AUTH-2`) — <https://mas.owasp.org/>; Android
   Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>; Apple Platform Security Guide —
+  <https://developer.android.com/security>; Apple Platform Security Guide —
   <https://support.apple.com/guide/security/welcome/web>
 
 ### MOB-AUTH-004 Step-Up Authentication for Sensitive & High-Value Operations

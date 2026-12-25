@@ -151,7 +151,7 @@ This checklist specifies verifiable mobile cryptography controls aligned with OW
 - **Remediation:** Move key generation into `AndroidKeyStore` / Secure Enclave, remove raw key
   export calls, and handle StrongBox unavailability cleanly via TEE fallback rather than software.
 - **References:** Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>; AOSP Platform Security Documentation —
+  <https://developer.android.com/security>; AOSP Platform Security Documentation —
   <https://source.android.com/docs/security>; Apple Platform Security Guide —
   <https://support.apple.com/guide/security/welcome/web>
 
@@ -289,7 +289,7 @@ stores, KDFs, and secret-scanning scopes actually covered, and those explicitly 
   US-GOV-PUBLIC-DOMAIN
 - NIST SP 800-132 — <https://csrc.nist.gov/pubs/sp/800/132/final> — US-GOV-PUBLIC-DOMAIN
 - Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security> — ANDROID-PROPRIETARY
+  <https://developer.android.com/security> — ANDROID-PROPRIETARY
 - AOSP Platform Security Documentation — <https://source.android.com/docs/security> —
   ANDROID-PROPRIETARY
 - Apple Platform Security Guide — <https://support.apple.com/guide/security/welcome/web> —

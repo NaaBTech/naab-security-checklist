@@ -59,14 +59,14 @@ canonical URL and its license.
 | [NIST SP 800-63C-4 Federation and Assertions](https://csrc.nist.gov/pubs/sp/800/63/c/4/final) | 4 | 2025-07 | 2026-11-19 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-131A Transitioning Cryptographic Technologies](https://csrc.nist.gov/pubs/sp/800/131/a/r2/final) | 2 | 2018-11 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) | 1.0 | 2023-01-26 | 2026-11-12 | `under-review` | US-GOV-PUBLIC-DOMAIN |
-| [NIST AI RMF Generative AI Profile](https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf) | 1 | 2024-07-26 | 2026-12-10 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [Systems Security and Privacy Engineering](https://csrc.nist.gov/pubs/sp/800/160/final) | 1 | — | 2026-11-12 | `draft` | US-GOV-PUBLIC-DOMAIN |
+| [NIST AI RMF Generative AI Profile](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) | 1 | 2024-07-26 | 2026-12-25 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [Systems Security and Privacy Engineering](https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final) | Vol. 1 Rev. 1 | 2022-11 | 2026-12-25 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [Cybersecurity Supply Chain Risk Management Practices](https://csrc.nist.gov/pubs/sp/800/161/final) | 1 | — | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-41 Guidelines on Firewalls and Firewall Policy](https://csrc.nist.gov/pubs/sp/800/41/r1/final) | Rev. 1 | 2009-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-81-2 Secure Domain Name System (DNS) Deployment Guide](https://csrc.nist.gov/pubs/sp/800/81/2/final) | Rev. 2 | 2021-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-81 Rev. 3 Secure Domain Name System (DNS) Deployment Guide](https://csrc.nist.gov/pubs/sp/800/81/r3/final) | Rev. 3 | 2026-03 | 2026-12-18 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-177 Rev. 1 Trustworthy Email](https://csrc.nist.gov/pubs/sp/800/177/r1/final) | Rev. 1 | 2019-02 | 2026-12-18 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [NIST SP 800-119 Guidelines for the Secure Deployment of IPv6](https://csrc.nist.gov/pubs/sp/800/119/final) | — | 2011-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-119 Guidelines for the Secure Deployment of IPv6](https://csrc.nist.gov/pubs/sp/800/119/final) | — | 2011-09 | 2026-12-25 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-153 Guidelines for Securing Wireless Local Area Networks](https://csrc.nist.gov/pubs/sp/800/153/final) | — | 2012-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-115 Technical Guide to Information Security Testing and Assessment](https://csrc.nist.gov/pubs/sp/800/115/final) | — | 2008-10 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-30 Guide for Conducting Risk Assessments](https://csrc.nist.gov/pubs/sp/800/30/r1/final) | Rev. 1 | 2012-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
@@ -88,7 +88,7 @@ canonical URL and its license.
 | [NIST SP 800-101 Guidelines on Mobile Device Forensics](https://csrc.nist.gov/pubs/sp/800/101/r1/final) | Rev. 1 | 2014-05 | 2026-12-07 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST Privacy Framework](https://csrc.nist.gov/pubs/cswp/40/nist-privacy-framework-11/final) | 1.1 | 2026-12-08 | 2026-12-13 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-122 Guide to Protecting the Confidentiality of Personally Identifiable Information (PII)](https://csrc.nist.gov/pubs/sp/800/122/final) | — | 2010-04 | 2026-12-13 | `stable` | US-GOV-PUBLIC-DOMAIN |
-| [NISTIR 8062 An Introduction to Privacy Engineering and Risk Management in Federal Systems](https://csrc.nist.gov/pubs/ir/8062/final) | — | 2017-01 | 2026-12-13 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NISTIR 8062 An Introduction to Privacy Engineering and Risk Management in Federal Systems](https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf) | — | 2017-01 | 2026-12-25 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-226 Guidelines for Evaluating Differential Privacy Guarantees](https://csrc.nist.gov/pubs/sp/800/226/final) | — | 2025-03 | 2026-12-13 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-111 Guide to Storage Encryption Technologies for End User Devices](https://csrc.nist.gov/pubs/sp/800/111/final) | — | 2007-11 | 2026-12-20 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-124 Rev. 2 Guidelines for Managing the Security of Mobile Devices in the Enterprise](https://csrc.nist.gov/pubs/sp/800/124/r2/final) | Rev. 2 | 2023-05 | 2026-12-20 | `stable` | US-GOV-PUBLIC-DOMAIN |
@@ -276,7 +276,7 @@ canonical URL and its license.
 | [Apple Platform Security Guide](https://support.apple.com/guide/security/welcome/web) | — | — | 2026-12-20 | `stable` | APPLE-PROPRIETARY |
 | [Apple DeviceCheck — Establishing Your App's Integrity](https://developer.apple.com/documentation/DeviceCheck/establishing-your-app-s-integrity) | — | — | 2026-12-20 | `stable` | APPLE-PROPRIETARY |
 | [Apple DeviceCheck — Validating Apps That Connect to Your Server](https://developer.apple.com/documentation/DeviceCheck/validating-apps-that-connect-to-your-server) | — | — | 2026-12-20 | `stable` | APPLE-PROPRIETARY |
-| [Android Developers Security and Privacy Documentation](https://developer.android.com/privacy-and-security) | — | — | 2026-12-20 | `stable` | ANDROID-PROPRIETARY |
+| [Android Developers Security and Privacy Documentation](https://developer.android.com/security) | — | — | 2026-12-25 | `stable` | ANDROID-PROPRIETARY |
 | [Android Open Source Project Platform Security Documentation](https://source.android.com/docs/security) | — | — | 2026-12-20 | `stable` | ANDROID-PROPRIETARY |
 | [Google Play Integrity API Documentation](https://developer.android.com/google/play/integrity) | — | — | 2026-12-20 | `stable` | ANDROID-PROPRIETARY |
 | [Docker Documentation](https://docs.docker.com/) | — | — | 2026-11-12 | `stable` | APACHE-2.0 |

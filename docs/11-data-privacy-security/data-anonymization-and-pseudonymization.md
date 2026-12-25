@@ -109,7 +109,7 @@ Applicability binds per requirement across the target environment:
 - **Remediation:** Reclassify hashed or pseudonymized datasets as personal data in the catalog and
   enforce formal quantitative verification before granting anonymized status.
 - **References:** NISTIR 8062, Section 3 (Disassociability) —
-  <https://csrc.nist.gov/pubs/ir/8062/final>; NIST SP 800-122, Section 4 —
+  <https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf>; NIST SP 800-122, Section 4 —
   <https://csrc.nist.gov/pubs/sp/800/122/final>; Regulation (EU) 2016/679 (GDPR), Article 4(5) &
   Recital 26 (named reference only) —
   <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679>;
@@ -146,7 +146,7 @@ Applicability binds per requirement across the target environment:
   keys into an isolated KMS/enclave boundary, and re-key compromised historical pseudonyms.
 - **References:** NIST SP 800-53 Rev. 5, SC-12, SC-28 —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NISTIR 8062, Section 3 —
-  <https://csrc.nist.gov/pubs/ir/8062/final>; NIST SP 800-122, Section 4 —
+  <https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf>; NIST SP 800-122, Section 4 —
   <https://csrc.nist.gov/pubs/sp/800/122/final>
 
 ### DPB-ANON-003 Quantitative Re-Identification Risk Assessment for Microdata Releases
@@ -180,7 +180,7 @@ Applicability binds per requirement across the target environment:
   control tooling until re-identification risk meets policy thresholds, or replace microdata with
   differentially private aggregates.
 - **References:** NIST SP 800-122, Section 4 — <https://csrc.nist.gov/pubs/sp/800/122/final>;
-  NISTIR 8062, Section 3 — <https://csrc.nist.gov/pubs/ir/8062/final>;
+  NISTIR 8062, Section 3 — <https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf>;
   NIST SP 800-53 Rev. 5, PT-3, RA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DPB-ANON-004 Quasi-Identifier Generalization and Singling-Out Mitigation in Telemetry and Logs
@@ -212,7 +212,7 @@ Applicability binds per requirement across the target environment:
   absence of raw IP/fingerprint attributes.
 - **Remediation:** Add IP masking/truncation and user-agent bucketing at telemetry ingestion
   collectors and decouple security SIEM pipelines from product analytics stores.
-- **References:** NISTIR 8062, Section 3 — <https://csrc.nist.gov/pubs/ir/8062/final>;
+- **References:** NISTIR 8062, Section 3 — <https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf>;
   NIST Privacy Framework v1.1 (PR.DS-P, CT.DM-P) —
   <https://csrc.nist.gov/pubs/cswp/40/nist-privacy-framework-11/final>
 
@@ -280,7 +280,7 @@ Applicability binds per requirement across the target environment:
 - **Remediation:** Insert anti-linkage obligations into data-sharing agreements, schedule annual
   red-team re-identification testing on persistent anonymized assets, and apply tighter coarsening
   or DP noise where risk drifted.
-- **References:** NISTIR 8062, Section 3 — <https://csrc.nist.gov/pubs/ir/8062/final>;
+- **References:** NISTIR 8062, Section 3 — <https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf>;
   NIST SP 800-122, Section 4 — <https://csrc.nist.gov/pubs/sp/800/122/final>;
   NIST SP 800-53 Rev. 5, CA-8, RA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -328,7 +328,7 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-226, *Guidelines for Evaluating Differential Privacy Guarantees* (Mar 2025) —
   <https://csrc.nist.gov/pubs/sp/800/226/final> — US-GOV-PUBLIC-DOMAIN
 - NISTIR 8062, *An Introduction to Privacy Engineering and Risk Management in Federal Systems*
-  (2017) — <https://csrc.nist.gov/pubs/ir/8062/final> — US-GOV-PUBLIC-DOMAIN
+  (2017) — <https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf> — US-GOV-PUBLIC-DOMAIN
 - NIST SP 800-122, *Guide to Protecting the Confidentiality of Personally Identifiable Information
   (PII)* (2010) — <https://csrc.nist.gov/pubs/sp/800/122/final> — US-GOV-PUBLIC-DOMAIN
 - NIST Privacy Framework, v1.1 (NIST CSWP 40, Dec 2026) —

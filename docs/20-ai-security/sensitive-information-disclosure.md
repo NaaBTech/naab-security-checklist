@@ -94,7 +94,7 @@ Framework v1.1.
   block matched secrets, and emit security alerts when secret patterns appear in completions.
 - **References:** OWASP Top 10 for LLM Applications (2025, `LLM02:2025`) —
   <https://genai.owasp.org/llm-top-10/>; NIST AI 600-1 —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
 ### AIS-DISCLOSURE-002 Context Minimization & Field-Level Data Filtering
 
@@ -225,7 +225,7 @@ Framework v1.1.
 - **Evidence:** Vendor DPA/ZDR verification memo and AI gateway regional routing config.
 - **Remediation:** Upgrade to enterprise ZDR/regional endpoints, restrict cross-region fallback,
   and block unapproved provider domains at egress/gateway policy layers.
-- **References:** NIST AI 600-1 — <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>;
+- **References:** NIST AI 600-1 — <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>;
   NIST Privacy Framework v1.1 — <https://csrc.nist.gov/pubs/cswp/40/nist-privacy-framework-11/final>
 
 ## 6. Assessment Summary
@@ -269,7 +269,7 @@ external vendor endpoints, and canary extraction tests actually in scope.
 - OWASP Top 10 for LLM and GenAI Applications (2025) — <https://genai.owasp.org/llm-top-10/> —
   CC-BY-SA-4.0
 - NIST AI 600-1 Generative AI Profile —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
 - NIST Privacy Framework v1.1 —
   <https://csrc.nist.gov/pubs/cswp/40/nist-privacy-framework-11/final> — US-GOV-PUBLIC-DOMAIN
 - MITRE ATLAS — <https://atlas.mitre.org/> — APACHE-2.0

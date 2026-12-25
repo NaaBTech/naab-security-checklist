@@ -83,7 +83,30 @@ profile controls = `119`) include their technology profile controls in the domai
 |---|---|---|---|
 | CIS Controls v8.1 mapping (`cis-controls.csv`) | Maintainer w/ CIS access | Pending | Member-gated; identifiers only — do not invent IDs. |
 | CIS Benchmarks mapping (`cis-benchmarks.csv`) | Maintainer w/ CIS access | Pending | Member-gated; benchmark name + verification date only. |
-| Non-stable source refresh (`SP 800-52`, `AI RMF`, `SP 800-160`, `SP 800-63`) | Domain reviewers | Tracking | All `under-review` citations labeled; monitor NIST for successors. |
+| Non-stable source refresh (`SP 800-52`, `AI RMF`, `SP 800-63`) | Domain reviewers | Tracking | All `under-review` citations labeled; `SP 800-160` updated to final Vol. 1 Rev. 1 (`stable`). |
 | Git commit identity decision | Repo maintainer | Pending | Decide policy before public release / tags (see `GITHUB-PUBLICATION.md`). |
 | GitHub Pages & GHAS configuration | Repo maintainer | Pending | Enable Pages (source: GitHub Actions) and verify CodeQL/GHAS policy. |
 | Repository visibility & `v1.0.0` release | Repo maintainer | Held (private) | Keep private at `0.10.0-draft` until target reviews complete. |
+
+## Automated Pre-Review Verification Snapshot (2026-12-25)
+
+These automated checks prepare the repository for human reviewers; they do **not** promote
+any document beyond `Draft / Authoring Complete`.
+
+- **Control prose depth:** `0` thin fields remaining across all `2,165` controls (`Requirement`,
+  `Security Objective`, `Risk`, `Applicability`, `Expected Result`, `Evidence`, `Remediation`,
+  and `Verification Procedure`).
+- **Syntax & deprecated-pattern checks:** `0` unclosed Markdown code fences; `0` deprecated
+  `apt-key`, `kubectl --generator`, `helm init`, `docker-compose v1`, legacy Kubernetes API,
+  `public-read-write`, or `python2`/`pip2` recommendations.
+- **Live source URL reachability (`255` registered sources):** `235` returned `2xx`/`3xx`,
+  `14` returned `403` (bot/auth-protected Cisco, ISO, MySQL, and OWASP GenAI endpoints — not
+  bypassed), `0` timed out/errored, and `6` initially returned `404` (`SRC-NIST-AI-600-1`,
+  `SRC-NIST-IR8062`, `SRC-VENDOR-ANDROID-SEC`, and `SRC-NIST-SP800-160` updated to verified
+  `200 OK` canonical URLs; `SRC-NIST-SP800-119` confirmed `200 OK` on retry; obsolete
+  `SRC-NIST-SP800-63` Rev. 3 retained as historical record superseded by registered `SP 800-63-4`).
+- **Unused registry URLs (`26` not directly URL-cited in `docs/**/*.md`):** `7` retained for
+  `THIRD_PARTY_NOTICES.md` or historical `obsolete`/`draft` tracking; `2` Juniper BPDU guides
+  and `17` RFC/IEEE/Cisco baseline entries retained for reference coverage.
+- **Standards mappings:** `808` verified traceability rows across `9` CSVs, with full
+  20-domain (`01`–`20`) coverage in `nist-csf.csv` (`198`) and `nist-sp-800-53.csv` (`247`).

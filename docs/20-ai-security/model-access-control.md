@@ -233,7 +233,7 @@ ATLAS (model theft/access), and NIST AI RMF 1.0 (under revision).
   zero-training DPAs, restrict plugin marketplaces, and block unapproved consumer AI via egress/CASB.
 - **References:** NIST AI RMF 1.0 (under revision) —
   <https://www.nist.gov/itl/ai-risk-management-framework>; NIST AI 600-1 —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
 ## 6. Assessment Summary
 
@@ -278,7 +278,7 @@ weight buckets, IAM roles, and AI SaaS workspaces actually in scope.
 - NIST AI RMF 1.0 (under revision) — <https://www.nist.gov/itl/ai-risk-management-framework> —
   US-GOV-PUBLIC-DOMAIN
 - NIST AI 600-1 Generative AI Profile —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
 - OWASP Top 10 for LLM and GenAI Applications (2025) — <https://genai.owasp.org/llm-top-10/> —
   CC-BY-SA-4.0
 - MITRE ATLAS — <https://atlas.mitre.org/> — APACHE-2.0

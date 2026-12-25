@@ -12,6 +12,16 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Changed
 
+- **Pre-review verification, URL remediation & OWASP/SSDF mapping expansion:** Ran live HTTP
+  reachability checks across all 255 registered sources (updating `SRC-NIST-AI-600-1` to lowercase
+  `/ai/`, `SRC-NIST-IR8062` to NVLPubs PDF, `SRC-VENDOR-ANDROID-SEC` to `/security`, and
+  `SRC-NIST-SP800-160` to final `Vol. 1 Rev. 1` across `source-registry.csv`,
+  `source-registry.md`, `THIRD_PARTY_NOTICES.md`, and 24 checklist files); verified 0 unclosed
+  code fences and 0 deprecated CLI recommendations; expanded `owasp-asvs.csv` (`+30` → `118`),
+  `owasp-top10.csv` (`+14` → `63`), `owasp-wstg.csv` (`+8` → `28`), and `nist-ssdf.csv` (`+10` →
+  `31`), bringing total verified mappings to `808` rows across 9 CSVs; and updated
+  `docs/00-overview/technical-review-tracker.md` with the automated pre-review snapshot.
+
 - **Quality hardening & 20-domain NIST mapping expansion:** Removed stale `planned` prose across
   13 environment profiles and `docs/profiles/index.md`; added `(under review)` labels to all
   `NIST SP 800-52 Rev. 2` citations across 16 earlier checklists/profiles; created

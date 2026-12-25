@@ -98,7 +98,7 @@ Rev. 2, NIST SP 800-207 (Zero Trust), Apple Platform Security, and Android Enter
 - **References:** NIST SP 800-124 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/124/r2/final>;
   Apple Platform Security Guide — <https://support.apple.com/guide/security/welcome/web>;
   Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>
+  <https://developer.android.com/security>
 
 ### MOB-MDM-002 Device Passcode, Encryption, Auto-Lock & OS Version Compliance
 
@@ -155,7 +155,7 @@ Rev. 2, NIST SP 800-207 (Zero Trust), Apple Platform Security, and Android Enter
   unmanaged app provisioning on Supervised iOS devices, and deploy standardized MAM DLP policies.
 - **References:** NIST SP 800-124 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/124/r2/final>;
   Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>; Apple Platform Security Guide —
+  <https://developer.android.com/security>; Apple Platform Security Guide —
   <https://support.apple.com/guide/security/welcome/web>
 
 ### MOB-MDM-004 Per-App VPN, Zero Trust Posture & Conditional Access Enforcement
@@ -286,7 +286,7 @@ COBO/BYOD populations, Conditional Access rules, and MTD connectors actually in 
 - Apple Platform Security Guide — <https://support.apple.com/guide/security/welcome/web> —
   APPLE-PROPRIETARY
 - Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security> — ANDROID-PROPRIETARY
+  <https://developer.android.com/security> — ANDROID-PROPRIETARY
 
 ---
 

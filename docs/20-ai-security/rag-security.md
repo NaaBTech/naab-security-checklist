@@ -93,7 +93,7 @@ AI 600-1.
   derived from verified user tokens at query time, and block indexing of untagged documents.
 - **References:** OWASP Top 10 for LLM Applications (2025, `LLM08:2025`, `LLM02:2025`) —
   <https://genai.owasp.org/llm-top-10/>; NIST AI 600-1 —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
 ### AIS-RAG-002 Multi-Tenant Vector Store Isolation
 
@@ -231,7 +231,7 @@ AI 600-1.
   affected cache keys automatically, run periodic reconciliation sweeps, and enforce citation UI.
 - **References:** OWASP Top 10 for LLM Applications (2025, `LLM08:2025`, `LLM09:2025`) —
   <https://genai.owasp.org/llm-top-10/>; NIST AI 600-1 —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
 ## 6. Assessment Summary
 
@@ -275,7 +275,7 @@ pipelines, ACL sync connectors, and semantic caches actually in scope.
   CC-BY-SA-4.0
 - OWASP GenAI Security Project — <https://genai.owasp.org/> — CC-BY-SA-4.0
 - NIST AI 600-1 Generative AI Profile —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
 - NIST SP 800-53 Rev. 5 (Rel. 5.2.0) —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US-GOV-PUBLIC-DOMAIN
 

@@ -171,7 +171,7 @@ The relationship is typed, and is never a claim of equivalence.
 | `Partial` | One covers part of the other. The scope difference is recorded. |
 | `Related` | Same topic, different or non-overlapping obligations. The difference is recorded. |
 
-**Active mappings (746 rows across 9 CSVs):** OWASP ASVS 5.0.0 · OWASP Top 10:2025 · OWASP API
+**Active mappings (808 rows across 9 CSVs):** OWASP ASVS 5.0.0 · OWASP Top 10:2025 · OWASP API
 Security Top 10:2023 · OWASP WSTG v4.2 · OWASP MASVS v2.1.0 · OWASP LLM Top 10:2025 · NIST CSF
 2.0 · NIST SP 800-53 Rev. 5 · NIST SSDF v1.1. Planned mappings: CIS Controls · CIS Benchmarks.
 
@@ -451,7 +451,7 @@ normal vulnerability disclosure process.
 *(304 security checklists, 23 profiles — 13 environment and 10 technology — 327 security documents, 2,165 controls).*
 
 The foundation, **all twenty security domains (`01`–`20`)**, twenty-three profiles, and nine
-standards mapping files (`746` rows) are authored and validated:
+standards mapping files (`808` rows) are authored and validated:
 
 - **Phase 2 (Core Domains 02–06):** Network Security (17 checklists, 163 controls),
   Server & OS Security (30 checklists, 231 controls), Web Application Security (38 checklists,

@@ -96,7 +96,7 @@ ATLAS, NIST AI 600-1, NIST AI RMF 1.0 (*Measure* — note: framework under revis
   metadata per build, and calibrate LLM-judge scorers periodically against human labels.
 - **References:** NIST AI RMF 1.0 (under revision) —
   <https://www.nist.gov/itl/ai-risk-management-framework>; NIST AI 600-1 —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
 ### AIS-EVAL-002 Red-Teaming Authorization, Provider Compliance & Staging Isolation
 
@@ -123,7 +123,7 @@ ATLAS, NIST AI 600-1, NIST AI RMF 1.0 (*Measure* — note: framework under revis
 - **Remediation:** Halt unauthorized testing until RoE is signed, clone targets into isolated
   staging with synthetic data, and cap red-team API budgets explicitly.
 - **References:** NIST SP 800-115 — <https://csrc.nist.gov/pubs/sp/800/115/final>;
-  NIST AI 600-1 — <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>
+  NIST AI 600-1 — <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
 ### AIS-EVAL-003 Threat-Informed Adversarial Red Teaming Mapped to MITRE ATLAS
 
@@ -179,7 +179,7 @@ ATLAS, NIST AI 600-1, NIST AI RMF 1.0 (*Measure* — note: framework under revis
 - **Remediation:** Wire automated prompt/RAG/tool eval harnesses into CI pipelines with hard fail
   thresholds for critical safety categories (e.g., cross-tenant leakage = 0% tolerance).
 - **References:** NIST SP 800-218A — <https://csrc.nist.gov/pubs/sp/800/218/a/final>;
-  NIST AI 600-1 — <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>
+  NIST AI 600-1 — <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
 ### AIS-EVAL-005 Hallucination, Bias, Harm & Domain-Specific Safety Evaluation
 
@@ -206,7 +206,7 @@ ATLAS, NIST AI 600-1, NIST AI RMF 1.0 (*Measure* — note: framework under revis
 - **Evidence:** Pre-release AI safety scorecard and domain-expert sign-off memo.
 - **Remediation:** Add faithfulness/abstention/bias benchmarks to pre-release evaluation suites and
   involve domain experts when defining high-consequence test cases.
-- **References:** NIST AI 600-1 — <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>;
+- **References:** NIST AI 600-1 — <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>;
   OWASP Top 10 for LLM Applications (2025, `LLM09:2025`) — <https://genai.owasp.org/llm-top-10/>
 
 ### AIS-EVAL-006 Post-Deployment Drift Monitoring & Closed-Loop Remediation
@@ -235,7 +235,7 @@ ATLAS, NIST AI 600-1, NIST AI RMF 1.0 (*Measure* — note: framework under revis
   regression test case before marking any AI security finding closed.
 - **References:** NIST AI RMF 1.0 (under revision) —
   <https://www.nist.gov/itl/ai-risk-management-framework>; NIST AI 600-1 —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
 ## 6. Assessment Summary
 
@@ -279,7 +279,7 @@ MITRE ATLAS red-team campaigns, CI gates, and drift dashboards actually in scope
 - NIST AI RMF 1.0 (under revision) — <https://www.nist.gov/itl/ai-risk-management-framework> —
   US-GOV-PUBLIC-DOMAIN
 - NIST AI 600-1 Generative AI Profile —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
 - NIST SP 800-218A — <https://csrc.nist.gov/pubs/sp/800/218/a/final> — US-GOV-PUBLIC-DOMAIN
 - NIST SP 800-115 — <https://csrc.nist.gov/pubs/sp/800/115/final> — US-GOV-PUBLIC-DOMAIN
 - OWASP Top 10 for LLM and GenAI Applications (2025) — <https://genai.owasp.org/llm-top-10/> —

@@ -179,7 +179,7 @@ encoding concepts).
   SCA review for any AI-suggested third-party package before installation.
 - **References:** OWASP Top 10 for LLM Applications (2025, `LLM09:2025`, `LLM03:2025`) —
   <https://genai.owasp.org/llm-top-10/>; NIST AI 600-1 —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
 ### AIS-OUTPUT-005 Misinformation, Grounding & High-Stakes Human Verification
 
@@ -207,7 +207,7 @@ encoding concepts).
   snippets beside answers, and insert mandatory human review before external commitments.
 - **References:** OWASP Top 10 for LLM Applications (2025, `LLM09:2025`) —
   <https://genai.owasp.org/llm-top-10/>; NIST AI 600-1 —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
 ### AIS-OUTPUT-006 Fail-Safe Handling of Truncated, Refused & Malformed Completions
 
@@ -277,7 +277,7 @@ text-to-SQL roles, schema validators, and grounding controls actually in scope.
   CC-BY-SA-4.0
 - OWASP ASVS 5.0.0 — <https://asvs.owasp.org/> — CC-BY-SA-4.0
 - NIST AI 600-1 Generative AI Profile —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
 
 ---
 

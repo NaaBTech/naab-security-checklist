@@ -107,7 +107,7 @@ reproduce large verbatim passages. The registry records the status of each publi
 | NIST SP 800-56A | Rev. 3 | stable | Key establishment. |
 | NIST SP 800-63 | Rev. 3 | **obsolete** | Superseded by SP 800-63-4 (final). Registry marks Rev. 3 `obsolete`. |
 | NIST SP 800-131A | Rev. 2 | stable | Cryptographic transition. |
-| NIST SP 800-160 | Vol. 1 | **draft** | Marked `draft` in `source-registry.csv`; confirm current revision before citing normatively. |
+| NIST SP 800-160 | Vol. 1 Rev. 1 | stable | Engineering Trustworthy Secure Systems (2022-11; replaces 2016 edition). |
 | NIST AI RMF | 1.0 | **under review** | Being revised as part of the White House AI Action Plan (confirmed on the publisher page). |
 | NIST AI 600-1 | 1 | stable | Generative AI Profile. |
 

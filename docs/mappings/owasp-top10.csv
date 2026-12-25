@@ -48,3 +48,17 @@ WEB-SESS-001,OWASP Top 10,A07:2025,2025,Partial,A07:2025 covers broken session c
 WEB-SQLI-001,OWASP Top 10,A05:2025,2025,Partial,A05:2025 addresses SQL injection flaws. This control requires parameterized queries for database operations.
 WEB-SSRFHPP-002,OWASP Top 10,A01:2025,2025,Partial,A01:2025 covers SSRF as part of broken access control. This control restricts outbound requests via strict allowlists.
 WEB-THREAT-001,OWASP Top 10,A06:2025,2025,Partial,A06:2025 emphasizes threat modeling during software design. This control mandates maintaining an application threat model.
+DB-ACCESS-004,OWASP Top 10,A01:2025,2025,Partial,A01:2025 covers broken access control; this control enforces least-privilege database grants.
+CTR-IMAGE-002,OWASP Top 10,A01:2025,2025,Partial,A01:2025 includes privilege escalation risk; running containers non-root limits blast radius.
+CLD-AWS-002,OWASP Top 10,A01:2025,2025,Partial,A01:2025 covers broken access control; permission boundaries constrain cloud IAM privileges.
+MOB-AUTH-001,OWASP Top 10,A07:2025,2025,Partial,A07:2025 addresses authentication failures; OAuth 2.0 + PKCE hardens native mobile login flows.
+MOB-CRYPTO-001,OWASP Top 10,A04:2025,2025,Direct,Both mandate modern authenticated cryptographic algorithms and prohibit weak ciphers.
+DB-BACKUP-001,OWASP Top 10,A04:2025,2025,Partial,A04:2025 covers cryptographic failures; encrypting database backups protects data at rest.
+CLD-AWS-006,OWASP Top 10,A04:2025,2025,Partial,A04:2025 covers cryptographic failures; customer-managed KMS keys protect cloud volumes at rest.
+CTR-IMAGE-001,OWASP Top 10,A02:2025,2025,Partial,A02:2025 covers security misconfiguration; minimal distroless images reduce deployed attack surface.
+CLD-AWS-001,OWASP Top 10,A02:2025,2025,Partial,A02:2025 covers misconfiguration; multi-account landing zones apply consistent guardrails.
+AIS-ACCESS-001,OWASP Top 10,A01:2025,2025,Direct,Both require authentication and access enforcement on exposed service and inference endpoints.
+AIS-DISCLOSURE-001,OWASP Top 10,A04:2025,2025,Related,Outbound output scanning reduces sensitive data exposure complementary to cryptographic controls.
+AIS-ABUSE-001,OWASP Top 10,A06:2025,2025,Partial,A06:2025 covers insecure design; token-aware quotas mitigate unbounded resource consumption.
+DB-AUDIT-001,OWASP Top 10,A09:2025,2025,Direct,Both require enabling security audit logging to detect and investigate incidents.
+CTR-AUDIT-001,OWASP Top 10,A09:2025,2025,Direct,Both require capturing Kubernetes API server audit logs for monitoring and forensics.

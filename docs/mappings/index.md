@@ -21,13 +21,13 @@ not a claim of equivalence.
 
 | File | External standard | Version | Rows | State |
 |---|---|---|---|---|
-| [`owasp-asvs.csv`](owasp-asvs.csv) | OWASP Application Security Verification Standard | v5.0.0 | 88 | Domains 02, 04, 05, 10–14, 16 |
-| [`owasp-top10.csv`](owasp-top10.csv) | OWASP Top 10 | 2025 | 49 | Domains 02, 04, 05, 09, 10, 12, 13 |
+| [`owasp-asvs.csv`](owasp-asvs.csv) | OWASP Application Security Verification Standard | v5.0.0 | 118 | Domains 02, 04, 05, 10–14, 16 |
+| [`owasp-top10.csv`](owasp-top10.csv) | OWASP Top 10 | 2025 | 63 | Domains 02, 04–10, 12, 13, 18, 20 |
 | [`owasp-api-top10.csv`](owasp-api-top10.csv) | OWASP API Security Top 10 | 2023 | 43 | Domain 05 |
-| [`owasp-wstg.csv`](owasp-wstg.csv) | OWASP Web Security Testing Guide | v4.2 | 20 | Domains 02, 04 |
+| [`owasp-wstg.csv`](owasp-wstg.csv) | OWASP Web Security Testing Guide | v4.2 | 28 | Domains 02, 04 |
 | [`nist-csf.csv`](nist-csf.csv) | NIST Cybersecurity Framework | 2.0 | 198 | Domains 01–20 |
 | [`nist-sp-800-53.csv`](nist-sp-800-53.csv) | NIST SP 800-53 | Rev. 5, Release 5.2.0 | 247 | Domains 01–20 |
-| [`nist-ssdf.csv`](nist-ssdf.csv) | NIST SP 800-218 Secure Software Development Framework | 1.1 | 21 | Domain 09 |
+| [`nist-ssdf.csv`](nist-ssdf.csv) | NIST SP 800-218 Secure Software Development Framework | 1.1 | 31 | Domains 04, 05, 08, 09, 20 |
 | [`owasp-masvs.csv`](owasp-masvs.csv) | OWASP Mobile Application Security Verification Standard | v2.1.0 | 43 | Domain 18 |
 | [`owasp-llm-top10.csv`](owasp-llm-top10.csv) | OWASP Top 10 for LLM and GenAI Applications | 2025 | 37 | Domain 20 |
 | `cis-controls.csv` | CIS Critical Security Controls | v8.1 | — | Planned |
@@ -35,7 +35,7 @@ not a claim of equivalence.
 
 A mapping file is created **when the controls it references exist**. A file written before
 its internal controls were authored would contain rows pointing at nothing, which the
-validator rejects. The nine active mapping files (**746 traceability rows total**) cover
+validator rejects. The nine active mapping files (**808 traceability rows total**) cover
 representative baselines across **all twenty authored security domains (`01`–`20`)**, including
 all 24 OWASP MASVS v2.1.0 controls and all 10 OWASP LLM Top 10 (2025) risks; CIS safeguard
 identifier tables await member-gated verification.

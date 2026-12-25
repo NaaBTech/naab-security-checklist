@@ -175,7 +175,7 @@ Applicability binds per requirement across the target environment:
 - **Remediation:** Refactor append-only event schemas to reference resolvable subject IDs rather than
   embedding raw PII payloads, and segregate identity vaults from operational event buses.
 - **References:** NISTIR 8062, Section 2 & Section 3 (Privacy Engineering Objectives) —
-  <https://csrc.nist.gov/pubs/ir/8062/final>; NIST Privacy Framework v1.1 (ID.DE-P, CT.DM-P) —
+  <https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf>; NIST Privacy Framework v1.1 (ID.DE-P, CT.DM-P) —
   <https://csrc.nist.gov/pubs/cswp/40/nist-privacy-framework-11/final>
 
 ### DPB-DESIGN-004 Identity and Activity Unlinkability Across Analytical and Telemetry Systems
@@ -205,7 +205,7 @@ Applicability binds per requirement across the target environment:
 - **Remediation:** Introduce context-specific rotating pseudonymous IDs for analytics/crash tools
   and enable pairwise subject identifiers on external SSO integrations.
 - **References:** NISTIR 8062, Section 3 (Disassociability) —
-  <https://csrc.nist.gov/pubs/ir/8062/final>; NIST SP 800-53 Rev. 5, PM-25, PT-2 —
+  <https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf>; NIST SP 800-53 Rev. 5, PM-25, PT-2 —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### DPB-DESIGN-005 Privacy Architecture Gate Reviews Before Feature Release and Schema Expansion
@@ -319,7 +319,7 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST Privacy Framework, v1.1 (NIST CSWP 40, Dec 2026) —
   <https://csrc.nist.gov/pubs/cswp/40/nist-privacy-framework-11/final> — US-GOV-PUBLIC-DOMAIN
 - NISTIR 8062, _An Introduction to Privacy Engineering and Risk Management in Federal Systems_
-  (2017) — <https://csrc.nist.gov/pubs/ir/8062/final> — US-GOV-PUBLIC-DOMAIN
+  (2017) — <https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf> — US-GOV-PUBLIC-DOMAIN
 - NIST SP 800-53 Security and Privacy Controls, Rev. 5 (Release 5.2.0) —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US-GOV-PUBLIC-DOMAIN
 - NIST SP 800-226, _Guidelines for Evaluating Differential Privacy Guarantees_ (Mar 2025) —

@@ -179,7 +179,7 @@ checklists.
   mixed content, enforce HTTPS origin allowlists in navigation delegates, and minimize JS bridges.
 - **References:** OWASP MASVS v2.1.0 (`MASVS-PLATFORM-2`) — <https://mas.owasp.org/>; OWASP
   MASTG v2.0.0 — <https://mas.owasp.org/MASTG/>; Android Developers Security and Privacy
-  Documentation — <https://developer.android.com/privacy-and-security>
+  Documentation — <https://developer.android.com/security>
 
 ### MOB-APP-005 Sensitive UI Protection, Tapjacking & Screenshot/App-Switcher Masking
 
@@ -208,7 +208,7 @@ checklists.
   Android activities; install a privacy cover view on iOS `sceneWillResignActive`.
 - **References:** OWASP MASVS v2.1.0 (`MASVS-PLATFORM-3`) — <https://mas.owasp.org/>; Android
   Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>
+  <https://developer.android.com/security>
 
 ### MOB-APP-006 Privacy Data Minimization, Consent & User Data Control
 
@@ -281,7 +281,7 @@ frameworks, WebViews, and third-party SDKs actually in scope, and those explicit
 - OWASP Mobile Top 10 (2024) — <https://owasp.org/www-project-mobile-top-10/> — CC-BY-SA-4.0
 - NIST SP 800-218 v1.1 — <https://csrc.nist.gov/pubs/sp/800/218/final> — US-GOV-PUBLIC-DOMAIN
 - Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security> — ANDROID-PROPRIETARY
+  <https://developer.android.com/security> — ANDROID-PROPRIETARY
 
 ---
 

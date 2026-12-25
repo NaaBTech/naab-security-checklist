@@ -19,3 +19,11 @@ WEB-SESS-001,OWASP Web Security Testing Guide,WSTG-SESS-01,v4.2,Partial,WSTG-SES
 WEB-SESS-002,OWASP Web Security Testing Guide,WSTG-SESS-01,v4.2,Partial,WSTG-SESS-01 tests session identifier entropy and predictability. This control enforces minimum cryptographic entropy in session IDs.
 WEB-SESSCTRL-001,OWASP Web Security Testing Guide,WSTG-SESS-06,v4.2,Partial,WSTG-SESS-06 checks session termination and logout invalidation. This control addresses inactivity timeouts alongside explicit logout.
 WEB-SQLI-001,OWASP Web Security Testing Guide,WSTG-INPV-05,v4.2,Partial,WSTG-INPV-05 tests for SQL injection across inputs. This control requires parameterized queries as the primary preventive control.
+WEB-ACCTABUSE-006,OWASP Web Security Testing Guide,WSTG-ATHN-02,v4.2,Partial,WSTG-ATHN-02 exercises brute-force defenses; rate limiting throttles repeated login attempts.
+WEB-AUTH-005,OWASP Web Security Testing Guide,WSTG-ATHN-01,v4.2,Partial,WSTG-ATHN-01 tests credential transport and auth flow integrity; this control prevents auth bypass.
+WEB-OBJAUTHZ-004,OWASP Web Security Testing Guide,WSTG-ATHZ-04,v4.2,Direct,Both verify horizontal access control and prevent Insecure Direct Object References (IDOR).
+WEB-OBJAUTHZ-007,OWASP Web Security Testing Guide,WSTG-ATHZ-02,v4.2,Direct,Both prevent forced browsing and authorization-schema bypasses.
+WEB-SESS-003,OWASP Web Security Testing Guide,WSTG-SESS-06,v4.2,Direct,Both test and enforce session ID regeneration against fixation attacks.
+WEB-SESS-006,OWASP Web Security Testing Guide,WSTG-SESS-02,v4.2,Partial,WSTG-SESS-02 examines cookie/token handling; excluding IDs from URLs reduces exposure.
+WEB-SESSCTRL-003,OWASP Web Security Testing Guide,WSTG-SESS-06,v4.2,Partial,WSTG-SESS-06 covers logout and session lifecycle; server-side revocation invalidates tokens.
+WEB-SQLI-002,OWASP Web Security Testing Guide,WSTG-INPV-05,v4.2,Partial,WSTG-INPV-05 tests for SQL injection; safe parameterized ORM usage prevents injection.

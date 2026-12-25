@@ -250,7 +250,7 @@ APIs.
 - **Remediation:** Sign OTA/dynamic bundles offline using CI-isolated private keys, embed only the
   verification public key in the app, and adopt `FileIntegrityManager` on Android API 35+ where apt.
 - **References:** Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>; OWASP MASVS v2.1.0 (`MASVS-RESILIENCE-2`)
+  <https://developer.android.com/security>; OWASP MASVS v2.1.0 (`MASVS-RESILIENCE-2`)
   — <https://mas.owasp.org/>
 
 ## 6. Assessment Summary
@@ -303,7 +303,7 @@ anti-tamper layers, obfuscation configs, and risk tiers actually in scope, and t
   <https://developer.apple.com/documentation/DeviceCheck/validating-apps-that-connect-to-your-server>
   — APPLE-PROPRIETARY
 - Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security> — ANDROID-PROPRIETARY
+  <https://developer.android.com/security> — ANDROID-PROPRIETARY
 
 ---
 

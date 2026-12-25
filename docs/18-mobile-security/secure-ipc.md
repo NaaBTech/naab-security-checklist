@@ -101,7 +101,7 @@ Security.
   signing-certificate verification for partner apps, and reject unverified caller UIDs.
 - **References:** OWASP MASVS v2.1.0 (`MASVS-PLATFORM-1`) — <https://mas.owasp.org/>; Android
   Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>; Apple Platform Security Guide —
+  <https://developer.android.com/security>; Apple Platform Security Guide —
   <https://support.apple.com/guide/security/welcome/web>
 
 ### MOB-IPC-002 Intent Validation & Redirection Exploitation Prevention
@@ -132,7 +132,7 @@ Security.
 - **Remediation:** Avoid forwarding raw `Intent` extras; extract primitive parameters only, verify
   `resolveActivity` targets strictly against expected class/package, and drop grant flags.
 - **References:** Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>; OWASP MASVS v2.1.0 (`MASVS-PLATFORM-1`) —
+  <https://developer.android.com/security>; OWASP MASVS v2.1.0 (`MASVS-PLATFORM-1`) —
   <https://mas.owasp.org/>; OWASP MASTG v2.0.0 — <https://mas.owasp.org/MASTG/>
 
 ### MOB-IPC-003 Verified Deep Links (App Links / Universal Links) Over Custom Schemes
@@ -163,7 +163,7 @@ Security.
 - **Remediation:** Migrate sensitive flows from custom schemes to verified App Links / Universal
   Links, publish correctly signed association files, and validate all incoming path/query values.
 - **References:** Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>; Apple Platform Security Guide —
+  <https://developer.android.com/security>; Apple Platform Security Guide —
   <https://support.apple.com/guide/security/welcome/web>; IETF RFC 8252 —
   <https://www.rfc-editor.org/info/rfc8252>
 
@@ -195,7 +195,7 @@ Security.
   validate canonical paths against allowed base dirs, and apply strict extension data scoping.
 - **References:** OWASP MASVS v2.1.0 (`MASVS-PLATFORM-1`, `MASVS-STORAGE-1`) —
   <https://mas.owasp.org/>; Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>
+  <https://developer.android.com/security>
 
 ### MOB-IPC-005 Pasteboard, Share Extension & Universal Clipboard Boundary Controls
 
@@ -253,7 +253,7 @@ Security.
 - **Remediation:** Add `FLAG_IMMUTABLE`, replace implicit broadcasts with explicit Intents or
   in-process reactive streams, and pass `RECEIVER_NOT_EXPORTED` on Android 13/14+ dynamic receivers.
 - **References:** Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>; OWASP MASVS v2.1.0 (`MASVS-PLATFORM-1`) —
+  <https://developer.android.com/security>; OWASP MASVS v2.1.0 (`MASVS-PLATFORM-1`) —
   <https://mas.owasp.org/>
 
 ## 6. Assessment Summary
@@ -297,7 +297,7 @@ providers, App Groups, and extensions actually in scope, and those explicitly ex
 - OWASP MASVS v2.1.0 — <https://mas.owasp.org/> — CC-BY-SA-4.0
 - OWASP MASTG v2.0.0 — <https://mas.owasp.org/MASTG/> — CC-BY-SA-4.0
 - Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security> — ANDROID-PROPRIETARY
+  <https://developer.android.com/security> — ANDROID-PROPRIETARY
 - Apple Platform Security Guide — <https://support.apple.com/guide/security/welcome/web> —
   APPLE-PROPRIETARY
 - IETF RFC 8252 — <https://www.rfc-editor.org/info/rfc8252> — IETF-TRUST-LEGAL

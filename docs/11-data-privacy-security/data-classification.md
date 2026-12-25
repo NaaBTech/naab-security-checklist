@@ -243,7 +243,7 @@ Applicability binds per requirement across the target environment:
   showing populated classification tags.
 - **Remediation:** Add required classification tag validation to IaC policy checks and schema review
   linters, blocking unannotated tables, buckets, and tracking events.
-- **References:** NISTIR 8062, Section 3 — <https://csrc.nist.gov/pubs/ir/8062/final>;
+- **References:** NISTIR 8062, Section 3 — <https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf>;
   OWASP ASVS v5.0.0-V14.1.1 — <https://asvs.owasp.org/>; NIST SP 800-53 Rev. 5, CM-3, RA-2 —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -326,7 +326,7 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST Privacy Framework, v1.1 (NIST CSWP 40, Dec 2026) —
   <https://csrc.nist.gov/pubs/cswp/40/nist-privacy-framework-11/final> — US-GOV-PUBLIC-DOMAIN
 - NISTIR 8062, _An Introduction to Privacy Engineering and Risk Management in Federal Systems_
-  (2017) — <https://csrc.nist.gov/pubs/ir/8062/final> — US-GOV-PUBLIC-DOMAIN
+  (2017) — <https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf> — US-GOV-PUBLIC-DOMAIN
 - OWASP Application Security Verification Standard, v5.0.0 — <https://asvs.owasp.org/> — CC-BY-SA-4.0
 - CIS Critical Security Controls, v8.1 — <https://www.cisecurity.org/controls> —
   PROPRIETARY-MEMBER-GATED

@@ -87,3 +87,33 @@ DPB-RETENTION-002,OWASP Application Security Verification Standard,V14.2.7,5.0.0
 DPB-DESIGN-002,OWASP Application Security Verification Standard,V14.2.6,5.0.0,Related,V14.2.6 mandates UI/response minimization of sensitive fields whereas this control enforces structural data minimization across schemas and telemetry.
 EDM-CT-001,OWASP Application Security Verification Standard,V12.2.2,5.0.0,Related,V12.2.2 requires publicly trusted TLS certificates on external services whereas this control continuously monitors CT logs for unauthorized precertificates and leaf certs across domain trees.
 EDM-CT-002,OWASP Application Security Verification Standard,V12.2.2,5.0.0,Partial,V12.2.2 mandates publicly trusted TLS certificates; this control specifically verifies multi-log Signed Certificate Timestamp (SCT) delivery satisfying WebPKI CT enforcement.
+WEB-ACCTABUSE-001,OWASP Application Security Verification Standard,V6.3.8,5.0.0,Direct,Both require uniform responses so attackers cannot enumerate valid usernames.
+WEB-ACCTABUSE-002,OWASP Application Security Verification Standard,V6.3.8,5.0.0,Direct,Both require generic authentication error messages that do not disclose account existence.
+WEB-ACCTABUSE-003,OWASP Application Security Verification Standard,V6.3.8,5.0.0,Partial,V6.3.8 prevents account enumeration; this control specifically normalizes response timing.
+WEB-ACCTABUSE-004,OWASP Application Security Verification Standard,V6.3.1,5.0.0,Partial,V6.3.1 protects authentication against automated attacks; this control enforces temporary account lockout.
+WEB-ACCTABUSE-006,OWASP Application Security Verification Standard,V6.3.1,5.0.0,Direct,Both enforce rate limiting on authentication endpoints against automated attacks.
+WEB-ACCTABUSE-007,OWASP Application Security Verification Standard,V2.4.1,5.0.0,Partial,V2.4.1 governs anti-automation controls; this control applies adaptive CAPTCHA/bot protection.
+WEB-ACCTABUSE-008,OWASP Application Security Verification Standard,V2.4.1,5.0.0,Partial,V2.4.1 covers anti-automation; this control enforces IP-based throttling across auth endpoints.
+WEB-AUTH-002,OWASP Application Security Verification Standard,V11.4.2,5.0.0,Partial,V11.4.2 covers secure password storage; this control covers all credential storage mechanisms.
+WEB-AUTH-005,OWASP Application Security Verification Standard,V6.3.1,5.0.0,Partial,V6.3.1 requires secure authentication enforcement; this control prevents bypasses via tampering or forced browsing.
+WEB-AUTH-006,OWASP Application Security Verification Standard,V7.1.1,5.0.0,Direct,Both require secure session and authentication state lifecycle management.
+WEB-AUTH-007,OWASP Application Security Verification Standard,V6.3.8,5.0.0,Direct,Both require uniform authentication error handling without leaking account existence.
+WEB-AUTHZ-002,OWASP Application Security Verification Standard,V8.2.1,5.0.0,Partial,V8.2.1 requires verified access control enforcement; this control mandates default-deny posture.
+WEB-AUTHZ-007,OWASP Application Security Verification Standard,V8.3.1,5.0.0,Partial,V8.3.1 covers consistent authorization; this control centralizes decisions into a single PDP.
+WEB-OBJAUTHZ-004,OWASP Application Security Verification Standard,V8.2.2,5.0.0,Direct,Both prevent horizontal access control violations across peer accounts.
+WEB-OBJAUTHZ-005,OWASP Application Security Verification Standard,V8.2.1,5.0.0,Direct,Both prevent vertical privilege escalation to higher-privileged functions.
+WEB-OBJAUTHZ-006,OWASP Application Security Verification Standard,V8.2.2,5.0.0,Partial,V8.2.2 prevents object authorization bypass; this control rejects client-supplied access-control parameters.
+WEB-SQLI-002,OWASP Application Security Verification Standard,V1.2.4,5.0.0,Partial,V1.2.4 prohibits dynamic query construction; this control verifies safe ORM usage.
+WEB-SQLI-004,OWASP Application Security Verification Standard,V1.2.4,5.0.0,Partial,V1.2.4 covers injection-safe data access; this control prohibits dynamic SQL in stored procedures.
+WEB-SQLI-005,OWASP Application Security Verification Standard,V1.2.4,5.0.0,Partial,V1.2.4 extends beyond SQL to injection-safe queries; this control secures NoSQL query builders.
+WEB-SQLI-006,OWASP Application Security Verification Standard,V1.2.4,5.0.0,Partial,V1.2.4 addresses query injection; this control requires escaping LDAP filter inputs.
+WEB-SQLI-007,OWASP Application Security Verification Standard,V1.2.4,5.0.0,Partial,V1.2.4 addresses query injection; this control secures XPath query construction.
+WEB-COOKIE-002,OWASP Application Security Verification Standard,V3.3.2,5.0.0,Direct,Both require the HttpOnly attribute on session and authentication cookies.
+WEB-COOKIE-003,OWASP Application Security Verification Standard,V3.3.3,5.0.0,Direct,Both require SameSite=Lax or Strict on session and authentication cookies.
+WEB-SESS-002,OWASP Application Security Verification Standard,V7.2.1,5.0.0,Direct,Both mandate high-entropy CSPRNG-generated session identifiers.
+WEB-SESS-003,OWASP Application Security Verification Standard,V7.2.4,5.0.0,Direct,Both require regenerating the session ID upon authentication to prevent fixation.
+WEB-SESS-006,OWASP Application Security Verification Standard,V7.2.2,5.0.0,Direct,Both prohibit placing session identifiers in URLs or query parameters.
+WEB-SESSCTRL-003,OWASP Application Security Verification Standard,V7.4.1,5.0.0,Direct,Both require server-side session revocation upon logout.
+WEB-SESSCTRL-006,OWASP Application Security Verification Standard,V7.4.2,5.0.0,Direct,Both require invalidating other sessions when credentials change.
+WEB-PWD-003,OWASP Application Security Verification Standard,V11.4.2,5.0.0,Direct,Both require memory-hard password hashing algorithms (Argon2id/scrypt/bcrypt).
+API-AUTH-001,OWASP Application Security Verification Standard,V6.3.1,5.0.0,Direct,Both mandate authentication checks on all non-public endpoints.

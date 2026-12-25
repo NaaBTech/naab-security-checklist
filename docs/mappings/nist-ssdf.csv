@@ -20,3 +20,13 @@ DEV-SDLC-006,NIST SP 800-218 Secure Software Development Framework,RV.1.1,1.1,Di
 DEV-SDLC-007,NIST SP 800-218 Secure Software Development Framework,RV.3.1,1.1,Partial,RV.3.1 covers root-cause analysis of vulnerabilities to prevent recurrence. This control ties post-incident review to continuous SSDLC improvement.
 DEV-SOURCE-001,NIST SP 800-218 Secure Software Development Framework,PS.1.1,1.1,Direct,Both require protecting all source code repositories against unauthorized access and modification.
 DEV-SUPPLY-001,NIST SP 800-218 Secure Software Development Framework,PS.3.1,1.1,Partial,PS.3.1 requires archiving verifiable release metadata. This control mandates end-to-end SLSA build provenance generation.
+CTR-IMAGE-001,NIST SP 800-218 Secure Software Development Framework,PW.4.1,1.1,Partial,PW.4.1 minimizes third-party software risks; distroless images shrink container attack surface.
+CTR-IMAGE-002,NIST SP 800-218 Secure Software Development Framework,PW.4.1,1.1,Partial,PW.4.1 covers secure software components; non-root container declarations harden runtime posture.
+CTR-ADMISSION-002,NIST SP 800-218 Secure Software Development Framework,PS.3.1,1.1,Related,Fail-closed admission enforcement supports verifying release integrity metadata before deployment.
+WEB-THREAT-001,NIST SP 800-218 Secure Software Development Framework,PW.1.1,1.1,Direct,Both require documenting and maintaining threat models during software design.
+WEB-SQLI-001,NIST SP 800-218 Secure Software Development Framework,PW.7.1,1.1,Partial,PW.7.1 reviews code for vulnerabilities; parameterized queries eliminate SQL injection flaws.
+WEB-AUTH-008,NIST SP 800-218 Secure Software Development Framework,PW.8.1,1.1,Direct,Both require automated security testing in CI/CD pipelines to detect regressions.
+API-INPUT-001,NIST SP 800-218 Secure Software Development Framework,PW.7.1,1.1,Partial,PW.7.1 covers secure design and review; schema-first validation catches malformed inputs early.
+API-INVENTORY-001,NIST SP 800-218 Secure Software Development Framework,PO.2.1,1.1,Partial,PO.2.1 assigns security roles across assets; an API catalog tracks every service surface.
+AIS-EVAL-001,NIST SP 800-218 Secure Software Development Framework,PW.8.1,1.1,Direct,Both require repeatable automated evaluation and security testing before release.
+AIS-SUPPLY-001,NIST SP 800-218 Secure Software Development Framework,PS.3.1,1.1,Partial,PS.3.1 archives release provenance metadata; model supply-chain controls verify model artifacts.

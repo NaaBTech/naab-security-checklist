@@ -99,7 +99,7 @@ v2.1.0, MASTG v2.0.0, Android Developers Security documentation, and AOSP Platfo
   server-side attestation policies for high-risk actions.
 - **References:** AOSP Platform Security Documentation —
   <https://source.android.com/docs/security>; Android Developers Security and Privacy Documentation
-  — <https://developer.android.com/privacy-and-security>; OWASP MASVS v2.1.0 (`MASVS-CRYPTO-2`,
+  — <https://developer.android.com/security>; OWASP MASVS v2.1.0 (`MASVS-CRYPTO-2`,
   `MASVS-RESILIENCE-1`) — <https://mas.owasp.org/>
 
 ### MOB-ANDROID-002 Target SDK Currency, Minimum Supported API & Google Play Update Enforcement
@@ -127,7 +127,7 @@ v2.1.0, MASTG v2.0.0, Android Developers Security documentation, and AOSP Platfo
 - **Remediation:** Upgrade `targetSdk` and remediate API behavior changes annually; enforce minimum
   client version checks on backend APIs alongside in-app update prompts.
 - **References:** Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>; OWASP MASVS v2.1.0 (`MASVS-CODE-1`,
+  <https://developer.android.com/security>; OWASP MASVS v2.1.0 (`MASVS-CODE-1`,
   `MASVS-CODE-2`) — <https://mas.owasp.org/>
 
 ### MOB-ANDROID-003 Manifest Component Hardening, Exported Flags & Signature Permissions
@@ -155,7 +155,7 @@ v2.1.0, MASTG v2.0.0, Android Developers Security documentation, and AOSP Platfo
 - **Remediation:** Set `android:exported="false"` on internal components, restrict cross-app IPC
   with `signature` permissions, and remove unneeded SDK manifest merges via `tools:node="remove"`.
 - **References:** Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>; OWASP MASVS v2.1.0 (`MASVS-PLATFORM-1`) —
+  <https://developer.android.com/security>; OWASP MASVS v2.1.0 (`MASVS-PLATFORM-1`) —
   <https://mas.owasp.org/>
 
 ### MOB-ANDROID-004 Runtime Permission Minimization, Scoped Storage & Private Space Awareness
@@ -186,7 +186,7 @@ v2.1.0, MASTG v2.0.0, Android Developers Security documentation, and AOSP Platfo
   `tools:node="remove"`), migrate to Scoped Storage/Photo Picker, and adopt granular `API 33+`
   media permissions.
 - **References:** Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>; OWASP MASVS v2.1.0 (`MASVS-PRIVACY-1`,
+  <https://developer.android.com/security>; OWASP MASVS v2.1.0 (`MASVS-PRIVACY-1`,
   `MASVS-PRIVACY-3`) — <https://mas.owasp.org/>; OWASP Mobile Top 10 (2024, `M6`, `M8`) —
   <https://owasp.org/www-project-mobile-top-10/>
 
@@ -215,7 +215,7 @@ v2.1.0, MASTG v2.0.0, Android Developers Security documentation, and AOSP Platfo
 - **Remediation:** Enforce release flags and lint checks in CI build gates, migrate upload keys to
   hardware/KMS-backed CI secrets, and define explicit `dataExtractionRules` excluding credentials.
 - **References:** Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>; OWASP MASVS v2.1.0 (`MASVS-STORAGE-2`,
+  <https://developer.android.com/security>; OWASP MASVS v2.1.0 (`MASVS-STORAGE-2`,
   `MASVS-RESILIENCE-2`) — <https://mas.owasp.org/>; OWASP Mobile Top 10 (2024, `M8`) —
   <https://owasp.org/www-project-mobile-top-10/>
 
@@ -288,7 +288,7 @@ API levels, and device fleets actually in scope, and those explicitly excluded.
 - OWASP MASTG v2.0.0 — <https://mas.owasp.org/MASTG/> — CC-BY-SA-4.0
 - OWASP Mobile Top 10 (2024) — <https://owasp.org/www-project-mobile-top-10/> — CC-BY-SA-4.0
 - Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security> — ANDROID-PROPRIETARY
+  <https://developer.android.com/security> — ANDROID-PROPRIETARY
 - AOSP Platform Security Documentation — <https://source.android.com/docs/security> —
   ANDROID-PROPRIETARY
 - NIST SP 800-124 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/124/r2/final> — US-GOV-PUBLIC-DOMAIN

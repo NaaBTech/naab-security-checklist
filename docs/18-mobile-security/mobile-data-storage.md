@@ -124,7 +124,7 @@ security documentation for Android and iOS.
   DataStore encryption or native iOS Keychain APIs using `*ThisDeviceOnly` classes.
 - **References:** OWASP MASVS v2.1.0 (`MASVS-STORAGE-1`, `MASVS-CRYPTO-2`) —
   <https://mas.owasp.org/>; Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>; Apple Platform Security Guide —
+  <https://developer.android.com/security>; Apple Platform Security Guide —
   <https://support.apple.com/guide/security/welcome/web>
 
 ### MOB-STORAGE-003 Sensitive Data Exclusion from OS Cloud Backups & Transfer Logs
@@ -153,7 +153,7 @@ security documentation for Android and iOS.
   Android and apply `isExcludedFromBackup = true` to sensitive iOS files and directories.
 - **References:** OWASP MASVS v2.1.0 (`MASVS-STORAGE-2`) — <https://mas.owasp.org/>; Android
   Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>; Apple Platform Security Guide —
+  <https://developer.android.com/security>; Apple Platform Security Guide —
   <https://support.apple.com/guide/security/welcome/web>
 
 ### MOB-STORAGE-004 Clipboard, Keyboard Cache, Autofill & Notification Leakage Prevention
@@ -285,7 +285,7 @@ backup rules, and telemetry pipelines actually in scope, and those explicitly ex
 - OWASP MASTG v2.0.0 — <https://mas.owasp.org/MASTG/> — CC-BY-SA-4.0
 - OWASP Mobile Top 10 (2024) — <https://owasp.org/www-project-mobile-top-10/> — CC-BY-SA-4.0
 - Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security> — ANDROID-PROPRIETARY
+  <https://developer.android.com/security> — ANDROID-PROPRIETARY
 - Apple Platform Security Guide — <https://support.apple.com/guide/security/welcome/web> —
   APPLE-PROPRIETARY
 - NIST SP 800-88 — <https://csrc.nist.gov/pubs/sp/800/88/r2/final> — US-GOV-PUBLIC-DOMAIN

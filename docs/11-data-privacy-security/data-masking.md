@@ -171,7 +171,7 @@ Applicability binds per requirement across the target environment:
 - **Remediation:** Configure deterministic environment-scoped masking rules (with ephemeral/isolated
   masking keys held outside dev environments) across linked schemas before test distribution.
 - **References:** NIST SP 800-122, Section 4 — <https://csrc.nist.gov/pubs/sp/800/122/final>;
-  NISTIR 8062, Section 3 — <https://csrc.nist.gov/pubs/ir/8062/final>
+  NISTIR 8062, Section 3 — <https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf>
 
 ### DPB-MASKING-004 Irreversible Static Masking Before Non-Production Environment Seeding
 
@@ -318,7 +318,7 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-53 Security and Privacy Controls, Rev. 5 (Release 5.2.0) —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US-GOV-PUBLIC-DOMAIN
 - NISTIR 8062, _An Introduction to Privacy Engineering and Risk Management in Federal Systems_
-  (2017) — <https://csrc.nist.gov/pubs/ir/8062/final> — US-GOV-PUBLIC-DOMAIN
+  (2017) — <https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf> — US-GOV-PUBLIC-DOMAIN
 
 ---
 

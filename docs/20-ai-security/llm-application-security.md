@@ -93,7 +93,7 @@ under revision), and NIST SP 800-218A.
   new LLM API keys behind formal architecture/risk onboarding.
 - **References:** NIST AI RMF 1.0 (under revision) —
   <https://www.nist.gov/itl/ai-risk-management-framework>; NIST AI 600-1 —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
 ### AIS-LLM-002 Explicit Architectural Trust Boundaries Around Model Inference
 
@@ -122,7 +122,7 @@ under revision), and NIST SP 800-218A.
   and validate every model output before passing it to downstream interpreters or UIs.
 - **References:** OWASP Top 10 for LLM Applications (2025, `LLM01:2025`, `LLM05:2025`,
   `LLM06:2025`) — <https://genai.owasp.org/llm-top-10/>; NIST AI 600-1 —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
 ### AIS-LLM-003 System Prompt Hygiene & Zero Secrets in Instruction Contexts
 
@@ -177,7 +177,7 @@ under revision), and NIST SP 800-218A.
   set safe fallback messages on guardrail failure, and track block/false-positive metrics.
 - **References:** OWASP Top 10 for LLM Applications (2025, `LLM01:2025`, `LLM02:2025`,
   `LLM09:2025`) — <https://genai.owasp.org/llm-top-10/>; NIST AI 600-1 —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
 ### AIS-LLM-005 Inference Telemetry, Auditability & Privacy-Safe Logging
 
@@ -205,7 +205,7 @@ under revision), and NIST SP 800-218A.
   apply automated PII/secret scrubbers pre-ingest, and shorten raw payload retention windows.
 - **References:** NIST AI RMF 1.0 (under revision) —
   <https://www.nist.gov/itl/ai-risk-management-framework>; NIST AI 600-1 —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
 ### AIS-LLM-006 AI Incident Kill Switch, Model Rollback & Transparency UX
 
@@ -231,7 +231,7 @@ under revision), and NIST SP 800-218A.
 - **Evidence:** Feature-flag dry-run log, rollback runbook, and UI disclosure capture.
 - **Remediation:** Wrap LLM calls behind runtime feature flags and pinned model aliases, document
   AI-specific IR playbooks (`15-incident-response`), and add visible AI output labeling.
-- **References:** NIST AI 600-1 — <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>;
+- **References:** NIST AI 600-1 — <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>;
   OWASP Top 10 for LLM Applications (2025, `LLM09:2025`) — <https://genai.owasp.org/llm-top-10/>
 
 ## 6. Assessment Summary
@@ -277,7 +277,7 @@ prompts, guardrails, and telemetry stores actually in scope, and those excluded.
 - NIST AI RMF 1.0 (under revision) — <https://www.nist.gov/itl/ai-risk-management-framework> —
   US-GOV-PUBLIC-DOMAIN
 - NIST AI 600-1 Generative AI Profile —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
 - NIST SP 800-218A — <https://csrc.nist.gov/pubs/sp/800/218/a/final> — US-GOV-PUBLIC-DOMAIN
 
 ---

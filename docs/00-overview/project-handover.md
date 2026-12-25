@@ -134,6 +134,7 @@ promoted a checklist. Full commit bodies are available via `git show <hash>`.
 | `b409954` | docs(audit): sync 20/20 profile refs, SP 800-52 labels, handover, and review tracker |
 | `ebefb64` | fix(content): expand 147 thin remediations in Domains 03-04 into actionable guidance |
 | `2516b28` | feat(mappings): expand NIST CSF 2.0 and SP 800-53 Rev. 5 across all 20 domains |
+| `092f0d3` | fix(domain-04): expand 63 thin Evidence/Expected Result fields and WEB-BOUNDARY-004 |
 
 ## D. Architecture and Key Decisions
 
@@ -163,7 +164,7 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 - Total registered identifiers: 2165
 - Retired identifiers: 0
 - References: 255
-- Mapping rows: 746 across 9 CSV files (`owasp-asvs.csv`, `owasp-top10.csv`, `owasp-api-top10.csv`,
+- Mapping rows: 808 across 9 CSV files (`owasp-asvs.csv`, `owasp-top10.csv`, `owasp-api-top10.csv`,
   `owasp-wstg.csv`, `owasp-masvs.csv`, `owasp-llm-top10.csv`, `nist-csf.csv`, `nist-sp-800-53.csv`,
   `nist-ssdf.csv`)
 - Automated tests: 244

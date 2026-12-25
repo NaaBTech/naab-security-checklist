@@ -146,7 +146,7 @@ Applications (2025, `LLM03:2025`), OWASP GenAI Security Project (AI-BOM / `ASI04
   capturing base model provenance, adapters, and evaluation references.
 - **References:** OWASP GenAI Security Project — <https://genai.owasp.org/>; CycloneDX
   Specification — <https://cyclonedx.org/specification/overview/>; NIST AI 600-1 —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
 ### AIS-SUPPLY-004 External Model Hub Vetting & Private Internal Mirroring
 
@@ -271,7 +271,7 @@ AI-BOMs, ML frameworks, adapters, and prompt repos actually in scope.
 - NIST SP 800-218 v1.1 — <https://csrc.nist.gov/pubs/sp/800/218/final> — US-GOV-PUBLIC-DOMAIN
 - NIST SP 800-161 — <https://csrc.nist.gov/pubs/sp/800/161/final> — US-GOV-PUBLIC-DOMAIN
 - NIST AI 600-1 Generative AI Profile —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
 - CycloneDX Specification — <https://cyclonedx.org/specification/overview/> — Apache-2.0
 - Sigstore Documentation — <https://docs.sigstore.dev/> — Apache-2.0
 

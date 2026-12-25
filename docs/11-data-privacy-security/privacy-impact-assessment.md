@@ -134,7 +134,7 @@ Applicability binds per requirement across the target environment:
   verification notes.
 - **Remediation:** Require system architects to validate PIA data-flow diagrams against schemas,
   network egress logs, and RoPA records before PIA sign-off.
-- **References:** NISTIR 8062, Section 3 & Section 4 — <https://csrc.nist.gov/pubs/ir/8062/final>;
+- **References:** NISTIR 8062, Section 3 & Section 4 — <https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf>;
   NIST SP 800-53 Rev. 5, RA-8, PT-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   NIST Privacy Framework v1.1 (ID.IM-P, ID.DE-P) —
   <https://csrc.nist.gov/pubs/cswp/40/nist-privacy-framework-11/final>
@@ -168,7 +168,7 @@ Applicability binds per requirement across the target environment:
 - **Remediation:** Update PIA templates with NISTIR 8062 problematic-data-action categories and
   necessity-alternatives sections, and enforce independent privacy review sign-off.
 - **References:** NISTIR 8062, Section 4 (Privacy Risk Model) —
-  <https://csrc.nist.gov/pubs/ir/8062/final>; NIST Privacy Framework v1.1 (ID.RA-P) —
+  <https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf>; NIST Privacy Framework v1.1 (ID.RA-P) —
   <https://csrc.nist.gov/pubs/cswp/40/nist-privacy-framework-11/final>;
   NIST SP 800-53 Rev. 5, RA-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -280,7 +280,7 @@ applications and accounts actually in scope, and those explicitly excluded.
 - NIST Privacy Framework, v1.1 (NIST CSWP 40, Dec 2026) —
   <https://csrc.nist.gov/pubs/cswp/40/nist-privacy-framework-11/final> — US-GOV-PUBLIC-DOMAIN
 - NISTIR 8062, _An Introduction to Privacy Engineering and Risk Management in Federal Systems_
-  (2017) — <https://csrc.nist.gov/pubs/ir/8062/final> — US-GOV-PUBLIC-DOMAIN
+  (2017) — <https://nvlpubs.nist.gov/nistpubs/ir/2017/NIST.IR.8062.pdf> — US-GOV-PUBLIC-DOMAIN
 - Regulation (EU) 2016/679 (General Data Protection Regulation) —
   <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679> — EUR-LEX-PUBLIC-TEXT
   (named reference only; not legal advice)

@@ -64,7 +64,7 @@ private (`0.10.0-draft`) until independent technical reviews conclude.
 
 - All 20 planned security domains (`01`–`20`) are authored at `Draft / Authoring Complete`;
   independent human technical review is required before promoting any checklist to `Published`.
-- Standards mapping CSVs cover representative baselines (`746` rows across 9 files, including
+- Standards mapping CSVs cover representative baselines (`808` rows across 9 files, including
   `owasp-masvs.csv`, `owasp-llm-top10.csv`, and full 20-domain coverage in `nist-csf.csv` and
   `nist-sp-800-53.csv`); `cis-controls.csv` / `cis-benchmarks.csv` await
   CIS safeguard verification.

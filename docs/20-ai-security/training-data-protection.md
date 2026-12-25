@@ -91,7 +91,7 @@ and NIST SP 800-218A.
 - **Remediation:** Adopt versioned dataset registries/manifests (e.g., DVC/LakeFS/MLflow lineage),
   require data-card sign-off pre-training, and restrict training egress to approved registries.
 - **References:** NIST SP 800-218A — <https://csrc.nist.gov/pubs/sp/800/218/a/final>;
-  NIST AI 600-1 — <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>; OWASP Top 10 for LLM
+  NIST AI 600-1 — <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>; OWASP Top 10 for LLM
   Applications (2025, `LLM04:2025`) — <https://genai.owasp.org/llm-top-10/>
 
 ### AIS-TRAINING-002 Pre-Training PII, Secret & Sensitive Data Scrubbing
@@ -199,7 +199,7 @@ and NIST SP 800-218A.
 - **Evidence:** Data-routing policy review and train/eval deduplication overlap check output.
 - **Remediation:** Segregate tenant fine-tuning jobs/storage per customer, enforce opt-in flags
   server-side, and run automated decontamination checks between train and eval sets.
-- **References:** NIST AI 600-1 — <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>;
+- **References:** NIST AI 600-1 — <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>;
   NIST Privacy Framework v1.1 — <https://csrc.nist.gov/pubs/cswp/40/nist-privacy-framework-11/final>
 
 ### AIS-TRAINING-006 Erasure Requests, Retraining Cadence & Differential Privacy Considerations
@@ -271,7 +271,7 @@ lineage registries, and fine-tuned models actually in scope.
   CC-BY-SA-4.0
 - NIST SP 800-218A — <https://csrc.nist.gov/pubs/sp/800/218/a/final> — US-GOV-PUBLIC-DOMAIN
 - NIST AI 600-1 Generative AI Profile —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
 - NIST Privacy Framework v1.1 —
   <https://csrc.nist.gov/pubs/cswp/40/nist-privacy-framework-11/final> — US-GOV-PUBLIC-DOMAIN
 - NIST SP 800-226 — <https://csrc.nist.gov/pubs/sp/800/226/final> — US-GOV-PUBLIC-DOMAIN

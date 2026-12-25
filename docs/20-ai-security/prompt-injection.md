@@ -152,7 +152,7 @@ injection arriving via retrieved documents, web pages, emails, or tool outputs i
   privileged data from prompts, and gate state mutations behind deterministic policy enforcement.
 - **References:** OWASP Top 10 for LLM Applications (2025, `LLM01:2025`, `LLM06:2025`) —
   <https://genai.owasp.org/llm-top-10/>; NIST AI 600-1 —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf>
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
 ### AIS-PROMPT-004 Pre-Inference Injection Detection & Behavioral Telemetry
 
@@ -278,7 +278,7 @@ templates, classifiers, and regression corpora actually in scope.
   CC-BY-SA-4.0
 - OWASP GenAI Security Project — <https://genai.owasp.org/> — CC-BY-SA-4.0
 - NIST AI 600-1 Generative AI Profile —
-  <https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
+  <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf> — US-GOV-PUBLIC-DOMAIN
 - NIST SP 800-218A — <https://csrc.nist.gov/pubs/sp/800/218/a/final> — US-GOV-PUBLIC-DOMAIN
 - MITRE ATLAS — <https://atlas.mitre.org/> — APACHE-2.0
 

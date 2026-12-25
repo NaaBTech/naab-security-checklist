@@ -160,7 +160,7 @@ RFC 8705, and RFC 9449.
   timelines >= 60 days ahead of renewal, and monitor pin-failure telemetry server-side.
 - **References:** OWASP MASVS v2.1.0 (`MASVS-NETWORK-2`) — <https://mas.owasp.org/>; Android
   Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>; Apple Platform Security Guide —
+  <https://developer.android.com/security>; Apple Platform Security Guide —
   <https://support.apple.com/guide/security/welcome/web>
 
 ### MOB-NETWORK-004 Platform Trust Store Isolation & Debug Proxy Exclusion in Release
@@ -189,7 +189,7 @@ RFC 8705, and RFC 9449.
 - **Remediation:** Remove `<certificates src="user"/>` from `<base-config>`, isolate QA CAs
   exclusively inside `<debug-overrides>` or debug build flavors, and verify release packaging.
 - **References:** Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security>; OWASP MASVS v2.1.0 (`MASVS-NETWORK-1`) —
+  <https://developer.android.com/security>; OWASP MASVS v2.1.0 (`MASVS-NETWORK-1`) —
   <https://mas.owasp.org/>
 
 ### MOB-NETWORK-005 Secure API Endpoint Scoping, Header Hardening & Error Handling
@@ -294,7 +294,7 @@ policies, pinning sets, and SDK hosts actually in scope, and those explicitly ex
 - IETF RFC 9449 — <https://www.rfc-editor.org/info/rfc9449> — IETF-TRUST-LEGAL
 - IETF RFC 8705 — <https://www.rfc-editor.org/info/rfc8705> — IETF-TRUST-LEGAL
 - Android Developers Security and Privacy Documentation —
-  <https://developer.android.com/privacy-and-security> — ANDROID-PROPRIETARY
+  <https://developer.android.com/security> — ANDROID-PROPRIETARY
 - Apple Platform Security Guide — <https://support.apple.com/guide/security/welcome/web> —
   APPLE-PROPRIETARY
 
