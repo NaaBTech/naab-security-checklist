@@ -190,7 +190,8 @@ All controls are read-only.
   2. Confirm that each has an integrity attribute.
   3. Confirm that the hash is correct.
 - **Expected Result:** Subresource integrity is used.
-- **Evidence:** The HTML source.
+- **Evidence:** Rendered HTML templates/responses and CI build check output showing `integrity`
+  (SHA-256/SHA-384) and `crossorigin="anonymous"` on external scripts and stylesheets.
 - **Remediation:** Pin SHA-384 (or SHA-256) `integrity` attributes and
   `crossorigin="anonymous"` on all third-party scripts and stylesheets loaded from CDNs,
   prefer self-hosting critical assets, and fail CI builds if external tags lack SRI hashes.

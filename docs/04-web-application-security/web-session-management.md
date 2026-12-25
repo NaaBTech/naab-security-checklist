@@ -78,7 +78,8 @@ environment where the application supports one.
   3. Confirm that the identifier is at least 128 bits.
   4. Confirm that the identifier is not derived from user data.
 - **Expected Result:** Sessions are created securely.
-- **Evidence:** The source code.
+- **Evidence:** Session-creation handler source code showing CSPRNG token generation strictly
+  post-authentication, plus unit test verifying anonymous sessions lack auth state.
 - **Remediation:** Issue session tokens exclusively after server-side authentication
   succeeds (avoiding anonymous authenticated-equivalent state), generated using the
   platform CSPRNG (e.g., `secrets.token_urlsafe(32)`, `crypto.randomBytes(32)`).
@@ -125,7 +126,8 @@ environment where the application supports one.
   3. Confirm that the session identifier has changed.
   4. Confirm that the old identifier is invalid.
 - **Expected Result:** Session identifier is regenerated on login.
-- **Evidence:** The test result.
+- **Evidence:** Before/after HTTP login traces demonstrating the session identifier value changes
+  upon authentication and the pre-login identifier is rejected.
 - **Remediation:** Call the framework's session regeneration API immediately upon login,
   MFA completion, and privilege elevation, deleting the pre-authentication session record
   server-side so any attacker-seeded ID becomes invalid.
@@ -216,7 +218,8 @@ environment where the application supports one.
   2. Confirm that no session identifier appears in any URL.
   3. Confirm that session identifiers are passed only in cookies or headers.
 - **Expected Result:** Session identifiers are not in URLs.
-- **Evidence:** The URL review.
+- **Evidence:** Framework configuration disabling URL session rewriting, access-log audit output,
+  and crawl/test results confirming zero session tokens in URLs or query strings.
 - **Remediation:** Disable URL-rewriting session tracking globally, transmit session IDs
   strictly via `Secure; HttpOnly; SameSite` cookies (or `Authorization` headers), and set
   `Referrer-Policy` to prevent leakage of any legacy tokens in URLs or logs.

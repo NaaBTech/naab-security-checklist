@@ -74,7 +74,8 @@ All controls are read-only. Active tests require authorisation.
   3. Confirm that no query concatenates user input.
   4. Search for string concatenation in SQL queries.
 - **Expected Result:** All queries are parameterized.
-- **Evidence:** The source code.
+- **Evidence:** Data-access repository code, code-search/SAST scan output showing zero SQL string
+  concatenation, and prepared-statement examples.
 - **Remediation:** Refactor all dynamic SQL string concatenation and interpolation to
   parameterized queries/prepared statements (using explicit bind placeholders), and add
   SAST rules blocking raw query string formatting in CI.
@@ -96,8 +97,10 @@ All controls are read-only. Active tests require authorisation.
   2. Review the ORM usage.
   3. Confirm that raw queries use parameterized methods.
   4. Confirm that no string interpolation is used in queries.
-- **Expected Result:** ORM is used safely.
-- **Evidence:** The source code.
+- **Expected Result:** ORM queries use parameterized builder APIs without unparameterized raw string
+  interpolation.
+- **Evidence:** ORM query source files and SAST/lint results confirming raw query helpers accept
+  bound parameters only.
 - **Remediation:** Use ORM query-builder methods and bound parameters exclusively,
   eliminate raw/interpolation APIs (`raw()`, `text()`, f-strings) unless parameterized, and
   allowlist dynamic sort columns/identifiers that cannot be bound as values.
@@ -119,7 +122,8 @@ All controls are read-only. Active tests require authorisation.
   2. Confirm that validation covers type, length, and format.
   3. Confirm that validation is enforced server-side.
 - **Expected Result:** Input is validated before database use.
-- **Evidence:** The source code.
+- **Evidence:** Server-side validation schemas/DTOs invoked before database calls, paired with
+  negative test cases rejecting malformed inputs.
 - **Remediation:** Validate input type, length, range, and allowlisted format server-side
   at the API/service boundary before constructing database parameters, complementing
   prepared statements with defense in depth.
@@ -164,8 +168,10 @@ All controls are read-only. Active tests require authorisation.
   2. Review the query construction.
   3. Confirm that parameterized methods are used.
   4. Confirm that no user input is concatenated into query objects.
-- **Expected Result:** NoSQL queries are safe.
-- **Evidence:** The source code.
+- **Expected Result:** NoSQL queries use typed, parameterized driver builders and reject injected
+  query operators.
+- **Evidence:** NoSQL data-access source code and negative test results showing operator-injection
+  payloads (`$gt`, `$ne`, `$where`) are blocked.
 - **Remediation:** Use typed driver query builders/filters, validate scalar input types
   (rejecting unexpected JSON objects carrying `$gt`, `$ne`, `$regex`, or `$where`
   operators), and disable server-side JavaScript query execution where unused.
@@ -187,8 +193,10 @@ All controls are read-only. Active tests require authorisation.
   2. Review the filter construction.
   3. Confirm that escaping functions are used.
   4. Confirm that no user input is concatenated.
-- **Expected Result:** LDAP filters are safe.
-- **Evidence:** The source code.
+- **Expected Result:** LDAP search filters escape all user-supplied input via directory SDK helpers
+  without raw concatenation.
+- **Evidence:** LDAP query construction source code and unit test results verifying special filter
+  characters (`*`, `(`, `)`, `\`) are safely escaped.
 - **Remediation:** Escape all user-supplied values in LDAP search filters (RFC 4515) and
   distinguished names (RFC 4514) using the directory SDK's escaping helpers, rejecting
   unescaped wildcards and control characters.
@@ -210,8 +218,10 @@ All controls are read-only. Active tests require authorisation.
   2. Review the query construction.
   3. Confirm that parameterized queries or escaping is used.
   4. Confirm that no user input is concatenated.
-- **Expected Result:** XPath queries are safe.
-- **Evidence:** The source code.
+- **Expected Result:** XPath queries use parameterized APIs or strict escaping/allowlisting without
+  raw input concatenation.
+- **Evidence:** XPath evaluation source code and negative test results confirming XPath injection
+  payloads fail to alter query logic.
 - **Remediation:** Replace string-concatenated XPath expressions with precompiled,
   parameterized XPath APIs passing untrusted values as variables, or strictly escape and
   allowlist values when the runtime lacks parameterized XPath support.

@@ -133,6 +133,7 @@ promoted a checklist. Full commit bodies are available via `git show <hash>`.
 | `d67298f` | feat(domain-01): author GRC checklists (all 20 domains complete) and sync docs |
 | `b409954` | docs(audit): sync 20/20 profile refs, SP 800-52 labels, handover, and review tracker |
 | `ebefb64` | fix(content): expand 147 thin remediations in Domains 03-04 into actionable guidance |
+| `2516b28` | feat(mappings): expand NIST CSF 2.0 and SP 800-53 Rev. 5 across all 20 domains |
 
 ## D. Architecture and Key Decisions
 

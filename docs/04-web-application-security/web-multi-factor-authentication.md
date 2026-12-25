@@ -145,8 +145,10 @@ All controls are read-only.
   2. Attempt to replay a used code.
   3. Attempt to use a recovery code without verification.
   4. Confirm that all attempts are rejected.
-- **Expected Result:** MFA cannot be bypassed.
-- **Evidence:** The test result.
+- **Expected Result:** Protected endpoints cannot be reached without completing server-side MFA
+  verification and rejecting replayed codes.
+- **Evidence:** Automated negative-test output covering skipped MFA steps, code replay, and invalid
+  recovery codes, paired with server-side session state checks.
 - **Remediation:** Enforce MFA completion in server-side session state before issuing
   an authenticated session token, rate-limit OTP attempts, prevent code replay by marking
   used codes/time-steps consumed, and add automated bypass regression tests.

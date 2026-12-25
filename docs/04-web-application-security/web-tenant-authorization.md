@@ -103,7 +103,8 @@ environment where the application supports one.
   3. Confirm that access is denied.
   4. Repeat for read, write, and delete operations.
 - **Expected Result:** Cross-tenant access is denied.
-- **Evidence:** The test result.
+- **Evidence:** Cross-tenant integration test suite output and HTTP captures confirming Tenant A
+  receives `403`/`404` on reads, writes, and deletes targeting Tenant B resources.
 - **Remediation:** Enforce tenant isolation at both the application authorization layer
   and the data store (scoped repositories, PostgreSQL RLS, or separate schemas/keys), and
   run automated cross-tenant negative tests for every resource endpoint.
@@ -150,7 +151,8 @@ environment where the application supports one.
   3. Confirm that all attempts are rejected.
   4. Confirm that the denial is enforced server-side.
 - **Expected Result:** Privilege escalation is prevented.
-- **Evidence:** The test result.
+- **Evidence:** Negative test results covering parameter tampering, forced browsing, and privileged
+  API routes confirming zero unauthorized privilege elevation.
 - **Remediation:** Enforce server-side RBAC/ABAC checks on every privileged and
   cross-tenant endpoint, remove client-trusted privilege/tenant parameters, run automated
   escalation regression tests, and audit all admin/impersonation paths.
@@ -172,7 +174,8 @@ environment where the application supports one.
   2. Attempt to change the role through the API.
   3. Confirm that all attempts are rejected.
 - **Expected Result:** Role escalation is prevented.
-- **Evidence:** The test result.
+- **Evidence:** API test output confirming self-assignment of `role`/`is_admin`/`permissions` fields
+  is rejected or ignored, plus server-side role-update handler code.
 - **Remediation:** Strip `role`, `permissions`, and `is_admin` from user-editable DTOs,
   perform role assignments solely through authorized admin endpoints with server-side
   allowlists and hierarchy checks, and log every role change to the audit trail.

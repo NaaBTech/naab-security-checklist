@@ -75,7 +75,8 @@ All controls are read-only.
   3. Confirm that the responses are identical in content, status code, and timing.
   4. Repeat for registration, password reset, and account recovery.
 - **Expected Result:** No observable difference between valid and invalid usernames.
-- **Evidence:** The test result.
+- **Evidence:** Captured HTTP responses (status codes, bodies, headers, and timing measurements)
+  comparing valid vs. unknown accounts across login, registration, and password-reset endpoints.
 - **Remediation:** Return identical HTTP status codes, response bodies, headers, and
   normalized timing across login, registration, password reset, and recovery flows whether
   or not an account exists; avoid redirecting to distinct error URLs for unknown users.
@@ -99,7 +100,8 @@ All controls are read-only.
   2. Submit a login with an invalid username and any password.
   3. Confirm that the error messages are identical.
 - **Expected Result:** Error messages are identical.
-- **Evidence:** The test result.
+- **Evidence:** Captured HTTP login failure responses comparing invalid-username and
+  invalid-password requests, plus the relevant error-handling source code.
 - **Remediation:** Replace account-specific failure strings (such as "user not found" or
   "wrong password") with a single generic message (for example, "Invalid credentials"),
   keeping specific failure reasons solely in protected server-side audit logs.

@@ -105,7 +105,8 @@ application owner, so that no production state change can result.
   3. Submit a request with a valid token from another session.
   4. Confirm that all are rejected.
 - **Expected Result:** CSRF tokens are validated correctly.
-- **Evidence:** The test result.
+- **Evidence:** Automated integration test output demonstrating `403` rejection on missing, empty,
+  invalid, and cross-session CSRF tokens, plus validation middleware code.
 - **Remediation:** Validate submitted CSRF tokens server-side against the session-bound
   expected value using a constant-time comparison, fail closed with `403` on missing,
   empty, or mismatched tokens, and rotate tokens upon authentication/privilege change.
@@ -129,7 +130,8 @@ application owner, so that no production state change can result.
   1. Inspect the Set-Cookie headers.
   2. Confirm that the SameSite attribute is set to Lax or Strict.
   3. Confirm that the attribute is set server-side.
-- **Expected Result:** SameSite is configured.
+- **Expected Result:** Session and authentication cookies emit `SameSite=Lax` or `SameSite=Strict`
+  unless a documented cross-site exception applies.
 - **Evidence:** The Set-Cookie headers.
 - **Remediation:** Configure session cookies with `SameSite=Lax` (or `Strict` for
   sensitive/admin sessions) in server cookie settings as defense-in-depth alongside
@@ -154,7 +156,8 @@ application owner, so that no production state change can result.
   3. Send a request with a missing Origin.
   4. Confirm that it is rejected or handled safely.
 - **Expected Result:** Origin and referer are validated.
-- **Evidence:** The test result.
+- **Evidence:** Captured HTTP responses rejecting mismatched/unexpected `Origin` and `Referer`
+  headers on state-changing requests, plus proxy/middleware configuration.
 - **Remediation:** Validate the `Origin` header (falling back to `Referer` origin only
   when `Origin` is absent) on state-changing requests against an exact allowlist of
   trusted origins, rejecting missing or mismatched cross-origin requests with `403`.
@@ -177,7 +180,8 @@ application owner, so that no production state change can result.
   3. Test by submitting without a token.
   4. Confirm that the request is rejected.
 - **Expected Result:** Sensitive operations have CSRF protection.
-- **Evidence:** The test result.
+- **Evidence:** Test results showing password change, email change, payment, and deletion requests
+  fail without valid CSRF tokens, alongside route middleware mappings.
 - **Remediation:** Explicitly require CSRF token validation (plus re-authentication where
   appropriate) on password change, email/MFA change, payment, API-key creation, and
   deletion routes, auditing middleware exclusions to prevent accidental opt-outs.
@@ -198,8 +202,10 @@ application owner, so that no production state change can result.
   1. Attempt to forge a login request.
   2. Confirm that it is rejected or requires a token.
   3. Confirm that the login form has CSRF protection.
-- **Expected Result:** Login CSRF is prevented.
-- **Evidence:** The test result.
+- **Expected Result:** Login and OAuth callback flows reject cross-site forged submissions and
+  regenerate sessions on sign-in.
+- **Evidence:** Captured HTTP test output demonstrating login rejection when pre-auth CSRF/`state`
+  token is missing or mismatched, plus post-login session ID rotation logs.
 - **Remediation:** Issue a pre-authentication CSRF token bound to an anonymous session
   cookie, require and verify it on login and OAuth callback endpoints (plus OAuth `state`
   parameter), and regenerate the session ID immediately after successful sign-in.
@@ -246,7 +252,8 @@ application owner, so that no production state change can result.
   2. Confirm that the token is compared between cookie and request.
   3. Confirm that the comparison is secure.
 - **Expected Result:** Double-submit cookie is used correctly.
-- **Evidence:** The source code.
+- **Evidence:** Double-submit middleware source code showing HMAC/cryptographic binding to the
+  session, constant-time comparison, and negative test results.
 - **Remediation:** Where stateless APIs cannot store tokens server-side, implement a
   signed double-submit cookie binding the HMAC-authenticated token to the user/session
   context, comparing the cookie value to the request header/body in constant time.

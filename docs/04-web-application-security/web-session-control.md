@@ -124,7 +124,8 @@ environment where the application supports one.
   3. Attempt to use the captured identifier.
   4. Confirm that it is rejected.
 - **Expected Result:** Logout revokes the session server-side.
-- **Evidence:** The test result.
+- **Evidence:** HTTP test output confirming the revoked session cookie/token returns `401`
+  immediately after logout, plus server-side session-store invalidation code.
 - **Remediation:** Delete or mark the session record revoked inside the server-side
   session store on logout (and revoke refresh tokens/short-lived JWT sessions via blocklist
   or token version), verifying the old token immediately returns `401`.
@@ -174,7 +175,8 @@ environment where the application supports one.
   4. Confirm that the session is cleared on the server.
   5. Confirm that cached data is cleared.
 - **Expected Result:** Logout clears all session data.
-- **Evidence:** The test result.
+- **Evidence:** Captured logout HTTP headers (`Set-Cookie` expiry, `Cache-Control: no-store`) and
+  browser storage/session-store verification showing all state cleared.
 - **Remediation:** Revoke the session server-side, expire session cookies with matching
   `Path`/`Domain`/`Secure` attributes (`Max-Age=0`), clear client-side storage
   (`localStorage`/`sessionStorage`), and emit `Cache-Control: no-store` on authenticated
@@ -201,7 +203,8 @@ environment where the application supports one.
   2. Change the password on one client.
   3. Confirm that the other client's session is invalidated.
 - **Expected Result:** Password change invalidates all sessions.
-- **Evidence:** The test result.
+- **Evidence:** Integration test output proving concurrent sessions and refresh tokens issued before
+  a password change are rejected with `401` afterward.
 - **Remediation:** On password change, revoke all other active sessions, remember-me
   grants, and refresh tokens server-side, rotate the active session ID if retained, and
   send an out-of-band notification to the user's verified email address.
@@ -225,7 +228,8 @@ environment where the application supports one.
   2. Confirm that existing sessions are invalidated.
   3. Confirm that re-authentication is required.
 - **Expected Result:** Privilege change invalidates sessions.
-- **Evidence:** The test result.
+- **Evidence:** Integration test output proving sessions active prior to a role/privilege change are
+  revoked and require re-authentication.
 - **Remediation:** Trigger immediate server-side session revocation (or force token
   re-validation via a monotonically increasing security stamp/version claim) whenever a
   user's role, group membership, or privileges are modified.

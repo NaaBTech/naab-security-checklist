@@ -126,7 +126,8 @@ All controls are read-only.
   3. Confirm that the untrusted marking is preserved through the data flow.
   4. Confirm that trusted and untrusted data are not mixed in the same variable.
 - **Expected Result:** Untrusted input is identified and marked at entry.
-- **Evidence:** The source code.
+- **Evidence:** Entry-point parser/controller code, typed DTO definitions, and SAST taint-tracking
+  configuration distinguishing untrusted inputs.
 - **Remediation:** Wrap or type-tag external inputs at entry points (HTTP requests,
   uploads, deserializers, external API responses) so downstream code and SAST taint rules
   clearly distinguish untrusted values from validated domain objects.
@@ -154,8 +155,9 @@ All controls are read-only.
 - **Expected Result:** Deserialization is restricted to trusted sources and
   validated.
 - **Evidence:** The source code and the deserializer configuration.
-- **Remediation:** Restrict deserialization to trusted sources and validate the
-  result.
+- **Remediation:** Replace native unsafe deserializers with safe data formats (JSON/Protobuf)
+  validated against strict allowlist schemas; where deserialization is required, enforce
+  integrity signatures (HMAC) and class/type allowlists before constructing objects.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.5.1, V1.5.2 — <https://asvs.owasp.org/>
 

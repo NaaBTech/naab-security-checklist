@@ -139,7 +139,8 @@ All controls are read-only.
   1. Inspect the Set-Cookie headers.
   2. Confirm that the Domain and Path attributes are set.
   3. Confirm that they are the narrowest scope required.
-- **Expected Result:** Cookie scope is minimal.
+- **Expected Result:** Sensitive cookies omit overly broad `Domain` attributes and specify the
+  narrowest required `Path`.
 - **Evidence:** The Set-Cookie headers.
 - **Remediation:** Omit the `Domain` attribute so cookies bind strictly to the issuing
   host (avoiding broad parent-domain exposure across subdomains), and set `Path` to the

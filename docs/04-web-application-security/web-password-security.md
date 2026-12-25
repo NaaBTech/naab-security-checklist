@@ -164,7 +164,8 @@ environment where supported, never real user accounts.
   3. Confirm that the salt is cryptographically random and at least 128 bits.
   4. Confirm that the salt is stored alongside the hash.
 - **Expected Result:** Each password has a unique random salt.
-- **Evidence:** The source code.
+- **Evidence:** Password-hashing helper source code and sample hashed database records (synthetic
+  test users) showing unique random per-user salts of at least 128 bits.
 - **Remediation:** Generate a unique per-password CSPRNG salt of at least 128 bits
   using the password-hashing library's built-in salt generator, and persist it with the
   encoded hash string (never reusing global or static salts).

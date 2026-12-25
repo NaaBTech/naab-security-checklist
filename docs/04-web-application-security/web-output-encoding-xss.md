@@ -73,7 +73,8 @@ All controls are read-only. Active tests require authorisation.
   2. Confirm that each uses the appropriate encoding.
   3. Confirm that encoding is applied at the point of output.
 - **Expected Result:** Output encoding is context-aware.
-- **Evidence:** The source code.
+- **Evidence:** View/template source code and SAST output demonstrating context-appropriate encoding
+  helpers for HTML, attribute, JavaScript, URL, and CSS sinks.
 - **Remediation:** Apply strict context-specific encoding libraries matching the exact
   sink (HTML body, HTML attribute, JS string, URL component, CSS) at render time; never
   hand-roll string replacement filters or rely on input validation alone.
@@ -95,7 +96,8 @@ All controls are read-only. Active tests require authorisation.
   2. Confirm that output is encoded.
   3. Test with script payloads.
   4. Confirm that the payload is not executed.
-- **Expected Result:** XSS is prevented.
+- **Expected Result:** Reflected, stored, and DOM-based XSS payloads are encoded or sanitized and do
+  not execute in the browser.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Combine strict server-side input validation, auto-escaping output
   encoding, strict CSP (`nonce`/hash-based), and HTML sanitization (e.g. DOMPurify) where
@@ -144,7 +146,8 @@ All controls are read-only. Active tests require authorisation.
   2. Confirm that the HTML is encoded, not rendered.
   3. Confirm that the encoding is applied consistently.
 - **Expected Result:** HTML injection is prevented.
-- **Evidence:** The test result.
+- **Evidence:** HTTP response captures and browser test screenshots confirming injected HTML tags
+  render as literal encoded text rather than active DOM markup.
 - **Remediation:** HTML-encode all untrusted values before embedding in markup and use
   safe templating defaults; if rich markup is required, parse and sanitize against a
   strict tag/attribute allowlist, stripping scripts, event handlers, and `javascript:` URLs.
@@ -167,7 +170,8 @@ All controls are read-only. Active tests require authorisation.
   2. Confirm that none take user input.
   3. Confirm that JSON is parsed with JSON.parse, not eval.
 - **Expected Result:** JavaScript context is secure.
-- **Evidence:** The source code.
+- **Evidence:** Frontend source code and linter/SAST results confirming absence of `eval()`/`new
+  Function()` and safe JSON serialization/parsing.
 - **Remediation:** Eliminate `eval()`, `new Function()`, and string arguments to
   `setTimeout()`/`setInterval()`; serialize server data via safe JSON encoding (escaping
   `<`, `>`, `&`, and line separators) and parse with `JSON.parse()` or safe framework
@@ -211,7 +215,8 @@ All controls are read-only. Active tests require authorisation.
   1. Confirm that encoding is verified.
   2. Confirm that the verification is automated or reviewed.
   3. Confirm that the verification is repeated.
-- **Expected Result:** Encoding is verified.
+- **Expected Result:** Output encoding is verified repeatedly through automated tests, SAST rules,
+  or documented peer review.
 - **Evidence:** The verification records.
 - **Remediation:** Enforce automated SAST rules for unsafe sinks, template-lint checks,
   and targeted code review verifying encoding context matches the rendering sink; re-run

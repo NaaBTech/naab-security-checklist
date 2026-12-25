@@ -77,7 +77,8 @@ and in a test/staging environment where supported.
   2. Confirm that none take user input.
   3. Confirm that command execution is avoided where possible.
 - **Expected Result:** Command execution is avoided.
-- **Evidence:** The source code.
+- **Evidence:** Codebase search/SAST scan results confirming absence of shell-execution calls on
+  untrusted input, or sandbox isolation configuration where execution is required.
 - **Remediation:** Replace OS command invocations with native language or library APIs;
   where unavoidable, isolate execution inside a minimal, unprivileged container/sandbox
   with strict resource limits, read-only filesystem, and no egress network access.
@@ -122,8 +123,10 @@ and in a test/staging environment where supported.
   1. Search the source code for shell functions.
   2. Confirm that none take user input.
   3. Confirm that safe APIs are used instead.
-- **Expected Result:** Safe APIs are used.
-- **Evidence:** The source code.
+- **Expected Result:** Only parameterized, non-shell process execution APIs are used wherever
+  external commands are invoked.
+- **Evidence:** Relevant process-invocation source code and SAST rule output confirming
+  shell-invoking functions (`system`, `shell=True`, `exec`) are absent.
 - **Remediation:** Replace shell-invoking calls (`system()`, `shell=True`, `exec()`)
   with parameterized process APIs passing explicit argument arrays (`execFile`,
   `subprocess.run(..., shell=False)`) so input cannot be interpreted by a shell parser.

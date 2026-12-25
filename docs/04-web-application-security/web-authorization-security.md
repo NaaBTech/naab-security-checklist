@@ -104,7 +104,8 @@ environment where the application supports one.
   3. Confirm that access is denied.
   4. Confirm that the denial is enforced server-side.
 - **Expected Result:** Access is denied by default.
-- **Evidence:** The test result.
+- **Evidence:** Automated negative-test output confirming unmapped and unpermitted routes return
+  `403`, paired with default-deny middleware configuration.
 - **Remediation:** Configure authorization middleware and policy engines to deny all
   requests unless an explicit allow rule matches the authenticated principal, resource, and
   action; remove implicit fallback allows and verify unmapped routes return `403`.
@@ -224,7 +225,8 @@ environment where the application supports one.
   3. Confirm that no code path makes an access decision independently.
   4. Confirm that the decision point is tested.
 - **Expected Result:** A single authorization decision point is used.
-- **Evidence:** The source code.
+- **Evidence:** Policy Decision Point (PDP) module/service source code, route-middleware integration
+  references, and architecture diagram confirming no scattered bypass checks.
 - **Remediation:** Consolidate scattered `if/else` authorization checks across controllers
   and services into a single shared Policy Decision Point (PDP) library or service so
   policy logic is evaluated consistently for web, API, and background entry points.

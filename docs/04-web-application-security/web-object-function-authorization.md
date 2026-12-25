@@ -125,7 +125,8 @@ All controls are read-only. Active tests require authorisation.
   3. Confirm that authorization is checked regardless of the identifier's
      predictability.
   4. Test by manipulating an identifier to access another object.
-- **Expected Result:** IDOR is prevented.
+- **Expected Result:** Object lookups use unpredictable identifiers where practical and enforce
+  server-side ownership checks on every request.
 - **Evidence:** The source code and the test result.
 - **Remediation:** Replace predictable sequential integers in external URLs/APIs with
   UUIDv4/opaque identifiers where practical, and always enforce server-side ownership and
@@ -150,7 +151,8 @@ All controls are read-only. Active tests require authorisation.
   3. Confirm that access is denied.
   4. Repeat for read, write, and delete operations.
 - **Expected Result:** Horizontal access is denied.
-- **Evidence:** The test result.
+- **Evidence:** Cross-account test matrix and HTTP response captures proving User A receives
+  `403`/`404` on read, write, and delete attempts against User B's objects.
 - **Remediation:** Scope every object query and mutation to the authenticated user's
   ownership or team membership (via query predicate or row-level security) and add
   automated cross-account negative tests verifying User A cannot access User B's records.
@@ -174,7 +176,8 @@ All controls are read-only. Active tests require authorisation.
   3. Confirm that access is denied.
   4. Repeat for each privileged function.
 - **Expected Result:** Vertical access is denied.
-- **Evidence:** The test result.
+- **Evidence:** Role-matrix test output and HTTP captures confirming lower-privileged accounts
+  receive `403` across all administrative and restricted endpoints.
 - **Remediation:** Require explicit server-side role/permission verification on every
   higher-privilege route and background action, removing reliance on hidden UI links or
   client-side role flags; test every privileged endpoint with lower-tier accounts.
@@ -198,7 +201,8 @@ All controls are read-only. Active tests require authorisation.
   3. Confirm that the modification is rejected or ignored.
   4. Confirm that the server-side value is used.
 - **Expected Result:** Parameter tampering is prevented.
-- **Evidence:** The test result.
+- **Evidence:** Request-tampering test results confirming client-supplied `role`, `privilege`,
+  `price`, or `quantity` overrides are rejected or ignored server-side.
 - **Remediation:** Bind incoming DTOs strictly to allowlisted editable fields (preventing
   mass assignment) and derive roles, permissions, prices, discounts, and ownership IDs
   solely from authoritative server-side session and database records.
@@ -221,7 +225,8 @@ All controls are read-only. Active tests require authorisation.
   3. Confirm that access is denied.
   4. Confirm that the denial is enforced server-side.
 - **Expected Result:** Forced browsing is prevented.
-- **Evidence:** The test result.
+- **Evidence:** Automated route-inventory test output confirming direct unauthenticated or
+  unauthorized URL requests fail closed with `401`/`403`.
 - **Remediation:** Apply centralized default-deny authentication and authorization
   middleware across every route (including static/report exports, admin panels, and legacy
   APIs), auditing the route table in CI so no unguarded endpoint is deployed.

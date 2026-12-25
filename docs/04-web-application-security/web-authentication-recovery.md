@@ -98,7 +98,8 @@ All controls are read-only.
   2. Attempt to use the same token again.
   3. Confirm that it is rejected.
 - **Expected Result:** Used tokens are invalidated.
-- **Evidence:** The test result.
+- **Evidence:** Password-reset integration test output demonstrating rejection of a replayed reset
+  token and database token-state snapshot showing atomic invalidation.
 - **Remediation:** Mark reset tokens consumed atomically inside the same database
   transaction that updates the password (preventing race-condition reuse), invalidate all
   other outstanding reset tokens for the account, and verify replay attempts return an error.
@@ -120,7 +121,8 @@ All controls are read-only.
   2. Confirm that security questions are not used.
   3. Confirm that the recovery channel is verified.
 - **Expected Result:** Recovery verifies identity through a registered channel.
-- **Evidence:** The recovery flow.
+- **Evidence:** Account-recovery workflow specification, screenshots/API traces confirming verified
+  out-of-band channel checks, and confirmation that security questions are absent.
 - **Remediation:** Remove knowledge-based security questions and replace them with verified
   recovery channels (confirmed email/SMS fallback with strong risk checks, pre-issued
   single-use recovery codes, or identity-verified helpdesk workflows).
@@ -240,7 +242,8 @@ All controls are read-only.
   3. Enroll MFA.
   4. Confirm that existing sessions are invalidated.
 - **Expected Result:** Sessions are invalidated after authentication changes.
-- **Evidence:** The test result.
+- **Evidence:** Test output proving previously issued session IDs/tokens return `401` after password
+  change or MFA update, alongside the session-invalidation handler code.
 - **Remediation:** Rotate the current session identifier and revoke all other active
   sessions, API tokens, and remember-me grants whenever a password changes, MFA is enrolled
   or reset, or account email changes; notify the user on the previously verified channel.
@@ -264,7 +267,8 @@ All controls are read-only.
      the outcome.
   4. Confirm that the log is forwarded to the central store.
 - **Expected Result:** Recovery events are logged.
-- **Evidence:** The log entries.
+- **Evidence:** Sample structured SIEM log entries for password reset, account recovery, and MFA
+  reset events (redacted of any secrets) plus logging configuration.
 - **Remediation:** Emit structured, tamper-evident audit logs for every password reset,
   account recovery, MFA reset, and recovery-code use containing user ID, channel, source IP,
   timestamp, and outcome (never logging plaintext tokens or codes), and forward them to the

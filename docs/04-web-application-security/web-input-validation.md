@@ -151,7 +151,8 @@ environment where the application supports one.
   2. Submit invalid input.
   3. Confirm that the server rejects it.
 - **Expected Result:** Validation is enforced server-side.
-- **Evidence:** The test result.
+- **Evidence:** Direct HTTP/API test output (bypassing the UI) demonstrating server-side rejection
+  of invalid payloads with `400`/`422`, plus controller/validator code.
 - **Remediation:** Enforce the full validation schema inside server-side API controllers
   or domain services for every request, treating browser/mobile validation strictly as UX
   convenience; add negative tests sending invalid payloads directly via HTTP clients.
@@ -196,8 +197,10 @@ environment where the application supports one.
   1. Identify the input fields and their expected types.
   2. For each, send input of the wrong type.
   3. Confirm that it is rejected.
-- **Expected Result:** Input type is validated.
-- **Evidence:** The test result.
+- **Expected Result:** All server-side input parsers enforce expected data types and reject
+  type-mismatched payloads.
+- **Evidence:** Schema/DTO definitions and integration test output confirming wrong-type inputs
+  (e.g., objects/arrays for strings) are rejected.
 - **Remediation:** Enforce strict runtime type checking and parsing (integers, booleans,
   UUIDs, ISO-8601 dates, emails) using typed DTOs/schemas (e.g., Pydantic, Zod, Bean
   Validation), disabling unsafe implicit type coercion and rejecting mismatched types.
@@ -219,7 +222,8 @@ environment where the application supports one.
   2. Send input in a different encoding.
   3. Confirm that it is rejected.
 - **Expected Result:** Input encoding is validated.
-- **Evidence:** The test result.
+- **Evidence:** HTTP parser/middleware configuration specifying strict UTF-8 handling and test
+  output confirming rejection of invalid byte sequences or unexpected charsets.
 - **Remediation:** Require explicit character encoding (UTF-8) on HTTP requests, parsers,
   and storage layers; reject invalid byte sequences, null bytes, and unexpected charset
   headers rather than silently substituting replacement characters.

@@ -101,7 +101,8 @@ All controls are read-only.
      operations.
   4. Confirm that the asset list is reviewed when the application changes.
 - **Expected Result:** Assets are identified with their values.
-- **Evidence:** The threat model.
+- **Evidence:** Version-controlled threat model section listing protected assets, sensitivity
+  classifications, business impact ratings, and assigned asset owners.
 - **Remediation:** Inventory protected assets (PII, credentials, tokens, financial data,
   signing keys, critical workflows), classify each by sensitivity and business impact, and
   record asset owners in the threat model document.
@@ -125,7 +126,8 @@ All controls are read-only.
   3. Confirm that the threats are recorded with their category and target.
   4. Confirm that all categories of the methodology are considered.
 - **Expected Result:** Threats are identified using a structured methodology.
-- **Evidence:** The threat model.
+- **Evidence:** Version-controlled threat model documenting identified threats, methodology applied
+  (e.g., STRIDE/PASTA), categories, and affected components.
 - **Remediation:** Walk every data-flow diagram component and trust boundary using a
   structured method (such as STRIDE, PASTA, or OWASP Threat Dragon), documenting each
   threat's category, affected component, attack scenario, and risk rating.
@@ -149,7 +151,8 @@ All controls are read-only.
   3. Confirm that the trees show the paths to the assets.
   4. Confirm that the trees are reviewed when the application changes.
 - **Expected Result:** Attack trees exist for high-value assets.
-- **Evidence:** The threat model.
+- **Evidence:** Version-controlled attack tree diagrams or structured path tables for high-value
+  assets identifying preconditions and blocking controls.
 - **Remediation:** Construct attack trees (or equivalent step-by-step adversary path
   graphs) for top-tier assets documenting entry points, required preconditions, chained
   weaknesses, and blocking controls along each branch.
@@ -171,7 +174,8 @@ All controls are read-only.
   3. Confirm that the mitigation is a control, a design change, or an accepted risk.
   4. Confirm that accepted risks are recorded with an approver and a review date.
 - **Expected Result:** Every threat is mapped to a mitigation.
-- **Evidence:** The threat model.
+- **Evidence:** Traceability matrix inside the threat model linking every threat ID to a mitigation
+  control ID, remediation ticket, or signed risk acceptance.
 - **Remediation:** Link every threat ID in the threat model to a concrete mitigation
   control ID, backlog remediation ticket, architectural change, or time-bound documented
   risk acceptance signed by the asset owner.
@@ -217,7 +221,8 @@ All controls are read-only.
   3. Confirm that the review produces a recorded outcome.
   4. Confirm that the review covers the assets, the threats, and the mitigations.
 - **Expected Result:** The threat model is reviewed by an independent person.
-- **Evidence:** The review record.
+- **Evidence:** Recorded peer/security review sign-off (PR approval or review log) naming the
+  independent reviewer, review date, findings, and dispositions.
 - **Remediation:** Schedule an independent peer or security-engineer review of the threat
   model (separate from the author), recording reviewer identity, date, identified gaps, and
   resolved/accepted action items in version control.
