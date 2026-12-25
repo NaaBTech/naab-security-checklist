@@ -41,7 +41,7 @@ records how the controls combine on a production host.
 | 14 · Backup & Disaster Recovery | Authored | 3-2-1-1-0 backup topology and snapshot anomaly inspection. |
 | 15 · Incident Response | Authored | Host containment, artifact sweeping and automated recovery validation. |
 | 17 · Endpoint Security | Authored | Endpoint EDR/XDR parity patterns available separately in Domain `17` where server/workstation tooling overlaps. |
-| 01 · Governance & Risk | Planned | Risk acceptance, asset criticality tiers and policy exception governance. |
+| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Authored | Risk acceptance, asset criticality tiers, and exceptions (`GRC-ASSET`, `GRC-TREAT`). |
 | [19 · Physical Security](../19-physical-security/index.md) | Authored | Rack locks, console rooms, and hardware tamper controls (`PHY-SERVERROOM`, `PHY-HARDWARE`). |
 
 ## Required baseline controls

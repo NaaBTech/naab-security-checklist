@@ -72,11 +72,10 @@ have been confirmed against the original source, and whose controls are verified
 
 ## Phase 3 — Advanced Security Domains
 
-**Status: in progress.** Fourteen domains (07 Cloud, 08 Container & Orchestration, 09 DevSecOps,
-10 IAM, 11 Data Protection & Privacy, 12 Cryptography, 13 Logging & SIEM, 14 Backup & DR,
-15 Incident Response, 16 Email, DNS & Domain Security, 17 Endpoint Security, 18 Mobile Security,
-19 Physical Security, 20 Artificial Intelligence Security) are authored at `Draft / Authoring Complete`
-(2,093 cumulative controls across Domains 02–20); only Domain 01 (GRC) remains planned.
+**Status: authoring complete (all 20 domains).** All fifteen Phase 3 domains (`01`, `07`–`20`)
+are now authored at `Draft / Authoring Complete` alongside Phase 2 (`02`–`06`), totalling
+**2,165 cumulative controls** across Domains `01`–`20`. Independent technical review is required
+before promoting any checklist to `Published`.
 
 **Domain accounting.** The knowledge base has **20 security domains** in total. **5** are
 developed at full depth in Phase 2 and **15** follow in Phase 3. No domain is merged into
@@ -91,7 +90,7 @@ page, and the two phases together account for all 20.
 
 | Domain | Index | State |
 |---|---|---|
-| 01 · Governance, Risk & Compliance | [`../01-governance-risk/index.md`](../01-governance-risk/index.md) | Planned (next) |
+| 01 · Governance, Risk & Compliance | [`../01-governance-risk/index.md`](../01-governance-risk/index.md) | Draft / Authoring Complete (12 checklists, 72 controls) |
 | 07 · Cloud Security | [`../07-cloud-security/index.md`](../07-cloud-security/index.md) | Draft / Authoring Complete (14 checklists + 3 profiles, 119 controls) |
 | 08 · Container & Orchestration Security | [`../08-container-orchestration-security/index.md`](../08-container-orchestration-security/index.md) | Draft / Authoring Complete (17 checklists, 119 controls) |
 | 09 · DevSecOps & Software Development Security | [`../09-devsecops-security/index.md`](../09-devsecops-security/index.md) | Draft / Authoring Complete (17 checklists, 119 controls) |
@@ -115,9 +114,10 @@ establishes the control identifiers and reference patterns they will follow.
 ## Phase 4 — Profiles and Standards Mappings
 
 **Status: in progress.** All 13 composite environment profiles and 10 technology profiles are
-authored at `Draft / Authoring Complete`; 9 standards mapping files (`631` rows) cover the
-authored domains (02–04, 06–20, plus Domain 05 in the OWASP files, Domain 18 in `owasp-masvs.csv`,
-and Domain 20 in `owasp-llm-top10.csv`; `cis-controls.csv` and `cis-benchmarks.csv` remain planned).
+authored at `Draft / Authoring Complete`; 9 standards mapping files (`657` rows) cover all
+twenty authored domains (`01`–`20`, including Domain 05 in the OWASP files, Domain 18 in
+`owasp-masvs.csv`, and Domain 20 in `owasp-llm-top10.csv`; `cis-controls.csv` and
+`cis-benchmarks.csv` remain planned).
 
 ### Environment and technology profiles
 

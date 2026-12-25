@@ -70,6 +70,8 @@ canonical URL and its license.
 | [NIST SP 800-153 Guidelines for Securing Wireless Local Area Networks](https://csrc.nist.gov/pubs/sp/800/153/final) | — | 2012-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-115 Technical Guide to Information Security Testing and Assessment](https://csrc.nist.gov/pubs/sp/800/115/final) | — | 2008-10 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-30 Guide for Conducting Risk Assessments](https://csrc.nist.gov/pubs/sp/800/30/r1/final) | Rev. 1 | 2012-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-37 Rev. 2 Risk Management Framework for Information Systems and Organizations](https://csrc.nist.gov/pubs/sp/800/37/r2/final) | Rev. 2 | 2018-12 | 2026-12-25 | `stable` | US-GOV-PUBLIC-DOMAIN |
+| [NIST SP 800-39 Managing Information Security Risk](https://csrc.nist.gov/pubs/sp/800/39/final) | — | 2011-03 | 2026-12-25 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-123 Guide to General Server Security](https://csrc.nist.gov/pubs/sp/800/123/final) | — | 2008-07 | 2026-12-06 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-34 Contingency Planning Guide for Federal Information Systems](https://csrc.nist.gov/pubs/sp/800/34/r1/final) | Rev. 1 | 2010-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
 | [NIST SP 800-40 Guide to Enterprise Patch Management Planning](https://csrc.nist.gov/pubs/sp/800/40/r4/final) | Rev. 4 | 2022-09 | 2026-11-12 | `stable` | US-GOV-PUBLIC-DOMAIN |
@@ -346,4 +348,4 @@ canonical URL and its license.
 - CIS Benchmarks are product- and date-specific. No benchmark version number is asserted
   anywhere in this repository unless it was verified on the CIS site at authoring time.
 
-*253 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*
+*255 sources registered. Allowed status values: stable, draft, archived, deprecated, obsolete, under-review.*

@@ -39,7 +39,7 @@ coordinates host OS, Docker daemon, container isolation, supply-chain and runtim
 | 13 · Logging, Monitoring & SIEM | Authored | Cryptographic chaining and signing for host and container audit logs. |
 | 15 · Incident Response | Authored | Containment blast-radius guardrails and cross-artifact forensic timelines. |
 | 17 · Endpoint Security | Authored | End-user workstation EDR covered separately in Domain `17`; host container telemetry relies on Domain `08`/`03`. |
-| 01 · Governance & Risk | Planned | Container exception governance and base-image policy waivers. |
+| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Authored | Container exception governance and waivers (`GRC-POL-005`, `GRC-TREAT`). |
 | [19 · Physical Security](../19-physical-security/index.md) | Authored | Physical server hardware and local console tamper protections (`PHY-SERVERROOM`, `PHY-HARDWARE`). |
 
 ## Required baseline controls

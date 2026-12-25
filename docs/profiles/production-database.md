@@ -48,7 +48,7 @@ backup integrity and recovery.
 | 13 · Logging, Monitoring & SIEM | Authored | Cryptographic log chaining and signing for database audit streams. |
 | 14 · Backup & Disaster Recovery | Authored | Logical consistency verification, quiesced capture and cryptographic erasure. |
 | 15 · Incident Response | Authored | Verified clean backup selection and integrity validation prior to restore. |
-| 01 · Governance & Risk | Planned | Data classification policy governance and exception approvals. |
+| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Authored | Data classification governance and exception approvals (`GRC-ASSET-005`, `GRC-TREAT`). |
 | [19 · Physical Security](../19-physical-security/index.md) | Authored | Physical datacentre isolation and off-site media storage (`PHY-DATACENTER`, `PHY-HARDWARE-003`). |
 
 ## Required baseline controls

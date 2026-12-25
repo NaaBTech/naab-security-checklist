@@ -49,7 +49,7 @@ planned for it, the standards it draws on, and its honest development status.
 
 | # | Domain | Status |
 |---|---|---|
-| 01 | [Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned |
+| 01 | [Governance, Risk & Compliance](../01-governance-risk/index.md) | Draft |
 | 02 | [Network Security](../02-network-security/index.md) | Draft |
 | 03 | [Server & OS Security](../03-server-os-security/index.md) | Draft |
 | 04 | [Web Application Security](../04-web-application-security/index.md) | Draft |

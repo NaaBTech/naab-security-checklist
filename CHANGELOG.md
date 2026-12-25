@@ -12,6 +12,18 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **Domain 01 — Governance, Risk & Compliance (`Draft / Authoring Complete` — 20/20 domains
+  authored):** Authored 12 checklists totaling 72 verifiable controls (`GRC-GOV`, `GRC-POL`,
+  `GRC-RISK`, `GRC-ASSET`, `GRC-AWARE`, `GRC-TP`, `GRC-VULN`, `GRC-COMP`, `GRC-BCM`, `GRC-ROLE`,
+  `GRC-PGM`, `GRC-TREAT`) aligned with NIST CSF 2.0 (`GV.*`, `ID.*`, `PR.AT`), NIST SP 800-53
+  Rev. 5, NIST SP 800-30 Rev. 1, SP 800-34 Rev. 1, SP 800-37 Rev. 2, SP 800-39, SP 800-40 Rev. 4,
+  and SP 800-161 Rev. 1; registered 2 new sources (`NIST SP 800-37 Rev. 2` and `NIST SP 800-39`,
+  bringing total sources to 255); added 26 representative Domain 01 mapping rows across
+  `nist-csf.csv` and `nist-sp-800-53.csv` (657 mapping rows total across 9 CSVs); updated Domain
+  01 cross-references across all 13 environment profiles; and completed authoring of **all 20
+  security domains** at 304 checklists, 23 profiles, 327 security documents, and 2,165 defined
+  and registered controls (`0` Reserved).
+
 - **Domain 20 — Artificial Intelligence Security (`Draft / Authoring Complete`):** Authored 13
   checklists totaling 78 verifiable controls (`AIS-LLM`, `AIS-PROMPT`, `AIS-INDIRECT`, `AIS-RAG`,
   `AIS-AGENT`, `AIS-TOOLS`, `AIS-ACCESS`, `AIS-TRAINING`, `AIS-DISCLOSURE`, `AIS-SUPPLY`,

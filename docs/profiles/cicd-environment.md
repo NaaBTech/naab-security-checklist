@@ -40,7 +40,7 @@ commit to release gate, and in what order to verify them.
 | [12 · Cryptography & Secrets Management](../12-cryptography-secrets/index.md) | Authored | Ephemeral OIDC workload secrets and post-quantum cryptographic agility (`CRY-SECRETS`, `CRY-ALGO`). |
 | [13 · Logging, Monitoring & SIEM](../13-logging-monitoring/index.md) | Authored | Privileged and pipeline administrative action auditing (`LOG-AUDIT`). |
 | [17 · Endpoint Security](../17-endpoint-security/index.md) | Authored | Developer workstation FDE, isolated compilation sandboxes, and MDM compliance gates (`END-ENCRYPT`, `END-APPCONTROL`, `END-COMPLIANCE`). |
-| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned | Organizational SSDLC policy approval, vendor intake governance, and compliance tracking (controls not yet authored). |
+| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Authored | SSDLC policy, vendor intake, and exception governance (`GRC-POL`, `GRC-TP`, `GRC-TREAT`). |
 
 ## Required baseline controls
 

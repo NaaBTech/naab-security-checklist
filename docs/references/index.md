@@ -4,8 +4,8 @@ title: Reference Registry
 
 # Reference Registry
 
-**Status:** Active — the source registry tracks 253 authoritative sources; the control registry tracks
-2,093 Draft identifiers across Domains 02–20 (0 Reserved identifiers remain).
+**Status:** Active — the source registry tracks 255 authoritative sources; the control registry tracks
+2,165 Draft identifiers across all 20 domains (01–20; 0 Reserved identifiers remain).
 
 ## Contents
 

@@ -40,7 +40,7 @@ network estate.
 | 15 · Incident Response | Authored | Pre-authorised segment quarantine, threat hunting and automated SOAR containment. |
 | 16 · Email, DNS & Domain Security | Authored | Public authoritative DNS resilience, Protective DNS, public DNSSEC signing, and registrar locks. |
 | 17 · Endpoint Security | Authored | Default-deny host firewall lateral isolation and MDM/EDR posture telemetry consumed by 802.1X/ZTNA policy engines. |
-| 01 · Governance & Risk | Planned | Network architecture exception board and risk acceptance records. |
+| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Authored | Architecture exceptions and risk acceptances (`GRC-POL-005`, `GRC-TREAT`). |
 | [19 · Physical Security](../19-physical-security/index.md) | Authored | Locked closets, cages, and physical port access controls (`PHY-SERVERROOM`, `PHY-ACS`). |
 
 ## Required baseline controls

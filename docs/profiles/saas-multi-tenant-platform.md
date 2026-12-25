@@ -44,7 +44,7 @@ database, cloud, IAM, cryptography, backup, and incident response layers.
 | [15 · Incident Response](../15-incident-response/index.md) | Authored | Cross-domain incident linking across impacted tenants and services (`IR-CLASSIFICATION`). |
 | [16 · Email, DNS & Domain Security](../16-email-dns-domain-security/index.md) | Authored | Domain DMARC `p=reject` enforcement, Registry Locks, tenant custom-domain takeover prevention, and CT alerting (`EDM-*`). |
 | [11 · Data Protection & Privacy](../11-data-privacy-security/index.md) | Authored | Data classification, statutory retention enforcement, erasure propagation, and tenant decommissioning sanitization. |
-| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned | Enterprise risk acceptance, customer SLA governance, and compliance audits (controls not yet authored). |
+| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Authored | Risk acceptance, SLA governance, and compliance audits (`GRC-TREAT`, `GRC-COMP`). |
 
 ## Required baseline controls
 

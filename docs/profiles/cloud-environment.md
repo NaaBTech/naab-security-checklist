@@ -44,7 +44,7 @@ coordinates multi-domain cloud governance, workload identity, telemetry and cont
 | 13 · Logging, Monitoring & SIEM | Authored | Threat intelligence enrichment across ingested cloud telemetry. |
 | 14 · Backup & Disaster Recovery | Authored | Logically air-gapped vaults and multi-provider/multi-region vault diversity. |
 | 15 · Incident Response | Authored | Cloud control-plane lockdown and cross-domain incident linking. |
-| 01 · Governance & Risk | Planned | Cloud exception governance and vendor risk acceptance tracking. |
+| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Authored | Cloud exception governance and vendor risk acceptance (`GRC-POL-005`, `GRC-TP`, `GRC-TREAT`). |
 | [19 · Physical Security](../19-physical-security/index.md) | Authored | CSP physical facility attestation consumed via shared responsibility reviews (`PHY-DATACENTER-005`). |
 
 ## Required baseline controls

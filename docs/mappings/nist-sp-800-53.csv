@@ -187,3 +187,17 @@ AIS-TRAINING-004,NIST SP 800-53 Security and Privacy Controls,SC-28,5.2.0,Partia
 AIS-TOOLS-004,NIST SP 800-53 Security and Privacy Controls,CM-7,5.2.0,Related,CM-7 restricts least functionality whereas this control isolates AI-generated code execution inside ephemeral egress-blocked sandboxes.
 AIS-EVAL-002,NIST SP 800-53 Security and Privacy Controls,CA-8,5.2.0,Related,CA-8 governs penetration testing generally whereas this control enforces RoE; staging isolation; and provider compliance for AI red teaming.
 AIS-EVAL-003,NIST SP 800-53 Security and Privacy Controls,CA-8,5.2.0,Partial,CA-8 mandates adversarial testing; this control executes AI red teaming mapped to MITRE ATLAS and OWASP LLM/ASI risks.
+GRC-GOV-001,NIST SP 800-53 Security and Privacy Controls,PM-1,5.2.0,Direct,Both require developing; approving; and reviewing an organization-wide information security program plan and charter.
+GRC-POL-002,NIST SP 800-53 Security and Privacy Controls,PL-1,5.2.0,Partial,PL-1 requires maintaining security planning policies and procedures; this control enforces document control; ownership; and approval metadata.
+GRC-RISK-003,NIST SP 800-53 Security and Privacy Controls,RA-3,5.2.0,Direct,Both require conducting formal risk assessments on a scheduled annual cadence and prior to significant system or operational changes.
+GRC-ASSET-005,NIST SP 800-53 Security and Privacy Controls,RA-2,5.2.0,Direct,Both require categorizing systems and data assets by security impact level and mapping categories to baseline safeguards.
+GRC-AWARE-001,NIST SP 800-53 Security and Privacy Controls,AT-2,5.2.0,Direct,Both require delivering baseline literacy and security awareness training at onboarding and recurring annual intervals.
+GRC-AWARE-002,NIST SP 800-53 Security and Privacy Controls,AT-3,5.2.0,Direct,Both require delivering role-based security training tailored to specialized technical; privileged; and high-risk job functions.
+GRC-TP-002,NIST SP 800-53 Security and Privacy Controls,SR-6,5.2.0,Direct,Both require assessing and reviewing suppliers and third-party assurance reports prior to engagement and periodically thereafter.
+GRC-VULN-001,NIST SP 800-53 Security and Privacy Controls,RA-5,5.2.0,Partial,RA-5 mandates monitoring and scanning for vulnerabilities; this control enforces authenticated coverage reconciled to CMDB assets.
+GRC-COMP-002,NIST SP 800-53 Security and Privacy Controls,CA-2,5.2.0,Direct,Both require conducting independent periodic control assessments evaluating design and operating effectiveness.
+GRC-COMP-003,NIST SP 800-53 Security and Privacy Controls,CA-7,5.2.0,Direct,Both require ongoing continuous monitoring of control effectiveness and alerting on drift between formal assessments.
+GRC-COMP-005,NIST SP 800-53 Security and Privacy Controls,CA-5,5.2.0,Direct,Both require maintaining a tracked Plan of Action and Milestones (POA&M) for remedying discovered deficiencies.
+GRC-BCM-006,NIST SP 800-53 Security and Privacy Controls,CP-4,5.2.0,Direct,Both require testing contingency and business continuity plans periodically and incorporating lessons learned into plan revisions.
+GRC-ROLE-001,NIST SP 800-53 Security and Privacy Controls,PM-2,5.2.0,Direct,Both require designating a qualified senior information security officer with program authority and accountability.
+GRC-ROLE-003,NIST SP 800-53 Security and Privacy Controls,AC-5,5.2.0,Direct,Both require defining and enforcing separation of duties across incompatible operational; approval; and audit functions.

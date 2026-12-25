@@ -21,7 +21,7 @@ repository. Read it before making changes.
 ```text
 docs/           Documentation and checklists
   00-overview/  Project overview, architecture, contributing guide, handover docs
-  01-governance-risk/   (planned)
+  01-governance-risk/   Domain 01 (12 checklists, 72 controls)
   02-network-security/  Domain 02 checklists (17 checklists, 163 controls)
   03-server-os-security/ Domain 03 checklists (30 checklists, 231 controls)
   04-web-application-security/ Domain 04 checklists (38 checklists, 312 controls)
@@ -127,15 +127,15 @@ python3 scripts/check-workflows.py
 9. Never mark a checklist Published merely because automated tests pass.
 10. Request approval before major architectural changes.
 11. Never assume previous conversation context is available.
-12. Domains 04 and 05 are complete. Present a completion report before starting
-    each subsequent domain (next: Domain 01).
+12. All 20 domains (`01`–`20`) are authored at `Draft / Authoring Complete`. Present a
+    completion report before major next phases (independent technical review / publication).
 
 ## Current State
 
 - **Branch:** `main`
-- **Domains complete:** 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 (all at Draft/Authoring Complete)
-- **Domain in progress:** None (Domains 02–20 complete; only Domain 01 remains planned)
-- **Total security documents:** 315 (292 checklists + 23 profiles: 13 environment, 10 technology)
-- **Total controls:** 2093 defined (2093 registered in append-only registry)
+- **Domains complete:** All 20 of 20 (`01`–`20`, all at Draft/Authoring Complete)
+- **Domain in progress:** None (all 20 domains authored)
+- **Total security documents:** 327 (304 checklists + 23 profiles: 13 environment, 10 technology)
+- **Total controls:** 2165 defined (2165 registered in append-only registry)
 - **Reserved identifiers:** 0
-- **Next task:** Phase 3 (final domain) — Domain 01: Governance, Risk & Compliance
+- **Next task:** Independent technical review (`Authoring Complete` → `Technical Review` → `Published`) and CIS member-gated mappings

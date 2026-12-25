@@ -62,6 +62,8 @@ PUBLISHER_GROUPS = (
             "NIST SP 800-153 Guidelines for Securing Wireless Local Area Networks",
             "NIST SP 800-115 Technical Guide to Information Security Testing and Assessment",
             "NIST SP 800-30 Guide for Conducting Risk Assessments",
+            "NIST SP 800-37 Rev. 2 Risk Management Framework for Information Systems and Organizations",
+            "NIST SP 800-39 Managing Information Security Risk",
             "NIST SP 800-123 Guide to General Server Security",
             "NIST SP 800-34 Contingency Planning Guide for Federal Information Systems",
             "NIST SP 800-40 Guide to Enterprise Patch Management Planning",

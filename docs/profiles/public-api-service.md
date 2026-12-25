@@ -21,7 +21,7 @@ This profile does **not** cover:
 - Database engine hardening, covered by
   [06 · Database Security](../06-database-security/index.md).
 - Enterprise governance and third-party vendor risk management in
-  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) (planned), whose
+  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md), whose
   controls are not yet authored (data privacy classification, URL/field sensitivity, and
   schema minimization controls are drawn from
   [11 · Data Protection & Privacy](../11-data-privacy-security/index.md)).
@@ -44,7 +44,7 @@ gateways and authorization layers interact, and in what order to verify them.
 | [15 · Incident Response](../15-incident-response/index.md) | Authored | Automated SOAR containment playbooks with human approval gates (`IR-CONTAINMENT`). |
 | [16 · Email, DNS & Domain Security](../16-email-dns-domain-security/index.md) | Authored | Public DNSSEC signing, subdomain takeover prevention, and Certificate Transparency monitoring (`EDM-*`). |
 | [11 · Data Protection & Privacy](../11-data-privacy-security/index.md) | Authored | API URL query sensitivity prohibition, DTO field masking, and schema-level data minimization. |
-| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned | API governance, third-party consumer agreements, and risk acceptance (controls not yet authored). |
+| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Authored | API governance, vendor agreements, and risk acceptance (`GRC-GOV`, `GRC-TP`, `GRC-TREAT`). |
 
 ## Required baseline controls
 

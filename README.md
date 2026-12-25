@@ -121,7 +121,7 @@ reviewed.
 
 | # | Domain | Status |
 |---|---|---|
-| 01 | [Governance, Risk & Compliance](docs/01-governance-risk/index.md) | Planned |
+| 01 | [Governance, Risk & Compliance](docs/01-governance-risk/index.md) | Draft / Authoring Complete — 12 checklists, 72 controls |
 | 02 | [Network Security](docs/02-network-security/index.md) | Draft / Authoring Complete — 17 checklists, 163 controls |
 | 03 | [Server & OS Security](docs/03-server-os-security/index.md) | Draft / Authoring Complete — 30 checklists, 231 controls |
 | 04 | [Web Application Security](docs/04-web-application-security/index.md) | Draft / Authoring Complete — 38 checklists, 312 controls |
@@ -171,7 +171,7 @@ The relationship is typed, and is never a claim of equivalence.
 | `Partial` | One covers part of the other. The scope difference is recorded. |
 | `Related` | Same topic, different or non-overlapping obligations. The difference is recorded. |
 
-**Active mappings (631 rows across 9 CSVs):** OWASP ASVS 5.0.0 · OWASP Top 10:2025 · OWASP API
+**Active mappings (657 rows across 9 CSVs):** OWASP ASVS 5.0.0 · OWASP Top 10:2025 · OWASP API
 Security Top 10:2023 · OWASP WSTG v4.2 · OWASP MASVS v2.1.0 · OWASP LLM Top 10:2025 · NIST CSF
 2.0 · NIST SP 800-53 Rev. 5 · NIST SSDF v1.1. Planned mappings: CIS Controls · CIS Benchmarks.
 
@@ -447,40 +447,41 @@ normal vulnerability disclosure process.
 
 ## Project status
 
-**Pre-release (`0.10.0-draft`, Private Development) — Domains 02–20 Authoring Complete (Draft / Authoring Complete)**
-*(292 security checklists, 23 profiles — 13 environment and 10 technology — 315 security documents, 2,093 controls).*
+**Pre-release (`0.10.0-draft`, Private Development) — All 20 Domains Authoring Complete (Draft / Authoring Complete)**
+*(304 security checklists, 23 profiles — 13 environment and 10 technology — 327 security documents, 2,165 controls).*
 
-The foundation, nineteen security domains, twenty-three profiles, and nine standards mapping
-files (`631` rows) are authored and validated:
+The foundation, **all twenty security domains (`01`–`20`)**, twenty-three profiles, and nine
+standards mapping files (`657` rows) are authored and validated:
 
 - **Phase 2 (Core Domains 02–06):** Network Security (17 checklists, 163 controls),
   Server & OS Security (30 checklists, 231 controls), Web Application Security (38 checklists,
   312 controls), API & Web Services Security (20 checklists, 140 controls), and Database
   Security (15 universal checklists + 6 vendor profiles, 147 controls).
-- **Phase 3 in progress (Domains 07–20):** Cloud Security (14 universal checklists + 3
-  provider profiles, 119 controls), Container & Orchestration Security (17 checklists, 119
-  controls), DevSecOps & Software Development Security (17 checklists, 119 controls), Identity &
-  Access Management (12 checklists, 72 controls), Data Protection & Privacy (10 checklists,
-  60 controls), Cryptography & Secrets Management (10 checklists, 60 controls), Logging,
-  Monitoring & SIEM (12 checklists, 72 controls), Backup, Recovery & Disaster Recovery
-  (11 checklists, 66 controls), Incident Response (12 checklists, 72 controls), Email,
-  DNS & Domain Security (13 checklists, 77 controls), Endpoint Security (11 checklists,
-  66 controls), Mobile Security (11 checklists, 66 controls), Physical Security
+- **Phase 3 Complete (Domains 01, 07–20):** Governance, Risk & Compliance (12 checklists,
+  72 controls), Cloud Security (14 universal checklists + 3 provider profiles, 119 controls),
+  Container & Orchestration Security (17 checklists, 119 controls), DevSecOps & Software
+  Development Security (17 checklists, 119 controls), Identity & Access Management (12 checklists,
+  72 controls), Data Protection & Privacy (10 checklists, 60 controls), Cryptography & Secrets
+  Management (10 checklists, 60 controls), Logging, Monitoring & SIEM (12 checklists, 72 controls),
+  Backup, Recovery & Disaster Recovery (11 checklists, 66 controls), Incident Response (12 checklists,
+  72 controls), Email, DNS & Domain Security (13 checklists, 77 controls), Endpoint Security
+  (11 checklists, 66 controls), Mobile Security (11 checklists, 66 controls), Physical Security
   (9 checklists, 54 controls), and Artificial Intelligence Security (13 checklists, 78 controls).
 - **Phase 4 in progress (Profiles & Mappings):** All 13 composite environment profiles and
   10 technology profiles authored (`Draft / Authoring Complete`); 9 mapping CSVs (`owasp-asvs.csv`,
   `owasp-top10.csv`, `owasp-api-top10.csv`, `owasp-wstg.csv`, `owasp-masvs.csv`,
   `owasp-llm-top10.csv`, `nist-csf.csv`, `nist-sp-800-53.csv`, `nist-ssdf.csv`) active.
 
-The control registry contains **2,093** registered identifiers (`2,093` Draft controls, `0`
-remaining reserved identifiers), backed by **253** verified authoritative sources (`Required`:
-1,727 · `Recommended`: 335 · `Advanced`: 31; `Manual`: 970 · `Automated`: 886 · `Hybrid`: 237).
+The control registry contains **2,165** registered identifiers (`2,165` Draft controls, `0`
+remaining reserved identifiers), backed by **255** verified authoritative sources (`Required`:
+1,786 · `Recommended`: 348 · `Advanced`: 31; `Manual`: 1,020 · `Automated`: 902 · `Hybrid`: 243).
 Every authored control carries all eleven required fields, a verification procedure, expected
 result, evidence requirement, remediation guidance, and traceable reference. All checklists and
-profiles remain at `Draft / Authoring Complete` and private/unreleased until Domain `01`
-(Governance, Risk & Compliance) and independent technical reviews conclude.
+profiles remain at `Draft / Authoring Complete` and private/unreleased until independent
+technical reviews promote checklists to `Published`.
 
-Domain 01 (01 · Governance, Risk & Compliance) continues next.
+Independent technical review (`Authoring Complete` → `Technical Review` → `Published`) and
+member-gated CIS mappings follow next.
 
 ## Roadmap
 

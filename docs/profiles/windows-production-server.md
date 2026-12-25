@@ -38,7 +38,7 @@ logging, ransomware recovery and incident containment.
 | 14 · Backup & Disaster Recovery | Authored | Tier-zero Active Directory forest clean-room recovery readiness. |
 | 15 · Incident Response | Authored | Identity suspension, containment guardrails and isolated responder jump hosts. |
 | 17 · Endpoint Security | Authored | Dedicated workstation and PAW endpoint posture policies live separately in Domain `17`. |
-| 01 · Governance & Risk | Planned | Organisational baseline exceptions and risk acceptance sign-off. |
+| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Authored | Baseline exceptions and risk acceptance sign-off (`GRC-POL-005`, `GRC-TREAT`). |
 | [19 · Physical Security](../19-physical-security/index.md) | Authored | Server room access and hardware tamper locks (`PHY-SERVERROOM`, `PHY-HARDWARE`). |
 
 ## Required baseline controls

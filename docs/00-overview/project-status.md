@@ -3,14 +3,15 @@
 ## Current State
 
 - **Branch:** `main`
-- **Last updated:** 2026-12-23
-- **Working tree:** Phases 2–3 operational domains (`02`–`20`), 13 composite profiles,
+- **Last updated:** 2026-12-25
+- **Working tree:** All 20 security domains (`01`–`20`), 13 composite profiles,
   10 technology profiles, and 9 standards mapping files authored (private pre-release `0.10.0-draft`)
 
 ## Domain Completion
 
 | Domain | Status | Checklists | Profiles | Total Docs | Controls |
 |---|---|---:|---:|---:|---:|
+| 01 — Governance, Risk & Compliance | Draft / Authoring Complete | 12 | 0 | 12 | 72 |
 | 02 — Network Security | Draft / Authoring Complete | 17 | 1 | 18 | 163 |
 | 03 — Server & OS Security | Draft / Authoring Complete | 30 | 0 | 30 | 231 |
 | 04 — Web Application Security | Draft / Authoring Complete | 38 | 0 | 38 | 312 |
@@ -31,8 +32,7 @@
 | 19 — Physical Security | Draft / Authoring Complete | 9 | 0 | 9 | 54 |
 | 20 — Artificial Intelligence Security | Draft / Authoring Complete | 13 | 0 | 13 | 78 |
 | Environment profiles in `docs/profiles/` (Cisco technology profile counted under Domain 02) | Draft / Authoring Complete | 0 | 13 | 13 | — |
-| Remaining domain (01) | Planned | 0 | 0 | 0 | 0 |
-| **Total** | | **292** | **23** | **315** | **2093** |
+| **Total** | | **304** | **23** | **327** | **2165** |
 
 All authored domains and profiles are at `Draft / Authoring Complete`. None are `Published`.
 Independent technical review is required before publication, and the repository remains
@@ -40,10 +40,10 @@ private (`0.10.0-draft`) until remaining planned domains and reviews conclude.
 
 ## Registry
 
-- Defined controls: 2093 (`Required`: 1727 · `Recommended`: 335 · `Advanced`: 31)
-- Verification types: `Manual`: 970 · `Automated`: 886 · `Hybrid`: 237
+- Defined controls: 2165 (`Required`: 1786 · `Recommended`: 348 · `Advanced`: 31)
+- Verification types: `Manual`: 1020 · `Automated`: 902 · `Hybrid`: 243
 - Reserved identifiers: 0 (`IAM-MFA-001` promoted)
-- Total registered: 2093
+- Total registered: 2165
 - Duplicate IDs: 0
 - Retired IDs: 0
 
@@ -51,19 +51,20 @@ private (`0.10.0-draft`) until remaining planned domains and reviews conclude.
 
 | Check | Result |
 |---|---|
-| `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings; 380 docs) |
+| `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings; 392 docs) |
 | `pytest` | 244 passed |
-| Markdown lint | 0 issues (371 applicable files) |
-| Internal links | 2797 resolve |
-| Registry consistency | 2093 defined / 2093 registered, consistent; 253 sources synced |
-| Navigation | 356 documents consistent |
+| Markdown lint | 0 issues (383 applicable files) |
+| Internal links | 2852 resolve |
+| Registry consistency | 2165 defined / 2165 registered, consistent; 255 sources synced |
+| Navigation | 368 documents consistent |
 | Workflows | valid |
 | `mkdocs build --strict` | built successfully |
 
 ## Known Limitations
 
-- One security domain remains `Planned`: `01` (Governance, Risk & Compliance).
-- Standards mapping CSVs cover representative baselines (`631` rows across 9 files, including
+- All 20 planned security domains (`01`–`20`) are authored at `Draft / Authoring Complete`;
+  independent human technical review is required before promoting any checklist to `Published`.
+- Standards mapping CSVs cover representative baselines (`657` rows across 9 files, including
   `owasp-masvs.csv` and `owasp-llm-top10.csv`); `cis-controls.csv` / `cis-benchmarks.csv` await
   CIS safeguard verification.
 - Direct Python dependencies are exact-pinned in `requirements-dev.txt`, but transitives
@@ -78,8 +79,10 @@ private (`0.10.0-draft`) until remaining planned domains and reviews conclude.
 
 ## Recommended Next Task
 
-Phase 3 (final domain): Domain 01 — Governance, Risk & Compliance (`01-governance-risk/`),
-followed by independent technical review of Domains `01`–`20`.
+All 20 security domains (`01`–`20`) are authored. Next phase: independent technical review
+(`Authoring Complete` → `Technical Review` → `Published`) across Domains `01`–`20`, plus
+CIS member-gated safeguard mapping verification (`cis-controls.csv` / `cis-benchmarks.csv`) and
+publication-readiness review (`GITHUB-PUBLICATION.md`).
 
 ## Key Files
 

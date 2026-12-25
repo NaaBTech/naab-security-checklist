@@ -42,7 +42,7 @@ control plane, admission, network policy, secrets, identity, and runtime layers.
 | [12 · Cryptography & Secrets Management](../12-cryptography-secrets/index.md) | Authored | Continuous health testing of cryptographic RNG modules (`CRY-RANDOM`). |
 | [13 · Logging, Monitoring & SIEM](../13-logging-monitoring/index.md) | Authored | Collector buffering and outage spool resilience for cluster telemetry (`LOG-CENTRAL`). |
 | [15 · Incident Response](../15-incident-response/index.md) | Authored | Automated containment playbooks and canary recovery validation (`IR-CONTAINMENT`, `IR-RECOVERY`). |
-| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned | Cluster risk governance, compliance mapping, and exception workflows (controls not yet authored). |
+| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Authored | Cluster risk governance, compliance mapping, and exceptions (`GRC-RISK`, `GRC-COMP`, `GRC-TREAT`). |
 | [19 · Physical Security](../19-physical-security/index.md) | Authored | Physical datacenter and hardware controls for on-premises nodes (`PHY-DATACENTER`, `PHY-HARDWARE`). |
 
 ## Required baseline controls

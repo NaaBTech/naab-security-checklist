@@ -39,7 +39,7 @@ incident response.
 | 14 · Backup & Disaster Recovery | Authored | Compliance-mode WORM backups and rebuild-from-code recovery. |
 | 15 · Incident Response | Authored | Clean-image rebuild enforcement and forensic timeline reconstruction. |
 | 17 · Endpoint Security | Authored | End-user Linux EDR/desktop hardening covered separately in Domain `17`. |
-| 01 · Governance & Risk | Planned | Policy exception tracking and risk acceptance workflows. |
+| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Authored | Policy exception tracking and risk acceptances (`GRC-POL-005`, `GRC-TREAT`). |
 | [19 · Physical Security](../19-physical-security/index.md) | Authored | Rack/console locks and hardware tamper protections (`PHY-SERVERROOM`, `PHY-HARDWARE`). |
 
 ## Required baseline controls

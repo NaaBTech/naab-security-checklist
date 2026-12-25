@@ -22,7 +22,7 @@ This profile does **not** cover:
   [07 · Cloud Security](../07-cloud-security/index.md) and
   [Kubernetes Cluster](kubernetes-cluster.md).
 - Enterprise governance, policy, and risk acceptance workflows in
-  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) (planned), whose
+  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md), whose
   controls are not yet authored (broad GDPR/privacy legal governance sits outside this
   technical profile, while technical sensitive-data and masking controls are drawn from
   [11 · Data Protection & Privacy](../11-data-privacy-security/index.md)).
@@ -45,7 +45,7 @@ application, how they fit together at runtime, and in what order to verify them.
 | [15 · Incident Response](../15-incident-response/index.md) | Authored | Threat intelligence matching and anomaly hunting for exposed web tiers (`IR-DETECTION`). |
 | [16 · Email, DNS & Domain Security](../16-email-dns-domain-security/index.md) | Authored | DNSSEC signing, TLD Registry Locks, subdomain takeover prevention, and Certificate Transparency monitoring (`EDM-*`). |
 | [11 · Data Protection & Privacy](../11-data-privacy-security/index.md) | Authored | URL/cache sensitive data protection, anti-caching hygiene, UI masking, and file metadata stripping. |
-| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned | Policy, risk classification, and exception approval governance (controls not yet authored). |
+| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Authored | Policy, risk classification, and exception governance (`GRC-POL`, `GRC-ASSET-005`, `GRC-TREAT`). |
 
 ## Required baseline controls
 

@@ -39,7 +39,7 @@ detection engineering, incident containment, forensics, and resilient recovery.
 | [10 · Identity & Access Management](../10-identity-access-security/index.md) | Authored | Just-in-time administrative elevation and hardened Privileged Access Workstations (`IAM-PAM`). |
 | [14 · Backup & Disaster Recovery](../14-backup-disaster-recovery/index.md) | Authored | Logically air-gapped immutable vaults preserving SOC tooling and clean recovery artifacts (`BDR-IMMUTABLE`). |
 | [17 · Endpoint Security](../17-endpoint-security/index.md) | Authored | Endpoint forensic telemetry, EDR network containment, and dedicated SOC PAW isolation (`END-EDR`, `END-MONITOR`, `END-DESKTOP`). |
-| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Planned | Regulatory reporting governance, legal retention mandates, and SOC program charters (controls not yet authored). |
+| [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) | Authored | Regulatory reporting, retention mandates, and charters (`GRC-GOV`, `GRC-COMP`). |
 | [19 · Physical Security](../19-physical-security/index.md) | Authored | SOC room access, evidence storage, and media disposal (`PHY-ACS`, `PHY-DISPOSAL`, `PHY-ACCESSLOG`). |
 
 ## Required baseline controls

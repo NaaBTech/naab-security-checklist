@@ -137,6 +137,18 @@ nav:
 - Security Domains:
   - 01 · Governance, Risk & Compliance:
       - Overview: 01-governance-risk/index.md
+      - Asset Inventory and Classification Checklist: 01-governance-risk/asset-inventory-and-classification.md
+      - Business Continuity Management Checklist: 01-governance-risk/business-continuity-management.md
+      - Risk Treatment and Acceptance Checklist: 01-governance-risk/risk-treatment-and-acceptance.md
+      - Security Awareness and Training Checklist: 01-governance-risk/security-awareness-and-training.md
+      - Security Compliance and Auditing Checklist: 01-governance-risk/security-compliance-and-auditing.md
+      - Security Governance Checklist: 01-governance-risk/security-governance.md
+      - Security Policies and Procedures Checklist: 01-governance-risk/security-policies-and-procedures.md
+      - Security Program Management Checklist: 01-governance-risk/security-program-management.md
+      - Security Risk Assessment Checklist: 01-governance-risk/security-risk-assessment.md
+      - Security Roles and Responsibilities Checklist: 01-governance-risk/security-roles-and-responsibilities.md
+      - Third-Party and Vendor Security Checklist: 01-governance-risk/third-party-and-vendor-security.md
+      - Vulnerability Management Checklist: 01-governance-risk/vulnerability-management.md
   - 02 · Network Security:
       - Overview: 02-network-security/index.md
       - DDoS Protection: 02-network-security/ddos-protection.md

@@ -141,3 +141,15 @@ AIS-ACCESS-004,NIST Cybersecurity Framework,PR.DS-01,2.0,Partial,PR.DS-01 protec
 AIS-RAG-001,NIST Cybersecurity Framework,PR.AA-05,2.0,Partial,PR.AA-05 enforces least-privilege authorizations; this control applies retrieval-time source ACL pre-filtering in RAG.
 AIS-SUPPLY-002,NIST Cybersecurity Framework,GV.SC-07,2.0,Partial,GV.SC-07 manages third-party/supply chain risk; this control pins immutable model digests and verifies signatures.
 AIS-EVAL-006,NIST Cybersecurity Framework,DE.CM-09,2.0,Partial,DE.CM-09 monitors runtime computing environments; this control tracks post-launch AI guardrail; refusal; and cost drift.
+GRC-GOV-001,NIST Cybersecurity Framework,GV.OC-01,2.0,Direct,Both require understanding organizational mission and aligning cybersecurity strategy and charter to mission objectives.
+GRC-GOV-002,NIST Cybersecurity Framework,GV.RM-02,2.0,Direct,Both require establishing; communicating; and maintaining risk appetite and risk tolerance statements.
+GRC-GOV-005,NIST Cybersecurity Framework,GV.OV-01,2.0,Direct,Both require reviewing cybersecurity risk management outcomes and performance to inform executive oversight and strategy.
+GRC-POL-001,NIST Cybersecurity Framework,GV.PO-01,2.0,Direct,Both require establishing; communicating; and enforcing organizational cybersecurity risk management policies.
+GRC-RISK-001,NIST Cybersecurity Framework,GV.RM-01,2.0,Partial,GV.RM-01 establishes agreed risk management objectives; this control standardizes the repeatable risk-assessment methodology and scales.
+GRC-ASSET-001,NIST Cybersecurity Framework,ID.AM-01,2.0,Direct,Both require maintaining authoritative inventories of hardware and infrastructure assets managed by the organization.
+GRC-ASSET-002,NIST Cybersecurity Framework,ID.AM-02,2.0,Direct,Both require maintaining inventories of software; cloud services; SaaS; APIs; and systems managed by the organization.
+GRC-AWARE-001,NIST Cybersecurity Framework,PR.AT-01,2.0,Direct,Both require providing baseline security awareness and training to personnel to perform tasks securely.
+GRC-TP-001,NIST Cybersecurity Framework,GV.SC-01,2.0,Direct,Both require establishing a structured cybersecurity supply chain risk management program; vendor inventory; and governance tiering.
+GRC-TP-005,NIST Cybersecurity Framework,GV.SC-07,2.0,Direct,Both require continuously monitoring and reassessing risks posed by suppliers and third parties over time.
+GRC-VULN-001,NIST Cybersecurity Framework,ID.RA-01,2.0,Partial,ID.RA-01 identifies and records vulnerabilities; this control mandates continuous authenticated scan coverage across all asset classes.
+GRC-ROLE-002,NIST Cybersecurity Framework,GV.RR-02,2.0,Direct,Both require establishing; communicating; and enforcing cybersecurity roles; responsibilities; and authorities internally and externally.
