@@ -150,6 +150,7 @@ identifiers** it references. It never restates control text.
 | `owasp-api-top10.csv` | OWASP API Security Top 10:2023 |
 | `owasp-wstg.csv` | OWASP Web Security Testing Guide v4.2 |
 | `owasp-masvs.csv` | OWASP MASVS v2.1.0 |
+| `owasp-llm-top10.csv` | OWASP Top 10 for LLM and GenAI Applications 2025 |
 | `nist-csf.csv` | NIST Cybersecurity Framework 2.0 |
 | `nist-sp-800-53.csv` | NIST SP 800-53 Rev. 5 Release 5.2.0 |
 | `nist-ssdf.csv` | NIST SP 800-218 SSDF v1.1 |
@@ -158,7 +159,10 @@ identifiers** it references. It never restates control text.
 
 ## Phase 5 — Final Quality Review
 
-**Status: planned.**
+**Status: ready to start.** All 20 domains (`01`–`20`) are authored at
+`Draft / Authoring Complete` and pass all 8 automated validation gates; independent human
+technical review and CIS member-gated mapping verification remain pending. Track review
+sign-off in `docs/00-overview/technical-review-tracker.md`.
 
 - Every expected directory and index page exists and is reachable.
 - Every published checklist follows the standard template.

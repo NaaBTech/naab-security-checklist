@@ -19,10 +19,12 @@ This profile does **not** cover:
 - Server operating system hardening, covered in [Production Server](production-server.md),
   [Linux Production Server](linux-production-server.md) and
   [Windows Production Server](windows-production-server.md).
-- Organisational governance (`01`) and physical security of IDF/MDF wiring closets, jacks and
-  data centres (`19`), which belong to planned domains whose checklists are not yet
-  authored (managed endpoint firewall and device posture integration controls are drawn
-  from [17 · Endpoint Security](../17-endpoint-security/index.md)).
+- Organisational governance, covered separately in
+  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md), and physical security
+  of IDF/MDF wiring closets, jacks and data centres, covered in
+  [19 · Physical Security](../19-physical-security/index.md) (managed endpoint firewall and
+  device posture integration controls are drawn from
+  [17 · Endpoint Security](../17-endpoint-security/index.md)).
 
 Requirements live in their defining checklists across the authored domains. **This
 profile never restates control text.** It links back to each authoritative control and

@@ -57,8 +57,8 @@ Replace `<OWNER>` with your GitHub username or organization.
 
 - Remote `origin` is configured for `https://github.com/NaaBTech/naab-security-checklist.git`. Do not force push.
 - **Hold Public Release Until Ready:** Keep the repository private and all checklists/profiles at `Draft` (never cut public GitHub releases or switch repository visibility to public) until:
-  1. All remaining planned domains (`01`, `11`, `16`–`20`) are authored.
-  2. Independent technical review promotes target checklists from `Authoring Complete` to `Published`.
+  1. All 20 domains (`01`–`20`) are authored at `Draft / Authoring Complete` (complete).
+  2. Independent technical review promotes target checklists from `Authoring Complete` to `Published` (see `docs/00-overview/technical-review-tracker.md`).
   3. All 8 strict validation gates (`validate-checklists.py --strict`, `pytest`, `mkdocs build --strict`, `check-markdown.py`, `check-links.py`, `build-registry.py --check`, `build-nav.py --check`, `check-workflows.py`) pass cleanly.
 - All commit history must be preserved.
 - Author identity checks: active commits use the configured local identity (`git config user.name` / `git config user.email`); older Phase 0–3 bootstrap commits retain `.invalid` metadata in history. Verify `git config user.email` before any release tag.

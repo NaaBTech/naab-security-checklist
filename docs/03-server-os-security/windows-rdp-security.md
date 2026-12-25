@@ -124,7 +124,7 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Evidence:** The RDP security layer setting and the certificate.
 - **Remediation:** Set the security layer to TLS through Group Policy, and install a
   valid certificate. Apply the change with a tested rollback.
-- **References:** NIST SP 800-52 Rev. 2, Guidelines for the Selection, Configuration,
+- **References:** NIST SP 800-52 Rev. 2 (under review), Guidelines for the Selection, Configuration,
   and Use of Transport Layer Security (TLS) Implementations —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final>; NIST SP 800-53 Rev. 5, SC-8,
   Transmission Confidentiality and Integrity —
@@ -353,7 +353,7 @@ applications and accounts actually in scope, and those explicitly excluded.
 
 ## 7. References
 
-- NIST SP 800-52 Rev. 2, _Guidelines for the Selection, Configuration, and Use of
+- NIST SP 800-52 Rev. 2 (under review), _Guidelines for the Selection, Configuration, and Use of
   Transport Layer Security (TLS) Implementations_ (2019) —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final> — US Government public domain
 - NIST SP 800-53 Rev. 5, _Security and Privacy Controls for Information Systems and

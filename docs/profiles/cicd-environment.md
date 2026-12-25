@@ -21,9 +21,8 @@ This profile does **not** cover:
   [17 · Endpoint Security](../17-endpoint-security/index.md) (authored independently from
   server-side runners, with compliance and sandbox controls cross-linked below).
 - Enterprise SSDLC policy governance, third-party vendor intake approvals, and
-  risk acceptance workflows in
-  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md)
-  (planned), whose controls are not yet authored.
+  risk acceptance workflows, covered separately in
+  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md).
 
 The authoritative requirement, verification procedure, evidence, and remediation
 for each control live in its defining checklist. **This profile never restates

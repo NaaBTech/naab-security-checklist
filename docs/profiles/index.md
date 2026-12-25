@@ -51,8 +51,9 @@ eventually exists in two versions, and the reader cannot tell which one was asse
 
 ## Authored environment profiles
 
-The following thirteen composite environment profiles assemble existing controls across authored
-domains (`02`–`17`) and note any remaining planned-domain dependencies (`01`, `19`) explicitly:
+All twenty security domains (`01`–`20`) are authored at `Draft / Authoring Complete`. The
+following thirteen composite environment profiles assemble existing controls across their
+primary technical domains and cross-reference related domains (such as `01` and `19`):
 
 | Profile | Covers | Primary domains | Status |
 |---|---|---|---|

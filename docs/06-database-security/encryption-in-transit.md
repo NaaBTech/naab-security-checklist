@@ -108,7 +108,7 @@ Securing database communications requires end-to-end cryptographic integrity acr
 - **Evidence:** Terminal output showing rejected non-TLS connection attempt, database configuration parameters, and SSL session queries.
 - **Remediation:** Set `require_secure_transport = ON` in MySQL, `ssl = on` and `hostssl` in PostgreSQL, `ForceEncryption = Yes` in
   SQL Server Configuration Manager, and `net.tls.mode: requireTLS` in MongoDB.
-- **References:** NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
+- **References:** NIST SP 800-52 Rev. 2 (under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
   NIST SP 800-53 Rev. 5, SC-8, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   OWASP ASVS v5.0.0, V12.1.1, V12.2.1, V12.3.1 — <https://asvs.owasp.org/>
@@ -139,7 +139,7 @@ Securing database communications requires end-to-end cryptographic integrity acr
   `tls_version = 'TLSv1.2,TLSv1.3'` and `tls_ciphersuites` in MySQL `my.cnf`.
 - **References:** RFC 9846 — <https://www.rfc-editor.org/info/rfc9846>;
   RFC 9846 — <https://www.rfc-editor.org/info/rfc9846>;
-  NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
+  NIST SP 800-52 Rev. 2 (under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
   NIST SP 800-131A Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   OWASP ASVS v5.0.0, V12.1.1, V12.1.2 — <https://asvs.owasp.org/>
@@ -169,7 +169,7 @@ Securing database communications requires end-to-end cryptographic integrity acr
 - **Evidence:** Application configuration files, environment variable audits, and client driver connection string excerpts.
 - **Remediation:** Update application connection strings to enforce `sslmode=verify-full` or equivalent, distribute internal PKI root CA
   certificates to application containers, and issue server certificates with proper DNS SAN attributes.
-- **References:** NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
+- **References:** NIST SP 800-52 Rev. 2 (under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
   NIST SP 800-53 Rev. 5, SC-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   OWASP ASVS v5.0.0, V12.3.2, V12.3.4 — <https://asvs.owasp.org/>
@@ -200,7 +200,7 @@ Securing database communications requires end-to-end cryptographic integrity acr
   session transcripts.
 - **Remediation:** Deploy internal PKI client certificates to application workloads, configure database daemons with CA trust anchors,
   and enforce `clientcert=verify-full` or `REQUIRE X509` in user grant statements.
-- **References:** NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
+- **References:** NIST SP 800-52 Rev. 2 (under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
   NIST SP 800-53 Rev. 5, IA-2, IA-5, SC-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   OWASP ASVS v5.0.0, V12.1.3 — <https://asvs.owasp.org/>
@@ -228,7 +228,7 @@ Securing database communications requires end-to-end cryptographic integrity acr
 - **Evidence:** Replication configuration files, packet capture analysis demonstrating TLS encapsulation, and cluster membership audit logs.
 - **Remediation:** Configure TLS and mTLS certificates for all replication channels (e.g., `sslmode=verify-full` in `recovery.conf` or
   `primary_conninfo`, `group_replication_ssl_mode = REQUIRED` in MySQL).
-- **References:** NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
+- **References:** NIST SP 800-52 Rev. 2 (under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
   NIST SP 800-53 Rev. 5, SC-8, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   OWASP ASVS v5.0.0, V12.3.5 — <https://asvs.owasp.org/>
@@ -256,7 +256,7 @@ Securing database communications requires end-to-end cryptographic integrity acr
 - **Evidence:** Connection profile screenshots or JSON configurations, monitoring daemon config files, and database connection audit logs.
 - **Remediation:** Enforce global corporate profile templates requiring TLS validation for DBA tools, and update monitoring agent configs
   to mandate TLS.
-- **References:** NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
+- **References:** NIST SP 800-52 Rev. 2 (under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
   NIST SP 800-53 Rev. 5, AC-17, SC-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>
 
@@ -285,7 +285,7 @@ Securing database communications requires end-to-end cryptographic integrity acr
 - **Evidence:** Monitoring alert configuration rules, OpenSSL certificate inspection outputs, and automated renewal workflow manifests.
 - **Remediation:** Register database endpoints in central certificate monitoring, configure alerting thresholds at 30 days before expiry,
   and automate certificate rotation via `cert-manager` or HashiCorp Vault.
-- **References:** NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
+- **References:** NIST SP 800-52 Rev. 2 (under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
   NIST SP 800-53 Rev. 5, SC-8, SC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>
 
@@ -331,7 +331,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 
 ## 7. References
 
-- NIST SP 800-52 Guidelines for TLS Implementations (2) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final> —
+- NIST SP 800-52 Guidelines for TLS Implementations (Rev. 2, under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final> —
   US-GOV-PUBLIC-DOMAIN
 - NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
   — US-GOV-PUBLIC-DOMAIN

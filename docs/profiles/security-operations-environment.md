@@ -19,11 +19,10 @@ This profile does **not** cover:
   (responder host telemetry, EDR containment, and PAW hardware isolation are cross-linked
   below).
 - Physical access control, CCTV, hardware cages, and secure media disposal for
-  on-premises SOC facilities and forensic evidence lockers in
-  [19 · Physical Security](../19-physical-security/index.md) and
-  governance/legal compliance frameworks in
-  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md)
-  (planned), whose controls are not yet authored.
+  on-premises SOC facilities and forensic evidence lockers, covered separately in
+  [19 · Physical Security](../19-physical-security/index.md), and governance/legal
+  compliance frameworks, covered in
+  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md).
 
 The authoritative requirement, verification procedure, evidence, and remediation
 for each control live in its defining checklist. **This profile never restates

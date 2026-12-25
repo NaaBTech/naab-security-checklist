@@ -14,14 +14,15 @@ pipelines and runtime syscall threat detection.
 This profile does **not** cover:
 
 - Multi-node Kubernetes control planes, kubelet APIs, etcd, RBAC and Pod Security
-  Admission (`CTR-K8S`, `CTR-RBAC`, `CTR-PSS`, `CTR-NETPOL`), which live in their own
-  Domain `08` checklists and will be assembled in a dedicated Kubernetes cluster profile.
+  Admission (`CTR-K8S`, `CTR-RBAC`, `CTR-PSS`, `CTR-NETPOL`), covered separately in
+  [Kubernetes Cluster](kubernetes-cluster.md).
 - General non-container Linux host baselines on their own, covered in
   [Linux Production Server](linux-production-server.md).
 - Application-layer vulnerabilities inside containerised code (`04` and `05`).
-- End-user workstation EDR (`17`, authored separately in
-  [17 · Endpoint Security](../17-endpoint-security/index.md)), organisational governance (`01`) and
-  physical host security (`19`), where Domains `01` and `19` remain planned.
+- End-user workstation EDR, covered separately in
+  [17 · Endpoint Security](../17-endpoint-security/index.md), alongside organisational
+  governance in [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) and
+  physical host security in [19 · Physical Security](../19-physical-security/index.md).
 
 Requirements live in their defining checklists across the authored domains. **This
 profile never restates control text.** It links back to each authoritative control and

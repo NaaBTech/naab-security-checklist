@@ -163,7 +163,7 @@ Hardening Oracle Database requires configuring its multi-layered enterprise secu
   TCPS or AES-256 encryption.
 - **References:** CIS Benchmarks: Oracle Database Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/>;
-  NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
+  NIST SP 800-52 Rev. 2 (under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
   OWASP ASVS v5.0.0, V12.1.1, V12.2.1 — <https://asvs.owasp.org/>
 
 ### DB-ORACLE-003 Transparent Data Encryption (TDE) with Oracle Key Vault / Software Keystore
@@ -322,7 +322,7 @@ Hardening Oracle Database requires configuring its multi-layered enterprise secu
   `CONFIGURE ENCRYPTION FOR DATABASE ON; CONFIGURE ENCRYPTION ALGORITHM 'AES256';`.
 - **References:** CIS Benchmarks: Oracle Database Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   Oracle Database Security Guide — <https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/>;
-  NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
+  NIST SP 800-52 Rev. 2 (under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
   NIST SP 800-53 Rev. 5, CP-9, SC-8, SC-13, SC-28 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V12.3.5, V14.2.4 — <https://asvs.owasp.org/>
 
@@ -374,7 +374,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
   — US-GOV-PUBLIC-DOMAIN
 - OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
-- NIST SP 800-52 Guidelines for TLS Implementations (2) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final> —
+- NIST SP 800-52 Guidelines for TLS Implementations (Rev. 2, under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final> —
   US-GOV-PUBLIC-DOMAIN
 
 **Related checklists**

@@ -288,7 +288,7 @@ discovered only when a user cannot reach something.
   place the tunnel behind a control that confines it to the minimum required traffic and
   record the residual risk with a review date.
 - **References:** IETF RFC 9846, The Transport Layer Security (TLS) Protocol Version 1.3 —
-  <https://www.rfc-editor.org/info/rfc9846>; NIST SP 800-52 Rev. 2, Guidelines for the
+  <https://www.rfc-editor.org/info/rfc9846>; NIST SP 800-52 Rev. 2 (under review), Guidelines for the
   Selection, Configuration, and Use of Transport Layer Security Implementations —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final>; NIST SP 800-131A Rev. 2, Transitioning
   Cryptographic Technologies — <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final>
@@ -488,7 +488,7 @@ applications and accounts actually in scope, and those explicitly excluded.
   <https://csrc.nist.gov/pubs/sp/800/40/r4/final> — US Government public domain
 - NIST SP 800-41 Rev. 1, _Guidelines on Firewalls and Firewall Policy_ (2009) —
   <https://csrc.nist.gov/pubs/sp/800/41/r1/final> — US Government public domain
-- NIST SP 800-52 Rev. 2, _Guidelines for the Selection, Configuration, and Use of
+- NIST SP 800-52 Rev. 2 (under review), _Guidelines for the Selection, Configuration, and Use of
   Transport Layer Security Implementations_ (2019) —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final> — US Government public domain
 - NIST SP 800-63B-4, _Digital Identity Guidelines: Authentication and Authenticator Management_ (July 2025) —

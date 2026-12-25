@@ -380,7 +380,7 @@ has no effect beyond populating a cache entry that any normal client would popul
   on which it applies, and the review date.
 - **References:** IETF RFC 7858, Specification for DNS over Transport Layer Security
   (TLS) — <https://www.rfc-editor.org/info/rfc7858>; IETF RFC 8484, DNS Queries over
-  HTTPS (DoH) — <https://www.rfc-editor.org/info/rfc8484>; NIST SP 800-52 Rev. 2 —
+  HTTPS (DoH) — <https://www.rfc-editor.org/info/rfc8484>; NIST SP 800-52 Rev. 2 (under review) —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final>
 
 ### NET-DNS-007 Zone Data, Signing Keys and Zone Changes Are Protected and Attributable
@@ -570,7 +570,7 @@ applications and accounts actually in scope, and those explicitly excluded.
 
 - NIST SP 800-41 Rev. 1, _Guidelines on Firewalls and Firewall Policy_ (2009) —
   <https://csrc.nist.gov/pubs/sp/800/41/r1/final> — US Government public domain
-- NIST SP 800-52 Rev. 2, _Guidelines for the Selection, Configuration, and Use of
+- NIST SP 800-52 Rev. 2 (under review), _Guidelines for the Selection, Configuration, and Use of
   Transport Layer Security Implementations_ (2019) —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final> — US Government public domain
 - NIST SP 800-57 Part 1 Rev. 5, _Recommendation for Key Management: Part 1_ (2020) —

@@ -22,11 +22,12 @@ This profile does **not** cover:
   [Windows Production Server](windows-production-server.md).
 - Kubernetes cluster and container runtime orchestration internals (`08`), or database
   engine controls (`production-database.md`).
-- Organisational risk governance (`01`) and cloud provider physical datacentre facilities
-  (`19`, owned by the CSP under the shared responsibility model), which belong to planned
-  domains whose checklists are not yet authored (legal compliance interpretation under privacy
-  laws sits outside this technical profile, while privacy engineering controls are drawn
-  from Domain `11`).
+- Organisational risk governance, covered separately in
+  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md), and cloud provider
+  physical datacentre facilities (owned by the CSP under the shared responsibility model),
+  covered in [19 · Physical Security](../19-physical-security/index.md) (legal compliance
+  interpretation under privacy laws sits outside this technical profile, while privacy
+  engineering controls are drawn from Domain `11`).
 
 Requirements live in their defining checklists across the authored domains. **This
 profile never restates control text.** It links back to each authoritative control and

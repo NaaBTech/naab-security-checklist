@@ -20,10 +20,9 @@ This profile does **not** cover:
   [Kubernetes Cluster](kubernetes-cluster.md).
 - Database engine hardening, covered by
   [06 · Database Security](../06-database-security/index.md).
-- Enterprise governance and third-party vendor risk management in
-  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md), whose
-  controls are not yet authored (data privacy classification, URL/field sensitivity, and
-  schema minimization controls are drawn from
+- Enterprise governance and third-party vendor risk management, covered separately in
+  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) (data privacy
+  classification, URL/field sensitivity, and schema minimization controls are drawn from
   [11 · Data Protection & Privacy](../11-data-privacy-security/index.md)).
 
 The authoritative requirement, verification procedure, evidence, and remediation

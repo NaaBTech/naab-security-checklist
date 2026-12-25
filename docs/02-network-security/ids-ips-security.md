@@ -417,7 +417,7 @@ incident.
   6. Confirm that the inspection device does not reintroduce the weaknesses catalogued
      in RFC 7457. Confirm that the certificate the client validates still satisfies
      the service identity rules in RFC 9525, and that the client-side deployment
-     complies with the TLS implementation guidance in NIST SP 800-52 Rev. 2, which
+     complies with the TLS implementation guidance in NIST SP 800-52 Rev. 2 (under review), which
      requires TLS 1.2 with approved cipher suites and requires TLS 1.3 support.
 - **Expected Result:** Each sensor's mode is recorded and enforced by configuration;
   each inline device has a defined and recorded failure behaviour that has been
@@ -440,7 +440,7 @@ incident.
 - **References:** IETF RFC 9846, TLS 1.3 —
   <https://www.rfc-editor.org/info/rfc9846>; IETF RFC 7457, Summarizing Known
   Attacks on TLS and DTLS — <https://www.rfc-editor.org/info/rfc7457>; NIST SP 800-52
-  Rev. 2, Guidelines for TLS Implementations —
+  Rev. 2 (under review), Guidelines for TLS Implementations —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final>
 
 ### NET-IDSIPS-005 Traffic Decrypted for Inspection Is Handled Under an Explicit Privacy and Retention Policy
@@ -837,7 +837,7 @@ explicitly excluded.
 
 - NIST SP 800-41 Rev. 1, _Guidelines on Firewalls and Firewall Policy_ (2009) —
   <https://csrc.nist.gov/pubs/sp/800/41/r1/final> — US Government public domain
-- NIST SP 800-52 Rev. 2, _Guidelines for TLS Implementations_ (2019) —
+- NIST SP 800-52 Rev. 2 (under review), _Guidelines for TLS Implementations_ (2019) —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final> — US Government public domain
 - NIST SP 800-61 Rev. 3, _Incident Response Recommendations_ (2025) —
   <https://csrc.nist.gov/pubs/sp/800/61/r3/final> — US Government public domain

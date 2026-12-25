@@ -123,6 +123,14 @@ promoted a checklist. Full commit bodies are available via `git show <hash>`.
 | `277f95e` | fix(audit): remediate citations, CLI checks, docs, and validator rules |
 | `c72d3d6` | feat: add Domains 10 and 12-15, environment profiles, mappings, and validator checks |
 | `65c0ec0` | chore(ci): update NaaBTech/.github workflow pin to 8e17d76864da17c8aab885d95f6cd80323c03a1e |
+| `59dd54a` | chore(audit): harden validation, align docs/workflows, and fix technical defects |
+| `ce83a65` | feat(domain-11): author Data Protection & Privacy checklists and sync docs |
+| `b5b80a9` | feat(domain-16): author Email, DNS & Domain Security checklists and sync docs |
+| `52bb382` | feat(domain-17): author Endpoint Security checklists and sync docs |
+| `b6c6755` | feat(domain-18): author Mobile Security checklists, MASVS mapping, and sync docs |
+| `0e6b320` | feat(domain-19): author Physical Security checklists, mappings, and sync docs |
+| `47ede36` | feat(domain-20): author AI Security checklists, LLM Top 10 mapping, and sync docs |
+| `d67298f` | feat(domain-01): author GRC checklists (all 20 domains complete) and sync docs |
 
 ## D. Architecture and Key Decisions
 
@@ -176,7 +184,8 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 
 1. Independent technical review of Domains 01–20 (`Authoring Complete` → `Technical Review` → `Published`).
 2. Complete member-gated CIS safeguard mappings (`cis-controls.csv`, `cis-benchmarks.csv`).
-3. Continue expanding cross-standard mappings (`cis-*`) as remaining domains are authored.
+3. Maintain source re-verification and cross-standard mappings (including `cis-*` once member-gated
+   safeguards are verified). See `docs/00-overview/technical-review-tracker.md`.
 
 ## H. How to Start With a New Agent
 

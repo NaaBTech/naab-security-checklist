@@ -65,7 +65,7 @@ gateways communicating via the gRPC protocol over HTTP/2.
 ### API-GRPC-001 Mandatory TLS and Mutual TLS (mTLS) Transport Are Enforced
 
 - **Requirement:** All gRPC channels MUST enforce encrypted transport using TLS 1.3 or approved configurations
-  of TLS 1.2 per NIST SP 800-52 Rev. 2. Insecure channels (`grpc.insecure_channel()` or plaintext HTTP/2) MUST NOT
+  of TLS 1.2 per NIST SP 800-52 Rev. 2 (under review). Insecure channels (`grpc.insecure_channel()` or plaintext HTTP/2) MUST NOT
   be permitted in production. For service-to-service internal communications, gRPC channels MUST enforce Mutual
   TLS (mTLS) with cryptographic identity verification of client and server certificates.
 - **Security Objective:** Guarantee confidentiality, data integrity, and bidirectional peer authentication for
@@ -85,7 +85,7 @@ gateways communicating via the gRPC protocol over HTTP/2.
 - **Evidence:** Server TLS configuration excerpts and command output showing connection rejection for plaintext requests.
 - **Remediation:** Remove insecure channel factory methods and configure gRPC servers with valid TLS credentials and
   client authentication requirements.
-- **References:** NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
+- **References:** NIST SP 800-52 Rev. 2 (under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
   NIST SP 800-53 Rev. 5, SC-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### API-GRPC-002 Authentication Interceptors Are Enforced on All Non-Public Methods
@@ -273,7 +273,7 @@ applications and accounts actually in scope, and those explicitly excluded.
 
 ## 7. References
 
-- NIST SP 800-52 Rev. 2, _Guidelines for the Selection, Configuration, and Use of
+- NIST SP 800-52 Rev. 2 (under review), _Guidelines for the Selection, Configuration, and Use of
   Transport Layer Security (TLS) Implementations_ (August 2019) —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final> — US Government public domain
 - NIST SP 800-53 Rev. 5, _Security and Privacy Controls for Information Systems and

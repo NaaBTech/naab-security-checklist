@@ -484,7 +484,7 @@ rollback that the change requires.
   operation, restrict the referral targets to the organisation's own servers.
 - **References:** IETF RFC 4511, Lightweight Directory Access Protocol (LDAP): The
   Protocol, Sections 4.2 and 5 —
-  <https://www.rfc-editor.org/info/rfc4511>; NIST SP 800-52 Rev. 2 —
+  <https://www.rfc-editor.org/info/rfc4511>; NIST SP 800-52 Rev. 2 (under review) —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final>
 
 ### NET-PROTO-009 Time Synchronisation Is Restricted to Authorised Sources and Authenticated Where the Protocol Supports It
@@ -628,7 +628,7 @@ applications and accounts actually in scope, and those explicitly excluded.
 
 - NIST SP 800-41 Rev. 1, _Guidelines on Firewalls and Firewall Policy_ (2009) —
   <https://csrc.nist.gov/pubs/sp/800/41/r1/final> — US Government public domain
-- NIST SP 800-52 Rev. 2, _Guidelines for the Selection, Configuration, and Use of
+- NIST SP 800-52 Rev. 2 (under review), _Guidelines for the Selection, Configuration, and Use of
   Transport Layer Security Implementations_ (2019) —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final> — US Government public domain
 - NIST SP 800-57 Part 1 Rev. 5, _Recommendation for Key Management: Part 1_ (2020) —

@@ -118,7 +118,7 @@ generate a log entry, which should be expected.
   controlled window rather than in production.
 - **References:** IETF RFC 9846, The Transport Layer Security (TLS) Protocol Version 1.3,
   Section 9.1 — <https://www.rfc-editor.org/info/rfc9846>; IETF RFC 8996, Deprecating TLS 1.0
-  and TLS 1.1 — <https://www.rfc-editor.org/info/rfc8996>; NIST SP 800-52 Rev. 2, Section 3.1
+  and TLS 1.1 — <https://www.rfc-editor.org/info/rfc8996>; NIST SP 800-52 Rev. 2 (under review), Section 3.1
   — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>
 
 ### NET-TLS-002 Only Strong Cipher Suites Are Offered
@@ -155,7 +155,7 @@ generate a log entry, which should be expected.
   change in a maintenance window, and confirm the affected clients still negotiate —
   remove suites one at a time, starting with the weakest, and observe the handshake
   failure rate.
-- **References:** NIST SP 800-52 Rev. 2, Section 3.2 —
+- **References:** NIST SP 800-52 Rev. 2 (under review), Section 3.2 —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final>; IETF RFC 9846, Section 9.1 —
   <https://www.rfc-editor.org/info/rfc9846>; NIST SP 800-131A Rev. 2 —
   <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final>
@@ -237,7 +237,7 @@ generate a log entry, which should be expected.
   Where a client cannot validate because the chain is incomplete, fix the chain rather
   than disabling the check.
 - **References:** IETF RFC 9525, Service Identity in TLS, Sections 6 and 7 —
-  <https://www.rfc-editor.org/info/rfc9525>; NIST SP 800-52 Rev. 2, Section 3.4 —
+  <https://www.rfc-editor.org/info/rfc9525>; NIST SP 800-52 Rev. 2 (under review), Section 3.4 —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final>
 
 ### NET-TLS-005 The Server Does Not Accept an Arbitrary Client Certificate or Hostname
@@ -272,7 +272,7 @@ generate a log entry, which should be expected.
   Apply the change with a rollback, because an over-strict rule breaks existing mutually
   authenticated clients.
 - **References:** IETF RFC 9525, Service Identity in TLS —
-  <https://www.rfc-editor.org/info/rfc9525>; NIST SP 800-52 Rev. 2, Section 3.5 —
+  <https://www.rfc-editor.org/info/rfc9525>; NIST SP 800-52 Rev. 2 (under review), Section 3.5 —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final>
 
 ### NET-TLS-006 Renegotiation Is Restricted and Session Resumption Is Controlled
@@ -315,7 +315,7 @@ generate a log entry, which should be expected.
   extension, generate a unique ticket key with the same storage protection as the private
   key, and disable 0-RTT unless the application can safely replay state-changing requests.
 - **References:** IETF RFC 9846, Section 4.1.2 and Section 8 —
-  <https://www.rfc-editor.org/info/rfc9846>; NIST SP 800-52 Rev. 2, Section 3.3 —
+  <https://www.rfc-editor.org/info/rfc9846>; NIST SP 800-52 Rev. 2 (under review), Section 3.3 —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final>
 
 ### NET-TLS-007 TLS Errors Do Not Disclose Diagnostic Information
@@ -347,7 +347,7 @@ generate a log entry, which should be expected.
 - **Remediation:** Configure the endpoint to suppress diagnostic detail in error output,
   and configure the error handler to render a generic message with a correlation
   identifier that an administrator can use to find the detail in the logs.
-- **References:** NIST SP 800-52 Rev. 2, Section 3.6 —
+- **References:** NIST SP 800-52 Rev. 2 (under review), Section 3.6 —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final>; NIST SP 800-115 —
   <https://csrc.nist.gov/pubs/sp/800/115/final>
 
@@ -380,7 +380,7 @@ generate a log entry, which should be expected.
 - **Remediation:** Schedule a configuration capture and comparison, configure expiry
   alerting with a lead time matched to the renewal process, and create alert rules for
   handshake failure rate and for the negotiation of a deprecated version.
-- **References:** NIST SP 800-52 Rev. 2, Section 3.7 —
+- **References:** NIST SP 800-52 Rev. 2 (under review), Section 3.7 —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final>; NIST SP 800-92 —
   <https://csrc.nist.gov/pubs/sp/800/92/final>; NIST SP 800-61 Rev. 3 —
   <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
@@ -419,7 +419,7 @@ generate a log entry, which should be expected.
   change rather than accepting the risk.
 - **References:** IETF RFC 7457, Summarizing Known Attacks on TLS and DTLS —
   <https://www.rfc-editor.org/info/rfc7457>; IETF RFC 9846 —
-  <https://www.rfc-editor.org/info/rfc9846>; NIST SP 800-52 Rev. 2 —
+  <https://www.rfc-editor.org/info/rfc9846>; NIST SP 800-52 Rev. 2 (under review) —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final>
 
 ## 6. Assessment Summary
@@ -463,7 +463,7 @@ applications and accounts actually in scope, and those explicitly excluded.
 
 ## 7. References
 
-- NIST SP 800-52 Rev. 2, _Guidelines for the Selection, Configuration, and Use of
+- NIST SP 800-52 Rev. 2 (under review), _Guidelines for the Selection, Configuration, and Use of
   Transport Layer Security Implementations_ (2019) —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final> — US Government public domain
 - NIST SP 800-57 Part 1 Rev. 5, _Recommendation for Key Management: Part 1_ (2020) —

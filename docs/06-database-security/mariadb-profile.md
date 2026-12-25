@@ -154,7 +154,7 @@ Securing MariaDB requires addressing its distinct security primitives, configura
   and restart MariaDB.
 - **References:** CIS Benchmarks: MariaDB Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   MariaDB Documentation — <https://mariadb.com/kb/en/documentation/>;
-  NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
+  NIST SP 800-52 Rev. 2 (under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
   OWASP ASVS v5.0.0, V12.1.1, V12.2.1 — <https://asvs.owasp.org/>
 
 ### DB-MARIADB-003 Data-at-Rest Encryption via File Key Management and InnoDB Encryption
@@ -305,7 +305,7 @@ Securing MariaDB requires addressing its distinct security primitives, configura
   block in `server.cnf`.
 - **References:** CIS Benchmarks: MariaDB Benchmark — <https://www.cisecurity.org/cis-benchmarks/>;
   MariaDB Documentation — <https://mariadb.com/kb/en/documentation/>;
-  NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
+  NIST SP 800-52 Rev. 2 (under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
   NIST SP 800-53 Rev. 5, SC-8, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   OWASP ASVS v5.0.0, V12.3.5 — <https://asvs.owasp.org/>
 
@@ -356,7 +356,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 - NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
   — US-GOV-PUBLIC-DOMAIN
 - OWASP Application Security Verification Standard (5.0.0) — <https://asvs.owasp.org/> — CC-BY-SA-4.0
-- NIST SP 800-52 Guidelines for TLS Implementations (2) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final> —
+- NIST SP 800-52 Guidelines for TLS Implementations (Rev. 2, under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final> —
   US-GOV-PUBLIC-DOMAIN
 
 **Related checklists**

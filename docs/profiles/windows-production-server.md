@@ -17,9 +17,10 @@ This profile does **not** cover:
   [Linux Production Server](linux-production-server.md).
 - Microsoft SQL Server database engine hardening, covered in
   [Production Database](production-database.md).
-- End-user Windows workstations and laptop endpoints (`17`, covered separately in
-  [17 · Endpoint Security](../17-endpoint-security/index.md)), alongside organisational governance
-  (`01`) and physical server room controls (`19`), whose checklists remain planned.
+- End-user Windows workstations and laptop endpoints, covered separately in
+  [17 · Endpoint Security](../17-endpoint-security/index.md), alongside organisational
+  governance in [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) and
+  physical server room controls in [19 · Physical Security](../19-physical-security/index.md).
 
 Requirements live in their defining checklists across the authored domains. **This
 profile never restates control text.** It links back to each authoritative control and

@@ -113,7 +113,7 @@ Securing database replication requires defense-in-depth across the data transmis
 - **Evidence:** Replication configuration settings, `pg_hba.conf` rules, and packet capture transcripts demonstrating TLS encapsulation.
 - **Remediation:** Configure `sslmode=verify-full` and client certificates in `primary_conninfo`, enable `require_secure_transport = ON`
   in MySQL, and enforce `hostssl` in PostgreSQL `pg_hba.conf`.
-- **References:** NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
+- **References:** NIST SP 800-52 Rev. 2 (under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>;
   NIST SP 800-53 Rev. 5, SC-8, SC-13 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>;
   CIS Benchmarks — <https://www.cisecurity.org/cis-benchmarks/>;
   OWASP ASVS v5.0.0, V12.3.5 — <https://asvs.owasp.org/>
@@ -322,7 +322,7 @@ platforms, and accounts actually in scope, and those explicitly excluded.
 
 ## 7. References
 
-- NIST SP 800-52 Guidelines for TLS Implementations (2) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final> —
+- NIST SP 800-52 Guidelines for TLS Implementations (Rev. 2, under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final> —
   US-GOV-PUBLIC-DOMAIN
 - NIST SP 800-53 Security and Privacy Controls (5.2.0) — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
   — US-GOV-PUBLIC-DOMAIN

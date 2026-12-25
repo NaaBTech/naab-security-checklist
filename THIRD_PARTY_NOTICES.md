@@ -100,11 +100,14 @@ reproduce large verbatim passages. The registry records the status of each publi
 | NIST SP 800-218 | SSDF v1.1 | stable | Supersedes CSWP 13 (v1.0). |
 | NIST SP 800-218A | 1 | stable | AI-enabled development companion. |
 | NIST SP 800-207 | — (2020-08) | stable | Zero Trust Architecture. |
+| NIST SP 800-37 | Rev. 2 | stable | Risk Management Framework (RMF). |
+| NIST SP 800-39 | — | stable | Managing Information Security Risk. |
 | NIST SP 800-52 | Rev. 2 | **under review** | Planning Note 2026-05-07. |
 | NIST SP 800-57 | Part 1 Rev. 5 | stable | Key management. |
 | NIST SP 800-56A | Rev. 3 | stable | Key establishment. |
-| NIST SP 800-63 | Rev. 3 | stable | **Confirm the current revision at authoring time** — SP 800-63-4 was published as a final revision. |
+| NIST SP 800-63 | Rev. 3 | **obsolete** | Superseded by SP 800-63-4 (final). Registry marks Rev. 3 `obsolete`. |
 | NIST SP 800-131A | Rev. 2 | stable | Cryptographic transition. |
+| NIST SP 800-160 | Vol. 1 | **draft** | Marked `draft` in `source-registry.csv`; confirm current revision before citing normatively. |
 | NIST AI RMF | 1.0 | **under review** | Being revised as part of the White House AI Action Plan (confirmed on the publisher page). |
 | NIST AI 600-1 | 1 | stable | Generative AI Profile. |
 
@@ -198,6 +201,7 @@ source; individual checklist citations name the specific page and its last-updat
 
 | Vendor group | Canonical source | Redistribution |
 |---|---|---|
+| MITRE ATLAS | `atlas.mitre.org` | Referenced only by technique/tactic identifiers. |
 | Linux distributions (Red Hat, AlmaLinux, Ubuntu, Debian) and the Linux kernel | Distribution documentation portals and `kernel.org` | Referenced only. Cited with the specific distribution guide and version. |
 | Microsoft Windows / Azure security guidance | `learn.microsoft.com` | Referenced only. Cited with page title and last-updated date. |
 | Docker | `docs.docker.com` | Referenced only. |
@@ -222,5 +226,5 @@ equivalence.
 
 ---
 
-*Last reviewed: 2026-11-12. Next review: on any change to the source registry, and at least
+*Last reviewed: 2026-12-25. Next review: on any change to the source registry, and at least
 annually.*

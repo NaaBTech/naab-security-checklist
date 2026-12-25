@@ -21,9 +21,10 @@ This profile does **not** cover:
   [Docker Host](docker-host.md).
 - Cloud account governance, landing zones and shared-responsibility boundaries, covered
   in [Cloud Environment](cloud-environment.md).
-- End-user workstation controls (covered separately in
-  [17 · Endpoint Security](../17-endpoint-security/index.md)), alongside organisational governance
-  (`01`) and physical facility security (`19`), whose checklists remain planned.
+- End-user workstation controls, covered separately in
+  [17 · Endpoint Security](../17-endpoint-security/index.md), alongside organisational
+  governance in [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) and
+  physical facility security in [19 · Physical Security](../19-physical-security/index.md).
 
 Requirements live in their defining checklists across the authored domains. **This
 profile never restates control text.** It links back to each authoritative control and

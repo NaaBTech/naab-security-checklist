@@ -22,10 +22,9 @@ This profile does **not** cover:
 - Host OS kernel hardening outside container-node specifics, covered by
   [03 · Server & OS Security](../03-server-os-security/index.md).
 - Physical server room and hardware rack protections for self-hosted bare-metal
-  nodes in [19 · Physical Security](../19-physical-security/index.md)
-  and enterprise governance in
-  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md)
-  (planned), whose controls are not yet authored.
+  nodes, covered separately in [19 · Physical Security](../19-physical-security/index.md),
+  and enterprise governance, covered in
+  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md).
 
 The authoritative requirement, verification procedure, evidence, and remediation
 for each control live in its defining checklist. **This profile never restates

@@ -213,7 +213,7 @@ or consume (receive) inbound webhook event payloads across production and stagin
 - **Evidence:** Dispatcher HTTP client configuration and test logs confirming rejection of cleartext and redirect SSRF attempts.
 - **Remediation:** Configure HTTP client instances with `follow_redirects: false` (or strict redirect re-validation) and mandate HTTPS
   for all registered webhook destination URLs.
-- **References:** NIST SP 800-52 Rev. 2 — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>; OWASP ASVS
+- **References:** NIST SP 800-52 Rev. 2 (under review) — <https://csrc.nist.gov/pubs/sp/800/52/r2/final>; OWASP ASVS
   v5.0.0, V12.1.3, V12.3.5, V15.3.2 — <https://asvs.owasp.org/>
 
 ### API-WEBHOOK-006 Reliable Delivery, Bounded Exponential Backoff, and Telemetry Masking
@@ -289,7 +289,7 @@ applications and accounts actually in scope, and those explicitly excluded.
   <https://www.rfc-editor.org/info/rfc2104> — IETF Trust Legal Provisions
 - IETF RFC 9110, _HTTP Semantics_ (June 2022) —
   <https://www.rfc-editor.org/info/rfc9110> — IETF Trust Legal Provisions
-- NIST SP 800-52 Rev. 2, _Guidelines for the Selection, Configuration, and Use of
+- NIST SP 800-52 Rev. 2 (under review), _Guidelines for the Selection, Configuration, and Use of
   Transport Layer Security (TLS) Implementations_ (August 2019) —
   <https://csrc.nist.gov/pubs/sp/800/52/r2/final> — US Government public domain
 - NIST SP 800-53 Rev. 5, _Security and Privacy Controls for Information Systems and

@@ -21,10 +21,10 @@ This profile does **not** cover:
 - Cloud account landing zones or Kubernetes control planes, covered by
   [07 · Cloud Security](../07-cloud-security/index.md) and
   [Kubernetes Cluster](kubernetes-cluster.md).
-- Enterprise governance, policy, and risk acceptance workflows in
-  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md), whose
-  controls are not yet authored (broad GDPR/privacy legal governance sits outside this
-  technical profile, while technical sensitive-data and masking controls are drawn from
+- Enterprise governance, policy, and risk acceptance workflows, covered separately in
+  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md) (broad GDPR/privacy
+  legal governance sits outside this technical profile, while technical sensitive-data and
+  masking controls are drawn from
   [11 · Data Protection & Privacy](../11-data-privacy-security/index.md)).
 
 The authoritative requirement, verification procedure, evidence, and remediation

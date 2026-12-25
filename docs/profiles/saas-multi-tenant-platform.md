@@ -21,8 +21,8 @@ This profile does **not** cover:
   formal data classification, retention scheduling, erasure propagation, and tenant
   sanitization controls come from
   [11 · Data Protection & Privacy](../11-data-privacy-security/index.md); enterprise risk
-  governance in [01 · Governance, Risk & Compliance](../01-governance-risk/index.md)
-  (planned) remains to be authored.
+  governance is covered separately in
+  [01 · Governance, Risk & Compliance](../01-governance-risk/index.md).
 
 The authoritative requirement, verification procedure, evidence, and remediation
 for each control live in its defining checklist. **This profile never restates

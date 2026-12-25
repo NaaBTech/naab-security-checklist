@@ -36,7 +36,7 @@
 
 All authored domains and profiles are at `Draft / Authoring Complete`. None are `Published`.
 Independent technical review is required before publication, and the repository remains
-private (`0.10.0-draft`) until remaining planned domains and reviews conclude.
+private (`0.10.0-draft`) until independent technical reviews conclude.
 
 ## Registry
 
@@ -47,16 +47,16 @@ private (`0.10.0-draft`) until remaining planned domains and reviews conclude.
 - Duplicate IDs: 0
 - Retired IDs: 0
 
-## Validation Status (last run: 2026-12-20)
+## Validation Status (last run: 2026-12-25)
 
 | Check | Result |
 |---|---|
-| `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings; 392 docs) |
+| `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings; 393 docs) |
 | `pytest` | 244 passed |
-| Markdown lint | 0 issues (383 applicable files) |
-| Internal links | 2852 resolve |
+| Markdown lint | 0 issues (384 applicable files) |
+| Internal links | 2867 resolve |
 | Registry consistency | 2165 defined / 2165 registered, consistent; 255 sources synced |
-| Navigation | 368 documents consistent |
+| Navigation | 369 documents consistent |
 | Workflows | valid |
 | `mkdocs build --strict` | built successfully |
 
@@ -70,8 +70,8 @@ private (`0.10.0-draft`) until remaining planned domains and reviews conclude.
 - Direct Python dependencies are exact-pinned in `requirements-dev.txt`, but transitives
   resolve fresh at install time (no hashed lockfile yet); the scheduled `pip-audit` job in
   the Security workflow is the detection gate for known-vulnerable transitives.
-- Repository stays private (`0.10.0-draft`) until remaining domains and independent technical
-  reviews complete. Commit authorship is mixed: earlier bootstrap commits retain `.invalid`
+- Repository stays private (`0.10.0-draft`) until independent technical reviews complete.
+  Commit authorship is mixed: earlier bootstrap commits retain `.invalid`
   metadata, while recent commits use the maintainer's personal name and email. Before any
   public push, decide the publication identity deliberately (for example a project or
   `users.noreply.github.com` address for future commits); do not rewrite history casually —
@@ -88,5 +88,6 @@ publication-readiness review (`GITHUB-PUBLICATION.md`).
 
 - `AGENTS.md` — Agent instructions
 - `docs/00-overview/project-handover.md` — Handover document
+- `docs/00-overview/technical-review-tracker.md` — Independent technical review tracker
 - `docs/00-overview/registry-reconciliation.md` — Control count reconciliation
 - `docs/00-overview/contributing-checklist.md` — Authoring standards
