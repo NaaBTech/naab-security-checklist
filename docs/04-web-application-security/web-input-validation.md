@@ -82,7 +82,9 @@ environment where the application supports one.
   4. Confirm that it is enforced by the framework.
 - **Expected Result:** Input validation is architectured.
 - **Evidence:** The strategy document and the source code.
-- **Remediation:** Define and implement the validation strategy.
+- **Remediation:** Adopt a documented schema-based input validation strategy enforced at
+  every server trust boundary using strict allowlists, centralized framework validators,
+  and explicit rejection rules; document exceptions and review new entry points in PRs.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.1.1, V2.1.1 — <https://asvs.owasp.org/>
 
@@ -103,7 +105,9 @@ environment where the application supports one.
   4. Test with input that is not in the allowlist.
 - **Expected Result:** Allowlist validation is used.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Replace blocklists with allowlists.
+- **Remediation:** Replace character/keyword blocklists with strict allowlist schemas
+  (enums, exact regexes anchored with `\A`/`\z`, numeric bounds, or format parsers)
+  defining permitted values, character sets, and structures; reject everything else.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V2.2.1 — <https://asvs.owasp.org/>
 
@@ -125,7 +129,9 @@ environment where the application supports one.
   4. Confirm that the double-encoded input is rejected.
 - **Expected Result:** Input is canonicalized before validation.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Canonicalize before validating.
+- **Remediation:** Normalize and decode inputs once (UTF-8 normalization, URL/HTML
+  decoding) into canonical form before running validation, rejecting double-encoded or
+  mixed-encoding payloads, and pass the canonical value downstream unchanged.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.1.1 — <https://asvs.owasp.org/>
 
@@ -146,7 +152,9 @@ environment where the application supports one.
   3. Confirm that the server rejects it.
 - **Expected Result:** Validation is enforced server-side.
 - **Evidence:** The test result.
-- **Remediation:** Add server-side validation.
+- **Remediation:** Enforce the full validation schema inside server-side API controllers
+  or domain services for every request, treating browser/mobile validation strictly as UX
+  convenience; add negative tests sending invalid payloads directly via HTTP clients.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V2.2.2 — <https://asvs.owasp.org/>
 
@@ -167,7 +175,9 @@ environment where the application supports one.
   4. Confirm that it is rejected.
 - **Expected Result:** Length limits are enforced.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Add length limits to all input fields.
+- **Remediation:** Set explicit minimum and maximum length/size constraints on every
+  input field, array, JSON payload, and request body (aligned with database column and
+  protocol limits), returning `400`/`413` when exceeded before downstream processing.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.3.3 — <https://asvs.owasp.org/>
 
@@ -188,7 +198,9 @@ environment where the application supports one.
   3. Confirm that it is rejected.
 - **Expected Result:** Input type is validated.
 - **Evidence:** The test result.
-- **Remediation:** Add type validation.
+- **Remediation:** Enforce strict runtime type checking and parsing (integers, booleans,
+  UUIDs, ISO-8601 dates, emails) using typed DTOs/schemas (e.g., Pydantic, Zod, Bean
+  Validation), disabling unsafe implicit type coercion and rejecting mismatched types.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V2.2.1, V15.3.5 — <https://asvs.owasp.org/>
 
@@ -208,7 +220,9 @@ environment where the application supports one.
   3. Confirm that it is rejected.
 - **Expected Result:** Input encoding is validated.
 - **Evidence:** The test result.
-- **Remediation:** Add encoding validation.
+- **Remediation:** Require explicit character encoding (UTF-8) on HTTP requests, parsers,
+  and storage layers; reject invalid byte sequences, null bytes, and unexpected charset
+  headers rather than silently substituting replacement characters.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.1.1 — <https://asvs.owasp.org/>
 
@@ -229,7 +243,9 @@ environment where the application supports one.
   3. Confirm that the error is logged.
 - **Expected Result:** Validation errors are generic and logged.
 - **Evidence:** The test result and the log entries.
-- **Remediation:** Use generic error messages and add logging.
+- **Remediation:** Return structured, non-sensitive validation errors describing only
+  permitted contract constraints (never stack traces, regex internals, or SQL/parser
+  details), and log repeated/anomalous validation failures with request context.
 - **References:** NIST SP 800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V16.5.1, V16.5.3 — <https://asvs.owasp.org/>
 

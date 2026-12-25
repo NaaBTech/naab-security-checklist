@@ -184,7 +184,11 @@ All controls are passive. No control changes a configuration value or restarts a
   4. Record the effective values and the source of the policy.
 - **Expected Result:** Session limits are configured and enforced by the host.
 - **Evidence:** The session limit configuration and the organisation's session policy.
-- **Remediation:** Set the session limits through Group Policy, and record the change.
+- **Remediation:** Configure idle, disconnected, and maximum session timeouts under Group
+  Policy `Computer Configuration → Administrative Templates → Windows Components → Remote
+  Desktop Services → Remote Desktop Session Host → Session Time Limits`, restrict concurrent
+  sessions under `Connections → Limit number of connections`, run `gpupdate /force`, and
+  record the change.
 - **References:** NIST SP 800-53 Rev. 5, AC-12, Session Termination —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; NIST SP 800-53 Rev. 5, SC-10,
   Network Disconnect — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>

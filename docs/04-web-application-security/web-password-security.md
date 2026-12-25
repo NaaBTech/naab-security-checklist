@@ -117,8 +117,9 @@ environment where supported, never real user accounts.
   4. Confirm that the password is not sent to a third party in plaintext.
 - **Expected Result:** Breached passwords are rejected.
 - **Evidence:** The registration form and the test result.
-- **Remediation:** Add a breach check to the registration and password change
-  flows.
+- **Remediation:** Screen new passwords at registration and password change against a
+  breached-password corpus (using privacy-preserving k-anonymity APIs or an offline bloom/hash
+  dataset) and reject matches with clear remediation guidance.
 - **References:** NIST SP 800-63B-4, Section 3.1.1 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V6.2.4, V6.2.12 — <https://asvs.owasp.org/>
 
@@ -140,7 +141,9 @@ environment where supported, never real user accounts.
   4. Confirm that the algorithm is configured with appropriate parameters.
 - **Expected Result:** Passwords are hashed with a memory-hard function.
 - **Evidence:** The source code and the configuration.
-- **Remediation:** Migrate to a memory-hard function.
+- **Remediation:** Replace fast/legacy hashes (MD5, SHA-1, SHA-256) with Argon2id
+  (preferred per OWASP), scrypt, or bcrypt using current OWASP parameter minimums,
+  never truncating passwords silently or encrypting instead of hashing.
 - **References:** NIST SP 800-63B-4, Section 3.1.1 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
 
@@ -162,7 +165,9 @@ environment where supported, never real user accounts.
   4. Confirm that the salt is stored alongside the hash.
 - **Expected Result:** Each password has a unique random salt.
 - **Evidence:** The source code.
-- **Remediation:** Generate a unique random salt per password.
+- **Remediation:** Generate a unique per-password CSPRNG salt of at least 128 bits
+  using the password-hashing library's built-in salt generator, and persist it with the
+  encoded hash string (never reusing global or static salts).
 - **References:** NIST SP 800-63B-4, Section 3.1.1 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V11.4.2, V11.5.1 — <https://asvs.owasp.org/>
 
@@ -185,7 +190,9 @@ environment where supported, never real user accounts.
   4. Confirm that the work factor is reviewed annually.
 - **Expected Result:** Hashing takes at least 250 milliseconds.
 - **Evidence:** The configuration and the measurement.
-- **Remediation:** Increase the work factor and measure.
+- **Remediation:** Benchmark Argon2id/scrypt/bcrypt parameters on production-equivalent
+  hardware, tune memory/time/parallelism so hashing meets the target latency floor (at
+  least ~250 ms without enabling DoS), and review parameters annually as hardware scales.
 - **References:** NIST SP 800-63B-4, Section 3.1.1 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V11.4.2, V11.4.4 — <https://asvs.owasp.org/>
 
@@ -208,7 +215,10 @@ environment where supported, never real user accounts.
   4. Confirm that all legacy hashes are eventually migrated.
 - **Expected Result:** Legacy hashes are migrated on login.
 - **Evidence:** The source code and the migration tracking.
-- **Remediation:** Implement the migration on login.
+- **Remediation:** Implement transparent re-hashing on successful login to upgrade
+  legacy hashes to the current memory-hard algorithm and parameters, record migration
+  progress metrics, and force password resets for accounts remaining unmigrated after the
+  deprecation deadline.
 - **References:** NIST SP 800-63B-4, Section 3.1.1 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V11.2.2 — <https://asvs.owasp.org/>
 
@@ -233,7 +243,9 @@ environment where supported, never real user accounts.
   5. Confirm that the token is invalidated after use.
 - **Expected Result:** Password reset uses a single-use, time-limited token.
 - **Evidence:** The reset flow and the test result.
-- **Remediation:** Implement secure password reset.
+- **Remediation:** Generate CSPRNG single-use reset tokens (≥128 bits), store only
+  hashes server-side with a short TTL, deliver them exclusively via the verified account
+  channel, invalidate tokens atomically on use/expiry, and return generic responses.
 - **References:** NIST SP 800-63B-4, Section 4.2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V6.4.1, V6.4.3 — <https://asvs.owasp.org/>
 
@@ -256,7 +268,9 @@ environment where supported, never real user accounts.
   5. Confirm that the change requires re-authentication.
 - **Expected Result:** Password change requires the current password.
 - **Evidence:** The password change form and the test result.
-- **Remediation:** Require the current password for password change.
+- **Remediation:** Verify the user's current password server-side before accepting a
+  password change, enforce CSRF and rate limits on the endpoint, rotate sessions afterward,
+  and notify the user via their registered contact channel.
 - **References:** NIST SP 800-63B-4, Section 4.2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V6.2.2, V6.2.3 — <https://asvs.owasp.org/>
 

@@ -80,7 +80,9 @@ environment where the application supports one.
   4. Confirm that the timeout is appropriate for the risk level.
 - **Expected Result:** Idle timeout is configured and enforced.
 - **Evidence:** The configuration and the test result.
-- **Remediation:** Configure the idle timeout.
+- **Remediation:** Configure a server-side idle timeout aligned with application risk
+  (e.g., 15–30 minutes for sensitive/admin apps), resetting only on authenticated user
+  activity (not background health/polling calls) and enforcing expiry server-side.
 - **References:** OWASP ASVS v5.0.0, V7.3.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -100,7 +102,9 @@ environment where the application supports one.
   3. Confirm that the duration is enforced server-side.
 - **Expected Result:** Absolute timeout is configured and enforced.
 - **Evidence:** The configuration and the test result.
-- **Remediation:** Configure the absolute timeout.
+- **Remediation:** Enforce a hard server-side maximum session lifetime regardless of
+  activity (e.g., 8–12 hours for standard business apps, shorter for privileged sessions),
+  requiring full re-authentication once reached.
 - **References:** OWASP ASVS v5.0.0, V7.3.2 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -121,7 +125,9 @@ environment where the application supports one.
   4. Confirm that it is rejected.
 - **Expected Result:** Logout revokes the session server-side.
 - **Evidence:** The test result.
-- **Remediation:** Revoke the session on logout.
+- **Remediation:** Delete or mark the session record revoked inside the server-side
+  session store on logout (and revoke refresh tokens/short-lived JWT sessions via blocklist
+  or token version), verifying the old token immediately returns `401`.
 - **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V7.4.1 — <https://asvs.owasp.org/>
 
@@ -145,7 +151,9 @@ environment where the application supports one.
      the documented behaviour, not assume oldest-first revocation).
 - **Expected Result:** Concurrent sessions are limited.
 - **Evidence:** The configuration and the test result.
-- **Remediation:** Limit concurrent sessions.
+- **Remediation:** Enforce a configurable per-account concurrent session cap in the
+  server-side session store aligned with risk, revoking the oldest session (or denying the
+  new one) when exceeded and notifying the user of session termination.
 - **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V7.1.2 — <https://asvs.owasp.org/>
 
@@ -167,7 +175,10 @@ environment where the application supports one.
   5. Confirm that cached data is cleared.
 - **Expected Result:** Logout clears all session data.
 - **Evidence:** The test result.
-- **Remediation:** Clear all session data on logout.
+- **Remediation:** Revoke the session server-side, expire session cookies with matching
+  `Path`/`Domain`/`Secure` attributes (`Max-Age=0`), clear client-side storage
+  (`localStorage`/`sessionStorage`), and emit `Cache-Control: no-store` on authenticated
+  pages.
 - **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V7.4.1, V7.4.4 — <https://asvs.owasp.org/>
 
@@ -191,7 +202,9 @@ environment where the application supports one.
   3. Confirm that the other client's session is invalidated.
 - **Expected Result:** Password change invalidates all sessions.
 - **Evidence:** The test result.
-- **Remediation:** Invalidate all sessions on password change.
+- **Remediation:** On password change, revoke all other active sessions, remember-me
+  grants, and refresh tokens server-side, rotate the active session ID if retained, and
+  send an out-of-band notification to the user's verified email address.
 - **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V7.4.3 — <https://asvs.owasp.org/>
 
@@ -213,7 +226,9 @@ environment where the application supports one.
   3. Confirm that re-authentication is required.
 - **Expected Result:** Privilege change invalidates sessions.
 - **Evidence:** The test result.
-- **Remediation:** Invalidate sessions on privilege change.
+- **Remediation:** Trigger immediate server-side session revocation (or force token
+  re-validation via a monotonically increasing security stamp/version claim) whenever a
+  user's role, group membership, or privileges are modified.
 - **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V7.2.4, V8.3.2 — <https://asvs.owasp.org/>
 
@@ -235,7 +250,9 @@ environment where the application supports one.
   4. Review the alert records.
 - **Expected Result:** Session activity is monitored with alerts.
 - **Evidence:** The monitoring configuration and the alert records.
-- **Remediation:** Add session monitoring.
+- **Remediation:** Log session creation, refresh, revocation, and timeout events with
+  user ID, IP, ASN, and user agent; configure SIEM alerts for simultaneous sessions from
+  distant locations, impossible travel, or unusual access hours.
 - **References:** NIST SP 800-53 Rev. 5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V16.3.1, V16.3.3 — <https://asvs.owasp.org/>
 

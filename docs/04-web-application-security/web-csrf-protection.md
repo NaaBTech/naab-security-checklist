@@ -81,7 +81,9 @@ application owner, so that no production state change can result.
   4. Test by submitting a request without the token.
 - **Expected Result:** CSRF tokens are used and validated.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Add CSRF tokens to state-changing requests.
+- **Remediation:** Generate cryptographically random, per-session or per-request CSRF
+  tokens, embed them in every state-changing HTML form or custom request header, and
+  enforce token presence and validation via framework CSRF middleware (never via GET).
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.5.1 — <https://asvs.owasp.org/>
 
@@ -104,7 +106,9 @@ application owner, so that no production state change can result.
   4. Confirm that all are rejected.
 - **Expected Result:** CSRF tokens are validated correctly.
 - **Evidence:** The test result.
-- **Remediation:** Validate CSRF tokens correctly.
+- **Remediation:** Validate submitted CSRF tokens server-side against the session-bound
+  expected value using a constant-time comparison, fail closed with `403` on missing,
+  empty, or mismatched tokens, and rotate tokens upon authentication/privilege change.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.5.1 — <https://asvs.owasp.org/>
 
@@ -127,7 +131,10 @@ application owner, so that no production state change can result.
   3. Confirm that the attribute is set server-side.
 - **Expected Result:** SameSite is configured.
 - **Evidence:** The Set-Cookie headers.
-- **Remediation:** Set SameSite on session cookies.
+- **Remediation:** Configure session cookies with `SameSite=Lax` (or `Strict` for
+  sensitive/admin sessions) in server cookie settings as defense-in-depth alongside
+  synchronizer CSRF tokens, noting `SameSite` does not replace token checks on legacy
+  browsers or same-site subdomains.
 - **References:** NIST SP 800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.3.2 — <https://asvs.owasp.org/>
 
@@ -148,7 +155,9 @@ application owner, so that no production state change can result.
   4. Confirm that it is rejected or handled safely.
 - **Expected Result:** Origin and referer are validated.
 - **Evidence:** The test result.
-- **Remediation:** Validate Origin and Referer.
+- **Remediation:** Validate the `Origin` header (falling back to `Referer` origin only
+  when `Origin` is absent) on state-changing requests against an exact allowlist of
+  trusted origins, rejecting missing or mismatched cross-origin requests with `403`.
 - **References:** NIST SP 800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.5.1, V3.5.2, V3.5.3 — <https://asvs.owasp.org/>
 
@@ -169,7 +178,9 @@ application owner, so that no production state change can result.
   4. Confirm that the request is rejected.
 - **Expected Result:** Sensitive operations have CSRF protection.
 - **Evidence:** The test result.
-- **Remediation:** Add CSRF protection to sensitive operations.
+- **Remediation:** Explicitly require CSRF token validation (plus re-authentication where
+  appropriate) on password change, email/MFA change, payment, API-key creation, and
+  deletion routes, auditing middleware exclusions to prevent accidental opt-outs.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.5.1, V3.5.3 — <https://asvs.owasp.org/>
 
@@ -189,7 +200,9 @@ application owner, so that no production state change can result.
   3. Confirm that the login form has CSRF protection.
 - **Expected Result:** Login CSRF is prevented.
 - **Evidence:** The test result.
-- **Remediation:** Add CSRF protection to the login form.
+- **Remediation:** Issue a pre-authentication CSRF token bound to an anonymous session
+  cookie, require and verify it on login and OAuth callback endpoints (plus OAuth `state`
+  parameter), and regenerate the session ID immediately after successful sign-in.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.5.1, V7.6.2 — <https://asvs.owasp.org/>
 
@@ -210,7 +223,9 @@ application owner, so that no production state change can result.
   4. Confirm that a failure blocks the build.
 - **Expected Result:** CSRF is tested in the pipeline.
 - **Evidence:** The test suite and the pipeline configuration.
-- **Remediation:** Add CSRF tests to the pipeline.
+- **Remediation:** Add automated CI integration tests submitting state-changing requests
+  with missing, tampered, cross-session, and cross-origin CSRF tokens and headers, failing
+  the pipeline if any unprotected mutation returns a success status.
 - **References:** NIST SP 800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.5.1 — <https://asvs.owasp.org/>
 
@@ -232,7 +247,9 @@ application owner, so that no production state change can result.
   3. Confirm that the comparison is secure.
 - **Expected Result:** Double-submit cookie is used correctly.
 - **Evidence:** The source code.
-- **Remediation:** Implement double-submit correctly.
+- **Remediation:** Where stateless APIs cannot store tokens server-side, implement a
+  signed double-submit cookie binding the HMAC-authenticated token to the user/session
+  context, comparing the cookie value to the request header/body in constant time.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.5.1 — <https://asvs.owasp.org/>
 
@@ -252,7 +269,9 @@ application owner, so that no production state change can result.
   3. Test by submitting without the header.
 - **Expected Result:** Custom header validation is used.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Validate a custom header.
+- **Remediation:** For AJAX/SPA state-changing JSON endpoints, require and verify a
+  custom non-simple header (paired with strict CORS allowlists and CSRF tokens) so simple
+  cross-origin form submissions cannot bypass browser preflight checks.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.5.1, V3.5.2 — <https://asvs.owasp.org/>
 

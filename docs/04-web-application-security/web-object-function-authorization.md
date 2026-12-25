@@ -78,7 +78,9 @@ All controls are read-only. Active tests require authorisation.
   4. Test by accessing an object owned by another user.
 - **Expected Result:** Object-level authorization is enforced.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Add object-level authorization checks.
+- **Remediation:** Enforce server-side ownership/scope authorization checks on every
+  object read, write, and delete inside the service or data-access layer (using the
+  authenticated principal ID), failing closed with `403`/`404` when unauthorized.
 - **References:** OWASP ASVS v5.0.0, V8.2.2 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -101,7 +103,9 @@ All controls are read-only. Active tests require authorisation.
   4. Test by invoking a privileged function as an unprivileged user.
 - **Expected Result:** Function-level authorization is enforced.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Add function-level authorization checks.
+- **Remediation:** Protect every administrative, privileged, and restricted endpoint with
+  explicit server-side role/permission middleware (default-deny), and verify non-privileged
+  users cannot invoke them even with direct HTTP requests or modified HTTP verbs.
 - **References:** OWASP ASVS v5.0.0, V8.2.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -123,7 +127,9 @@ All controls are read-only. Active tests require authorisation.
   4. Test by manipulating an identifier to access another object.
 - **Expected Result:** IDOR is prevented.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Use unpredictable identifiers and enforce authorization.
+- **Remediation:** Replace predictable sequential integers in external URLs/APIs with
+  UUIDv4/opaque identifiers where practical, and always enforce server-side ownership and
+  tenant authorization checks on every object lookup regardless of ID format.
 - **References:** OWASP ASVS v5.0.0, V8.2.2 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -145,7 +151,9 @@ All controls are read-only. Active tests require authorisation.
   4. Repeat for read, write, and delete operations.
 - **Expected Result:** Horizontal access is denied.
 - **Evidence:** The test result.
-- **Remediation:** Add ownership checks.
+- **Remediation:** Scope every object query and mutation to the authenticated user's
+  ownership or team membership (via query predicate or row-level security) and add
+  automated cross-account negative tests verifying User A cannot access User B's records.
 - **References:** OWASP ASVS v5.0.0, V8.2.2 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -167,7 +175,9 @@ All controls are read-only. Active tests require authorisation.
   4. Repeat for each privileged function.
 - **Expected Result:** Vertical access is denied.
 - **Evidence:** The test result.
-- **Remediation:** Add role checks.
+- **Remediation:** Require explicit server-side role/permission verification on every
+  higher-privilege route and background action, removing reliance on hidden UI links or
+  client-side role flags; test every privileged endpoint with lower-tier accounts.
 - **References:** OWASP ASVS v5.0.0, V8.2.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -189,7 +199,9 @@ All controls are read-only. Active tests require authorisation.
   4. Confirm that the server-side value is used.
 - **Expected Result:** Parameter tampering is prevented.
 - **Evidence:** The test result.
-- **Remediation:** Use server-side values for access control.
+- **Remediation:** Bind incoming DTOs strictly to allowlisted editable fields (preventing
+  mass assignment) and derive roles, permissions, prices, discounts, and ownership IDs
+  solely from authoritative server-side session and database records.
 - **References:** OWASP ASVS v5.0.0, V8.2.2 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -210,7 +222,9 @@ All controls are read-only. Active tests require authorisation.
   4. Confirm that the denial is enforced server-side.
 - **Expected Result:** Forced browsing is prevented.
 - **Evidence:** The test result.
-- **Remediation:** Protect every URL with authorization.
+- **Remediation:** Apply centralized default-deny authentication and authorization
+  middleware across every route (including static/report exports, admin panels, and legacy
+  APIs), auditing the route table in CI so no unguarded endpoint is deployed.
 - **References:** OWASP ASVS v5.0.0, V8.2.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -232,7 +246,9 @@ All controls are read-only. Active tests require authorisation.
   4. Confirm that a failure blocks the build.
 - **Expected Result:** Authorization is tested in the pipeline.
 - **Evidence:** The test suite and the pipeline configuration.
-- **Remediation:** Add authorization tests to the pipeline.
+- **Remediation:** Add automated CI authorization regression tests covering horizontal
+  IDOR, vertical privilege escalation, HTTP verb/parameter tampering, and forced browsing
+  across role fixtures, blocking merges on any unauthorized `2xx` response.
 - **References:** NIST SP 800-53 Rev. 5, SA-11 —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> (ASVS 5.0.0 has no
   authorization-testing requirement.)
@@ -255,7 +271,9 @@ All controls are read-only. Active tests require authorisation.
   4. Confirm that the denials are logged.
 - **Expected Result:** Authorization errors are uniform and logged.
 - **Evidence:** The test result and the log entries.
-- **Remediation:** Unify authorization error responses and add logging.
+- **Remediation:** Return uniform `403`/`404` responses without leaking internal IDs,
+  ownership, or policy rules (prefer `404` where hiding object existence matters), and log
+  denied attempts with principal, resource, action, and source IP to the SIEM.
 - **References:** NIST SP 800-53 Rev. 5, SI-11 —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> (ASVS 5.0.0 has no uniform
   authorization-error requirement.)

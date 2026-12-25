@@ -78,7 +78,9 @@ All controls are read-only.
 - **Expected Result:** A current threat model exists and is stored with the source
   code.
 - **Evidence:** The threat model document and its version history.
-- **Remediation:** Create a threat model and store it with the source code.
+- **Remediation:** Author a living threat model covering architecture, data flows, trust
+  boundaries, threats, and mitigations, commit it in version control alongside application
+  code (e.g., `docs/threat-model.md`), and track revisions via PR reviews.
 - **References:** NIST SP 800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-THREAT-002 Assets Are Identified
@@ -100,7 +102,9 @@ All controls are read-only.
   4. Confirm that the asset list is reviewed when the application changes.
 - **Expected Result:** Assets are identified with their values.
 - **Evidence:** The threat model.
-- **Remediation:** Identify the assets and their values.
+- **Remediation:** Inventory protected assets (PII, credentials, tokens, financial data,
+  signing keys, critical workflows), classify each by sensitivity and business impact, and
+  record asset owners in the threat model document.
 - **References:** NIST SP 800-53 Rev. 5, RA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-THREAT-003 Threats Are Identified Using a Structured Methodology
@@ -122,7 +126,9 @@ All controls are read-only.
   4. Confirm that all categories of the methodology are considered.
 - **Expected Result:** Threats are identified using a structured methodology.
 - **Evidence:** The threat model.
-- **Remediation:** Apply a structured methodology to identify threats.
+- **Remediation:** Walk every data-flow diagram component and trust boundary using a
+  structured method (such as STRIDE, PASTA, or OWASP Threat Dragon), documenting each
+  threat's category, affected component, attack scenario, and risk rating.
 - **References:** NIST SP 800-53 Rev. 5, RA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-THREAT-004 Attack Trees Are Analysed
@@ -144,7 +150,9 @@ All controls are read-only.
   4. Confirm that the trees are reviewed when the application changes.
 - **Expected Result:** Attack trees exist for high-value assets.
 - **Evidence:** The threat model.
-- **Remediation:** Create attack trees for the high-value assets.
+- **Remediation:** Construct attack trees (or equivalent step-by-step adversary path
+  graphs) for top-tier assets documenting entry points, required preconditions, chained
+  weaknesses, and blocking controls along each branch.
 - **References:** NIST SP 800-53 Rev. 5, RA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-THREAT-005 Threats Are Mapped to Mitigations
@@ -164,7 +172,9 @@ All controls are read-only.
   4. Confirm that accepted risks are recorded with an approver and a review date.
 - **Expected Result:** Every threat is mapped to a mitigation.
 - **Evidence:** The threat model.
-- **Remediation:** Map every threat to a mitigation.
+- **Remediation:** Link every threat ID in the threat model to a concrete mitigation
+  control ID, backlog remediation ticket, architectural change, or time-bound documented
+  risk acceptance signed by the asset owner.
 - **References:** NIST SP 800-53 Rev. 5, RA-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-THREAT-006 The Threat Model Is Maintained
@@ -186,7 +196,9 @@ All controls are read-only.
   4. Confirm that the update process is documented.
 - **Expected Result:** The threat model is maintained.
 - **Evidence:** The threat model version history.
-- **Remediation:** Update the threat model and add it to the change process.
+- **Remediation:** Trigger a threat-model update and PR review as part of the engineering
+  change process whenever new endpoints, auth flows, third-party dependencies, data stores,
+  or deployment topologies are introduced.
 - **References:** NIST SP 800-53 Rev. 5, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-THREAT-007 The Threat Model Is Reviewed
@@ -206,7 +218,9 @@ All controls are read-only.
   4. Confirm that the review covers the assets, the threats, and the mitigations.
 - **Expected Result:** The threat model is reviewed by an independent person.
 - **Evidence:** The review record.
-- **Remediation:** Perform an independent review of the threat model.
+- **Remediation:** Schedule an independent peer or security-engineer review of the threat
+  model (separate from the author), recording reviewer identity, date, identified gaps, and
+  resolved/accepted action items in version control.
 - **References:** NIST SP 800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ## 6. Assessment Summary

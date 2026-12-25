@@ -75,7 +75,9 @@ All controls are read-only. Active tests require authorisation.
   4. Search for string concatenation in SQL queries.
 - **Expected Result:** All queries are parameterized.
 - **Evidence:** The source code.
-- **Remediation:** Replace concatenation with parameterized queries.
+- **Remediation:** Refactor all dynamic SQL string concatenation and interpolation to
+  parameterized queries/prepared statements (using explicit bind placeholders), and add
+  SAST rules blocking raw query string formatting in CI.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.2.4 — <https://asvs.owasp.org/>
 
@@ -96,7 +98,9 @@ All controls are read-only. Active tests require authorisation.
   4. Confirm that no string interpolation is used in queries.
 - **Expected Result:** ORM is used safely.
 - **Evidence:** The source code.
-- **Remediation:** Use the ORM's parameterized methods.
+- **Remediation:** Use ORM query-builder methods and bound parameters exclusively,
+  eliminate raw/interpolation APIs (`raw()`, `text()`, f-strings) unless parameterized, and
+  allowlist dynamic sort columns/identifiers that cannot be bound as values.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.2.4 — <https://asvs.owasp.org/>
 
@@ -116,7 +120,9 @@ All controls are read-only. Active tests require authorisation.
   3. Confirm that validation is enforced server-side.
 - **Expected Result:** Input is validated before database use.
 - **Evidence:** The source code.
-- **Remediation:** Add validation before database use.
+- **Remediation:** Validate input type, length, range, and allowlisted format server-side
+  at the API/service boundary before constructing database parameters, complementing
+  prepared statements with defense in depth.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.2.4, V2.2.1 — <https://asvs.owasp.org/>
 
@@ -136,7 +142,9 @@ All controls are read-only. Active tests require authorisation.
   3. Confirm that parameters are passed safely.
 - **Expected Result:** Stored procedures are safe.
 - **Evidence:** The stored procedure code.
-- **Remediation:** Remove dynamic SQL from stored procedures.
+- **Remediation:** Remove string-concatenated dynamic SQL (`EXEC`, `EXECUTE IMMEDIATE`)
+  inside stored procedures, using typed procedure parameters or parameterized execution
+  APIs (`sp_executesql` with parameter bindings) instead.
 - **References:** OWASP ASVS v5.0.0, V1.2.4 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -158,7 +166,9 @@ All controls are read-only. Active tests require authorisation.
   4. Confirm that no user input is concatenated into query objects.
 - **Expected Result:** NoSQL queries are safe.
 - **Evidence:** The source code.
-- **Remediation:** Use parameterized NoSQL queries.
+- **Remediation:** Use typed driver query builders/filters, validate scalar input types
+  (rejecting unexpected JSON objects carrying `$gt`, `$ne`, `$regex`, or `$where`
+  operators), and disable server-side JavaScript query execution where unused.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.2.4 — <https://asvs.owasp.org/>
 
@@ -179,7 +189,9 @@ All controls are read-only. Active tests require authorisation.
   4. Confirm that no user input is concatenated.
 - **Expected Result:** LDAP filters are safe.
 - **Evidence:** The source code.
-- **Remediation:** Use LDAP escaping functions.
+- **Remediation:** Escape all user-supplied values in LDAP search filters (RFC 4515) and
+  distinguished names (RFC 4514) using the directory SDK's escaping helpers, rejecting
+  unescaped wildcards and control characters.
 - **References:** OWASP ASVS v5.0.0, V1.2.6 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -200,7 +212,9 @@ All controls are read-only. Active tests require authorisation.
   4. Confirm that no user input is concatenated.
 - **Expected Result:** XPath queries are safe.
 - **Evidence:** The source code.
-- **Remediation:** Use parameterized XPath queries.
+- **Remediation:** Replace string-concatenated XPath expressions with precompiled,
+  parameterized XPath APIs passing untrusted values as variables, or strictly escape and
+  allowlist values when the runtime lacks parameterized XPath support.
 - **References:** OWASP ASVS v5.0.0, V1.2.7 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -221,7 +235,9 @@ All controls are read-only. Active tests require authorisation.
   4. Confirm that the error is logged.
 - **Expected Result:** Database errors are not exposed.
 - **Evidence:** The test result and the log entries.
-- **Remediation:** Suppress database errors in responses.
+- **Remediation:** Disable verbose database error output in production responses,
+  return generic user-facing errors with a correlation ID, and record the full SQL error
+  details solely in protected server-side application logs.
 - **References:** NIST SP 800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V16.5.1 — <https://asvs.owasp.org/>
 
@@ -245,7 +261,9 @@ All controls are read-only. Active tests require authorisation.
   4. Confirm that it cannot access other databases.
 - **Expected Result:** Database permissions are least privilege.
 - **Evidence:** The database permissions.
-- **Remediation:** Reduce the database account's permissions.
+- **Remediation:** Configure the application database role with least-privilege
+  `SELECT`/`INSERT`/`UPDATE`/`DELETE` rights scoped to required tables/views only, revoking
+  DDL, admin/superuser, file I/O, shell-execution, and cross-database privileges.
 - **References:** NIST SP 800-53 Rev. 5, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V13.2.2 — <https://asvs.owasp.org/>
 

@@ -77,7 +77,9 @@ All controls are read-only.
   4. Confirm that the zones are reviewed when the architecture changes.
 - **Expected Result:** Trust zones are defined and documented.
 - **Evidence:** The architecture documentation.
-- **Remediation:** Define the trust zones and document them.
+- **Remediation:** Create an architecture diagram and trust-boundary inventory labeling
+  each zone (browser/client, edge/API gateway, app tier, database, third-party services),
+  storing it under version control alongside the repository docs.
 - **References:** NIST SP 800-53 Rev. 5, SA-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V13.1.1 — <https://asvs.owasp.org/>
 
@@ -101,7 +103,9 @@ All controls are read-only.
   4. Confirm that the validation covers type, length, format, and range.
 - **Expected Result:** Every trust boundary validates the data that crosses it.
 - **Evidence:** The source code and the validation configuration.
-- **Remediation:** Add validation at each trust boundary.
+- **Remediation:** Place strict schema, type, authn/authz, and integrity checks at every
+  boundary crossing (client→server, server→DB, server→third-party API), refusing malformed
+  or unverified payloads before they enter a higher-trust tier.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.1.1, V2.2.2 — <https://asvs.owasp.org/>
 
@@ -123,7 +127,9 @@ All controls are read-only.
   4. Confirm that trusted and untrusted data are not mixed in the same variable.
 - **Expected Result:** Untrusted input is identified and marked at entry.
 - **Evidence:** The source code.
-- **Remediation:** Mark untrusted input at entry and preserve the marking.
+- **Remediation:** Wrap or type-tag external inputs at entry points (HTTP requests,
+  uploads, deserializers, external API responses) so downstream code and SAST taint rules
+  clearly distinguish untrusted values from validated domain objects.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V2.1.1, V2.2.1 — <https://asvs.owasp.org/>
 
@@ -200,7 +206,9 @@ All controls are read-only.
   4. Confirm that the data flow map is reviewed when the architecture changes.
 - **Expected Result:** Data flows are minimised and validated.
 - **Evidence:** The data flow map and the review record.
-- **Remediation:** Reduce the data flows and add validation at each boundary.
+- **Remediation:** Strip unnecessary fields using explicit DTOs/serializers between zones
+  and validate every payload entering a higher-trust zone against strict schemas, ensuring
+  sensitive internal records never propagate outward unintentionally.
 - **References:** NIST SP 800-53 Rev. 5, AC-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V13.2.4, V14.2.3 — <https://asvs.owasp.org/>
 
@@ -222,7 +230,9 @@ All controls are read-only.
   4. Confirm that the log is reviewed.
 - **Expected Result:** Boundary crossings are logged and reviewed.
 - **Evidence:** The logging configuration and the log entries.
-- **Remediation:** Add logging at each trust boundary.
+- **Remediation:** Emit structured boundary-crossing logs at API gateways, auth
+  middleware, egress proxies, and data layers capturing source zone, destination zone,
+  data/event category, correlation ID, and allow/deny outcome (excluding sensitive payloads).
 - **References:** OWASP ASVS v5.0.0, V16.1.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AU-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -246,7 +256,9 @@ All controls are read-only.
   4. Confirm that the review is performed before the change is deployed.
 - **Expected Result:** The trust boundary model is reviewed on change.
 - **Evidence:** The change process and the review records.
-- **Remediation:** Add the trust boundary review to the change process.
+- **Remediation:** Require a trust-boundary review gate in architecture decision records
+  (ADRs) and pull requests whenever new external integrations, endpoints, queues, or data
+  stores are introduced, recording reviewer approval and updated diagrams.
 - **References:** NIST SP 800-53 Rev. 5, SA-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ## 6. Assessment Summary

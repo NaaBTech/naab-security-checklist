@@ -83,7 +83,10 @@ All controls are read-only.
   4. Confirm that the implementation matches the requirements.
 - **Expected Result:** Authentication requirements are defined and documented.
 - **Evidence:** The requirements document and the implementation.
-- **Remediation:** Define the authentication requirements.
+- **Remediation:** Publish and review an authentication design specification covering
+  permitted factors per risk tier, credential storage/complexity rules, session lifetimes,
+  lockout/rate-limit thresholds, and recovery workflows; track deviations via documented
+  risk acceptance.
 - **References:** OWASP ASVS v5.0.0, V6.1.1 — <https://asvs.owasp.org/>; NIST SP
   800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
@@ -109,7 +112,10 @@ All controls are read-only.
   4. Confirm that no credential is stored in plaintext.
 - **Expected Result:** Credentials are stored securely.
 - **Evidence:** The storage configuration and the source code.
-- **Remediation:** Migrate credentials to secure storage.
+- **Remediation:** Migrate password storage to a memory-hard hash (Argon2id preferred, or
+  scrypt/bcrypt with OWASP-aligned cost parameters and unique per-user salts), encrypt
+  reversible tokens/secrets at rest using KMS-managed keys, and never store plaintext
+  credentials or API keys in source code or databases.
 - **References:** NIST SP 800-63B-4, Section 3.1.1 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V11.4.2 — <https://asvs.owasp.org/>
 
@@ -132,7 +138,9 @@ All controls are read-only.
   4. Confirm that a change in risk level triggers a review of the factor.
 - **Expected Result:** Authentication factors match operation risk.
 - **Evidence:** The requirements document and the implementation.
-- **Remediation:** Align the factors with the risk levels.
+- **Remediation:** Define a risk-tiered factor matrix requiring phishing-resistant MFA
+  (WebAuthn/FIDO2) or strong MFA for administrative, privileged, and high-value actions,
+  enforce it server-side at each protected route, and remove weak single-factor bypasses.
 - **References:** NIST SP 800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V6.3.3, V6.3.6 — <https://asvs.owasp.org/>
 
@@ -156,7 +164,10 @@ All controls are read-only.
   4. Confirm that the log is reviewed.
 - **Expected Result:** Authentication events are logged and reviewed.
 - **Evidence:** The logging configuration and the log entries.
-- **Remediation:** Add authentication event logging.
+- **Remediation:** Instrument authentication handlers to emit structured events for
+  successful logins, failed attempts, logouts, lockouts, and MFA outcomes with timestamp,
+  user identifier, source IP, user agent, and reason code (excluding secrets), and forward
+  them to centralized log retention.
 - **References:** OWASP ASVS v5.0.0, V16.3.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AU-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -179,7 +190,10 @@ All controls are read-only.
   4. Test by tampering with parameters that control authentication state.
 - **Expected Result:** No protected resource is accessible without authentication.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Fix the authentication bypass.
+- **Remediation:** Enforce centralized, default-deny authentication middleware on every
+  protected route and API handler, eliminate client-trusted identity parameters or hidden
+  endpoints, derive user identity solely from verified server-side session/token state, and
+  add negative regression tests for each bypass path.
 - **References:** NIST SP 800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V6.3.1, V6.3.4 — <https://asvs.owasp.org/>
 
@@ -201,7 +215,10 @@ All controls are read-only.
   4. Confirm that the state is not exposed in URLs or logs.
 - **Expected Result:** Authentication state is managed securely.
 - **Evidence:** The source code and the configuration.
-- **Remediation:** Secure the authentication state management.
+- **Remediation:** Enforce bounded idle and absolute timeouts on server-side sessions and
+  tokens, rotate identifiers on login and privilege changes, invalidate state server-side on
+  logout, set `Secure`/`HttpOnly`/`SameSite` cookie flags, and exclude tokens from URLs,
+  referrers, and logs.
 - **References:** OWASP ASVS v5.0.0, V7.1.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -224,7 +241,9 @@ All controls are read-only.
   4. Confirm that the errors are logged.
 - **Expected Result:** Authentication errors are uniform and logged.
 - **Evidence:** The test result and the log entries.
-- **Remediation:** Unify the error messages and add logging.
+- **Remediation:** Return identical generic error messages and HTTP status codes for
+  unknown usernames, wrong passwords, and locked accounts without exposing auth-backend
+  internals; record detailed failure codes only in centralized server-side audit logs.
 - **References:** NIST SP 800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V6.3.8 — <https://asvs.owasp.org/>
 
@@ -246,7 +265,9 @@ All controls are read-only.
   4. Confirm that a failure blocks the build.
 - **Expected Result:** Authentication is tested in the pipeline.
 - **Evidence:** The test suite and the pipeline configuration.
-- **Remediation:** Add authentication tests to the pipeline.
+- **Remediation:** Add automated CI integration and security tests exercising unauthenticated
+  access, parameter tampering, forced browsing, brute-force throttling, and credential
+  stuffing defenses; configure the pipeline to fail builds on regression.
 - **References:** NIST SP 800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-AUTH-009 Authentication Is Monitored
@@ -267,7 +288,9 @@ All controls are read-only.
   4. Review the alert records.
 - **Expected Result:** Authentication is monitored with alerts.
 - **Evidence:** The monitoring configuration and the alert records.
-- **Remediation:** Add authentication monitoring.
+- **Remediation:** Configure SIEM alerts and dashboards for anomalous failed-login spikes,
+  account lockouts, credential-stuffing bursts, impossible travel, and unusual source ASNs,
+  paired with documented SOC triage and containment runbooks.
 - **References:** OWASP ASVS v5.0.0, V16.2.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 

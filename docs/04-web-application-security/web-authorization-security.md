@@ -82,7 +82,9 @@ environment where the application supports one.
   4. Confirm that the implementation matches the model.
 - **Expected Result:** The authorization model is defined and documented.
 - **Evidence:** The model documentation and the implementation.
-- **Remediation:** Define the authorization model.
+- **Remediation:** Document the authorization matrix enumerating every role, permission,
+  resource type, action, and tenant/ownership constraint; store it under version control
+  and review changes alongside feature PRs and threat models.
 - **References:** OWASP ASVS v5.0.0, V8.1.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -103,7 +105,9 @@ environment where the application supports one.
   4. Confirm that the denial is enforced server-side.
 - **Expected Result:** Access is denied by default.
 - **Evidence:** The test result.
-- **Remediation:** Implement default-deny.
+- **Remediation:** Configure authorization middleware and policy engines to deny all
+  requests unless an explicit allow rule matches the authenticated principal, resource, and
+  action; remove implicit fallback allows and verify unmapped routes return `403`.
 - **References:** NIST SP 800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V8.2.1, V8.3.1 — <https://asvs.owasp.org/>
 
@@ -149,7 +153,9 @@ environment where the application supports one.
   4. Test with accounts at different role levels.
 - **Expected Result:** Role hierarchy is enforced.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Enforce the role hierarchy.
+- **Remediation:** Enforce role inheritance server-side inside the central policy layer,
+  remove duplicate client-side role checks, and add automated negative tests verifying
+  lower-privilege roles receive `403` on every higher-tier route and action.
 - **References:** NIST SP 800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V8.2.1 — <https://asvs.owasp.org/>
 
@@ -170,7 +176,9 @@ environment where the application supports one.
   4. Confirm that no role bundles unrelated permissions.
 - **Expected Result:** Permissions are granular.
 - **Evidence:** The permission definitions.
-- **Remediation:** Refactor to granular permissions.
+- **Remediation:** Decompose coarse-grained roles (such as monolithic admin/user flags)
+  into explicit `<resource>:<action>` permissions, bind each endpoint to the narrowest
+  required permission, and audit existing assignments for least privilege.
 - **References:** NIST SP 800-53 Rev. 5, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V8.2.1, V8.2.2, V8.2.3 — <https://asvs.owasp.org/>
 
@@ -194,7 +202,9 @@ environment where the application supports one.
   4. Confirm that the attributes are trustworthy.
 - **Expected Result:** ABAC is used where RBAC is insufficient.
 - **Evidence:** The source code and the policy definitions.
-- **Remediation:** Introduce ABAC for context-dependent policies.
+- **Remediation:** Implement policy-as-code ABAC rules (for example, OPA/Rego or Cedar)
+  evaluating user, resource, ownership, and environmental attributes for context-sensitive
+  access decisions, backed by unit tests for edge cases and fail-closed defaults.
 - **References:** OWASP ASVS v5.0.0, V8.2.4 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -215,7 +225,9 @@ environment where the application supports one.
   4. Confirm that the decision point is tested.
 - **Expected Result:** A single authorization decision point is used.
 - **Evidence:** The source code.
-- **Remediation:** Centralise the authorization decision point.
+- **Remediation:** Consolidate scattered `if/else` authorization checks across controllers
+  and services into a single shared Policy Decision Point (PDP) library or service so
+  policy logic is evaluated consistently for web, API, and background entry points.
 - **References:** OWASP ASVS v5.0.0, V8.3.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -238,7 +250,9 @@ environment where the application supports one.
      enforcement point.
 - **Expected Result:** Enforcement is separate and cannot be bypassed.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Separate the enforcement point.
+- **Remediation:** Place a non-bypassable Policy Enforcement Point (PEP) at the API
+  gateway, framework middleware, or data-access layer that queries the PDP on every
+  request and blocks execution before handler logic runs on deny or PDP error.
 - **References:** NIST SP 800-53 Rev. 5, AC-3 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V8.3.1 — <https://asvs.owasp.org/>
 
@@ -260,7 +274,9 @@ environment where the application supports one.
   4. Confirm that the log is reviewed.
 - **Expected Result:** Authorization decisions are logged and reviewed.
 - **Evidence:** The logging configuration and the log entries.
-- **Remediation:** Add authorization decision logging.
+- **Remediation:** Log all allow and deny decisions (especially privileged and denied
+  attempts) with timestamp, subject ID, target resource, action, policy rule, decision, and
+  correlation ID; forward to the SIEM and alert on repeated authorization denials.
 - **References:** NIST SP 800-53 Rev. 5, AU-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V16.3.2 — <https://asvs.owasp.org/>
 

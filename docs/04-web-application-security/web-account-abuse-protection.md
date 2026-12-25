@@ -76,7 +76,9 @@ All controls are read-only.
   4. Repeat for registration, password reset, and account recovery.
 - **Expected Result:** No observable difference between valid and invalid usernames.
 - **Evidence:** The test result.
-- **Remediation:** Unify the responses.
+- **Remediation:** Return identical HTTP status codes, response bodies, headers, and
+  normalized timing across login, registration, password reset, and recovery flows whether
+  or not an account exists; avoid redirecting to distinct error URLs for unknown users.
 - **References:** NIST SP 800-53 Rev. 5, AC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V6.3.8 — <https://asvs.owasp.org/>
 
@@ -98,7 +100,9 @@ All controls are read-only.
   3. Confirm that the error messages are identical.
 - **Expected Result:** Error messages are identical.
 - **Evidence:** The test result.
-- **Remediation:** Use a single generic error message.
+- **Remediation:** Replace account-specific failure strings (such as "user not found" or
+  "wrong password") with a single generic message (for example, "Invalid credentials"),
+  keeping specific failure reasons solely in protected server-side audit logs.
 - **References:** NIST SP 800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V6.3.8 — <https://asvs.owasp.org/>
 
@@ -120,7 +124,10 @@ All controls are read-only.
   4. Repeat for registration and password reset.
 - **Expected Result:** Response times are consistent.
 - **Evidence:** The timing measurements.
-- **Remediation:** Make the response time independent of the username's existence.
+- **Remediation:** Perform a full dummy password-hash verification (using the same
+  memory-hard algorithm and cost factor) whenever a submitted username does not exist, and
+  use constant-time comparisons for secret/token checks so latency does not leak account
+  existence.
 - **References:** NIST SP 800-53 Rev. 5, SI-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V6.3.8 — <https://asvs.owasp.org/>
 
@@ -140,7 +147,10 @@ All controls are read-only.
   4. Confirm that the threshold and duration are documented.
 - **Expected Result:** Account lockout is configured and enforced.
 - **Evidence:** The lockout policy and the test result.
-- **Remediation:** Configure account lockout.
+- **Remediation:** Configure temporary, automatically expiring account lockouts (or
+  per-account throttling backed by out-of-band unlock/reset) after a documented failure
+  threshold, log every lockout event, and alert operators on spikes to avoid denial-of-service
+  abuse against valid accounts.
 - **References:** NIST SP 800-53 Rev. 5, AC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V6.1.1, V6.3.1 — <https://asvs.owasp.org/>
 
@@ -162,7 +172,10 @@ All controls are read-only.
   4. Confirm that the delay resets on a successful login.
 - **Expected Result:** Progressive delays are applied.
 - **Evidence:** The timing measurements.
-- **Remediation:** Implement progressive delays.
+- **Remediation:** Enforce escalating server-side backoff delays (for example, exponential
+  delays capped at a safe upper bound) after consecutive failed attempts per account and
+  source, storing counters in shared server-side state so restarts or horizontal scaling
+  cannot reset them.
 - **References:** NIST SP 800-53 Rev. 5, AC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V6.3.1 — <https://asvs.owasp.org/>
 
@@ -184,7 +197,10 @@ All controls are read-only.
   4. Confirm that the limit is enforced server-side.
 - **Expected Result:** Rate limiting is applied and enforced.
 - **Evidence:** The test result and the configuration.
-- **Remediation:** Add rate limiting to authentication endpoints.
+- **Remediation:** Apply sliding-window or token-bucket rate limits at the gateway and
+  application layers across login, registration, password-reset, and MFA-verification
+  endpoints, keyed on both source IP and normalized account identifier; return `429 Too Many
+  Requests` with `Retry-After` and log limit breaches.
 - **References:** NIST SP 800-53 Rev. 5, AC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V6.1.1, V6.3.1 — <https://asvs.owasp.org/>
 
@@ -206,7 +222,9 @@ All controls are read-only.
   4. Confirm that the protection is enforced server-side.
 - **Expected Result:** Bot protection is configured and triggered appropriately.
 - **Evidence:** The configuration and the test result.
-- **Remediation:** Add bot protection to authentication endpoints.
+- **Remediation:** Integrate adaptive bot-management or CAPTCHA challenges (server-side
+  token verification with replay rejection) on authentication endpoints when risk signals
+  such as elevated failure rates, suspicious user agents, or automated velocity appear.
 - **References:** NIST SP 800-53 Rev. 5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V2.4.1 — <https://asvs.owasp.org/>
 
@@ -228,7 +246,10 @@ All controls are read-only.
   3. Confirm that the throttling is enforced server-side.
 - **Expected Result:** IP-based throttling is configured for distributed attacks.
 - **Evidence:** The configuration and the test result.
-- **Remediation:** Configure IP-based throttling.
+- **Remediation:** Configure per-IP throttling in the WAF, reverse proxy, or API gateway
+  with allow/deny lists calibrated for shared NATs and CDNs (trusting forwarded IP headers
+  only from verified proxies), and combine with account-level limits to curb distributed
+  traffic.
 - **References:** NIST SP 800-53 Rev. 5, AC-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V2.4.1, V6.3.1 — <https://asvs.owasp.org/>
 
@@ -252,7 +273,10 @@ All controls are read-only.
   4. Confirm that it is monitored and alerted.
 - **Expected Result:** Distributed attack protection is implemented.
 - **Evidence:** The configuration and the monitoring.
-- **Remediation:** Implement distributed attack protection.
+- **Remediation:** Deploy multi-signal abuse defenses combining breached-credential
+  checks, device/client fingerprinting, ASN/velocity reputation, behavioral anomaly scoring,
+  and step-up MFA challenges so distributed credential stuffing and password spraying are
+  blocked without relying solely on source IP.
 - **References:** NIST SP 800-53 Rev. 5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V2.4.1, V6.3.1 — <https://asvs.owasp.org/>
 

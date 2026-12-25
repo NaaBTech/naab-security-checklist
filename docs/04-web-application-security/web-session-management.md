@@ -79,7 +79,9 @@ environment where the application supports one.
   4. Confirm that the identifier is not derived from user data.
 - **Expected Result:** Sessions are created securely.
 - **Evidence:** The source code.
-- **Remediation:** Generate session identifiers with a CSPRNG after authentication.
+- **Remediation:** Issue session tokens exclusively after server-side authentication
+  succeeds (avoiding anonymous authenticated-equivalent state), generated using the
+  platform CSPRNG (e.g., `secrets.token_urlsafe(32)`, `crypto.randomBytes(32)`).
 - **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V7.2.2, V7.2.4, V7.6.2 — <https://asvs.owasp.org/>
 
@@ -100,7 +102,9 @@ environment where the application supports one.
   4. Confirm that they have at least 128 bits of entropy.
 - **Expected Result:** Session identifiers have sufficient entropy.
 - **Evidence:** The session identifiers.
-- **Remediation:** Use a CSPRNG for session identifiers.
+- **Remediation:** Replace predictable, sequential, timestamp-based, or custom session
+  IDs with at least 128 bits (256 bits recommended) of cryptographic randomness from an
+  OS/framework CSPRNG, storing only opaque identifiers.
 - **References:** NIST SP 800-53 Rev. 5, IA-5 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V7.2.3 — <https://asvs.owasp.org/>
 
@@ -122,7 +126,9 @@ environment where the application supports one.
   4. Confirm that the old identifier is invalid.
 - **Expected Result:** Session identifier is regenerated on login.
 - **Evidence:** The test result.
-- **Remediation:** Regenerate the session identifier on authentication.
+- **Remediation:** Call the framework's session regeneration API immediately upon login,
+  MFA completion, and privilege elevation, deleting the pre-authentication session record
+  server-side so any attacker-seeded ID becomes invalid.
 - **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V7.2.4 — <https://asvs.owasp.org/>
 
@@ -211,7 +217,9 @@ environment where the application supports one.
   3. Confirm that session identifiers are passed only in cookies or headers.
 - **Expected Result:** Session identifiers are not in URLs.
 - **Evidence:** The URL review.
-- **Remediation:** Remove session identifiers from URLs.
+- **Remediation:** Disable URL-rewriting session tracking globally, transmit session IDs
+  strictly via `Secure; HttpOnly; SameSite` cookies (or `Authorization` headers), and set
+  `Referrer-Policy` to prevent leakage of any legacy tokens in URLs or logs.
 - **References:** NIST SP 800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V14.2.1 — <https://asvs.owasp.org/>
 
@@ -233,7 +241,9 @@ environment where the application supports one.
   4. Confirm that a failure blocks the build.
 - **Expected Result:** Session management is tested in the pipeline.
 - **Evidence:** The test suite and the pipeline configuration.
-- **Remediation:** Add session management tests to the pipeline.
+- **Remediation:** Add automated CI tests checking session entropy, cookie flags,
+  fixation regeneration on login, idle/absolute timeouts, logout revocation, and absence of
+  session IDs in URLs/logs, failing the build on any regression.
 - **References:** NIST SP 800-53 Rev. 5, SA-11 —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> (ASVS 5.0.0 defines session
   behaviours, not a session-testing requirement.)

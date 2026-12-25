@@ -75,7 +75,10 @@ All controls are read-only.
   4. Confirm that unsafe-inline and unsafe-eval are not used.
 - **Expected Result:** A CSP is configured and restrictive.
 - **Evidence:** The response headers.
-- **Remediation:** Configure a CSP.
+- **Remediation:** Deploy a strict, nonce- or hash-based `Content-Security-Policy`
+  header (starting in `Report-Only` mode to catch breakage before enforcing) disallowing
+  `'unsafe-inline'`, `'unsafe-eval'`, and wildcard script sources; include
+  `object-src 'none'`, `base-uri 'self'`, and `frame-ancestors`.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.4.3, V3.4.7 — <https://asvs.owasp.org/>
 
@@ -118,7 +121,9 @@ All controls are read-only.
   2. Confirm that X-Content-Type-Options: nosniff is present.
 - **Expected Result:** MIME sniffing is prevented.
 - **Evidence:** The response headers.
-- **Remediation:** Set X-Content-Type-Options: nosniff.
+- **Remediation:** Configure the reverse proxy or application framework to emit
+  `X-Content-Type-Options: nosniff` on every HTTP response alongside explicit, accurate
+  `Content-Type` headers, and add a CI header check to prevent regressions.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.4.4 — <https://asvs.owasp.org/>
 
@@ -139,7 +144,9 @@ All controls are read-only.
   3. Confirm that the value is strict-origin-when-cross-origin or stricter.
 - **Expected Result:** Referrer policy is configured.
 - **Evidence:** The response headers.
-- **Remediation:** Set the Referrer-Policy header.
+- **Remediation:** Emit `Referrer-Policy: strict-origin-when-cross-origin` (or
+  `no-referrer` for sensitive tokens/reset pages) globally from the edge or application
+  middleware so full URLs and query parameters are not leaked cross-origin.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.4.5 — <https://asvs.owasp.org/>
 
@@ -160,7 +167,10 @@ All controls are read-only.
   4. Confirm that other relevant headers are set.
 - **Expected Result:** Browser security headers are set.
 - **Evidence:** The response headers.
-- **Remediation:** Set the browser security headers.
+- **Remediation:** Configure HSTS (`Strict-Transport-Security: max-age=31536000;
+  includeSubDomains`), `X-Content-Type-Options: nosniff`, `Referrer-Policy`,
+  `Permissions-Policy`, and `COOP`/`CORP` headers at the edge/framework layer, and verify
+  them in automated integration tests.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.4.1, V3.4.4, V3.4.8 — <https://asvs.owasp.org/>
 
@@ -181,7 +191,9 @@ All controls are read-only.
   3. Confirm that the hash is correct.
 - **Expected Result:** Subresource integrity is used.
 - **Evidence:** The HTML source.
-- **Remediation:** Add integrity attributes.
+- **Remediation:** Pin SHA-384 (or SHA-256) `integrity` attributes and
+  `crossorigin="anonymous"` on all third-party scripts and stylesheets loaded from CDNs,
+  prefer self-hosting critical assets, and fail CI builds if external tags lack SRI hashes.
 - **References:** NIST SP 800-53 Rev. 5, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.6.1 — <https://asvs.owasp.org/>
 
@@ -201,7 +213,9 @@ All controls are read-only.
   3. Confirm that the policy is enforced.
 - **Expected Result:** Browser feature policy is configured.
 - **Evidence:** The response headers.
-- **Remediation:** Configure Permissions-Policy.
+- **Remediation:** Emit a restrictive `Permissions-Policy` header disabling unused
+  browser capabilities (for example, `camera=(), microphone=(), geolocation=(), payment=()`)
+  and explicitly allowlisting only origins that require specific APIs.
 - **References:** NIST SP 800-53 Rev. 5, CM-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
   (ASVS 5.0.0 has no Permissions-Policy requirement; least-privilege configuration
   is the governing principle.)

@@ -175,7 +175,10 @@ restarts a service.
      requires review.
 - **Expected Result:** The application's defaults are secure.
 - **Evidence:** The default configuration and the documentation.
-- **Remediation:** Change the defaults to secure values, and document the change.
+- **Remediation:** Flip optional features, debug endpoints, sample accounts, and
+  permissive CORS/sharing flags to disabled by default in base configuration and
+  infrastructure templates, require explicit opt-in grants for every permission, document
+  approved overrides, and verify defaults in CI deployment tests.
 - **References:** NIST SP 800-53 Rev. 5, CM-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
 ### WEB-ARCH-005 Components Are Isolated From One Another

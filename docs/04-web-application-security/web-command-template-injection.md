@@ -78,7 +78,9 @@ and in a test/staging environment where supported.
   3. Confirm that command execution is avoided where possible.
 - **Expected Result:** Command execution is avoided.
 - **Evidence:** The source code.
-- **Remediation:** Remove command execution or isolate it.
+- **Remediation:** Replace OS command invocations with native language or library APIs;
+  where unavoidable, isolate execution inside a minimal, unprivileged container/sandbox
+  with strict resource limits, read-only filesystem, and no egress network access.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.2.5, V1.3.2 — <https://asvs.owasp.org/>
 
@@ -99,7 +101,9 @@ and in a test/staging environment where supported.
   4. Test with command separators.
 - **Expected Result:** Input is validated for OS commands.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Add allowlist validation.
+- **Remediation:** Validate every dynamic command argument against a strict server-side
+  allowlist of exact values or constrained characters (never relying on blocklists alone),
+  and reject unexpected lengths, control characters, or path traversal sequences.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.2.5 — <https://asvs.owasp.org/>
 
@@ -120,7 +124,9 @@ and in a test/staging environment where supported.
   3. Confirm that safe APIs are used instead.
 - **Expected Result:** Safe APIs are used.
 - **Evidence:** The source code.
-- **Remediation:** Replace shell functions with safe APIs.
+- **Remediation:** Replace shell-invoking calls (`system()`, `shell=True`, `exec()`)
+  with parameterized process APIs passing explicit argument arrays (`execFile`,
+  `subprocess.run(..., shell=False)`) so input cannot be interpreted by a shell parser.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.2.5, V1.3.2, V1.3.3 — <https://asvs.owasp.org/>
 
@@ -173,7 +179,9 @@ and in a test/staging environment where supported.
   4. Confirm that the escape is prevented.
 - **Expected Result:** Template evaluation is sandboxed.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Sandbox template evaluation.
+- **Remediation:** Avoid compiling user-supplied template strings; if required, render
+  logic-less templates (such as Mustache) or strict sandboxes (e.g. Jinja2
+  `SandboxedEnvironment`) disabling filesystem, network, reflection, and unsafe globals.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.3.5, V1.3.7 — <https://asvs.owasp.org/>
 
@@ -195,7 +203,9 @@ and in a test/staging environment where supported.
   4. Confirm that the input is treated as data.
 - **Expected Result:** Expression language injection is prevented.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Prevent user input from being evaluated as an expression.
+- **Remediation:** Never pass untrusted input into `eval()`, SpEL, OGNL, MVEL, or
+  equivalent expression evaluators; treat user values strictly as typed data parameters
+  and replace dynamic rules with structured AST/allowlist operators.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.3.2, V1.3.7 — <https://asvs.owasp.org/>
 
@@ -216,7 +226,9 @@ and in a test/staging environment where supported.
   4. Confirm that the escape is prevented.
 - **Expected Result:** Expression evaluation is safe.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Sandbox expression evaluation.
+- **Remediation:** Restrict dynamic expression evaluation to an isolated, allowlist-based
+  evaluator with disabled reflection/type instantiation, bounded memory and CPU execution
+  timeouts, and no OS, file, or network access.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.3.2, V1.3.7 — <https://asvs.owasp.org/>
 
@@ -238,7 +250,9 @@ and in a test/staging environment where supported.
   4. Confirm that a failure blocks the build.
 - **Expected Result:** Injection is tested in the pipeline.
 - **Evidence:** The test suite and the pipeline configuration.
-- **Remediation:** Add injection tests to the pipeline.
+- **Remediation:** Add SAST rules flagging shell/template/expression sinks and automated
+  DAST/integration test cases with OS command, SSTI, and EL payloads in CI, configured to
+  block merges on confirmed findings.
 - **References:** NIST SP 800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.2.5, V1.3.7 — <https://asvs.owasp.org/>
 

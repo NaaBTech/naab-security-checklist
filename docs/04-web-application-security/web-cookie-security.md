@@ -72,7 +72,9 @@ All controls are read-only.
   3. Confirm that the attribute is set server-side.
 - **Expected Result:** All sensitive cookies have the Secure attribute.
 - **Evidence:** The Set-Cookie headers.
-- **Remediation:** Add the Secure attribute to all sensitive cookies.
+- **Remediation:** Set the `Secure` attribute on every session, auth, and sensitive
+  cookie globally in framework session settings and edge proxy rules so browsers never
+  transmit them over plaintext HTTP; assert the attribute in CI response checks.
 - **References:** NIST SP 800-53 Rev. 5, SC-8 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.3.1 — <https://asvs.owasp.org/>
 
@@ -92,7 +94,9 @@ All controls are read-only.
   3. Confirm that the attribute is set server-side.
 - **Expected Result:** All sensitive cookies have the HttpOnly attribute.
 - **Evidence:** The Set-Cookie headers.
-- **Remediation:** Add the HttpOnly attribute to all sensitive cookies.
+- **Remediation:** Set the `HttpOnly` attribute on all session and authentication cookies
+  so client-side JavaScript (`document.cookie`) cannot read or exfiltrate them during an
+  XSS condition, and keep CSRF tokens separate when script access is needed.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.3.4 — <https://asvs.owasp.org/>
 
@@ -113,7 +117,9 @@ All controls are read-only.
   3. Confirm that the value is Lax or Strict.
 - **Expected Result:** All sensitive cookies have SameSite set to Lax or Strict.
 - **Evidence:** The Set-Cookie headers.
-- **Remediation:** Add the SameSite attribute.
+- **Remediation:** Set `SameSite=Lax` (or `SameSite=Strict` for high-sensitivity apps
+  and admin portals) on session and auth cookies; only use `SameSite=None; Secure` for
+  documented cross-site flows paired with full CSRF token defenses.
 - **References:** NIST SP 800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.3.2 — <https://asvs.owasp.org/>
 
@@ -135,7 +141,9 @@ All controls are read-only.
   3. Confirm that they are the narrowest scope required.
 - **Expected Result:** Cookie scope is minimal.
 - **Evidence:** The Set-Cookie headers.
-- **Remediation:** Narrow the cookie scope.
+- **Remediation:** Omit the `Domain` attribute so cookies bind strictly to the issuing
+  host (avoiding broad parent-domain exposure across subdomains), and set `Path` to the
+  narrowest subpath required by the application.
 - **References:** NIST SP 800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
   (ASVS 5.0.0 has no Domain/Path scoping requirement; V3.3.3 governs the `__Host-`
   prefix, covered by WEB-COOKIE-006.)
@@ -183,7 +191,9 @@ All controls are read-only.
   3. Confirm that the prefix requirements are met.
 - **Expected Result:** Sensitive cookies use a prefix.
 - **Evidence:** The Set-Cookie headers.
-- **Remediation:** Add the `__Secure-` or `__Host-` prefix.
+- **Remediation:** Rename sensitive cookies with the `__Host-` prefix (requiring
+  `Secure`, `Path=/`, and no `Domain`) or `__Secure-` prefix when subdomain scoping is
+  strictly required, so browsers reject downgrade or cookie-tossing overrides.
 - **References:** NIST SP 800-53 Rev. 5, SC-23 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.3.1, V3.3.3 — <https://asvs.owasp.org/>
 
@@ -204,7 +214,9 @@ All controls are read-only.
   4. Confirm that the tampered cookie is rejected.
 - **Expected Result:** Cookie integrity is protected.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Protect cookie integrity.
+- **Remediation:** Keep sensitive state in opaque server-side sessions referenced by a
+  CSPRNG ID; if client-side cookie payloads are unavoidable, protect them with
+  authenticated encryption (AEAD) or HMAC-SHA256 using rotated server-side keys.
 - **References:** NIST SP 800-53 Rev. 5, SI-7 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V9.1.1, V11.3.3 — <https://asvs.owasp.org/>
 

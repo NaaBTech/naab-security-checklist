@@ -74,7 +74,9 @@ All controls are read-only. Active tests require authorisation.
   3. Confirm that encoding is applied at the point of output.
 - **Expected Result:** Output encoding is context-aware.
 - **Evidence:** The source code.
-- **Remediation:** Apply context-aware encoding.
+- **Remediation:** Apply strict context-specific encoding libraries matching the exact
+  sink (HTML body, HTML attribute, JS string, URL component, CSS) at render time; never
+  hand-roll string replacement filters or rely on input validation alone.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.1.2, V1.2.1 — <https://asvs.owasp.org/>
 
@@ -95,7 +97,9 @@ All controls are read-only. Active tests require authorisation.
   4. Confirm that the payload is not executed.
 - **Expected Result:** XSS is prevented.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Encode output and validate input.
+- **Remediation:** Combine strict server-side input validation, auto-escaping output
+  encoding, strict CSP (`nonce`/hash-based), and HTML sanitization (e.g. DOMPurify) where
+  rich HTML is explicitly permitted to block reflected, stored, and DOM-based XSS.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.1.2, V1.2.1, V3.2.2 — <https://asvs.owasp.org/>
 
@@ -118,7 +122,10 @@ All controls are read-only. Active tests require authorisation.
   4. Test with script payloads in the URL.
 - **Expected Result:** DOM-based XSS is prevented.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Encode untrusted data in client-side code.
+- **Remediation:** Replace dangerous DOM sinks (`innerHTML`, `outerHTML`,
+  `document.write`) with safe APIs (`textContent`, `createElement`); where HTML must be
+  rendered, sanitize untrusted data through a vetted library such as DOMPurify with
+  strict defaults.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V3.2.2, V3.2.3 — <https://asvs.owasp.org/>
 
@@ -138,7 +145,9 @@ All controls are read-only. Active tests require authorisation.
   3. Confirm that the encoding is applied consistently.
 - **Expected Result:** HTML injection is prevented.
 - **Evidence:** The test result.
-- **Remediation:** Encode HTML in user input.
+- **Remediation:** HTML-encode all untrusted values before embedding in markup and use
+  safe templating defaults; if rich markup is required, parse and sanitize against a
+  strict tag/attribute allowlist, stripping scripts, event handlers, and `javascript:` URLs.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.2.1, V1.3.1 — <https://asvs.owasp.org/>
 
@@ -159,7 +168,10 @@ All controls are read-only. Active tests require authorisation.
   3. Confirm that JSON is parsed with JSON.parse, not eval.
 - **Expected Result:** JavaScript context is secure.
 - **Evidence:** The source code.
-- **Remediation:** Remove eval and use safe parsing.
+- **Remediation:** Eliminate `eval()`, `new Function()`, and string arguments to
+  `setTimeout()`/`setInterval()`; serialize server data via safe JSON encoding (escaping
+  `<`, `>`, `&`, and line separators) and parse with `JSON.parse()` or safe framework
+  bindings.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.2.3 — <https://asvs.owasp.org/>
 
@@ -179,7 +191,9 @@ All controls are read-only. Active tests require authorisation.
   3. Confirm that disabling it requires an explicit action.
 - **Expected Result:** Template auto-escaping is enabled.
 - **Evidence:** The template configuration.
-- **Remediation:** Enable auto-escaping.
+- **Remediation:** Enable template-engine auto-escaping globally across all templates,
+  audit and minimize raw/unescaped escape hatches (`|safe`, `dangerouslySetInnerHTML`,
+  `v-html`), and lint templates in CI to block unreviewed overrides.
 - **References:** NIST SP 800-53 Rev. 5, SI-10 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.1.2, V1.3.7 — <https://asvs.owasp.org/>
 
@@ -199,7 +213,9 @@ All controls are read-only. Active tests require authorisation.
   3. Confirm that the verification is repeated.
 - **Expected Result:** Encoding is verified.
 - **Evidence:** The verification records.
-- **Remediation:** Add encoding verification.
+- **Remediation:** Enforce automated SAST rules for unsafe sinks, template-lint checks,
+  and targeted code review verifying encoding context matches the rendering sink; re-run
+  verification on every release touching view/template code.
 - **References:** NIST SP 800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.1.2, V1.2.1 — <https://asvs.owasp.org/>
 
@@ -219,7 +235,9 @@ All controls are read-only. Active tests require authorisation.
   4. Confirm that a failure blocks the build.
 - **Expected Result:** XSS is tested in the pipeline.
 - **Evidence:** The test suite and the pipeline configuration.
-- **Remediation:** Add XSS tests to the pipeline.
+- **Remediation:** Add automated CI XSS regression tests (unit/browser tests plus DAST
+  scanning covering reflected, stored, and DOM-based sinks across key contexts), and fail
+  builds on unescaped script execution findings.
 - **References:** NIST SP 800-53 Rev. 5, SA-11 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V1.1.2, V1.2.1 — <https://asvs.owasp.org/>
 

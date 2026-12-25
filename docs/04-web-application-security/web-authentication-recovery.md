@@ -76,7 +76,10 @@ All controls are read-only.
   5. Confirm that the token is generated with a CSPRNG.
 - **Expected Result:** Password reset uses a secure, single-use, time-limited token.
 - **Evidence:** The reset flow and the token.
-- **Remediation:** Implement secure password reset.
+- **Remediation:** Generate password-reset tokens with at least 128 bits of entropy from a
+  CSPRNG, store only a cryptographic hash server-side, enforce a short expiration window (such
+  as 15–60 minutes), bind the token to the requesting account, and deliver it exclusively
+  over a verified out-of-band channel with generic UI feedback.
 - **References:** NIST SP 800-63B-4, Section 4.2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V6.4.1, V6.4.3 — <https://asvs.owasp.org/>
 
@@ -96,7 +99,9 @@ All controls are read-only.
   3. Confirm that it is rejected.
 - **Expected Result:** Used tokens are invalidated.
 - **Evidence:** The test result.
-- **Remediation:** Invalidate tokens after use.
+- **Remediation:** Mark reset tokens consumed atomically inside the same database
+  transaction that updates the password (preventing race-condition reuse), invalidate all
+  other outstanding reset tokens for the account, and verify replay attempts return an error.
 - **References:** NIST SP 800-63B-4, Section 4.2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V6.4.1, V6.4.3 — <https://asvs.owasp.org/>
 
@@ -116,7 +121,9 @@ All controls are read-only.
   3. Confirm that the recovery channel is verified.
 - **Expected Result:** Recovery verifies identity through a registered channel.
 - **Evidence:** The recovery flow.
-- **Remediation:** Replace security questions with verified channels.
+- **Remediation:** Remove knowledge-based security questions and replace them with verified
+  recovery channels (confirmed email/SMS fallback with strong risk checks, pre-issued
+  single-use recovery codes, or identity-verified helpdesk workflows).
 - **References:** NIST SP 800-63B-4, Section 4.2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V6.4.2, V6.4.4 — <https://asvs.owasp.org/>
 
@@ -138,7 +145,10 @@ All controls are read-only.
   4. Confirm that they can be revoked.
 - **Expected Result:** Remember-me tokens are secure and revocable.
 - **Evidence:** The source code and the configuration.
-- **Remediation:** Secure the remember-me tokens.
+- **Remediation:** Generate remember-me tokens with a CSPRNG (separate from session IDs),
+  store only SHA-256/HMAC hashes server-side using a split selector/validator design, rotate
+  the validator on every use, set `Secure`, `HttpOnly`, and `SameSite` flags, and revoke
+  tokens if a reused validator signals theft.
 - **References:** NIST SP 800-63B-4, Section 5 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V7.2.2, V7.2.3 — <https://asvs.owasp.org/>
 
@@ -158,7 +168,9 @@ All controls are read-only.
   3. Confirm that the duration is documented.
 - **Expected Result:** Persistent login has a limited duration.
 - **Evidence:** The configuration and the documentation.
-- **Remediation:** Limit the persistent login duration.
+- **Remediation:** Enforce a documented maximum lifetime on persistent login tokens
+  (aligned with application risk rather than indefinite persistence), expire them server-side
+  regardless of cookie expiration, and require fresh authentication once elapsed.
 - **References:** NIST SP 800-63B-4, Section 5 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V7.3.1, V7.3.2 — <https://asvs.owasp.org/>
 
@@ -179,7 +191,9 @@ All controls are read-only.
   4. Confirm that re-authentication is enforced server-side.
 - **Expected Result:** Sensitive operations require re-authentication.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Require re-authentication for sensitive operations.
+- **Remediation:** Require fresh server-side re-authentication (and MFA where enabled)
+  before password changes, email/phone updates, MFA modifications, payment actions, and
+  account deletion, rejecting stale sessions that predate the configured re-auth window.
 - **References:** NIST SP 800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V7.5.1, V7.5.3 — <https://asvs.owasp.org/>
 
@@ -202,7 +216,9 @@ All controls are read-only.
   4. Test by performing the operation without step-up.
 - **Expected Result:** High-risk operations require step-up.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Require step-up for high-risk operations.
+- **Remediation:** Enforce server-side step-up checks that verify recent higher-assurance
+  authentication (`acr`/`amr` or session flag) directly inside each high-risk endpoint
+  handler before executing state changes; never rely on client-side prompts alone.
 - **References:** NIST SP 800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>; OWASP
   ASVS v5.0.0, V7.5.3 — <https://asvs.owasp.org/>
 
@@ -225,7 +241,9 @@ All controls are read-only.
   4. Confirm that existing sessions are invalidated.
 - **Expected Result:** Sessions are invalidated after authentication changes.
 - **Evidence:** The test result.
-- **Remediation:** Invalidate sessions after authentication changes.
+- **Remediation:** Rotate the current session identifier and revoke all other active
+  sessions, API tokens, and remember-me grants whenever a password changes, MFA is enrolled
+  or reset, or account email changes; notify the user on the previously verified channel.
 - **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
   ASVS v5.0.0, V7.2.4, V7.4.3 — <https://asvs.owasp.org/>
 
@@ -247,7 +265,10 @@ All controls are read-only.
   4. Confirm that the log is forwarded to the central store.
 - **Expected Result:** Recovery events are logged.
 - **Evidence:** The log entries.
-- **Remediation:** Add recovery event logging.
+- **Remediation:** Emit structured, tamper-evident audit logs for every password reset,
+  account recovery, MFA reset, and recovery-code use containing user ID, channel, source IP,
+  timestamp, and outcome (never logging plaintext tokens or codes), and forward them to the
+  central SIEM.
 - **References:** OWASP ASVS v5.0.0, V16.1.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AU-2 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 

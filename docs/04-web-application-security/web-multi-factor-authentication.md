@@ -73,7 +73,9 @@ All controls are read-only.
   4. Confirm that the MFA option is not hidden or hard to find.
 - **Expected Result:** MFA is available to all users.
 - **Evidence:** The registration flow and the account settings.
-- **Remediation:** Add MFA to registration and account settings.
+- **Remediation:** Enable standards-based MFA enrollment (TOTP RFC 6238 and/or
+  WebAuthn/FIDO2 passkeys) during account onboarding and in account security settings,
+  with clear enrollment prompts and hashed recovery codes.
 - **References:** OWASP ASVS v5.0.0, V6.3.3 — <https://asvs.owasp.org/>; NIST SP
   800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
@@ -97,7 +99,9 @@ All controls are read-only.
   4. Test by performing the operation without MFA.
 - **Expected Result:** Sensitive operations require MFA.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Require MFA for sensitive operations.
+- **Remediation:** Gate password changes, email updates, payout/payment actions, API-key
+  creation, and administrative operations behind server-side MFA verification (prompting
+  enrollment first if the user has not yet enabled MFA).
 - **References:** OWASP ASVS v5.0.0, V6.3.3 — <https://asvs.owasp.org/>; NIST SP
   800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
@@ -118,7 +122,9 @@ All controls are read-only.
   3. Confirm that the factor is bound to the origin.
 - **Expected Result:** A phishing-resistant factor is supported and recommended.
 - **Evidence:** The MFA configuration and the user interface.
-- **Remediation:** Add a phishing-resistant factor.
+- **Remediation:** Implement WebAuthn/FIDO2 passkey or security-key authentication
+  bound to the exact origin/RP ID as a supported primary or second factor, promote it over
+  SMS/voice OTP, and require it for privileged accounts.
 - **References:** OWASP ASVS v5.0.0, V6.3.3 (Level 3 hardware-based phishing-resistant
   factor) — <https://asvs.owasp.org/>; NIST SP
   800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
@@ -141,7 +147,9 @@ All controls are read-only.
   4. Confirm that all attempts are rejected.
 - **Expected Result:** MFA cannot be bypassed.
 - **Evidence:** The test result.
-- **Remediation:** Fix the MFA bypass.
+- **Remediation:** Enforce MFA completion in server-side session state before issuing
+  an authenticated session token, rate-limit OTP attempts, prevent code replay by marking
+  used codes/time-steps consumed, and add automated bypass regression tests.
 - **References:** OWASP ASVS v5.0.0, V6.5.4 — <https://asvs.owasp.org/>; NIST SP
   800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
@@ -164,7 +172,9 @@ All controls are read-only.
   4. Confirm that the recovery is monitored.
 - **Expected Result:** MFA recovery is secure and logged.
 - **Evidence:** The recovery process and the log entries.
-- **Remediation:** Secure the MFA recovery process.
+- **Remediation:** Issue high-entropy, single-use, hashed backup codes during enrollment
+  plus verified out-of-band recovery flows with identity proofing; revoke existing factors
+  and sessions on recovery, notify the user, and log all recovery events to the SIEM.
 - **References:** OWASP ASVS v5.0.0, V6.5.5 — <https://asvs.owasp.org/>; NIST SP
   800-63B-4, Section 3 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
@@ -185,7 +195,9 @@ All controls are read-only.
   4. Confirm that it is rejected.
 - **Expected Result:** MFA enrollment requires re-authentication.
 - **Evidence:** The enrollment flow and the test result.
-- **Remediation:** Require re-authentication for MFA enrollment.
+- **Remediation:** Require fresh re-authentication (and existing MFA challenge when
+  already enrolled) before adding, replacing, or removing any MFA factor; send an
+  immediate out-of-band notification on factor changes.
 - **References:** OWASP ASVS v5.0.0, V6.5.6 — <https://asvs.owasp.org/>; NIST SP
   800-63B-4, Section 3 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>
 
@@ -206,7 +218,9 @@ All controls are read-only.
   4. Test by performing the operation without step-up.
 - **Expected Result:** Sensitive operations require MFA step-up.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Require MFA step-up for sensitive operations.
+- **Remediation:** Validate a recent server-side MFA assurance timestamp (`amr`/`acr`)
+  directly inside high-risk endpoint handlers, prompting a fresh MFA challenge when older
+  than the risk-policy window even inside an active session.
 - **References:** OWASP ASVS v5.0.0, V8.1.4 (documented contextual authentication
   decisions) — <https://asvs.owasp.org/>; NIST SP
   800-63B-4, Section 2 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>

@@ -81,7 +81,9 @@ environment where the application supports one.
   4. Test by attempting cross-tenant access.
 - **Expected Result:** Authorization decisions are tenant-aware.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Add tenant context to authorization decisions.
+- **Remediation:** Bind the verified `tenant_id` (derived strictly from server-side
+  session/JWT claims, never client parameters) into every authorization evaluation,
+  rejecting any request missing tenant context before policy checks execute.
 - **References:** OWASP ASVS v5.0.0, V8.1.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -102,7 +104,9 @@ environment where the application supports one.
   4. Repeat for read, write, and delete operations.
 - **Expected Result:** Cross-tenant access is denied.
 - **Evidence:** The test result.
-- **Remediation:** Add tenant isolation to every data access.
+- **Remediation:** Enforce tenant isolation at both the application authorization layer
+  and the data store (scoped repositories, PostgreSQL RLS, or separate schemas/keys), and
+  run automated cross-tenant negative tests for every resource endpoint.
 - **References:** OWASP ASVS v5.0.0, V8.4.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -123,7 +127,9 @@ environment where the application supports one.
   4. Test by attempting to access another tenant's data.
 - **Expected Result:** Queries are tenant-scoped.
 - **Evidence:** The source code and the test result.
-- **Remediation:** Move tenant scoping into the data access layer.
+- **Remediation:** Refactor raw data-access calls to go through tenant-aware repository
+  helpers or ORM global query scopes (plus database Row-Level Security) so every query,
+  cache key, and bulk job automatically enforces `tenant_id`.
 - **References:** OWASP ASVS v5.0.0, V8.4.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -145,7 +151,9 @@ environment where the application supports one.
   4. Confirm that the denial is enforced server-side.
 - **Expected Result:** Privilege escalation is prevented.
 - **Evidence:** The test result.
-- **Remediation:** Fix the privilege escalation.
+- **Remediation:** Enforce server-side RBAC/ABAC checks on every privileged and
+  cross-tenant endpoint, remove client-trusted privilege/tenant parameters, run automated
+  escalation regression tests, and audit all admin/impersonation paths.
 - **References:** OWASP ASVS v5.0.0, V8.2.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -165,7 +173,9 @@ environment where the application supports one.
   3. Confirm that all attempts are rejected.
 - **Expected Result:** Role escalation is prevented.
 - **Evidence:** The test result.
-- **Remediation:** Enforce server-side role assignment.
+- **Remediation:** Strip `role`, `permissions`, and `is_admin` from user-editable DTOs,
+  perform role assignments solely through authorized admin endpoints with server-side
+  allowlists and hierarchy checks, and log every role change to the audit trail.
 - **References:** OWASP ASVS v5.0.0, V8.2.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -187,7 +197,9 @@ environment where the application supports one.
   3. Confirm that the separation is enforced server-side.
 - **Expected Result:** Administrative privilege is separated.
 - **Evidence:** The account configuration and the source code.
-- **Remediation:** Separate administrative accounts.
+- **Remediation:** Provision dedicated, phishing-resistant MFA-protected administrator
+  accounts separate from standard user accounts, enforce just-in-time elevation where
+  supported, and disallow routine browsing/email on privileged identities.
 - **References:** OWASP ASVS v5.0.0, V8.4.2 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -208,7 +220,9 @@ environment where the application supports one.
   4. Confirm that the review is recorded.
 - **Expected Result:** Least privilege is enforced.
 - **Evidence:** The permission review records.
-- **Remediation:** Reduce permissions to the minimum.
+- **Remediation:** Audit user roles and service-account IAM policies against actual
+  required actions, revoke unused/wildcard permissions, bind service accounts to narrow
+  tenant/resource scopes, and schedule periodic access reviews.
 - **References:** OWASP ASVS v5.0.0, V8.2.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, AC-6 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
@@ -230,7 +244,9 @@ environment where the application supports one.
   4. Review the alert records.
 - **Expected Result:** Authorization is monitored with alerts.
 - **Evidence:** The monitoring configuration and the alert records.
-- **Remediation:** Add authorization monitoring.
+- **Remediation:** Forward tenant authorization denials, role changes, cross-tenant
+  access attempts, and impersonation events to the SIEM with correlation IDs, alerting on
+  repeated denials, privilege spikes, or anomalous tenant-switching patterns.
 - **References:** OWASP ASVS v5.0.0, V16.2.1 — <https://asvs.owasp.org/>; NIST SP
   800-53 Rev. 5, SI-4 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>
 
