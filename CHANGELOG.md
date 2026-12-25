@@ -12,6 +12,15 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Changed
 
+- **Public repository activation, `NaaBTech/.github` sync & CodeQL remediation:** Switched
+  repository visibility to `public` (`0.10.0-draft`) with GitHub Pages live at
+  `https://naabtech.github.io/naab-security-checklist/`, secret scanning + push protection enabled,
+  Code Scanning default setup disabled in favor of `.github/workflows/codeql.yml`, and
+  `NaaBTech/.github` reusable workflow pin updated to `dbc9c068`; merged Dependabot PRs #11–#13;
+  and resolved 13 CodeQL alerts across `scripts/` and `tests/` (high URL substring checks, regex
+  anchors, unused loop/local variables, unused/repeated imports, `BaseException` catch, and empty
+  `except` comment).
+
 - **Pre-review verification, URL remediation & OWASP/SSDF mapping expansion:** Ran live HTTP
   reachability checks across all 255 registered sources (updating `SRC-NIST-AI-600-1` to lowercase
   `/ai/`, `SRC-NIST-IR8062` to NVLPubs PDF, `SRC-VENDOR-ANDROID-SEC` to `/security`, and

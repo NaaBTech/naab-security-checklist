@@ -315,8 +315,6 @@ def registered_urls(sources: list[SourceRecord]) -> set[str]:
 
 def _urls_in(text: str) -> set[str]:
     """Extract absolute HTTP(S) URLs from a free-text field."""
-    import re
-
     found = re.findall(r"https?://[^\s<>)\]\"']+", text or "", re.IGNORECASE)
     # Sentence punctuation glued to the end of a URL in prose ("see
     # https://example.org/spec.") is not part of the URL.

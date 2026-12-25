@@ -80,13 +80,13 @@ def _yaml_quote(value: str) -> str:
 #: under both YAML 1.1 resolvers — PyYAML — and YAML 1.2: hex/octal ints,
 #: underscore-grouped numbers, .inf/.nan, y/n booleans, timestamps).
 _YAML_NON_STRING_RE = re.compile(
-    r"^(?:true|false|null|~|yes|no|on|off|y|n)$"
-    r"|^-?(?:0|[1-9][0-9_]*)(?:\.[0-9_]*)?(?:[eE][+-]?[0-9]+)?$"
-    r"|^0x[0-9a-fA-F_]+$"
-    r"|^0o[0-7_]+$"
-    r"|^[+-]?\.(?:inf|Inf|INF)$"
-    r"|^\.(?:nan|NaN|NAN)$"
-    r"|^\d{4}-\d{2}-\d{2}(?:[Tt ]\d{2}:\d{2}.*)?$",
+    r"(?:true|false|null|~|yes|no|on|off|y|n)"
+    r"|-?(?:0|[1-9][0-9_]*)(?:\.[0-9_]*)?(?:[eE][+-]?[0-9]+)?"
+    r"|0x[0-9a-fA-F_]+"
+    r"|0o[0-7_]+"
+    r"|[+-]?\.(?:inf|Inf|INF)"
+    r"|\.(?:nan|NaN|NAN)"
+    r"|\d{4}-\d{2}-\d{2}(?:[Tt ]\d{2}:\d{2}.*)?",
     re.IGNORECASE,
 )
 
@@ -107,7 +107,7 @@ def _yaml_title(value: str) -> str:
         or " #" in value
         or any(ord(char) < 0x20 or ord(char) == 0x7F for char in value)
         or value[0] in ("-", "?", "[", "]", "{", "}", "#", "&", "*", "!", "|", ">", "'", '"', "%", "@", "`")
-        or _YAML_NON_STRING_RE.match(value.strip()) is not None
+        or _YAML_NON_STRING_RE.fullmatch(value.strip()) is not None
     )
     return _yaml_quote(value) if needs_quote else value
 

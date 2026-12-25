@@ -669,13 +669,15 @@ def build_sources_markdown(root: Path) -> int:
         fd, temporary = tempfile.mkstemp(
             dir=str(target.parent), prefix=".source-registry-", suffix=".tmp"
         )
+        committed = False
         try:
             with open(fd, "w", encoding="utf-8", newline="\n") as handle:
                 handle.write(content)
             Path(temporary).replace(target)
-        except BaseException:
-            Path(temporary).unlink(missing_ok=True)
-            raise
+            committed = True
+        finally:
+            if not committed:
+                Path(temporary).unlink(missing_ok=True)
     except OSError as error:
         print(f"error: cannot write {target}: {error}", file=sys.stderr)
         return 1

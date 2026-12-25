@@ -38,7 +38,6 @@ if str(SCRIPT_DIR) not in sys.path:
 
 from naabcheck.checks import (  # noqa: E402
     _is_external,
-    _rel,
     _resolve_link,
     clear_link_caches,
 )

@@ -5,7 +5,8 @@
 - **Branch:** `main`
 - **Last updated:** 2026-12-25
 - **Working tree:** All 20 security domains (`01`–`20`), 13 composite profiles,
-  10 technology profiles, and 9 standards mapping files authored (private pre-release `0.10.0-draft`)
+  10 technology profiles, and 9 standards mapping files authored (public pre-release `0.10.0-draft`,
+  GitHub Pages live at `https://naabtech.github.io/naab-security-checklist/`)
 
 ## Domain Completion
 
@@ -35,8 +36,8 @@
 | **Total** | | **304** | **23** | **327** | **2165** |
 
 All authored domains and profiles are at `Draft / Authoring Complete`. None are `Published`.
-Independent technical review is required before publication, and the repository remains
-private (`0.10.0-draft`) until independent technical reviews conclude.
+Independent technical review is required before publication, and all checklists remain
+`Draft / Authoring Complete` (no `v1.0.0` release tag) until independent technical reviews conclude.
 
 ## Registry
 
@@ -71,7 +72,8 @@ private (`0.10.0-draft`) until independent technical reviews conclude.
 - Direct Python dependencies are exact-pinned in `requirements-dev.txt`, but transitives
   resolve fresh at install time (no hashed lockfile yet); the scheduled `pip-audit` job in
   the Security workflow is the detection gate for known-vulnerable transitives.
-- Repository stays private (`0.10.0-draft`) until independent technical reviews complete.
+- Repository is public at pre-release `0.10.0-draft` (GitHub Pages live, CI/CodeQL/Scorecard active),
+  but no `v1.0.0` release tag is cut until independent technical reviews complete.
   Commit authorship is mixed: earlier bootstrap commits retain `.invalid`
   metadata, while recent commits use the maintainer's personal name and email. Before any
   public push, decide the publication identity deliberately (for example a project or

@@ -85,8 +85,8 @@ profile controls = `119`) include their technology profile controls in the domai
 | CIS Benchmarks mapping (`cis-benchmarks.csv`) | Maintainer w/ CIS access | Pending | Member-gated; benchmark name + verification date only. |
 | Non-stable source refresh (`SP 800-52`, `AI RMF`, `SP 800-63`) | Domain reviewers | Tracking | All `under-review` citations labeled; `SP 800-160` updated to final Vol. 1 Rev. 1 (`stable`). |
 | Git commit identity decision | Repo maintainer | Pending | Decide policy before public release / tags (see `GITHUB-PUBLICATION.md`). |
-| GitHub Pages & GHAS configuration | Repo maintainer | Pending | Enable Pages (source: GitHub Actions) and verify CodeQL/GHAS policy. |
-| Repository visibility & `v1.0.0` release | Repo maintainer | Held (private) | Keep private at `0.10.0-draft` until target reviews complete. |
+| GitHub Pages & GHAS configuration | Repo maintainer | Complete | Pages live (`workflow` mode), secret scanning + push protection enabled, CodeQL custom workflow active (`default-setup` disabled). |
+| Repository visibility & `v1.0.0` release | Repo maintainer | Public (`0.10.0-draft`) | Visibility set to `public` (Pages + CI/CodeQL/Scorecard live); `v1.0.0` tag held until target reviews complete. |
 
 ## Automated Pre-Review Verification Snapshot (2026-12-25)
 

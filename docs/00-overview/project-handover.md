@@ -135,6 +135,11 @@ promoted a checklist. Full commit bodies are available via `git show <hash>`.
 | `ebefb64` | fix(content): expand 147 thin remediations in Domains 03-04 into actionable guidance |
 | `2516b28` | feat(mappings): expand NIST CSF 2.0 and SP 800-53 Rev. 5 across all 20 domains |
 | `092f0d3` | fix(domain-04): expand 63 thin Evidence/Expected Result fields and WEB-BOUNDARY-004 |
+| `2b5df3d` | fix(refs,mappings): fix 404 URLs, expand OWASP/SSDF mappings (808 rows), update review tracker |
+| `bf1528d` | Merge pull request #11 from NaaBTech/dependabot/pip/pyyaml-6.0.5 |
+| `3476b76` | Merge pull request #12 from NaaBTech/dependabot/github_actions/github-actions-ea78d7b159 |
+| `0cb1311` | Merge pull request #13 from NaaBTech/dependabot/github_actions/codeql-actions-dceba9cf0f |
+| `f6b8577` | chore(ci): bump NaaBTech/.github reusable workflows pin to dbc9c068 |
 
 ## D. Architecture and Key Decisions
 
@@ -181,8 +186,8 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
    email (`git config user.email`). Decide the publication identity deliberately before any
    public push (see `GITHUB-PUBLICATION.md`); history rewriting is destructive and needs an
    explicit maintainer decision.
-4. Repository remains private (`0.10.0-draft`) until all domains are complete and independent
-   technical reviews promote checklists to `Published`.
+4. Repository is public at pre-release `0.10.0-draft` (GitHub Pages live); no `v1.0.0` release
+   tag is cut until independent technical reviews promote checklists to `Published`.
 
 ## G. Next Development Steps
 

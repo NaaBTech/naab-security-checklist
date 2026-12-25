@@ -40,7 +40,6 @@ from naabcheck.checks import (  # noqa: E402
     check_source_registry,
 )
 from naabcheck.model import (  # noqa: E402
-    PUBLISHED_CHECKLIST_STATUSES,
     REVIEW_STATE_CONTROL_STATUS,
     Report,
 )
@@ -135,7 +134,7 @@ class TestParser:
         )
         targets = [target for target, _ in doc.links]
         assert "https://example.com/docs" in targets
-        assert any(url.startswith("https://example.org") for url, _ in doc.bare_urls)
+        assert any(url == "https://example.org/x" for url, _ in doc.bare_urls)
 
     def test_ignores_links_inside_code_blocks(self, tmp_path: Path) -> None:
         doc = parse(
@@ -3596,7 +3595,10 @@ class TestRound2Hardening:
         control = doc.controls[0]
         references = control.field("References")
         assert references is not None
-        assert any("example.org" in line for line in references.continuation_lines)
+        assert any(
+            line.strip() == "- https://example.org/spec"
+            for line in references.continuation_lines
+        )
 
     def test_duplicate_metadata_is_flagged(self, tmp_path: Path) -> None:
         doc = parse(

@@ -35,7 +35,6 @@ from .model import (
     ASVS_VERSION,
     BAD_FILENAME_RE,
     BRACKET_SLOT_RE,
-    CHECKLIST_ID_RE,
     CHECKLIST_METADATA_KEYS,
     CHECKLIST_SECTIONS,
     CHECKLIST_STATUS_REVIEW_STATES,
@@ -57,7 +56,6 @@ from .model import (
 from .parser import (
     blank_html_comments_lines,
     blank_inline_code,
-    github_anchor,
     match_fence_open,
 )
 from .registry import (
@@ -95,6 +93,8 @@ def _rel_any(root: Path, path: Path) -> str:
         try:
             relative = _rel(root.resolve(), path)
         except (OSError, RuntimeError):
+            # Resolution can fail on restricted or vanished paths; keep the
+            # original POSIX path returned by ``_rel(root, path)``.
             pass
     return relative
 

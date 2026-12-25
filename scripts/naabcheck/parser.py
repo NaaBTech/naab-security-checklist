@@ -200,7 +200,6 @@ def _blank_line_stateful(line: str, open_run: int) -> tuple[str, int]:
                     break
             if match is None:
                 out.append(" " * (length - index))
-                index = length
                 break
             end = index + match.end()
             out.append(" " * (end - index))
@@ -470,7 +469,7 @@ def _parse_links(doc: Document, lines: list[str], start: int = 0) -> None:
                 target = target[1:-1]
             doc.links.append((target, link_line_no))
 
-        for _match in _EMPTY_INLINE_LINK_RE.finditer(blanked):
+        for _ in _EMPTY_INLINE_LINK_RE.finditer(blanked):
             doc.links.append(("", link_line_no))
 
         for match in HTML_LINK_RE.finditer(blanked):
