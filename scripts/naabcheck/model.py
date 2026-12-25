@@ -523,7 +523,7 @@ class Document:
         """Return the GitHub-style heading anchors present in this document."""
         if self.anchors_cache is not None:
             return set(self.anchors_cache)
-        from .parser import github_anchor
+        from .anchors import github_anchor
 
         seen: set[str] = set()
         self.anchors_cache = {
@@ -541,7 +541,7 @@ class Document:
         """Return the MkDocs-rendered heading anchors in this document."""
         if self.mkdocs_anchors_cache is not None:
             return set(self.mkdocs_anchors_cache)
-        from .parser import mkdocs_anchor
+        from .anchors import mkdocs_anchor
 
         seen: set[str] = set()
         self.mkdocs_anchors_cache = {

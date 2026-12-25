@@ -68,7 +68,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install pip-audit
-        run: python -m pip install "pip-audit==2.10.1"
+        run: python -m pip install --require-hashes -r requirements-audit.lock
 
       - name: Audit Python dependencies
         run: pip-audit -r requirements-dev.txt

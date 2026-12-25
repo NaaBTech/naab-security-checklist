@@ -44,7 +44,7 @@ jobs:
 
       - name: Install development dependencies
         run: |
-          python -m pip install -r requirements-dev.txt
+          python -m pip install --require-hashes -r requirements-dev.lock
 
       - name: Run strict checklist validation
         run: python scripts/validate-checklists.py --strict
@@ -83,7 +83,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          python -m pip install -r requirements-dev.txt
+          python -m pip install --require-hashes -r requirements-dev.lock
 
       - name: Validate the workflow files
         run: python scripts/check-workflows.py
