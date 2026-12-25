@@ -131,6 +131,8 @@ promoted a checklist. Full commit bodies are available via `git show <hash>`.
 | `0e6b320` | feat(domain-19): author Physical Security checklists, mappings, and sync docs |
 | `47ede36` | feat(domain-20): author AI Security checklists, LLM Top 10 mapping, and sync docs |
 | `d67298f` | feat(domain-01): author GRC checklists (all 20 domains complete) and sync docs |
+| `b409954` | docs(audit): sync 20/20 profile refs, SP 800-52 labels, handover, and review tracker |
+| `ebefb64` | fix(content): expand 147 thin remediations in Domains 03-04 into actionable guidance |
 
 ## D. Architecture and Key Decisions
 
@@ -160,7 +162,7 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 - Total registered identifiers: 2165
 - Retired identifiers: 0
 - References: 255
-- Mapping rows: 657 across 9 CSV files (`owasp-asvs.csv`, `owasp-top10.csv`, `owasp-api-top10.csv`,
+- Mapping rows: 746 across 9 CSV files (`owasp-asvs.csv`, `owasp-top10.csv`, `owasp-api-top10.csv`,
   `owasp-wstg.csv`, `owasp-masvs.csv`, `owasp-llm-top10.csv`, `nist-csf.csv`, `nist-sp-800-53.csv`,
   `nist-ssdf.csv`)
 - Automated tests: 244

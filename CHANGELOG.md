@@ -10,6 +10,18 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ## [Unreleased]
 
+### Changed
+
+- **Quality hardening & 20-domain NIST mapping expansion:** Removed stale `planned` prose across
+  13 environment profiles and `docs/profiles/index.md`; added `(under review)` labels to all
+  `NIST SP 800-52 Rev. 2` citations across 16 earlier checklists/profiles; created
+  `docs/00-overview/technical-review-tracker.md` for independent human technical review; aligned
+  `THIRD_PARTY_NOTICES.md` with `source-registry.csv`; expanded 147 thin remediations across
+  Domains `03` and `04` into actionable engineering steps; and added 89 verified traceability rows
+  (`+44` to `nist-csf.csv` → `198`, `+45` to `nist-sp-800-53.csv` → `247`; `746` total across 9
+  CSVs) so both NIST mappings cover all 20 security domains (`01`–`20`), including Domain `05`
+  (`API`).
+
 ### Added
 
 - **Domain 01 — Governance, Risk & Compliance (`Draft / Authoring Complete` — 20/20 domains

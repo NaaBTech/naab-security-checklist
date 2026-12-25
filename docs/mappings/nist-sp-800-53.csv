@@ -201,3 +201,48 @@ GRC-COMP-005,NIST SP 800-53 Security and Privacy Controls,CA-5,5.2.0,Direct,Both
 GRC-BCM-006,NIST SP 800-53 Security and Privacy Controls,CP-4,5.2.0,Direct,Both require testing contingency and business continuity plans periodically and incorporating lessons learned into plan revisions.
 GRC-ROLE-001,NIST SP 800-53 Security and Privacy Controls,PM-2,5.2.0,Direct,Both require designating a qualified senior information security officer with program authority and accountability.
 GRC-ROLE-003,NIST SP 800-53 Security and Privacy Controls,AC-5,5.2.0,Direct,Both require defining and enforcing separation of duties across incompatible operational; approval; and audit functions.
+API-AUTH-002,NIST SP 800-53 Security and Privacy Controls,SC-8,5.2.0,Direct,Both protect credential transmission confidentiality and integrity across network links.
+API-AUTH-003,NIST SP 800-53 Security and Privacy Controls,IA-2,5.2.0,Partial,IA-2 covers authentication generally; this control mandates mTLS for privileged system integrations.
+API-AUTH-006,NIST SP 800-53 Security and Privacy Controls,IA-5,5.2.0,Partial,IA-5 governs authenticator management; this control centralizes token signature and revocation checks.
+API-AUTH-007,NIST SP 800-53 Security and Privacy Controls,IA-2,5.2.0,Partial,IA-2 requires strong authentication; this control enforces step-up verification for high-impact API actions.
+API-AUTH-008,NIST SP 800-53 Security and Privacy Controls,AU-2,5.2.0,Direct,Both define and capture authentication telemetry as auditable security events.
+API-AUTH-008,NIST SP 800-53 Security and Privacy Controls,AU-3,5.2.0,Direct,Both specify structured content elements required inside authentication audit records.
+API-AUTHZ-001,NIST SP 800-53 Security and Privacy Controls,AC-3,5.2.0,Direct,"Both enforce fail-closed, default-deny access enforcement."
+API-GRPC-001,NIST SP 800-53 Security and Privacy Controls,SC-8,5.2.0,Direct,Both mandate TLS/mTLS protection for data in transit across gRPC services.
+API-INVENTORY-001,NIST SP 800-53 Security and Privacy Controls,CM-8,5.2.0,Direct,"Both maintain an authoritative, machine-readable inventory of system API components."
+API-KEYS-001,NIST SP 800-53 Security and Privacy Controls,IA-5,5.2.0,Partial,IA-5 governs authenticator strength; this control mandates high-entropy cryptographic API key generation.
+LNX-FS-001,NIST SP 800-53 Security and Privacy Controls,AC-3,5.2.0,Direct,Both enforce restrictive access permissions on sensitive host files.
+LNX-FS-005,NIST SP 800-53 Security and Privacy Controls,CM-6,5.2.0,Direct,Both establish secure configuration settings such as restrictive default umask values.
+SRV-BACKUP-001,NIST SP 800-53 Security and Privacy Controls,SC-28,5.2.0,Direct,Both require cryptographic protection of server backup data at rest.
+SRV-BACKUP-003,NIST SP 800-53 Security and Privacy Controls,CP-4,5.2.0,Direct,Both validate backup recoverability through documented restore testing.
+WND-AD-001,NIST SP 800-53 Security and Privacy Controls,AC-6,5.2.0,Partial,AC-6 mandates least privilege; this control hardens Active Directory domain controller surfaces.
+WND-AD-006,NIST SP 800-53 Security and Privacy Controls,SC-8,5.2.0,Direct,Both enforce LDAP signing and channel binding to protect directory traffic.
+WEB-ARCH-004,NIST SP 800-53 Security and Privacy Controls,CM-6,5.2.0,Direct,Both mandate secure-by-default configuration settings throughout the application.
+WEB-ARCH-005,NIST SP 800-53 Security and Privacy Controls,SC-7,5.2.0,Partial,SC-7 enforces boundary protection; this control isolates web application components.
+WEB-APPMON-001,NIST SP 800-53 Security and Privacy Controls,SI-4,5.2.0,Direct,Both implement continuous monitoring to detect attacks and anomalous behavior.
+WEB-AUTH-004,NIST SP 800-53 Security and Privacy Controls,AU-2,5.2.0,Direct,"Both specify logging of authentication success, failure, and lockout events."
+DB-ACCESS-001,NIST SP 800-53 Security and Privacy Controls,IA-2,5.2.0,Partial,IA-2 governs account authentication; this control locks down and renames default DB accounts.
+DB-ACCESS-004,NIST SP 800-53 Security and Privacy Controls,AC-6,5.2.0,Direct,Both mandate least-privilege object-level database grants.
+DB-AUDIT-001,NIST SP 800-53 Security and Privacy Controls,AU-2,5.2.0,Direct,Both enable native auditing covering security-relevant database events.
+DB-AUDIT-002,NIST SP 800-53 Security and Privacy Controls,AU-3,5.2.0,Direct,Both mandate complete structured content in database authentication audit logs.
+CLD-AWS-001,NIST SP 800-53 Security and Privacy Controls,AC-2,5.2.0,Partial,AC-2 governs account lifecycle; this control manages AWS Organization multi-account governance.
+CLD-AWS-002,NIST SP 800-53 Security and Privacy Controls,AC-6,5.2.0,Direct,Both enforce least-privilege IAM permissions and permission boundaries.
+CLD-AWS-004,NIST SP 800-53 Security and Privacy Controls,SI-4,5.2.0,Direct,Both centralize continuous threat detection and monitoring across cloud accounts.
+CLD-AWS-006,NIST SP 800-53 Security and Privacy Controls,SC-28,5.2.0,Direct,Both require encryption of data at rest using customer-managed KMS keys.
+CTR-ADMISSION-001,NIST SP 800-53 Security and Privacy Controls,CM-6,5.2.0,Partial,CM-6 enforces configuration settings; this control deploys Kubernetes admission policies and bindings.
+CTR-ADMISSION-003,NIST SP 800-53 Security and Privacy Controls,SC-8,5.2.0,Direct,Both enforce mTLS protection and CA verification for webhook communications.
+CTR-ADMISSION-006,NIST SP 800-53 Security and Privacy Controls,AU-2,5.2.0,Direct,Both require recording admission controller allow and deny decisions.
+CTR-IMAGE-001,NIST SP 800-53 Security and Privacy Controls,CM-7,5.2.0,Direct,Both minimize software components and attack surface via distroless base images.
+DEV-ARTIFACT-001,NIST SP 800-53 Security and Privacy Controls,SI-7,5.2.0,Direct,Both protect software and artifact integrity using immutable repository storage.
+DEV-ARTIFACT-002,NIST SP 800-53 Security and Privacy Controls,SI-7,5.2.0,Direct,Both verify software authenticity and integrity through cryptographic signing.
+DEV-ARTIFACT-004,NIST SP 800-53 Security and Privacy Controls,AC-3,5.2.0,Direct,Both enforce granular least-privilege access control over artifact repositories.
+DEV-BUILD-002,NIST SP 800-53 Security and Privacy Controls,SC-7,5.2.0,Direct,Both restrict network egress and isolate metadata access for build runners.
+CRY-CERT-002,NIST SP 800-53 Security and Privacy Controls,SC-17,5.2.0,Partial,SC-17 governs PKI certificates; this control automates certificate renewal via ACME.
+CRY-AUDIT-001,NIST SP 800-53 Security and Privacy Controls,CM-8,5.2.0,Partial,CM-8 covers system component inventory; this control catalogs cryptographic keys and algorithms.
+CRY-SECRETS-001,NIST SP 800-53 Security and Privacy Controls,SC-12,5.2.0,Partial,SC-12 covers key establishment and management; this control centralizes vault storage and access control.
+BDR-ACCESS-001,NIST SP 800-53 Security and Privacy Controls,AC-2,5.2.0,Partial,AC-2 governs account management; this control isolates backup admin identities from workload planes.
+BDR-ACCESS-002,NIST SP 800-53 Security and Privacy Controls,IA-2,5.2.0,Direct,Both mandate phishing-resistant MFA for privileged backup console access.
+IAM-REVIEWS-003,NIST SP 800-53 Security and Privacy Controls,AC-6,5.2.0,Direct,Both enforce prompt removal of denied or uncertified access entitlements.
+LOG-AUDIT-001,NIST SP 800-53 Security and Privacy Controls,AU-2,5.2.0,Direct,Both require auditing privileged account and administrative operations.
+LOG-ALERTS-002,NIST SP 800-53 Security and Privacy Controls,IR-6,5.2.0,Partial,IR-6 covers incident reporting; this control establishes triage SLAs and escalation routing.
+IR-EVIDENCE-003,NIST SP 800-53 Security and Privacy Controls,AU-9,5.2.0,Direct,"Both enforce tamper-resistant, write-once protection for audit and forensic evidence."

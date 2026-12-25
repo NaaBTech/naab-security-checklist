@@ -153,3 +153,47 @@ GRC-TP-001,NIST Cybersecurity Framework,GV.SC-01,2.0,Direct,Both require establi
 GRC-TP-005,NIST Cybersecurity Framework,GV.SC-07,2.0,Direct,Both require continuously monitoring and reassessing risks posed by suppliers and third parties over time.
 GRC-VULN-001,NIST Cybersecurity Framework,ID.RA-01,2.0,Partial,ID.RA-01 identifies and records vulnerabilities; this control mandates continuous authenticated scan coverage across all asset classes.
 GRC-ROLE-002,NIST Cybersecurity Framework,GV.RR-02,2.0,Direct,Both require establishing; communicating; and enforcing cybersecurity roles; responsibilities; and authorities internally and externally.
+API-AUTH-001,NIST Cybersecurity Framework,PR.AA-01,2.0,Partial,PR.AA-01 covers identity management; this control mandates authentication on every non-public API endpoint.
+API-AUTH-002,NIST Cybersecurity Framework,PR.DS-02,2.0,Direct,Both protect credentials and authentication data in transit across API connections.
+API-AUTHZ-001,NIST Cybersecurity Framework,PR.AA-05,2.0,Direct,"Both enforce default-deny, least-privilege access authorization permissions."
+API-BFLA-001,NIST Cybersecurity Framework,PR.AA-05,2.0,Partial,PR.AA-05 governs access permissions; this control isolates and protects administrative API functions.
+API-BOLA-001,NIST Cybersecurity Framework,PR.AA-05,2.0,Partial,PR.AA-05 covers authorization generally; this control enforces object-level authorization per API data access.
+API-GATEWAY-001,NIST Cybersecurity Framework,PR.IR-01,2.0,Partial,PR.IR-01 protects networks and environments; this control centralizes API policy enforcement at the gateway.
+API-GRPC-001,NIST Cybersecurity Framework,PR.DS-02,2.0,Direct,Both require encrypted transport (TLS/mTLS) for data in transit across service endpoints.
+API-INVENTORY-001,NIST Cybersecurity Framework,ID.AM-02,2.0,Direct,Both maintain an authoritative inventory of software services and API assets.
+API-KEYS-001,NIST Cybersecurity Framework,PR.AA-01,2.0,Partial,PR.AA-01 covers credential lifecycle; this control mandates high-entropy cryptographic API key generation.
+API-AUTH-008,NIST Cybersecurity Framework,PR.PS-04,2.0,Direct,Both require generating and retaining authentication telemetry and audit logs.
+LNX-FS-001,NIST Cybersecurity Framework,PR.AA-05,2.0,Partial,PR.AA-05 covers access permissions; this control enforces restrictive POSIX modes on sensitive Linux files.
+LNX-FS-005,NIST Cybersecurity Framework,PR.PS-01,2.0,Partial,PR.PS-01 requires configuration baselines; this control sets a restrictive default umask on Linux hosts.
+SRV-BACKUP-001,NIST Cybersecurity Framework,PR.DS-11,2.0,Partial,PR.DS-11 covers backups generally; this control mandates cryptographic encryption of server backup data.
+SRV-BACKUP-003,NIST Cybersecurity Framework,RC.RP-03,2.0,Direct,Both verify backup recoverability and integrity through restore testing.
+WND-AD-001,NIST Cybersecurity Framework,PR.PS-01,2.0,Partial,PR.PS-01 mandates hardened baselines; this control secures Active Directory domain controllers.
+WND-AD-006,NIST Cybersecurity Framework,PR.DS-02,2.0,Direct,"Both enforce authenticated, integrity-protected transport via LDAP signing and channel binding."
+WEB-ARCH-004,NIST Cybersecurity Framework,PR.PS-01,2.0,Direct,Both establish secure-by-default configuration baselines across application components.
+WEB-ARCH-005,NIST Cybersecurity Framework,PR.IR-01,2.0,Partial,PR.IR-01 protects networks and environments; this control enforces component isolation boundaries.
+WEB-APPMON-001,NIST Cybersecurity Framework,DE.CM-09,2.0,Partial,DE.CM-09 monitors computing hardware and software; this control implements web application security monitoring.
+WEB-AUTH-004,NIST Cybersecurity Framework,PR.PS-04,2.0,Direct,Both mandate structured generation of security authentication logs.
+DB-ACCESS-004,NIST Cybersecurity Framework,PR.AA-05,2.0,Direct,Both require least-privilege object-level permissions and grant restrictions.
+DB-AUDIT-001,NIST Cybersecurity Framework,PR.PS-04,2.0,Direct,Both mandate enabling and maintaining native audit logging facilities.
+DB-AUDIT-002,NIST Cybersecurity Framework,DE.CM-09,2.0,Partial,DE.CM-09 monitors software platforms; this control captures database authentication and session telemetry.
+CLD-AWS-001,NIST Cybersecurity Framework,GV.OC-01,2.0,Related,Multi-account landing-zone governance operationalizes organizational cloud oversight boundaries.
+CLD-AWS-002,NIST Cybersecurity Framework,PR.AA-05,2.0,Direct,Both enforce least-privilege identity permissions and boundary guardrails.
+CLD-AWS-004,NIST Cybersecurity Framework,DE.AE-03,2.0,Partial,DE.AE-03 correlates events across sources; this control centralizes GuardDuty and Security Hub findings.
+CLD-AWS-006,NIST Cybersecurity Framework,PR.DS-01,2.0,Direct,Both mandate cryptographic protection of data at rest using customer-managed keys.
+CTR-ADMISSION-001,NIST Cybersecurity Framework,PR.PS-01,2.0,Partial,PR.PS-01 covers configuration management; this control enforces Kubernetes admission policy bindings.
+CTR-ADMISSION-003,NIST Cybersecurity Framework,PR.DS-02,2.0,Direct,Both enforce mutual TLS encryption and CA validation for service-to-service communication.
+CTR-ADMISSION-006,NIST Cybersecurity Framework,PR.PS-04,2.0,Direct,Both require generating audit logs for security policy enforcement decisions.
+CTR-IMAGE-001,NIST Cybersecurity Framework,PR.PS-01,2.0,Partial,PR.PS-01 mandates hardened baselines; this control minimizes container base image attack surface.
+DEV-ARTIFACT-001,NIST Cybersecurity Framework,PR.PS-02,2.0,Partial,PR.PS-02 maintains software integrity; this control mandates immutable artifact repository storage.
+DEV-ARTIFACT-002,NIST Cybersecurity Framework,PR.DS-01,2.0,Related,Cryptographic artifact signing supports provenance and integrity verification alongside data protection.
+DEV-ARTIFACT-004,NIST Cybersecurity Framework,PR.AA-05,2.0,Direct,"Both require granular, least-privilege access control for repository assets."
+DEV-BUILD-002,NIST Cybersecurity Framework,PR.IR-01,2.0,Partial,PR.IR-01 protects network boundaries; this control isolates CI/CD runner egress and metadata access.
+CRY-CERT-002,NIST Cybersecurity Framework,PR.DS-02,2.0,Partial,PR.DS-02 protects data in transit; automated ACME renewal prevents certificate-expiry outages.
+CRY-AUDIT-001,NIST Cybersecurity Framework,ID.AM-02,2.0,Partial,ID.AM-02 tracks software and service assets; this control maintains a centralized cryptographic inventory.
+CRY-SECRETS-001,NIST Cybersecurity Framework,PR.DS-01,2.0,Direct,"Both require protected, access-controlled storage for sensitive credentials and cryptographic secrets."
+BDR-ACCESS-001,NIST Cybersecurity Framework,PR.AA-01,2.0,Partial,PR.AA-01 manages identities; this control separates backup administrator identities from workload planes.
+BDR-ACCESS-002,NIST Cybersecurity Framework,PR.AA-03,2.0,Direct,Both enforce phishing-resistant multi-factor authentication for privileged access.
+IAM-REVIEWS-003,NIST Cybersecurity Framework,PR.AA-05,2.0,Direct,Both require removing denied or uncertified access entitlements promptly.
+LOG-AUDIT-001,NIST Cybersecurity Framework,PR.PS-04,2.0,Direct,Both require auditing privileged account and administrative actions.
+LOG-ALERTS-002,NIST Cybersecurity Framework,RS.MA-01,2.0,Partial,RS.MA-01 coordinates incident response execution; this control sets triage SLAs and escalation routing.
+IR-EVIDENCE-003,NIST Cybersecurity Framework,PR.DS-01,2.0,Partial,PR.DS-01 protects stored data; this control enforces immutable write-once storage for forensic evidence.
