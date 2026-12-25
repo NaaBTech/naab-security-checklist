@@ -25,15 +25,15 @@ jobs:
   # The reusable workflows themselves are pinned by full commit SHA
   # (enforced by scripts/check-workflows.py); bump the pin deliberately,
   # never to a floating ref such as @main. Current pin: NaaBTech/.github
-  # HEAD 2381438b (2026-12-10) — upstream has no tags, so Dependabot
+  # HEAD dbc9c068 (2026-12-23) — upstream has no tags, so Dependabot
   # cannot propose this bump; check it deliberately at each review.
   secrets:
-    uses: NaaBTech/.github/.github/workflows/reusable-gitleaks.yml@2381438b07529a8c68bff8e1c5f89acc551a493b
+    uses: NaaBTech/.github/.github/workflows/reusable-gitleaks.yml@dbc9c068488c50079d8dc0efec554217cfbad2c3
     permissions:
       contents: read
 
   vulnerabilities:
-    uses: NaaBTech/.github/.github/workflows/reusable-trivy.yml@2381438b07529a8c68bff8e1c5f89acc551a493b
+    uses: NaaBTech/.github/.github/workflows/reusable-trivy.yml@dbc9c068488c50079d8dc0efec554217cfbad2c3
     permissions:
       contents: read
     with:
@@ -42,7 +42,7 @@ jobs:
       exit-code: '1'
 
   workflow_lint:
-    uses: NaaBTech/.github/.github/workflows/reusable-actionlint.yml@2381438b07529a8c68bff8e1c5f89acc551a493b
+    uses: NaaBTech/.github/.github/workflows/reusable-actionlint.yml@dbc9c068488c50079d8dc0efec554217cfbad2c3
     permissions:
       contents: read
 
