@@ -69,9 +69,9 @@ Independent technical review is required before publication, and all checklists 
   `owasp-masvs.csv`, `owasp-llm-top10.csv`, and full 20-domain coverage in `nist-csf.csv` and
   `nist-sp-800-53.csv`); `cis-controls.csv` / `cis-benchmarks.csv` await
   CIS safeguard verification.
-- Direct Python dependencies are exact-pinned in `requirements-dev.txt`, but transitives
-  resolve fresh at install time (no hashed lockfile yet); the scheduled `pip-audit` job in
-  the Security workflow is the detection gate for known-vulnerable transitives.
+- Direct Python dependencies are exact-pinned in `requirements-dev.txt`, and transitive
+  dependencies are hash-pinned in `requirements-dev.lock` (plus `requirements-audit.lock` for
+  `pip-audit`) for reproducible CI installs.
 - Repository is public at pre-release `0.10.0-draft` (GitHub Pages live, CI/CodeQL/Scorecard active),
   but no `v1.0.0` release tag is cut until independent technical reviews complete.
   Commit authorship is mixed: earlier bootstrap commits retain `.invalid`

@@ -12,6 +12,11 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Changed
 
+- **Hashed lockfiles & cyclic-import cleanup:** Generated `requirements-dev.lock` and
+  `requirements-audit.lock` with SHA-256 hashes and switched all CI workflows to
+  `pip install --require-hashes`; extracted heading-anchor helpers into
+  `scripts/naabcheck/anchors.py` to remove the `model.py` ↔ `parser.py` cyclic import.
+
 - **Public repository activation, `NaaBTech/.github` sync & CodeQL remediation:** Switched
   repository visibility to `public` (`0.10.0-draft`) with GitHub Pages live at
   `https://naabtech.github.io/naab-security-checklist/`, secret scanning + push protection enabled,
@@ -42,6 +47,12 @@ Version numbering applies to the **content release** of the knowledge base. The 
   (`API`).
 
 ### Added
+
+- **Machine-readable catalog exporter (`scripts/export-catalog.py`):** Exports all `2,165`
+  controls (11-field model), `304` checklists, `23` profiles, `808` mappings, and `255` sources
+  to deterministic `catalog.json`, `controls.csv`, and `mappings.csv` (tested in
+  `tests/test_export_catalog.py`); enabled GitHub Discussions and opened Wave 1 technical review
+  issues (`#14`–`#18`) for Domains `04`, `05`, `07`, `08`, and `10`.
 
 - **Domain 01 — Governance, Risk & Compliance (`Draft / Authoring Complete` — 20/20 domains
   authored):** Authored 12 checklists totaling 72 verifiable controls (`GRC-GOV`, `GRC-POL`,

@@ -53,13 +53,13 @@ Every reviewer must verify each checklist and profile against these criteria:
 | 01 — Governance, Risk & Compliance | 12 | 0 | 72 | Draft / Authoring Complete | Unassigned | — | Pending |
 | 02 — Network Security | 17 | 1 | 163 | Draft / Authoring Complete | Unassigned | — | Pending |
 | 03 — Server & OS Security | 30 | 0 | 231 | Draft / Authoring Complete | Unassigned | — | Pending |
-| 04 — Web Application Security | 38 | 0 | 312 | Draft / Authoring Complete | Unassigned | — | Pending |
-| 05 — API & Web Services Security | 20 | 0 | 140 | Draft / Authoring Complete | Unassigned | — | Pending |
+| 04 — Web Application Security | 38 | 0 | 312 | Draft / Authoring Complete | Unassigned | — | Pending (Issue #14) |
+| 05 — API & Web Services Security | 20 | 0 | 140 | Draft / Authoring Complete | Unassigned | — | Pending (Issue #15) |
 | 06 — Database Security | 15 | 6 | 147 | Draft / Authoring Complete | Unassigned | — | Pending |
-| 07 — Cloud Security | 14 | 3 | 119 | Draft / Authoring Complete | Unassigned | — | Pending |
-| 08 — Container & Orchestration Security | 17 | 0 | 119 | Draft / Authoring Complete | Unassigned | — | Pending |
+| 07 — Cloud Security | 14 | 3 | 119 | Draft / Authoring Complete | Unassigned | — | Pending (Issue #16) |
+| 08 — Container & Orchestration Security | 17 | 0 | 119 | Draft / Authoring Complete | Unassigned | — | Pending (Issue #17) |
 | 09 — DevSecOps & Software Development Security | 17 | 0 | 119 | Draft / Authoring Complete | Unassigned | — | Pending |
-| 10 — Identity & Access Management | 12 | 0 | 72 | Draft / Authoring Complete | Unassigned | — | Pending |
+| 10 — Identity & Access Management | 12 | 0 | 72 | Draft / Authoring Complete | Unassigned | — | Pending (Issue #18) |
 | 11 — Data Protection & Privacy | 10 | 0 | 60 | Draft / Authoring Complete | Unassigned | — | Pending |
 | 12 — Cryptography & Secrets Management | 10 | 0 | 60 | Draft / Authoring Complete | Unassigned | — | Pending |
 | 13 — Logging, Monitoring & SIEM | 12 | 0 | 72 | Draft / Authoring Complete | Unassigned | — | Pending |
