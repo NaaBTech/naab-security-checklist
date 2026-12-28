@@ -12,6 +12,16 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Changed
 
+- **Final CodeQL alert cleanup, `SECURITY.md` links & docs sync:** Imported `github_anchor`
+  directly from `naabcheck.anchors` in `tests/test_validator.py` and removed the unused
+  re-export block in `scripts/naabcheck/parser.py` (targeting CodeQL alert `#29`); added direct
+  GitHub Security Advisory, Security tab, Issues, and Discussions links to `SECURITY.md` and
+  removed stale private-repo prose (targeting Scorecard `SecurityPolicyID`); cleaned up the
+  stale `(private)` comment in `.github/workflows/links.yml`; documented
+  `scripts/export-catalog.py`, hashed lockfiles, live GitHub Pages, CodeQL/Scorecard badges,
+  and GitHub Discussions in `README.md` and `CONTRIBUTING.md`; and synchronized
+  `docs/00-overview/project-handover.md` and `project-status.md` (`245` tests).
+
 - **Hashed lockfiles & cyclic-import cleanup:** Generated `requirements-dev.lock` and
   `requirements-audit.lock` with SHA-256 hashes and switched all CI workflows to
   `pip install --require-hashes`; extracted heading-anchor helpers into

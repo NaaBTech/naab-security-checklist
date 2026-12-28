@@ -21,13 +21,6 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from .anchors import (
-    _ANCHOR_STRIP_RE,  # noqa: F401
-    _heading_plain_text,  # noqa: F401
-    github_anchor,  # noqa: F401
-    mkdocs_anchor,  # noqa: F401
-    strip_inline_code,  # noqa: F401
-)
 from .model import (
     BARE_URL_RE,
     CHECKLIST_ID_RE,

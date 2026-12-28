@@ -23,6 +23,9 @@ it to the vendor or to the relevant CERT or coordinator.
 
 ## What does *not* count
 
+- **Non-security questions:** Use
+  [GitHub Discussions](https://github.com/NaaBTech/naab-security-checklist/discussions) or
+  open an issue using the matching template in [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/).
 - Disagreement with the technical content, or a belief that a control is not strict enough.
   These are content improvements — open a pull request or an issue using the
   **Incorrect Security Recommendation** template.
@@ -36,10 +39,14 @@ it to the vendor or to the relevant CERT or coordinator.
 
 Use the private reporting channel for this project:
 
-1. Open the repository's **Security** tab and use **Report a vulnerability** to file a
-   private report with the maintainers, or
-2. If that channel is unavailable, open a regular issue that contains **no technical
-   detail**, title it `security-report` and ask a maintainer for a private contact method.
+1. Open a private GitHub Security Advisory directly at
+   [Report a vulnerability](https://github.com/NaaBTech/naab-security-checklist/security/advisories/new)
+   (accessible from the repository's
+   [Security tab](https://github.com/NaaBTech/naab-security-checklist/security)), or
+2. If that channel is unavailable, open a regular issue via
+   [GitHub Issues](https://github.com/NaaBTech/naab-security-checklist/issues/new) that
+   contains **no technical detail**, title it `security-report`, and ask a maintainer for
+   a private contact method.
 
 A report should include:
 
@@ -86,10 +93,9 @@ raise it before merging.
 ## Security of the tooling
 
 The Python tooling under `scripts/` and `tests/` is licensed under the Apache License 2.0
-and is analysed by CodeQL on every push, pull request and schedule **on public
-repositories** (the CodeQL job is explicitly skipped while the repository is private,
-because SARIF upload requires GitHub Advanced Security there; secret and vulnerability
-scanning via the reusable workflows runs regardless). The validator runs on every push
+and is analysed by CodeQL on every push, pull request, and schedule, alongside secret
+scanning, push protection, Trivy, `actionlint`, `pip-audit`, and OpenSSF Scorecard
+configured in [`.github/workflows/`](.github/workflows/). The validator runs on every push
 and pull request with no secrets and with read-only repository permissions.
 
 If you believe you have found a vulnerability in the tooling, report it as described above

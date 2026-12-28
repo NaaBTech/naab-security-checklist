@@ -140,6 +140,8 @@ promoted a checklist. Full commit bodies are available via `git show <hash>`.
 | `3476b76` | Merge pull request #12 from NaaBTech/dependabot/github_actions/github-actions-ea78d7b159 |
 | `0cb1311` | Merge pull request #13 from NaaBTech/dependabot/github_actions/codeql-actions-dceba9cf0f |
 | `f6b8577` | chore(ci): bump NaaBTech/.github reusable workflows pin to dbc9c068 |
+| `a9ac11a` | fix(codeql,docs): resolve 13 CodeQL alerts and sync public repo/Pages docs |
+| `4e32572` | Merge pull request #19 from NaaBTech/feat/pre-v1-hardening-and-exporter |
 
 ## D. Architecture and Key Decisions
 
@@ -172,7 +174,7 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 - Mapping rows: 808 across 9 CSV files (`owasp-asvs.csv`, `owasp-top10.csv`, `owasp-api-top10.csv`,
   `owasp-wstg.csv`, `owasp-masvs.csv`, `owasp-llm-top10.csv`, `nist-csf.csv`, `nist-sp-800-53.csv`,
   `nist-ssdf.csv`)
-- Automated tests: 244
+- Automated tests: 245
 - Control registry: 2165 rows (2165 defined + 0 reserved)
 
 ## F. Known Limitations
@@ -183,9 +185,9 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
    verification.
 3. Commit authorship in Git history is mixed: earlier Phase 0–3 bootstrap commits retain
    `.invalid` email attribution, while recent commits use the maintainer's personal name and
-   email (`git config user.email`). Decide the publication identity deliberately before any
-   public push (see `GITHUB-PUBLICATION.md`); history rewriting is destructive and needs an
-   explicit maintainer decision.
+   email (`git config user.email`). Decide the publication identity policy deliberately before
+   cutting a `v1.0.0` release tag (see `GITHUB-PUBLICATION.md`); history rewriting is
+   destructive and needs an explicit maintainer decision.
 4. Repository is public at pre-release `0.10.0-draft` (GitHub Pages live); no `v1.0.0` release
    tag is cut until independent technical reviews promote checklists to `Published`.
 

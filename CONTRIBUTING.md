@@ -28,9 +28,10 @@ contribution.
 
 ## The contribution process
 
-1. **Open an issue first** for anything beyond a trivial typo fix. Use the matching issue
-   template. This avoids duplicated effort and lets the design decision be discussed
-   before the work is done.
+1. **Open an issue or discussion first** for anything beyond a trivial typo fix. Use
+   [GitHub Discussions](https://github.com/NaaBTech/naab-security-checklist/discussions) for
+   open-ended questions or the matching issue template. This avoids duplicated effort and
+   lets the design decision be discussed before the work is done.
 2. **Claim the work.** Say which domain and checklist you intend to work on, so two
    contributors do not write the same content.
 3. **Verify your sources before writing.** Fetch the cited standard. Confirm the version.
@@ -39,8 +40,9 @@ contribution.
 4. **Author the content** using the templates and the authoring guide.
 5. **Run the validator and the tests.** Both must pass. Prerequisites: Python 3.11+
    (the floor is set by mkdocs-material 9.8.2, which requires >=3.11)
-   with `pip install -r requirements-dev.txt`, and — only for the Markdown lint
-   gate (`scripts/check-markdown.py`) — Node.js/`npx`, which fetches the pinned
+   with `pip install --require-hashes -r requirements-dev.lock` (or
+   `pip install -r requirements-dev.txt` for local development), and — only for the Markdown
+   lint gate (`scripts/check-markdown.py`) — Node.js/`npx`, which fetches the pinned
    `markdownlint-cli2` version at run time (CI uses the equivalent pinned GitHub
    Action; keep the two pins in step when bumping either).
 6. **Open a pull request** using the pull request template. Complete every field.
