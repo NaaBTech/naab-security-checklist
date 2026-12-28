@@ -142,6 +142,7 @@ promoted a checklist. Full commit bodies are available via `git show <hash>`.
 | `f6b8577` | chore(ci): bump NaaBTech/.github reusable workflows pin to dbc9c068 |
 | `a9ac11a` | fix(codeql,docs): resolve 13 CodeQL alerts and sync public repo/Pages docs |
 | `4e32572` | Merge pull request #19 from NaaBTech/feat/pre-v1-hardening-and-exporter |
+| `6aeb133` | Merge pull request #20 from NaaBTech/chore/zero-codeql-security-policy-docs |
 
 ## D. Architecture and Key Decisions
 
