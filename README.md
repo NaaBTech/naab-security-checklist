@@ -13,6 +13,12 @@
   <a href="https://github.com/NaaBTech/naab-security-checklist/actions/workflows/docs-build.yml"><img
     src="https://github.com/NaaBTech/naab-security-checklist/actions/workflows/docs-build.yml/badge.svg?branch=main"
     alt="Documentation"></a>
+  <a href="https://github.com/NaaBTech/naab-security-checklist/actions/workflows/codeql.yml"><img
+    src="https://github.com/NaaBTech/naab-security-checklist/actions/workflows/codeql.yml/badge.svg?branch=main"
+    alt="CodeQL"></a>
+  <a href="https://github.com/NaaBTech/naab-security-checklist/actions/workflows/scorecard.yml"><img
+    src="https://github.com/NaaBTech/naab-security-checklist/actions/workflows/scorecard.yml/badge.svg?branch=main"
+    alt="Scorecard"></a>
   <a href="LICENSE"><img
     src="https://img.shields.io/badge/License-CC_BY--SA_4.0_%26_Apache_2.0-blue.svg"
     alt="License: CC BY-SA 4.0 and Apache-2.0"></a>
@@ -319,12 +325,25 @@ restructuring the English content tree (no locale directory exists today; see
 into website-only files.
 
 ```text
-py -3 -m pip install -r requirements-dev.txt
+py -3 -m pip install --require-hashes -r requirements-dev.lock
 py -3 -m mkdocs serve      # local preview
 py -3 -m mkdocs build --strict
 ```
 
-The build output is written to `site/`.
+The live documentation site is published via GitHub Pages at
+<https://naabtech.github.io/naab-security-checklist/>.
+
+### Machine-readable catalog export
+
+Export all `2,165` controls (11-field model), `304` checklists, `23` profiles, `808`
+mappings, and `255` registered sources to `catalog.json`, `controls.csv`, and
+`mappings.csv`:
+
+```text
+py -3 scripts/export-catalog.py --out-dir dist/catalog
+```
+
+The build output is written to `site/` (and catalog exports to `dist/`).
 
 ## Repository layout
 
@@ -341,10 +360,13 @@ naab-security-checklist/
 ├── LICENSES/                  # complete licence texts
 ├── GITHUB-PUBLICATION.md      # GitHub/Pages publication guide
 ├── mkdocs.yml                 # documentation site configuration
-├── requirements-dev.txt       # development dependencies
+├── requirements-dev.txt       # direct development dependencies
+├── requirements-dev.lock      # SHA-256 hash-pinned lockfile for CI installs
+├── requirements-audit.txt     # pip-audit pin
+├── requirements-audit.lock    # SHA-256 hash-pinned lockfile for pip-audit
 ├── pytest.ini                 # test runner configuration
 ├── templates/                 # checklist, control, report and memo templates
-├── scripts/                   # validator, link checker, build helpers
+├── scripts/                   # validator, link checker, exporter, build helpers
 │   └── naabcheck/             # shared validation library
 ├── tests/                     # automated tests
 │   └── fixtures/              # deliberately imperfect validator fixtures
@@ -429,7 +451,9 @@ write permissions.
 
 ## Contributing
 
-Contributions are welcome — content, corrections, tooling and issue reports. See
+Contributions are welcome — content, corrections, tooling and issue reports. Use
+[GitHub Discussions](https://github.com/NaaBTech/naab-security-checklist/discussions) for
+questions and review coordination, and see
 [`CONTRIBUTING.md`](CONTRIBUTING.md) for the process, the authoring standards
 ([`docs/00-overview/contributing-checklist.md`](docs/00-overview/contributing-checklist.md))
 and the review expectations.
@@ -447,7 +471,7 @@ normal vulnerability disclosure process.
 
 ## Project status
 
-**Pre-release (`0.10.0-draft`, Private Development) — All 20 Domains Authoring Complete (Draft / Authoring Complete)**
+**Pre-release (`0.10.0-draft`, Public Repository) — All 20 Domains Authoring Complete (Draft / Authoring Complete)**
 *(304 security checklists, 23 profiles — 13 environment and 10 technology — 327 security documents, 2,165 controls).*
 
 The foundation, **all twenty security domains (`01`–`20`)**, twenty-three profiles, and nine
@@ -476,9 +500,10 @@ The control registry contains **2,165** registered identifiers (`2,165` Draft co
 remaining reserved identifiers), backed by **255** verified authoritative sources (`Required`:
 1,786 · `Recommended`: 348 · `Advanced`: 31; `Manual`: 1,020 · `Automated`: 902 · `Hybrid`: 243).
 Every authored control carries all eleven required fields, a verification procedure, expected
-result, evidence requirement, remediation guidance, and traceable reference. All checklists and
-profiles remain at `Draft / Authoring Complete` and private/unreleased until independent
-technical reviews promote checklists to `Published`.
+result, evidence requirement, remediation guidance, and traceable reference. The repository
+is public with GitHub Pages live at <https://naabtech.github.io/naab-security-checklist/>;
+all checklists and profiles remain at `Draft / Authoring Complete` (no `v1.0.0` release tag)
+until independent technical reviews promote checklists to `Published`.
 
 Independent technical review (`Authoring Complete` → `Technical Review` → `Published`) and
 member-gated CIS mappings follow next.

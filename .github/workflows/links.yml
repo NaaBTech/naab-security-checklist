@@ -54,8 +54,8 @@ jobs:
       - name: Check external links
         env:
           LINK_TIMEOUT: ${{ inputs.timeout }}
-          # Authenticate probes of this (private) repository's own
-          # github.com URLs; unauthenticated requests would 404.
+          # Authenticate probes of this repository's own github.com URLs
+          # to avoid tight unauthenticated API rate limits.
           NAAB_GITHUB_TOKEN: ${{ github.token }}
         run: |
           timeout="${LINK_TIMEOUT:-15}"

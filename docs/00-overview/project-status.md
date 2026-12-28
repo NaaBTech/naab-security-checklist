@@ -48,12 +48,12 @@ Independent technical review is required before publication, and all checklists 
 - Duplicate IDs: 0
 - Retired IDs: 0
 
-## Validation Status (last run: 2026-12-25)
+## Validation Status (last run: 2026-12-28)
 
 | Check | Result |
 |---|---|
 | `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings; 393 docs) |
-| `pytest` | 244 passed |
+| `pytest` | 245 passed |
 | Markdown lint | 0 issues (384 applicable files) |
 | Internal links | 2867 resolve |
 | Registry consistency | 2165 defined / 2165 registered, consistent; 255 sources synced |

@@ -43,8 +43,9 @@ from naabcheck.model import (  # noqa: E402
     REVIEW_STATE_CONTROL_STATUS,
     Report,
 )
+from naabcheck.anchors import github_anchor  # noqa: E402
 from naabcheck.nav import navigation_problems  # noqa: E402
-from naabcheck.parser import github_anchor, parse_document  # noqa: E402
+from naabcheck.parser import parse_document  # noqa: E402
 from naabcheck.registry import (  # noqa: E402
     ControlRecord,
     SourceRecord,
