@@ -107,17 +107,17 @@ page, and the two phases together account for all 20.
 | 20 · Artificial Intelligence Security | [`../20-ai-security/index.md`](../20-ai-security/index.md) | Draft / Authoring Complete (13 checklists, 78 controls) |
 
 Domains 10 (Identity & Access Management), 13 (Logging, Monitoring & SIEM) and 14 (Backup,
-Recovery & Disaster Recovery) were in the original priority ordering and remain in the
-roadmap; they are sequenced after the five Phase 2 domains because the Phase 2 content
-establishes the control identifiers and reference patterns they will follow.
+Recovery & Disaster Recovery) were sequenced after the five Phase 2 domains and are now
+authored at `Draft / Authoring Complete`.
 
 ## Phase 4 — Profiles and Standards Mappings
 
-**Status: in progress.** All 13 composite environment profiles and 10 technology profiles are
-authored at `Draft / Authoring Complete`; 9 standards mapping files (`657` rows) cover all
-twenty authored domains (`01`–`20`, including Domain 05 in the OWASP files, Domain 18 in
-`owasp-masvs.csv`, and Domain 20 in `owasp-llm-top10.csv`; `cis-controls.csv` and
-`cis-benchmarks.csv` remain planned).
+**Status: complete for authored domains (CIS member-gated mappings pending).** All 13 composite
+environment profiles and 10 technology profiles are authored at `Draft / Authoring Complete`;
+9 standards mapping files (`808` rows) cover all twenty authored domains (`01`–`20`, including
+full 20-domain coverage in `nist-csf.csv` and `nist-sp-800-53.csv`, Domain 05 in the OWASP
+files, Domain 18 in `owasp-masvs.csv`, and Domain 20 in `owasp-llm-top10.csv`;
+`cis-controls.csv` and `cis-benchmarks.csv` remain planned pending CIS safeguard verification).
 
 ### Environment and technology profiles
 

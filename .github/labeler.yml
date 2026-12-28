@@ -12,6 +12,7 @@ dependencies:
   - changed-files:
       - any-glob-to-any-file:
           - 'requirements*.txt'
+          - 'requirements*.lock'
           - '.github/dependabot.yml'
           - '.github/workflows/**'
 

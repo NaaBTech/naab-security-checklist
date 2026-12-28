@@ -52,6 +52,7 @@ all carry identical terms, and the licence was confirmed per project rather than
 | OWASP GenAI Security Project | <https://genai.owasp.org/> | continuously updated (verified 2026-12-23) | CC BY-SA 4.0 | Umbrella reference for Agentic Security Initiative (`ASI01`–`ASI10`) and AI security guidance; identifiers referenced only. |
 | OWASP Cheat Sheet Series | <https://cheatsheetseries.owasp.org/> | continuously updated; no single version | CC BY-SA 4.0 | Individual cheat sheets are cited by title and URL as supporting guidance. |
 | OWASP Top 10 Proactive Controls | <https://owasp.org/www-project-proactive-controls/> | 2018 | CC BY-SA 4.0 | Cited as a design-time control catalog by identifier. |
+| OWASP Top 10 CI/CD Security Risks | <https://owasp.org/www-project-top-10-ci-cd-security-risks/> | 2022 (verified 2026-11-22) | CC BY-SA 4.0 | Risk identifiers (`CICD-SEC-1`–`CICD-SEC-10`) referenced. Descriptive content is not copied. |
 
 **Note on the OWASP Top 10 licence.** The `OWASP/Top10` repository `LICENSE` file states
 **CC BY-SA 4.0**. The footer rendered on the 2025 edition website states

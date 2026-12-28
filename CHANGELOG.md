@@ -12,6 +12,16 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Changed
 
+- **Deep audit fixes & metadata alignment:** Updated stale mapping counts (`657` → `808`) on
+  the live documentation home (`docs/index.md`) and `docs/00-overview/roadmap.md`; updated stale
+  Phase 4 wording in `README.md` and `roadmap.md`; added missing
+  `OWASP Top 10 CI/CD Security Risks` (`SRC-OWASP-CICD-TOP10`) entry to `THIRD_PARTY_NOTICES.md`;
+  added `requirements*.lock` matching to `.github/labeler.yml`; added GitHub Discussions contact
+  link to `.github/ISSUE_TEMPLATE/config.yml`; created the 5 missing issue-template labels on
+  GitHub (`needs-triage`, `content: correction`, `content: new-checklist`,
+  `content: new-control`, `content: reference`); and updated
+  `docs/00-overview/project-handover.md` (`6aeb133`).
+
 - **Final CodeQL alert cleanup, `SECURITY.md` links & docs sync:** Imported `github_anchor`
   directly from `naabcheck.anchors` in `tests/test_validator.py` and removed the unused
   re-export block in `scripts/naabcheck/parser.py` (targeting CodeQL alert `#29`); added direct

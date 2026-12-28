@@ -43,7 +43,7 @@ The four axes are kept separate on purpose:
 
 The knowledge base has **all 20 authored domains** (`01`–`20`) at `Draft / Authoring
 Complete`, **13 composite environment profiles**, **10 technology profiles**, and **9 standards
-mapping CSVs** (`657` traceability rows), totalling **327 security documents** and **2,165
+mapping CSVs** (`808` traceability rows), totalling **327 security documents** and **2,165
 defined controls**. All domains await independent technical review prior to `Published` release.
 
 ### Knowledge base summary
@@ -55,7 +55,7 @@ defined controls**. All domains await independent technical review prior to `Pub
 | Defined controls | 2,165 | `Required`: 1,786 · `Recommended`: 348 · `Advanced`: 31 |
 | Verification coverage | 2,165 | `Manual`: 1,020 · `Automated`: 902 · `Hybrid`: 243 |
 | Authoritative sources | 255 | Tracked in [source registry](references/source-registry.csv) |
-| Standards mapping rows | 657 | Across OWASP ASVS, Top 10, API, WSTG, MASVS, LLM Top 10, NIST CSF, SP 800-53, SSDF |
+| Standards mapping rows | 808 | Across OWASP ASVS, Top 10, API, WSTG, MASVS, LLM Top 10, NIST CSF, SP 800-53, SSDF |
 
 ### Quick navigation matrix by role
 

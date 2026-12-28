@@ -491,10 +491,11 @@ standards mapping files (`808` rows) are authored and validated:
   72 controls), Email, DNS & Domain Security (13 checklists, 77 controls), Endpoint Security
   (11 checklists, 66 controls), Mobile Security (11 checklists, 66 controls), Physical Security
   (9 checklists, 54 controls), and Artificial Intelligence Security (13 checklists, 78 controls).
-- **Phase 4 in progress (Profiles & Mappings):** All 13 composite environment profiles and
+- **Phase 4 (Profiles & Mappings — CIS pending):** All 13 composite environment profiles and
   10 technology profiles authored (`Draft / Authoring Complete`); 9 mapping CSVs (`owasp-asvs.csv`,
   `owasp-top10.csv`, `owasp-api-top10.csv`, `owasp-wstg.csv`, `owasp-masvs.csv`,
-  `owasp-llm-top10.csv`, `nist-csf.csv`, `nist-sp-800-53.csv`, `nist-ssdf.csv`) active.
+  `owasp-llm-top10.csv`, `nist-csf.csv`, `nist-sp-800-53.csv`, `nist-ssdf.csv`; `808` rows)
+  active. Only member-gated CIS safeguard mappings remain planned.
 
 The control registry contains **2,165** registered identifiers (`2,165` Draft controls, `0`
 remaining reserved identifiers), backed by **255** verified authoritative sources (`Required`:

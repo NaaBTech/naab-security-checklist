@@ -24,3 +24,6 @@ contact_links:
   - name: Security vulnerability in this repository
     url: https://github.com/NaaBTech/naab-security-checklist/security/advisories/new
     about: Do not open a public issue for a vulnerability in this repository — use the private reporting channel described in SECURITY.md (Security tab → Report a vulnerability).
+  - name: Questions and review coordination (GitHub Discussions)
+    url: https://github.com/NaaBTech/naab-security-checklist/discussions
+    about: Ask usage questions, coordinate domain technical reviews, or discuss proposals before opening an issue.
