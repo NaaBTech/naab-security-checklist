@@ -15,15 +15,19 @@ concurrency:
   group: first-interaction-${{ github.event.pull_request.number || github.event.issue.number }}
   cancel-in-progress: false
 
+# Two jobs, one per event, so each run holds only the write permission it
+# needs: an issue run never holds pull-requests: write (and vice versa).
+# This matters most for pull_request_target, which runs in the context of
+# the base repository.
 jobs:
-  welcome:
-    name: Welcome first-time contributor
+  welcome-issue:
+    name: Welcome first-time contributor (issue)
+    if: github.event_name == 'issues'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
       issues: write
-      pull-requests: write
     steps:
       - name: Welcome contributor
         uses: actions/first-interaction@1c4688942c71f71d4f5502a26ea67c331730fa4d  # v3.1.0
@@ -33,6 +37,20 @@ jobs:
             Thank you for opening an issue with NaaB Security Checklist! Our maintainers will
             review your submission. Please ensure you have removed any sensitive
             data and reviewed our Code of Conduct.
+
+  welcome-pull-request:
+    name: Welcome first-time contributor (pull request)
+    if: github.event_name == 'pull_request_target'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Welcome contributor
+        uses: actions/first-interaction@1c4688942c71f71d4f5502a26ea67c331730fa4d  # v3.1.0
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
           pr_message: >-
             Thank you for your pull request to NaaB Security Checklist! Please ensure all CI
             checks pass and that your changes follow our Contributing Guidelines.

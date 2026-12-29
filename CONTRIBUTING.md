@@ -13,9 +13,9 @@ By participating you agree to abide by the [Code of Conduct](CODE_OF_CONDUCT.md)
 
 | Contribution type | Where |
 |---|---|
-| A new checklist | A domain with `Planned` or `Researching` status |
-| A new control in an existing checklist | Any `Draft` or `Review` checklist |
-| A correction to an existing control | Any published checklist |
+| A new checklist | A domain index, by agreement with the maintainers (all 20 domains are authored) |
+| A new control in an existing checklist | Any existing checklist (all are currently `Draft` / `Authoring Complete`) |
+| A correction to an existing control | Any existing checklist |
 | An updated reference or version | [`docs/references/source-registry.csv`](docs/references/source-registry.csv) |
 | A tooling improvement | [`scripts/`](scripts/), [`tests/`](tests/) |
 | A profile | [`docs/profiles/`](docs/profiles/) |
@@ -76,7 +76,8 @@ The short version:
 - The 22 registered domain codes are: `GRC`, `NET`, `SRV`, `LNX`, `WND`, `WEB`, `API`,
   `DB`, `CLD`, `CTR`, `DEV`, `IAM`, `DPB`, `CRY`, `LOG`, `BDR`, `IR`, `EDM`, `END`, `MOB`,
   `PHY`, `AIS`.
-- The next free three-digit number within the domain code.
+- The next free three-digit number within the topic code (`<DOMAIN-CODE>-<TOPIC-CODE>`),
+  not within the domain as a whole — each topic numbers its controls independently.
 - **Identifiers are never reused.** A retired control keeps its number and is marked
   `Retired` in the registry.
 
@@ -86,8 +87,10 @@ After adding a control, append it to the registry:
 py -3 scripts/build-registry.py --update
 ```
 
-The command is append-only and never removes or rewrites an existing row. Include the
-resulting diff in your pull request.
+The command is append-only: it appends newly defined controls and never removes a
+row. The one in-place change it makes is promoting a `Reserved` row to its defined
+state when the reserved control is authored. Include the resulting diff in your
+pull request.
 
 ## Third-party material
 
@@ -114,7 +117,14 @@ By opening a pull request you agree that:
 - Contributions to `docs/` (including `docs/profiles/`, `docs/mappings/` and
   `docs/references/`), to `templates/`, and to the repository-root documentation are
   licensed under **CC BY-SA 4.0**.
-- Contributions to `scripts/` and `tests/` are licensed under the **Apache License 2.0**.
+- Contributions to `scripts/` and `tests/`, and to project configuration and CI
+  artefacts (`.github/`, `mkdocs.yml`, `requirements-dev.txt`,
+  `requirements-audit.txt`, `requirements-dev.lock`, `requirements-audit.lock`,
+  `pytest.ini` and the listed dotfiles), are licensed under the **Apache License 2.0**.
+- Exception: `docs/references/vendor/` is not project-authored content. It holds the
+  vendored OWASP ASVS 5.0.0 requirement export under its upstream **CC BY-SA 4.0**
+  terms, unmodified; do not contribute edits there except through the documented
+  vendor update procedure.
 - You have the right to license the contribution, and you have clearly identified any
   third-party material in it with its licence.
 - If your contribution is derived from third-party material, you have identified it and

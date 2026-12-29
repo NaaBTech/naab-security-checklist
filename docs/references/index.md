@@ -29,7 +29,7 @@ answers, for each source:
 | When did we last verify it against the publisher? | `verification_date` |
 | Is it still current? | `status` |
 | Where is the authoritative copy? | `canonical_url` |
-| What licence applies? | `licence` |
+| What licence applies? | `license` |
 | What should a reader know about it? | `notes` |
 
 ### Lifecycle status
@@ -43,18 +43,20 @@ answers, for each source:
 | `obsolete` | Obsoleted by a successor. Historical reference only. |
 | `under-review` | Currently under revision by the publisher. Cite, but state the status. |
 
-A source that is `deprecated`, `obsolete` or `under-review` may still be cited — the CIS
-Benchmarks and NIST SP 800-52 Rev. 2 are both cited in this repository — but the control's
-reference line states the status. Citing a superseded source as though it were current is a
-finding.
+A source that is `deprecated`, `obsolete` or `under-review` may still be cited —
+NIST SP 800-52 Rev. 2 (`under-review`) is cited in this repository — but the control's
+reference line states the status. (The CIS Benchmarks are registered `stable`; their
+constraint is member-gating, not lifecycle status.) Citing a superseded source as
+though it were current is a finding.
 
 ### Adding or updating a source
 
 1. Fetch the source from the publisher. Not from a mirror, a summary or a search result.
 2. Confirm the current version and its publication date.
 3. Confirm the licence. **Do not assume that all resources from the same organisation
-   carry the same licence** — each OWASP project was verified individually, and they are
-   not identical.
+   carry the same licence** — each OWASP project was verified individually (in the
+   event, every registered OWASP project verified to CC BY-SA 4.0, subject to the
+   Top 10 website-footer discrepancy recorded in `THIRD_PARTY_NOTICES.md`).
 4. Record the verification date. This is what makes drift detectable.
 5. Add the row to `source-registry.csv` and the matching entry to `source-registry.md`.
 
@@ -89,8 +91,10 @@ py -3 scripts/build-registry.py --check     # verify consistency
 py -3 scripts/build-registry.py --update    # append newly defined controls
 ```
 
-`--update` appends only. It never removes or rewrites a row. Retiring a control is a manual
-edit that changes the `status` to `Retired` and records the `successor_id`.
+`--update` appends newly defined controls and never removes a row; its one in-place
+change is promoting a `Reserved` row to its defined state when the reserved control
+is authored. Retiring a control is a manual edit that changes the `status` to
+`Retired` and records the `successor_id`.
 
 ## Vendored artefact
 

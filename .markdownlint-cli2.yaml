@@ -4,7 +4,9 @@
 # allowed (they are hard-wrapped by the author's editor, not by the linter),
 # but structural problems are not.
 #
-# Run with:  npx markdownlint-cli2 "**/*.md" "#site" "#.venv"
+# Run with:  npx markdownlint-cli2@0.24.2 "**/*.md" "#site" "#.venv"
+# (version pinned to match MARKDOWNLINT_PACKAGE in scripts/check-markdown.py,
+# so a local run lints with the same ruleset as CI)
 
 config:
   default: true

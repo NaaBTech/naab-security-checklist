@@ -41,7 +41,7 @@ docs/           Documentation and checklists
   18-mobile-security/   Domain 18 (11 checklists, 66 controls)
   19-physical-security/ Domain 19 (9 checklists, 54 controls)
   20-ai-security/       Domain 20 (13 checklists, 78 controls)
-  mappings/     Standards mapping CSVs (ASVS, OWASP Top 10/API/WSTG, CSF, 800-53, SSDF)
+  mappings/     Standards mapping CSVs (ASVS, OWASP Top 10/API/WSTG/MASVS/LLM, CSF, 800-53, SSDF)
   profiles/     Environment profiles (13) + the Cisco technology profile here;
                 6 database and 3 cloud technology profiles live in Domains 06/07
                 (23 profiles in total — see Current State below)

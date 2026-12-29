@@ -9,7 +9,7 @@
 | **Version** | 5.0.0 (stable release) |
 | **Publication date** | 30 May 2025 |
 | **Downloaded from** | `https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv` (the tagged source file; verified byte-identical by SHA-256 — the generated release asset under tag `v5.0.0_release` differs) |
-| **Upstream project** | <https://github.com/OWASP/ASVS> |
+| **Upstream project** | `https://github.com/OWASP/ASVS` (recorded as text; the registered canonical URL is the upstream documentation below) |
 | **Upstream documentation** | <https://asvs.owasp.org/> |
 | **Licence** | Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) |
 | **Licence text** | `LICENSES/CC-BY-SA-4.0.txt` |

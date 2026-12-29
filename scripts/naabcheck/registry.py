@@ -88,7 +88,10 @@ def read_csv_rows(
     if not path.exists():
         raise FileNotFoundError(f"required file not found: {path}")
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
-        reader = csv.DictReader(handle)
+        # strict=True turns malformed quoting (an unterminated quoted
+        # field swallowing the rest of the file) into a csv.Error
+        # instead of a silently merged mega-row.
+        reader = csv.DictReader(handle, strict=True)
         if reader.fieldnames is None:
             raise ValueError(f"CSV file has no header row: {path}")
         fieldnames = [(name or "").strip() for name in reader.fieldnames]
@@ -128,15 +131,29 @@ def read_csv_rows(
 
 
 def load_source_registry(root: Path) -> list[SourceRecord]:
-    """Load the machine-readable source registry."""
+    """Load the machine-readable source registry.
+
+    Raises :class:`ValueError` on a duplicate ``source_id``: consumers
+    key sources by identifier (the catalog export sorts and counts
+    them), so a second row for the same identifier is corruption that
+    must fail loudly instead of exporting twice.
+    """
     rows = read_csv_rows(root / SOURCE_REGISTRY_CSV, SOURCE_REGISTRY_FIELDS)
     records = []
+    seen_ids: set[str] = set()
     for row in rows:
         if not row.get("source_id", ""):
             raise ValueError(
                 f"source registry row {row.get('_line', '?')} in "
                 f"{SOURCE_REGISTRY_CSV} has an empty source_id"
             )
+        if row["source_id"] in seen_ids:
+            raise ValueError(
+                f"duplicate source_id '{row['source_id']}' in "
+                f"{SOURCE_REGISTRY_CSV} (row {row.get('_line', '?')}); "
+                "the source registry must hold one row per identifier"
+            )
+        seen_ids.add(row["source_id"])
         records.append(
             SourceRecord(
                 source_id=row.get("source_id", ""),
@@ -245,24 +262,41 @@ def normalize_url(url: str) -> str:
 
     Scheme and host are lower-cased, any fragment is dropped, and trailing
     slashes are removed, so ``HTTPS://Example.ORG/a/#x`` and
-    ``https://example.org/a`` compare equal.
+    ``https://example.org/a`` compare equal. Userinfo is significant and
+    preserved verbatim: ``https://user@example.org/`` is a different
+    citation target from ``https://example.org/``, and dropping it would
+    let a credential-bearing URL pass as the registered canonical one.
     """
     from urllib.parse import urlparse
 
+    stripped = url.strip()
+    # Browsers (WHATWG URL) treat a backslash as a slash in the
+    # authority and path of a special-scheme URL, so
+    # ``https://example.org\@evil.example/`` resolves to host
+    # ``example.org`` — while urlparse reads the host as
+    # ``evil.example`` with userinfo ``example.org\``. Mirror the
+    # browser: rewrite backslashes before the query/fragment, where
+    # they are path separators, and leave query/fragment bytes alone.
+    scheme_match = re.match(r"(?i)(https?)://", stripped)
+    if scheme_match:
+        head, sep, tail = stripped.partition("?")
+        if not sep:
+            head, sep, tail = stripped.partition("#")
+        stripped = head.replace("\\", "/") + sep + tail
     try:
-        parsed = urlparse(url.strip())
+        parsed = urlparse(stripped)
     except ValueError:
         # urlparse raises on malformed bracketed hosts such as
         # ``https://[::1/path``. Normalisation must never crash the
         # validator; fall back to the raw (fragment-stripped) string so
         # the URL is reported as unregistered/invalid downstream.
-        return url.strip().split("#", 1)[0]
+        return stripped.split("#", 1)[0]
     if parsed.scheme and parsed.netloc:
         scheme = parsed.scheme.lower()
         try:
             port = parsed.port
         except ValueError:
-            return url.strip().split("#", 1)[0]
+            return stripped.split("#", 1)[0]
         # Hostname comparison ignores case, a trailing root dot, and the
         # default port (:443 on https is the same host).
         host = (parsed.hostname or "").lower().rstrip(".")
@@ -272,6 +306,11 @@ def normalize_url(url: str) -> str:
             scheme == "http" and port == 80
         )
         netloc = host if is_default_port or port is None else f"{host}:{port}"
+        if "@" in parsed.netloc:
+            # Raw userinfo, verbatim (parsed.username would percent-
+            # decode it and merge distinct credential forms).
+            userinfo = parsed.netloc.rsplit("@", 1)[0]
+            netloc = f"{userinfo}@{netloc}"
         # Percent-decode only unreserved characters (RFC 3986 §2.3) and
         # resolve dot segments, so /%61, /a/../a and /a compare equal while
         # reserved encodings such as %2F stay distinct.
@@ -295,7 +334,7 @@ def normalize_url(url: str) -> str:
         if parsed.query:
             rebuilt += f"?{parsed.query}"
         return rebuilt
-    base = url.strip().split("#", 1)[0]
+    base = stripped.split("#", 1)[0]
     if "?" in base:
         head, query = base.split("?", 1)
         return f"{head.rstrip('/')}?{query}"
@@ -303,18 +342,27 @@ def normalize_url(url: str) -> str:
 
 
 def registered_urls(sources: list[SourceRecord]) -> set[str]:
-    """Return the set of canonical URLs present in the source registry."""
-    urls = set()
-    for source in sources:
-        if source.canonical_url:
-            urls.add(normalize_url(source.canonical_url))
-        for match in _urls_in(source.notes):
-            urls.add(normalize_url(match))
-    return urls
+    """Return the set of canonical URLs present in the source registry.
+
+    Only the ``canonical_url`` column whitelists a citation. URLs that
+    merely appear in the free-text ``notes`` column do not: notes are
+    commentary (they may quote a superseded or illustrative address),
+    and letting them whitelist would let any URL be registered by
+    mentioning it in prose, bypassing the canonical-URL review.
+    """
+    return {
+        normalize_url(source.canonical_url)
+        for source in sources
+        if source.canonical_url
+    }
 
 
 def _urls_in(text: str) -> set[str]:
-    """Extract absolute HTTP(S) URLs from a free-text field."""
+    """Extract absolute HTTP(S) URLs from a free-text field.
+
+    Extraction only — callers must not treat the result as registered
+    (see :func:`registered_urls`).
+    """
     found = re.findall(r"https?://[^\s<>)\]\"']+", text or "", re.IGNORECASE)
     # Sentence punctuation glued to the end of a URL in prose ("see
     # https://example.org/spec.") is not part of the URL.

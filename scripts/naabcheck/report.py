@@ -12,6 +12,7 @@ from .model import (
     DOC_ROOTS,
     EXCLUDED_DIR_NAMES,
     EXCLUDED_PATH_PREFIXES,
+    EXCLUDED_VENDOR_PREFIX,
     ROOT_DIRECTORIES,
     ROOT_DOCUMENTS,
     Document,
@@ -38,6 +39,8 @@ def iter_document_paths(root: Path) -> list[Path]:
                 continue
             relative = path.relative_to(root)
             if relative.parts[0] in EXCLUDED_PATH_PREFIXES:
+                continue
+            if relative.as_posix().startswith(EXCLUDED_VENDOR_PREFIX):
                 continue
             if any(part in EXCLUDED_DIR_NAMES for part in relative.parts):
                 continue

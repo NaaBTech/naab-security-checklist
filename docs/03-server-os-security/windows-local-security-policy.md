@@ -177,14 +177,23 @@ All controls are passive. No control changes a configuration value or restarts a
 
 ### WND-LSP-004 The Password Policy Enforces Strong Credentials
 
-- **Requirement:** The password policy for local accounts enforces a minimum length, a
-  complexity requirement, a maximum age, a minimum age, and a password history, and
-  the values meet or exceed the organisation's credential standard.
+- **Requirement:** The password policy for local accounts enforces a minimum length
+  meeting the organisation's credential standard (see `IAM-PASSWORD-001`), a password
+  history, and screening of new passwords against known breached passwords and a
+  context-specific blocklist (see `IAM-PASSWORD-002`). It does **not** enforce a
+  character-composition (complexity) quota — _Password must meet complexity
+  requirements_ is disabled / not required — and it does **not** impose periodic
+  expiration: _Maximum password age_ is `0` days (passwords never expire on a schedule),
+  with change required only on confirmed or suspected compromise or user-initiated
+  change (see `IAM-PASSWORD-003`). Any minimum password age that is set must not
+  prevent a compromise-driven password change.
 - **Security Objective:** Local account passwords resist guessing and reuse.
-- **Risk:** A password policy that is not enforced allows short, simple passwords that
-  can be guessed or cracked offline. A policy with no maximum age allows a password to
-  remain in use indefinitely, and a policy with no history allows a password to be
-  changed and immediately changed back.
+- **Risk:** A password policy that is not enforced allows short passwords that can be
+  guessed or cracked offline, and a policy with no history allows a password to be
+  changed and immediately changed back. Conversely, composition quotas and periodic
+  expiration drive predictable patterns (such as incrementing a trailing digit),
+  written-down passwords and reuse, degrading net security without removing breached
+  passwords from use.
 - **Applicability:** Applies to every Windows host, including domain controllers where
   the policy is set in the default domain policy.
 - **Priority:** Required
@@ -192,16 +201,27 @@ All controls are passive. No control changes a configuration value or restarts a
 - **Verification Procedure:**
   1. Read the effective password policy from the local security policy or the Group
      Policy result.
-  2. Confirm that the minimum length, complexity, maximum age, minimum age and history
-     meet or exceed the organisation's credential standard.
-  3. Confirm that the reversible encryption option is disabled.
-  4. Record the effective values and the source of the policy.
-- **Expected Result:** The password policy meets or exceeds the credential standard, and
-  reversible encryption is disabled.
-- **Evidence:** The password policy listing and the credential standard.
+  2. Confirm that the minimum length and password history meet or exceed the
+     organisation's credential standard, and that breached-password screening is active
+     in enforce mode (for example Entra Password Protection or an equivalent filter).
+  3. Confirm that _Password must meet complexity requirements_ is disabled / not
+     required and that _Maximum password age_ is `0` days (never expires on a
+     schedule), so no composition quota or periodic expiration is imposed; confirm
+     forced change is bound to compromise signals instead.
+  4. Confirm that the reversible encryption option is disabled.
+  5. Record the effective values and the source of the policy.
+- **Expected Result:** Minimum length, history and breached-password screening meet the
+  credential standard; complexity is disabled / not required; maximum password age is
+  `0` (no periodic expiration, change on compromise only); and reversible encryption
+  is disabled.
+- **Evidence:** The password policy listing, the breached-password screening
+  configuration, and the credential standard.
 - **Remediation:** Set the policy values through Group Policy or the local security
-  policy, and record the change.
-- **References:** NIST SP 800-53 Rev. 5, IA-5, Authenticator Management —
+  policy — raise minimum length and history, enable breached-password screening,
+  disable the complexity requirement, and set maximum password age to `0` once
+  screening and MFA are active — and record the change.
+- **References:** NIST SP 800-63B-4 — <https://csrc.nist.gov/pubs/sp/800/63/b/4/final>;
+  NIST SP 800-53 Rev. 5, IA-5, Authenticator Management —
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; CIS Benchmarks, Microsoft Windows
   Server, Password Policy — <https://www.cisecurity.org/cis-benchmarks>
 
@@ -346,6 +366,8 @@ applications and accounts actually in scope, and those explicitly excluded.
   <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final> — US Government public domain
 - NIST SP 800-92, _Guide to Computer Security Log Management_ (2006) —
   <https://csrc.nist.gov/pubs/sp/800/92/final> — US Government public domain
+- NIST SP 800-63B-4, _Authentication and Authenticator Management_ (4) —
+  <https://csrc.nist.gov/pubs/sp/800/63/b/4/final> — US Government public domain
 - CIS Benchmarks, _Microsoft Windows Server_ —
   <https://www.cisecurity.org/cis-benchmarks> — proprietary member-gated
 - Microsoft Windows Security Documentation —

@@ -11,11 +11,13 @@ correctness.
 
 ## Decision
 
-Multiple validation tools: `validate-checklists.py --strict` (structure, fields,
-ASVS citations, registry consistency, links, navigation), pytest (unit tests),
-markdownlint-cli2 (Markdown style), `mkdocs build --strict` (documentation build),
-and `check-links.py` (internal and external links). All must pass before any
-change is committed.
+Eight validation gates, all of which must pass before any change is committed:
+`validate-checklists.py --strict` (structure, fields, ASVS citations, registry
+consistency, links, navigation), pytest (unit tests), `mkdocs build --strict`
+(documentation build), `check-markdown.py` (markdownlint-cli2, Markdown style),
+`check-links.py` (internal and external links), `build-registry.py --check`
+(registry consistency), `build-nav.py --check` (navigation consistency), and
+`check-workflows.py` (workflow validation).
 
 ## Consequences
 

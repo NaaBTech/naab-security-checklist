@@ -5,7 +5,12 @@ Complete, unmodified licence texts for every licence used by this repository.
 | File | Licence | Applies to |
 |---|---|---|
 | [`CC-BY-SA-4.0.txt`](CC-BY-SA-4.0.txt) | Creative Commons Attribution-ShareAlike 4.0 International | Project-authored documentation, checklists, profiles, mappings and templates; the vendored OWASP ASVS requirement export |
-| [`Apache-2.0.txt`](Apache-2.0.txt) | Apache License, Version 2.0 | Original Python scripts, validators and tooling under `scripts/` and `tests/`; project configuration and CI artefacts (`.github/`, `mkdocs.yml`, `requirements-dev.txt`, `pytest.ini`, listed dotfiles) |
+| [`Apache-2.0.txt`](Apache-2.0.txt) | Apache License, Version 2.0 | Original Python scripts, validators and tooling under `scripts/` and `tests/`; project configuration and CI artefacts (`.github/`, `mkdocs.yml`, `requirements-dev.txt`, `requirements-audit.txt`, `requirements-dev.lock`, `requirements-audit.lock`, `pytest.ini`, listed dotfiles) |
+
+The generated catalog export under `dist/catalog/` is generated from the CC BY-SA 4.0
+documentation, mappings and registries and is licensed **CC BY-SA 4.0**. `LICENSE`,
+`NOTICE` and this file (`LICENSES/README.md`) are likewise **CC BY-SA 4.0**; the two
+licence texts in this directory are unmodified copies governed by their own terms.
 
 ## Notes
 
@@ -29,4 +34,4 @@ redistribution terms.
 
 ---
 
-*Last reviewed: 2026-11-12.*
+*Last reviewed: 2026-12-28.*

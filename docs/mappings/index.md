@@ -4,8 +4,10 @@ title: Standards Mappings
 
 # Standards Mappings
 
-**Status:** Active — All 20 authored domains (`01`–`20`) are mapped across nine core standards;
-CIS benchmark and safeguard mappings remain planned pending member-gated verification.
+**Status:** Active — nine mapping files (808 rows) form a representative baseline
+across the 20 authored domains (`01`–`20`), covering 518 of 2,165 controls (24%);
+they are not a complete mapping of every control. CIS benchmark and safeguard
+mappings remain planned pending member-gated verification.
 
 ## What a mapping is
 
@@ -35,8 +37,10 @@ not a claim of equivalence.
 
 A mapping file is created **when the controls it references exist**. A file written before
 its internal controls were authored would contain rows pointing at nothing, which the
-validator rejects. The nine active mapping files (**808 traceability rows total**) cover
-representative baselines across **all twenty authored security domains (`01`–`20`)**, including
+validator rejects. The nine active mapping files (**808 traceability rows total**,
+covering **518 of 2,165 controls — 24%**) are a representative baseline drawn from
+across the twenty authored security domains (`01`–`20`), not an exhaustive mapping
+of every control in those domains. They include
 all 24 OWASP MASVS v2.1.0 controls and all 10 OWASP LLM Top 10 (2025) risks; CIS safeguard
 identifier tables await member-gated verification.
 

@@ -111,6 +111,11 @@ Applicability binds per requirement across the target environment:
   RSA keys MUST be at least 3072 bits (with existing 2048-bit RSA keys permitted only under tracked legacy transition), elliptic curve keys
   MUST use curves providing at least 256 bits (such as NIST P-256, P-384, Curve25519, or Ed25519), and finite-field Diffie-Hellman groups
   MUST be at least 3072 bits. RSA keys under 2048 bits, DSA, and curves under 256 bits MUST be rejected.
+  The 2048-bit RSA figures stated in context-specific checklists (for example DKIM,
+  JWT signing and secrets management) are legacy/interoperability floors for those
+  contexts, not the general target: newly provisioned keys meet the 3072-bit
+  requirement above, and an existing 2048-bit key that only meets a context floor is
+  a tracked legacy transition, not a pass against this control.
 - **Security Objective:** Ensure asymmetric signatures, key establishment, and encryption resist factorization and discrete-logarithm
   attacks throughout their intended protection lifetime.
 - **Risk:** Undersized RSA, DSA, or ECC keys allow adversaries to recover private keys, forge digital signatures, and decrypt intercepted

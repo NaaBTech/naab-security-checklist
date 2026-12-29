@@ -7,7 +7,9 @@ useDefault = true
 description = "The known false positives of this repository."
 paths = [
   '''(^|/)\.git(/|$)''',
-  # Generated site output (gitignored): heading-anchor strings such as
-  # "api-inventory-001-..." trip generic-api-key entropy heuristics.
-  '''(^|/)site(/|$)''',
+  # Generated site output at the repository root (gitignored):
+  # heading-anchor strings such as "api-inventory-001-..." trip
+  # generic-api-key entropy heuristics. Anchored to the root so a
+  # committed docs/**/site/ path is still scanned.
+  '''^site(/|$)''',
 ]

@@ -178,6 +178,149 @@ def _permission_problems(workflow_name: str, permissions, scope: str) -> list[st
     return problems
 
 
+#: ``${{ ... github.event... }}`` interpolated into a ``run:`` script.
+#: Event payload fields (issue/PR titles, branch names, comment bodies)
+#: are attacker-controlled; interpolating them into shell is the classic
+#: Actions script-injection hole. They belong in ``env:`` instead.
+_EVENT_INTERPOLATION_RE = re.compile(
+    r"\$\{\{[^}]*\bgithub\.event\b", re.IGNORECASE
+)
+
+#: A checkout ``ref:`` naming the pull-request head.
+_PR_HEAD_REF_RE = re.compile(
+    r"github\.event\.pull_request\.head\b|github\.head_ref\b"
+)
+
+
+def _triggers(document) -> set[str]:
+    """Return the set of trigger event names declared by ``on:``."""
+    on = document.get("on") if isinstance(document, dict) else None
+    if isinstance(on, str):
+        return {on}
+    if isinstance(on, list):
+        return {item for item in on if isinstance(item, str)}
+    if isinstance(on, dict):
+        return {key for key in on if isinstance(key, str)}
+    return set()
+
+
+def _image_pin_problem(name: str, location: str, image) -> list[str]:
+    """Return a problem when a container/service image is not pinned.
+
+    A digest pin (``image@sha256:…``) or a non-``latest`` tag is
+    acceptable; an untagged image floats to ``latest`` and ``:latest``
+    itself is a moving target, so both are rejected.
+    """
+    if not isinstance(image, str) or not image.strip():
+        return [f"{name}: {location} image must be a non-empty string"]
+    image = image.strip()
+    if "${{" in image:
+        return [
+            f"{name}: {location} image '{image}' is an expression and "
+            "cannot be verified as pinned"
+        ]
+    if "@" in image:
+        digest = image.rsplit("@", 1)[1]
+        if re.fullmatch(r"sha256:[0-9a-fA-F]{64}", digest):
+            return []
+        return [
+            f"{name}: {location} image '{image}' has a malformed digest pin"
+        ]
+    last = image.rsplit("/", 1)[-1]
+    if ":" not in last:
+        return [
+            f"{name}: {location} image '{image}' has no tag or digest "
+            "pin (it floats to ':latest')"
+        ]
+    tag = last.rsplit(":", 1)[1]
+    if tag == "latest" or not tag:
+        return [
+            f"{name}: {location} image '{image}' uses the floating "
+            "':latest' tag; pin a version tag or digest"
+        ]
+    return []
+
+
+def _step_security_problems(
+    name: str, location: str, step, *, pull_request_target: bool
+) -> list[str]:
+    """Return injection/pwn-request problems for one step."""
+    problems: list[str] = []
+    if not isinstance(step, dict):
+        return problems
+    run = step.get("run")
+    if isinstance(run, str) and _EVENT_INTERPOLATION_RE.search(run):
+        problems.append(
+            f"{name}: {location} interpolates github.event.* directly "
+            "into a run: script (script injection); pass it through "
+            "an env: variable instead"
+        )
+    uses = step.get("uses")
+    if (
+        pull_request_target
+        and isinstance(uses, str)
+        and re.match(r"(?i)actions/checkout(@|$)", uses.strip())
+    ):
+        with_block = step.get("with")
+        ref = with_block.get("ref") if isinstance(with_block, dict) else None
+        if isinstance(ref, str) and _PR_HEAD_REF_RE.search(ref):
+            problems.append(
+                f"{name}: {location} checks out the pull-request head "
+                f"('{ref}') under pull_request_target, executing "
+                "untrusted code with a privileged token"
+            )
+    return problems
+
+
+def _repo_root_for(path: Path) -> Path | None:
+    """Return the repository root implied by a workflow/action path."""
+    for parent in path.parents:
+        if parent.name == ".github":
+            return parent.parent
+    return None
+
+
+def _local_action_problems(
+    path: Path, uses: str, location: str, root: Path | None
+) -> list[str]:
+    """Return problems for a local (``./…``) action/workflow reference.
+
+    The reference must stay inside the repository and must exist: a
+    ``./../`` escape reaches outside the reviewed tree, and a dangling
+    local path fails only at workflow runtime, after merge.
+    """
+    if root is None:
+        root = _repo_root_for(path)
+    if root is None:
+        return [
+            f"{path.name}: {location} local action '{uses}' cannot be "
+            "resolved (no .github directory above the workflow file)"
+        ]
+    target = (root / uses).resolve()
+    try:
+        target.relative_to(root.resolve())
+    except ValueError:
+        return [
+            f"{path.name}: {location} local action '{uses}' escapes "
+            "the repository"
+        ]
+    if target.suffix in (".yml", ".yaml"):
+        if not target.is_file():
+            return [
+                f"{path.name}: {location} local workflow '{uses}' "
+                "does not exist"
+            ]
+        return []
+    if not target.is_dir() or not (
+        (target / "action.yml").is_file() or (target / "action.yaml").is_file()
+    ):
+        return [
+            f"{path.name}: {location} local action '{uses}' does not "
+            "exist (no action.yml/action.yaml in that directory)"
+        ]
+    return []
+
+
 #: Sentinel distinguishing "no document supplied" from a parsed empty
 #: document (``None``), for the optional-document parameters below.
 _NOT_LOADED = object()
@@ -225,6 +368,8 @@ def check_workflow(path: Path, document=_NOT_LOADED) -> list[str]:
         problems.append(f"{name}: 'jobs' must be a non-empty mapping")
         jobs = {}
 
+    pull_request_target = "pull_request_target" in _triggers(document)
+
     for job_name, job in jobs.items():
         if not isinstance(job, dict):
             problems.append(f"{name}: job '{job_name}' is not a mapping")
@@ -232,6 +377,49 @@ def check_workflow(path: Path, document=_NOT_LOADED) -> list[str]:
         problems.extend(
             _permission_problems(name, job.get("permissions"), f"job '{job_name}'")
         )
+        if job.get("secrets") == "inherit":
+            problems.append(
+                f"{name}: job '{job_name}' uses 'secrets: inherit', "
+                "handing every repository secret to the called "
+                "workflow; pass only the secrets it needs by name"
+            )
+        runs_on = job.get("runs-on")
+        labels: list = []
+        if isinstance(runs_on, str):
+            labels = [runs_on]
+        elif isinstance(runs_on, list):
+            labels = runs_on
+        elif isinstance(runs_on, dict):
+            raw_labels = runs_on.get("labels")
+            labels = raw_labels if isinstance(raw_labels, list) else [raw_labels]
+        if any(
+            isinstance(label, str) and label.strip().lower() == "self-hosted"
+            for label in labels
+        ):
+            problems.append(
+                f"{name}: job '{job_name}' runs on a self-hosted runner; "
+                "this repository's workflows must use GitHub-hosted "
+                "runners"
+            )
+        container = job.get("container")
+        if container is not None:
+            image = (
+                container.get("image") if isinstance(container, dict) else container
+            )
+            problems.extend(
+                _image_pin_problem(name, f"job '{job_name}' container", image)
+            )
+        services = job.get("services")
+        if isinstance(services, dict):
+            for service_name, service in services.items():
+                image = (
+                    service.get("image") if isinstance(service, dict) else service
+                )
+                problems.extend(
+                    _image_pin_problem(
+                        name, f"job '{job_name}' service '{service_name}'", image
+                    )
+                )
         if "uses" in job and not isinstance(job.get("uses"), str):
             problems.append(
                 f"{name}: job '{job_name}' uses must be a string, "
@@ -267,6 +455,14 @@ def check_workflow(path: Path, document=_NOT_LOADED) -> list[str]:
                             f"uses must be a string, found "
                             f"{type(step.get('uses')).__name__}"
                         )
+                    problems.extend(
+                        _step_security_problems(
+                            name,
+                            f"job '{job_name}' step {position + 1}",
+                            step,
+                            pull_request_target=pull_request_target,
+                        )
+                    )
         if "uses" in job:
             for key in job:
                 if key not in REUSABLE_CALLER_JOB_KEYS:
@@ -311,11 +507,16 @@ def _iter_action_refs(document) -> list[tuple[str, str]]:
     return refs
 
 
-def _pin_problems(path: Path, refs: list[tuple[str, str]]) -> list[str]:
+def _pin_problems(
+    path: Path, refs: list[tuple[str, str]], root: Path | None = None
+) -> list[str]:
     """Return pinning problems for ``(uses, location)`` pairs in one file."""
     problems: list[str] = []
     for uses, location in refs:
-        if uses.startswith("./"):
+        if uses.startswith(("./", "../", "/")):
+            # Local references need no SHA pin, but they must stay
+            # inside the repository and point at something real.
+            problems.extend(_local_action_problems(path, uses, location, root))
             continue
         if uses.startswith("docker://"):
             problems.append(
@@ -339,7 +540,7 @@ def _pin_problems(path: Path, refs: list[tuple[str, str]]) -> list[str]:
     return problems
 
 
-def check_action_pins(path: Path, document=_NOT_LOADED) -> list[str]:
+def check_action_pins(path: Path, document=_NOT_LOADED, root: Path | None = None) -> list[str]:
     """Return the problems with action pinning in one workflow file.
 
     Every remote action or reusable workflow must be pinned to a full
@@ -355,10 +556,10 @@ def check_action_pins(path: Path, document=_NOT_LOADED) -> list[str]:
             document = load_workflow(path)
         except (yaml.YAMLError, OSError, UnicodeDecodeError, RecursionError):
             return []
-    return _pin_problems(path, _iter_action_refs(document))
+    return _pin_problems(path, _iter_action_refs(document), root)
 
 
-def check_composite_action_pins(path: Path) -> list[str]:
+def check_composite_action_pins(path: Path, root: Path | None = None) -> list[str]:
     """Return pinning problems in one composite action definition.
 
     A composite action's ``runs.steps[].uses`` executes with the caller's
@@ -406,7 +607,19 @@ def check_composite_action_pins(path: Path) -> list[str]:
             step_uses = step.get("uses")
             if isinstance(step_uses, str) and step_uses.strip():
                 refs.append((step_uses.strip(), f"step {position + 1}"))
-    return problems + _pin_problems(path, refs)
+        # A composite step's run: executes in the caller's context, so
+        # github.event interpolation is script injection there too.
+        # (docker:// steps are rejected by _pin_problems, as in
+        # workflows: they cannot be pinned to a commit SHA.)
+        problems.extend(
+            _step_security_problems(
+                path.name,
+                f"step {position + 1}",
+                step,
+                pull_request_target=False,
+            )
+        )
+    return problems + _pin_problems(path, refs, root)
 
 
 def check_workflows(root: Path) -> list[str]:
@@ -434,12 +647,12 @@ def check_workflows(root: Path) -> list[str]:
             )
             continue
         problems.extend(check_workflow(path, document))
-        problems.extend(check_action_pins(path, document))
+        problems.extend(check_action_pins(path, document, root))
 
     actions_dir = root / ".github" / "actions"
     if actions_dir.is_dir():
         for path in sorted(actions_dir.rglob("action.yml")) + sorted(
             actions_dir.rglob("action.yaml")
         ):
-            problems.extend(check_composite_action_pins(path))
+            problems.extend(check_composite_action_pins(path, root))
     return problems

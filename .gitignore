@@ -28,10 +28,22 @@ Thumbs.db
 !.env.template
 !.env.sample
 
+# Key material (never committed; no tracked file matches these patterns)
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.p12
+*.pfx
+
 # Tooling artefacts
 results.sarif
 coverage.xml
 .mypy_cache/
 .tox/
-dist/
+# dist/catalog/ is a tracked generated export; ignore other dist output only.
+dist/*
+!dist/catalog/
+!dist/catalog/**
+*manual-apply*.zip
 build/

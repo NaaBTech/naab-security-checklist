@@ -44,7 +44,11 @@ jobs:
           results_format: sarif
           publish_results: true
 
+      # Upload even when the analysis step fails: the SARIF file is the
+      # evidence for the failure, and skipping the upload would leave
+      # code scanning showing stale results.
       - name: Upload results to GitHub code scanning
+        if: always()
         uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c  # v4.39.7
         with:
           sarif_file: results.sarif

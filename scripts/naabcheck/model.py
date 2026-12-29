@@ -30,6 +30,9 @@ ROOT_DOCUMENTS = (
     "LICENSE",
     "NOTICE",
     "THIRD_PARTY_NOTICES.md",
+    "AGENTS.md",
+    "GITHUB-PUBLICATION.md",
+    "LICENSES/README.md",
 )
 
 #: Root-level directories that are scanned alongside the ``docs`` tree.
@@ -40,7 +43,13 @@ ROOT_DOCUMENTS = (
 #: documentation site.
 ROOT_DIRECTORIES = ("templates",)
 
-#: Directories that are never scanned (tests, vendored files, build output).
+#: Directory names that are never scanned, at any depth (build output and
+#: tool caches). ``vendor`` is deliberately *not* in this set: only the one
+#: vendored tree at ``docs/references/vendor/`` is excluded (see
+#: :data:`EXCLUDED_VENDOR_PREFIX`); a ``vendor`` directory anywhere else
+#: under ``docs/`` is ordinary published content and must be scanned,
+#: otherwise dropping a page into ``docs/<domain>/vendor/`` would make it
+#: invisible to every check while MkDocs still publishes it.
 EXCLUDED_DIR_NAMES = frozenset(
     {
         ".git",
@@ -51,9 +60,11 @@ EXCLUDED_DIR_NAMES = frozenset(
         "site",
         "__pycache__",
         ".pytest_cache",
-        "vendor",
     }
 )
+
+#: The single vendored tree excluded from the document scan.
+EXCLUDED_VENDOR_PREFIX = "docs/references/vendor/"
 
 #: Files and directories that are excluded from the *document* scan entirely.
 #:
@@ -158,12 +169,16 @@ CHECKLIST_ID_RE = re.compile(r"^[A-Z]{2,5}-[A-Z0-9]{2,15}$", re.ASCII)
 #: This is matched against the heading *text* (the part after the ``###``
 #: marker), not against the raw Markdown line.
 CONTROL_HEADING_RE = re.compile(
-    r"^(?P<id>[A-Z]{2,5}-[A-Z0-9]{2,15}-\d{3})\s+(?P<title>.+?)\s*$", re.ASCII
+    r"^(?P<id>[A-Z]{2,5}-[A-Z0-9]{2,15}-\d{3})[ \t]+(?P<title>.+?)[ \t]*$", re.ASCII
 )
 
 #: A control field bullet: ``- **Requirement:** value`` (also used for
 #: checklist metadata bullets such as ``- **Checklist ID:** value``).
-FIELD_BULLET_RE = re.compile(r"^\s*[-*]\s+\*\*(?P<name>[^*]+?):\*\*\s*(?P<value>.*?)\s*$")
+#: Leading indentation is spaces only: a tab-indented bullet renders as an
+#: indented code block, not a list item, so it must not count as a field.
+FIELD_BULLET_RE = re.compile(
+    r"^[ ]*[-*][ \t]+\*\*(?P<name>[^*]+?):\*\*[ \t]*(?P<value>.*?)[ \t]*$"
+)
 
 #: An inline Markdown link: ``[text](target)``. Also matches images, angle-
 #: bracket destinations (``[text](<a b.md>)``), one level of balanced
@@ -176,8 +191,13 @@ INLINE_LINK_RE = re.compile(
 )
 
 #: An HTML anchor link: ``<a href="target">`` (quoted or unquoted value).
+#: The attribute scan is ``[^<>]*?`` rather than ``[^>]*?``: with the latter,
+#: a line of repeated ``<a `` fragments (no closing ``>``) makes every start
+#: position scan to end-of-line looking for ``href``, which is quadratic
+#: (measured ~5s at 20KB, ~30s+ at 50KB). Forbidding ``<`` bounds each
+#: attempt to its own tag fragment.
 HTML_LINK_RE = re.compile(
-    r"<a\s[^>]*?\bhref\s*=\s*(?:\"(?P<dq>[^\"]*)\"|'(?P<sq>[^']*)'|(?P<uq>[^\s>]+))", re.I
+    r"<a\s[^<>]*?\bhref\s*=\s*(?:\"(?P<dq>[^\"]*)\"|'(?P<sq>[^']*)'|(?P<uq>[^\s>]+))", re.I
 )
 
 #: A reference-style link definition: ``[label]: target`` with an optional
@@ -191,8 +211,10 @@ REF_LINK_DEF_RE = re.compile(
 
 #: A full or collapsed reference-style link usage: ``[text][label]`` or
 #: ``[label][]``. Shortcut references (``[label]`` alone) are deliberately not
-#: matched: they are indistinguishable from bracketed prose.
-REF_LINK_USE_RE = re.compile(r"\[([^\]\n]+)\]\[([^\]\n]*)\]")
+#: matched: they are indistinguishable from bracketed prose. Label lengths
+#: are capped: uncapped, a line of ``[`` characters is quadratic (measured
+#: ~58s at 50KB) because every position rescans to end-of-line.
+REF_LINK_USE_RE = re.compile(r"\[([^\]\n]{1,100})\]\[([^\]\n]{0,100})\]")
 
 #: A bare URL in text. Commas are excluded because they are field separators in
 #: the CSV registries and would otherwise be swallowed into the URL.
@@ -209,25 +231,34 @@ BRACKET_SLOT_RE = re.compile(r"\[(?P<slot>[^\]\n]{2,60})\]")
 #: * bare: ``ASVS V6.2.1`` (no version named; the vendored version is implied);
 #: * versioned without a preceding ``ASVS`` word: ``v5.0.0, V6.2.1``.
 #:
-#: The requirement identifier always carries the ``V`` prefix, which keeps
-#: RFC section numbers and version numbers themselves from matching.
+#: Separators between ``ASVS``, the version and the requirement may be any
+#: run of whitespace and ``-``, en/em dash, ``:``, ``;``, ``,``, ``/`` or
+#: parentheses, so evasions such as ``ASVS-5.0.0-V98.98.98``,
+#: ``ASVS (v5.0.0) V98.98.98`` and ``ASVS v5.0.0/V98.98.98`` are still
+#: recognised as citations (and then fail requirement verification).
+#: A four-part requirement (``V1.1.1.4``) is captured whole so it fails
+#: verification instead of being truncated to the real ``V1.1.1``.
+#: Zero-width characters are stripped by the caller before scanning.
 ASVS_CITATION_RE = re.compile(
     # The ``ASVS`` word is case-insensitive. Two forms:
     #  * versioned: ``ASVS v5.0.0-V6.2.1`` — the requirement may use either
     #    case for its V (``v99.99.99`` is still a citation and must be
-    #    reported), separated by hyphen/en-dash/em-dash/comma/colon/space;
-    #  * bare: ``ASVS V6.2.1`` — uppercase V only, so a bare version mention
-    #    (``ASVS v5.0.0`` with no requirement) never matches as a citation.
+    #    reported);
+    #  * bare: ``ASVS V6.2.1`` / ``ASVS v99.99.99`` — either case. A bare
+    #    lowercase ``v<vendored-version>`` (``ASVS v5.0.0``) is a version
+    #    mention rather than a requirement citation; the checker skips
+    #    exactly that one form (see check_asvs_citations).
     # The requirement end forbids a following digit (not \b) so trailing
     # word characters (``V99.99.99blah``) still count as a citation attempt.
-    r"(?i:\bASVS)\s*(?:"
-    r"[vV]?(?P<version>\d+\.\d+\.\d+)(?:\s*[-–—:,]\s*|\s+)(?P<req>[vV]\d+\.\d+\.\d+)(?!\d)"
-    r"|(?P<req_bare>V\d+\.\d+\.\d+)(?!\d)"
-    r")"
+    r"(?i:\bASVS)[\s\-\u2013\u2014:;,/()]*"
+    r"(?:(?P<vmark>[vV])?(?P<version>\d+\.\d+\.\d+(?:\.\d+)?)"
+    r"[\s\-\u2013\u2014:;,/()]+(?P<req>[vV]\d+\.\d+\.\d+(?:\.\d+)?)(?!\d)"
+    r"|(?P<req_bare>[vV]\d+\.\d+\.\d+(?:\.\d+)?)(?!\d))"
     # Versioned form without a preceding ``ASVS`` word. The version marker
     # is lowercase ``v`` only, so a comma-separated list of requirement
     # identifiers (``V1.2.1, V1.2.2``) is never read as version + requirement.
-    r"|\bv(?P<version_bare>\d+\.\d+\.\d+)(?:\s*[-–—:,]\s*|\s+)(?P<req_bare2>[vV]\d+\.\d+\.\d+)(?!\d)"
+    r"|\bv(?P<version_bare>\d+\.\d+\.\d+(?:\.\d+)?)"
+    r"[\s\-\u2013\u2014:;,/()]+(?P<req_bare2>[vV]\d+\.\d+\.\d+(?:\.\d+)?)(?!\d)"
 )
 
 #: A heading anchor as it appears in a link target (``#some-anchor``).
@@ -259,6 +290,53 @@ REQUIRED_CONTROL_FIELDS = (
 REQUIRED_CONTROL_FIELD_KEYS = tuple(
     f.replace(" ", "").lower() for f in REQUIRED_CONTROL_FIELDS
 )
+
+#: Optional extra control fields. Any other field bullet inside a control
+#: is an error: an invented field (``**Status:**``, ``**Banana:**``) would
+#: otherwise be silently ignored while looking authoritative to readers.
+#: ``Remediation Note`` is the one optional field the corpus legitimately
+#: uses (docs/20-ai-security/model-access-control.md).
+OPTIONAL_CONTROL_FIELDS = ("Remediation Note",)
+
+#: Normalised lookup keys for required plus optional control fields.
+ALLOWED_CONTROL_FIELD_KEYS = REQUIRED_CONTROL_FIELD_KEYS + tuple(
+    f.replace(" ", "").lower() for f in OPTIONAL_CONTROL_FIELDS
+)
+
+#: Allowed checklist review frequencies (``Monthly`` is used by the corpus;
+#: ``On change`` is offered by the checklist template).
+ALLOWED_REVIEW_FREQUENCIES = (
+    "Monthly",
+    "Quarterly",
+    "Semiannual",
+    "Annual",
+    "On change",
+)
+
+#: Control domain codes permitted in each numbered domain directory.
+#: Domain 03 is subdivided into SRV/LNX/WND (see :data:`DOMAIN_CODES`).
+DOMAIN_DIRECTORY_CODES = {
+    "01": ("GRC",),
+    "02": ("NET",),
+    "03": ("SRV", "LNX", "WND"),
+    "04": ("WEB",),
+    "05": ("API",),
+    "06": ("DB",),
+    "07": ("CLD",),
+    "08": ("CTR",),
+    "09": ("DEV",),
+    "10": ("IAM",),
+    "11": ("DPB",),
+    "12": ("CRY",),
+    "13": ("LOG",),
+    "14": ("BDR",),
+    "15": ("IR",),
+    "16": ("EDM",),
+    "17": ("END",),
+    "18": ("MOB",),
+    "19": ("PHY",),
+    "20": ("AIS",),
+}
 
 #: Allowed control priorities.
 ALLOWED_PRIORITIES = ("Required", "Recommended", "Advanced")
@@ -449,10 +527,22 @@ class Field:
 
     @property
     def is_empty(self) -> bool:
-        """True when the field has no substantive text."""
-        return not self.value.strip() and not any(
-            line.strip() for line in self.continuation_lines
-        )
+        """True when the field has no substantive text.
+
+        Fence delimiter lines are not substance: a field whose only
+        continuation is an empty fenced block (`` ``` `` / `` ``` ``)
+        renders as an empty code block and counts as empty.
+        """
+        if self.value.strip():
+            return False
+        for line in self.continuation_lines:
+            stripped = line.strip()
+            if not stripped:
+                continue
+            if re.fullmatch(r"(?:`{3,}|~{3,})[^`~]*", stripped):
+                continue
+            return False
+        return True
 
 
 @dataclass

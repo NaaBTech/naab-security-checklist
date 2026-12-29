@@ -1,3 +1,7 @@
+---
+title: 11 Data Protection and Privacy
+---
+
 # 11 · Data Protection & Privacy
 
 **Status:** Draft
