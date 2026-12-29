@@ -19,14 +19,18 @@ SCOPE
 -----
 This NOTICE applies to the original tooling authored for this project, namely the Python
 scripts under scripts/, the automated tests under tests/, and the project configuration and
-CI artefacts (.github/, mkdocs.yml, requirements-dev.txt, pytest.ini and the dotfiles listed
+CI artefacts (.github/, mkdocs.yml, requirements-dev.txt, requirements-audit.txt,
+requirements-dev.lock, requirements-audit.lock, pytest.ini and the dotfiles listed
 in LICENSE), which are licensed under the Apache License, Version 2.0.
 
 The project-authored documentation under docs/ (including docs/profiles/, docs/mappings/,
-and docs/references/ excluding docs/references/vendor/), templates/, and the
-repository-root Markdown files is licensed under the Creative Commons Attribution-ShareAlike
-4.0 International Public License (CC BY-SA 4.0). The complete text of that licence is
-included in LICENSES/CC-BY-SA-4.0.txt.
+and docs/references/ excluding docs/references/vendor/), templates/, the
+repository-root Markdown files, LICENSE, NOTICE and LICENSES/README.md is licensed
+under the Creative Commons Attribution-ShareAlike 4.0 International Public License
+(CC BY-SA 4.0), as is the generated catalog export under dist/catalog/, which is
+generated from that CC BY-SA 4.0 documentation. The complete text of that licence is
+included in LICENSES/CC-BY-SA-4.0.txt. The unmodified licence texts
+LICENSES/CC-BY-SA-4.0.txt and LICENSES/Apache-2.0.txt are governed by their own terms.
 
 --------------------------------------------------------------------------------
 THIRD-PARTY MATERIAL

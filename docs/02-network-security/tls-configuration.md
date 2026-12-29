@@ -66,20 +66,23 @@ acceptable configuration and the required monitoring.
   must not be performed as part of this checklist.
 - **Preparation:** record, for each TLS endpoint, the service, the exposure (internet
   facing or internal), the clients that must be supported, and the owning team.
-- **Authorisation:** the handshake test in NET-TLS-004 is an **active** check. It opens a
-  TLS connection to a service the assessor is authorised to test, and requires no
-  credentials. It must not be run against services that are not in scope.
+- **Authorisation:** the handshake and probing checks in NET-TLS-001, NET-TLS-002,
+  NET-TLS-003, NET-TLS-004 and NET-TLS-007 — and the scanner option in NET-TLS-006 —
+  are **active** checks. They open TLS connections to a service the assessor is
+  authorised to test, and require no credentials. They must not be run against
+  services that are not in scope.
 
 ### Verification safety
 
 | Control | Type | Notes |
 |---|---|---|
-| NET-TLS-001, -002, -003, -005 … -009 | Passive | Configuration and certificate inspection |
-| NET-TLS-004 | Active | Opens a TLS handshake against an in-scope endpoint |
+| NET-TLS-005, NET-TLS-008, NET-TLS-009 | Passive | Configuration, monitoring and assessment-record inspection |
+| NET-TLS-001, NET-TLS-002, NET-TLS-003, NET-TLS-004, NET-TLS-007 | Active | Handshake / cipher-suite / certificate / error probing against an in-scope endpoint |
+| NET-TLS-006 | Passive or active | Passive by configuration inspection; active when the scanner (testssl.sh) option is used |
 
-The handshake test is non-destructive: it negotiates a session and closes it. It does not
-send application data, does not authenticate and does not change server state. It may
-generate a log entry, which should be expected.
+The handshake tests are non-destructive: they negotiate a session and close it. They do
+not send application data, do not authenticate and do not change server state. They
+may generate log entries, which should be expected.
 
 ## 5. Security Checklist
 
@@ -402,7 +405,11 @@ generate a log entry, which should be expected.
 - **Verification Type:** Manual
 - **Verification Procedure:**
   1. Confirm the organisation holds a current assessment of the TLS 1.3 configuration in
-     use, referencing the published summary of known TLS and DTLS attacks.
+     use, assessed against the current registered TLS sources (IETF RFC 9325
+     recommendations for secure TLS/DTLS use, IETF RFC 9846 for TLS 1.3 itself, and
+     NIST SP 800-52 Rev. 2). IETF RFC 7457 (2015) summarises attacks known before
+     TLS 1.3 existed and is historical context only; it is not evidence about
+     TLS 1.3 weaknesses.
   2. Confirm the assessment covers the properties that remain relevant to the
      deployment: 0-RTT replay exposure, downgrade protection, session resumption
      behaviour, certificate compression, and the specific implementation's handling of
@@ -417,10 +424,11 @@ generate a log entry, which should be expected.
   disposition each finding. Where the implementation has a known weakness that the
   configuration can avoid — for example by disabling 0-RTT — apply the configuration
   change rather than accepting the risk.
-- **References:** IETF RFC 7457, Summarizing Known Attacks on TLS and DTLS —
-  <https://www.rfc-editor.org/info/rfc7457>; IETF RFC 9846 —
+- **References:** IETF RFC 9325, Recommendations for Secure Use of TLS and DTLS —
+  <https://www.rfc-editor.org/info/rfc9325>; IETF RFC 9846 —
   <https://www.rfc-editor.org/info/rfc9846>; NIST SP 800-52 Rev. 2 (under review) —
-  <https://csrc.nist.gov/pubs/sp/800/52/r2/final>
+  <https://csrc.nist.gov/pubs/sp/800/52/r2/final> (IETF RFC 7457, 2015, is a
+  pre-TLS-1.3 summary of known attacks, cited for historical context only)
 
 ## 6. Assessment Summary
 
@@ -479,7 +487,10 @@ applications and accounts actually in scope, and those explicitly excluded.
   <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final> — US Government public domain
 - IETF RFC 7457, _Summarizing Known Attacks on Transport Layer Security (TLS) and
   Datagram TLS (DTLS)_ (2015) — <https://www.rfc-editor.org/info/rfc7457> — IETF Trust legal
-  provisions
+  provisions (pre-TLS-1.3; historical context only)
+- IETF RFC 9325, _Recommendations for Secure Use of Transport Layer Security (TLS) and
+  Datagram Transport Layer Security (DTLS)_ (2022) —
+  <https://www.rfc-editor.org/info/rfc9325> — IETF Trust legal provisions
 - IETF RFC 8996, _Deprecating TLS 1.0 and TLS 1.1_ (2021) —
   <https://www.rfc-editor.org/info/rfc8996> — IETF Trust legal provisions
 - IETF RFC 9525, _Service Identity in TLS_ (2023) —

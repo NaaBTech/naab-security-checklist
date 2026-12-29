@@ -50,6 +50,11 @@ edit_uri: ""
 theme:
   name: material
   language: en
+  # No Google Fonts: Roboto / Roboto Mono are self-hosted under
+  # docs/assets/fonts/ (see @font-face rules in
+  # docs/assets/stylesheets/extra.css), so the built site makes zero
+  # load-time external requests.
+  font: false
   features:
     - navigation.instant
     - navigation.tracking
@@ -510,11 +515,11 @@ nav:
 - Reference Registry:
   - Overview: references/index.md
   - Source Registry: references/source-registry.md
+  - Vendored Third-Party Artefact: references/vendor/README.md
 
 not_in_nav: |
   references/source-registry.csv
   references/control-registry.csv
-  references/vendor/README.md
   references/vendor/asvs-5.0.0-requirements.csv
   00-overview/project-handover.md
   00-overview/project-status.md

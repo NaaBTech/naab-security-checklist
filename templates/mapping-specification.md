@@ -1,21 +1,24 @@
 # Standards Mapping — Column Specification
 
-Each standards mapping lives in its own file under `mappings/`, named after the external
-standard in lowercase with hyphens. The seven files present today are:
+Each standards mapping lives in its own file under `docs/mappings/`, named after the
+external standard in lowercase with hyphens. The nine files present today are
+(808 rows in total):
 
 ```text
-mappings/owasp-asvs.csv
-mappings/owasp-top10.csv
-mappings/owasp-api-top10.csv
-mappings/owasp-wstg.csv
-mappings/nist-csf.csv
-mappings/nist-sp-800-53.csv
-mappings/nist-ssdf.csv
+docs/mappings/owasp-asvs.csv       (118 rows)
+docs/mappings/owasp-top10.csv      (63 rows)
+docs/mappings/owasp-api-top10.csv  (43 rows)
+docs/mappings/owasp-wstg.csv       (28 rows)
+docs/mappings/owasp-masvs.csv      (43 rows)
+docs/mappings/owasp-llm-top10.csv  (37 rows)
+docs/mappings/nist-csf.csv         (198 rows)
+docs/mappings/nist-sp-800-53.csv   (247 rows)
+docs/mappings/nist-ssdf.csv        (31 rows)
 ```
 
 Planned (not yet present — do not cite them as existing files):
-`mappings/owasp-masvs.csv` (awaiting Domain 18), `mappings/cis-controls.csv` and
-`mappings/cis-benchmarks.csv` (awaiting CIS safeguard verification).
+`docs/mappings/cis-controls.csv` and `docs/mappings/cis-benchmarks.csv`
+(awaiting CIS safeguard verification).
 
 Every file uses the same header row, defined in `templates/mapping-template.csv`:
 
@@ -29,8 +32,8 @@ internal_control_id,external_standard,external_control_id,external_version,relat
 
 | Column | Required | Definition |
 |---|---|---|
-| `internal_control_id` | Yes | The internal control identifier, e.g. `WEB-AUTH-001`. Must exist in `references/control-registry.csv`. The validator rejects rows whose internal control is unknown. |
-| `external_standard` | Yes | Name of the external standard, matching the `name` value in `references/source-registry.csv` for the corresponding `source_id`. |
+| `internal_control_id` | Yes | The internal control identifier, e.g. `WEB-AUTH-001`. Must exist in `docs/references/control-registry.csv`. The validator rejects rows whose internal control is unknown. |
+| `external_standard` | Yes | Name of the external standard, matching the `name` value in `docs/references/source-registry.csv` for the corresponding `source_id`. |
 | `external_control_id` | Yes | The external identifier exactly as published — e.g. `V6.2.1` for ASVS, `AC-2(1)` for NIST SP 800-53, `API1:2023` for the OWASP API Top 10. For ASVS the identifier is checked mechanically against the vendored 5.0.0 requirement list. |
 | `external_version` | Yes | The version of the external standard that the identifier belongs to, e.g. `5.0.0`, `Rev. 5 Release 5.2.0`, `2023`, `v4.2`. Identifiers are not stable across versions, so this column is mandatory. |
 | `relationship` | Yes | One of `Direct`, `Partial`, `Related` — see below. |
@@ -61,7 +64,7 @@ internal_control_id,external_standard,external_control_id,external_version,relat
 
 ## CIS material
 
-`mappings/cis-controls.csv` and `mappings/cis-benchmarks.csv` follow the same column
+`docs/mappings/cis-controls.csv` and `docs/mappings/cis-benchmarks.csv` follow the same column
 structure, with additional constraints from the licensing position recorded in
 `THIRD_PARTY_NOTICES.md`:
 
@@ -69,7 +72,8 @@ structure, with additional constraints from the licensing position recorded in
 - No CIS description, safeguard text, assessment procedure or implementation guidance is
   reproduced in the mapping file or in any note.
 - `external_version` records the verified CIS Controls version (for example `v8.1`) or, for
-  benchmarks, the benchmark name with the verification date.
+  benchmarks, the benchmark name; the verification date is recorded in the source
+  registry (`docs/references/source-registry.csv`), not in each row.
 - Notes state **alignment**, not requirement. The wording used is:
   `Alignment only — CIS control description is member-gated and is not reproduced here.`
 
@@ -79,7 +83,9 @@ structure, with additional constraints from the licensing position recorded in
 - Header row present in every file, exactly as specified above.
 - One row per relationship. A control with no mapping to a standard simply has no row.
 - Fields containing commas, quotes or newlines are quoted using RFC 4180 rules.
-- Rows are ordered by `internal_control_id`, then `external_standard`.
+- No row ordering is enforced: rows are grouped by authoring batch and are not
+  guaranteed sorted by `internal_control_id` or `external_standard`. Do not rely on
+  row order; sort on read if order matters.
 
 ## Validation
 

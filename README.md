@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/naab-security-checklist-logo-dark.svg">
+    <img src="assets/brand/naab-security-checklist-logo-light.svg" alt="NaaB Security Checklist" width="520">
+  </picture>
+</p>
+
 # NaaB Security Checklist
 
 <p>
@@ -286,8 +293,10 @@ publication date, verification date, lifecycle status, canonical URL and licence
 CIS Controls and CIS Benchmarks are **member-gated**. This project references their control
 identifiers and names only. It does not reproduce their descriptions, safeguard text,
 assessment procedures or implementation guidance, and it does not publish derivative content
-derived from them. CIS Benchmark alignment is stated as *alignment*, with the benchmark name
-and the verification date, never as a requirement.
+derived from them. A CIS Benchmark citation gives the benchmark name and the canonical
+CIS URL (for example `CIS Benchmarks, Microsoft Windows Server —
+https://www.cisecurity.org/cis-benchmarks`); the verification date is recorded in the
+source registry, not in each citation, and no CIS text is reproduced.
 
 ## Licensing
 
@@ -298,11 +307,14 @@ whole tree.
 |---|---|---|
 | Project-authored documentation, checklists, profiles, mappings, templates, repository documentation | `docs/`, `docs/profiles/`, `docs/mappings/`, `docs/references/` (except `docs/references/vendor/`), `templates/`, root Markdown files | **CC BY-SA 4.0** |
 | Original Python scripts, validators and tooling | `scripts/`, `tests/` | **Apache-2.0** |
-| Project configuration and CI artefacts | `.github/`, `mkdocs.yml`, `requirements-dev.txt`, `pytest.ini`, listed dotfiles | **Apache-2.0** |
+| Project configuration and CI artefacts | `.github/`, `mkdocs.yml`, `requirements-dev.txt`, `requirements-audit.txt`, `requirements-dev.lock`, `requirements-audit.lock`, `pytest.ini`, listed dotfiles | **Apache-2.0** |
+| Generated catalog export (from the CC BY-SA 4.0 documentation) | `dist/catalog/` | **CC BY-SA 4.0** |
+| Licence/notice documents | `LICENSE`, `NOTICE`, `LICENSES/README.md` | **CC BY-SA 4.0** |
+| Unmodified licence texts | `LICENSES/CC-BY-SA-4.0.txt`, `LICENSES/Apache-2.0.txt` | **Their own terms** |
 | Vendored OWASP ASVS 5.0.0 requirement export | `docs/references/vendor/` | **CC BY-SA 4.0** (upstream terms, unmodified) |
 | Referenced external standards | not redistributed | **their respective licences** |
 
-Complete licence texts are in [`LICENSES/`](LICENSES/). Per-component scope is in
+Complete licence texts are in [`LICENSES/`](LICENSES/) (see [`LICENSES/README.md`](LICENSES/README.md)). Per-component scope is in
 [`LICENSE`](LICENSE); attribution requirements are in [`NOTICE`](NOTICE) and
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
@@ -354,6 +366,7 @@ naab-security-checklist/
 ├── CODE_OF_CONDUCT.md         # community expectations
 ├── SECURITY.md                # how to report a security issue
 ├── CHANGELOG.md               # release history
+├── AGENTS.md                  # instructions for AI coding agents
 ├── LICENSE                    # split-licence summary
 ├── NOTICE                     # Apache-2.0 notice and third-party scope
 ├── THIRD_PARTY_NOTICES.md     # external sources, licences, redistribution terms
@@ -365,6 +378,7 @@ naab-security-checklist/
 ├── requirements-audit.txt     # pip-audit pin
 ├── requirements-audit.lock    # SHA-256 hash-pinned lockfile for pip-audit
 ├── pytest.ini                 # test runner configuration
+├── dist/                      # generated catalog export (gitignored)
 ├── templates/                 # checklist, control, report and memo templates
 ├── scripts/                   # validator, link checker, exporter, build helpers
 │   └── naabcheck/             # shared validation library
@@ -435,15 +449,15 @@ py -3 -m pytest tests -q
 
 | Workflow | Trigger | Purpose |
 |---|---|---|
-| `validate.yml` | push, pull request | Strict repository validation |
-| `lint-markdown.yml` | push, pull request | Markdown linting |
-| `links.yml` | schedule, manual | External link liveness |
-| `docs-build.yml` | push to `main`, manual | Strict documentation build and Pages deploy |
-| `codeql.yml` | push, pull request, schedule | CodeQL analysis of the Python tooling |
-| `security.yml` | push, pull request, schedule | Secret scanning, vulnerability scanning and workflow lint (reusable workflows) |
-| `scorecard.yml` | push to `main`, schedule | OpenSSF Scorecard supply-chain analysis (public repositories) |
-| `first-interaction.yml` | issue or pull request opened | Welcome message for first-time contributors |
-| `labeler.yml` | pull request | Automatic pull-request labels from changed files |
+| `validate.yml` | push (all branches), pull request, `workflow_dispatch` | Strict repository validation |
+| `lint-markdown.yml` | push (all branches), pull request, `workflow_dispatch` | Markdown linting |
+| `links.yml` | schedule, `workflow_dispatch` | External link liveness |
+| `docs-build.yml` | push to `main` only, `workflow_dispatch` | Strict documentation build and Pages deploy |
+| `codeql.yml` | push to `main` only, pull request, schedule, `workflow_dispatch` | CodeQL analysis of the Python tooling |
+| `security.yml` | push to `main` only, pull request, schedule, `workflow_dispatch` | Secret scanning, vulnerability scanning and workflow lint (reusable workflows) |
+| `scorecard.yml` | push to `main` only, schedule, `workflow_dispatch`, branch-protection-rule | OpenSSF Scorecard supply-chain analysis (public repositories) |
+| `first-interaction.yml` | issue opened, `pull_request_target` opened | Welcome message for first-time contributors |
+| `labeler.yml` | `pull_request_target` | Automatic pull-request labels from changed files |
 
 All workflows run with minimal permissions (`contents: read` by default), third-party
 actions are pinned to reviewed commit SHAs, and no pull request can execute code with
@@ -529,3 +543,7 @@ Do not assume previous conversation context is available.
 *Licensed under a split model: documentation under CC BY-SA 4.0, tooling under Apache-2.0.
 Third-party material retains its original licence — see [`LICENSE`](LICENSE) and
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).*
+
+---
+
+Part of [NaaB Tech](https://github.com/NaaBTech).

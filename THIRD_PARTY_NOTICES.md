@@ -35,12 +35,17 @@ A control that merely *relates to* a standard says so; it never implies equivale
 
 ## 2. OWASP Foundation projects
 
-Each OWASP project was verified individually on **2026-11-12**. OWASP resources do **not**
-all carry identical terms, and the licence was confirmed per project rather than assumed.
+Each OWASP project below was verified individually; the verification date for each is
+recorded in the source registry (the first verifications were on 2026-11-12, with
+later additions verified on the dates shown in the table). The table covers the
+13 OWASP projects registered in `docs/references/source-registry.csv`; it is not a
+claim about OWASP projects this repository does not cite. The licence was confirmed
+per project rather than assumed — in the event, every registered OWASP project
+verified to CC BY-SA 4.0, subject to the Top 10 note below.
 
 | Project | Source | Version verified | Licence | Use in this repository |
 |---|---|---|---|---|
-| OWASP Application Security Verification Standard | <https://asvs.owasp.org/> | 5.0.0 (2025-05-30) | CC BY-SA 4.0 | Requirement identifiers cited as `v5.0.0-Vx.y.z`. The requirement list is vendored (see §3). Requirement **text is not reproduced** in checklists. |
+| OWASP Application Security Verification Standard | <https://asvs.owasp.org/> | 5.0.0 (2025-05-30) | CC BY-SA 4.0 | Requirement identifiers cited as `OWASP ASVS v5.0.0, Vx.y.z`. The requirement list is vendored (see §3). Requirement **text is not reproduced** in checklists. |
 | OWASP Top 10 | <https://top10.owasp.org/> | 2025 | CC BY-SA 4.0 (see note) | Risk-awareness reference only. Category names (`A01`–`A10`) and identifiers are referenced; category descriptions are not copied. |
 | OWASP API Security Top 10 | <https://api-security.owasp.org/> | 2023 | CC BY-SA 4.0 | Risk identifiers (`API1:2023`–`API10:2023`) referenced. Descriptive content is not copied. |
 | OWASP Web Security Testing Guide | <https://wstg.owasp.org/> | v4.2 | CC BY-SA 4.0 | Test-case identifiers cited in the form `WSTG-v42-<category>-<number>`. Test procedure text is not reproduced. |
@@ -60,10 +65,10 @@ all carry identical terms, and the licence was confirmed per project rather than
 here rather than reconciled by assumption. Because this repository cites Top 10 identifiers
 only and reproduces none of its text, no redistribution question arises either way.
 
-**Note on ASVS identifiers.** ASVS explicitly states that requirement identifiers may change
-between versions and recommends citing the form `v<version>-<chapter>.<section>.<requirement>`.
-This repository follows that convention, and the validator checks every ASVS citation against
-the vendored 5.0.0 requirement list.
+**Note on ASVS identifiers.** ASVS requirement identifiers may change between versions,
+so every citation names the version. This repository cites them in the comma form
+`OWASP ASVS v5.0.0, Vx.y.z` (the corpus-majority form), and the validator checks every
+ASVS citation against the vendored 5.0.0 requirement list.
 
 ---
 
@@ -72,8 +77,9 @@ the vendored 5.0.0 requirement list.
 | Artefact | Licence | Attribution retained in | Redistribution terms |
 |---|---|---|---|
 | `docs/references/vendor/asvs-5.0.0-requirements.csv` | CC BY-SA 4.0 | [`docs/references/vendor/README.md`](docs/references/vendor/README.md) | Redistributed **unmodified** under CC BY-SA 4.0 with the complete licence text shipped in `LICENSES/CC-BY-SA-4.0.txt`. Any modification requires the ShareAlike obligation to be satisfied and the notice updated. |
+| `docs/assets/fonts/roboto-*.woff2`, `docs/assets/fonts/roboto-mono-*.woff2` (8 files) | Apache-2.0 | This section | Roboto and Roboto Mono webfonts (Latin and Latin Extended subsets), self-hosted so the built site makes no load-time external requests. Redistributed unmodified under Apache-2.0; the complete licence text ships in `LICENSES/Apache-2.0.txt`. Copyright Google LLC / the Roboto and Roboto Mono project authors. |
 
-This is the **only** third-party file redistributed inside the repository.
+These are the **only** third-party files redistributed inside the repository.
 
 **Built-site artefacts.** The deployed documentation site additionally bundles the
 Material for MkDocs theme's compiled CSS/JavaScript (MIT-licensed; Copyright Martin Donath /
@@ -141,15 +147,16 @@ per-benchmark version numbers publicly. Consequently:
 
 - **No benchmark version number is asserted** anywhere in this repository unless it was
   verified on the CIS site at the time of authoring.
-- Each reference records the **benchmark name** and the **verification date** instead.
-- Where a control follows CIS Benchmark practice, the `**References:**` line states
-  *alignment* with the named benchmark — it does not assert that the benchmark requires the
-  control, and it does not quote benchmark text.
+- Each citation gives the **benchmark name** and the **canonical CIS URL**; the
+  **verification date** is recorded once in the source registry
+  (`docs/references/source-registry.csv`), not repeated in each citation.
+- A citation does not assert that the benchmark requires the control, and no CIS text
+  is reproduced.
 
-Example of the intended citation form:
+Example of the citation form used in the corpus:
 
 ```text
-**References:** Alignment — CIS Benchmark (Apache HTTP Server), verified 2026-11-12 — https://www.cisecurity.org/cis-benchmarks
+**References:** CIS Benchmarks, Apache HTTP Server — https://www.cisecurity.org/cis-benchmarks
 ```
 
 ---
@@ -227,5 +234,5 @@ equivalence.
 
 ---
 
-*Last reviewed: 2026-12-25. Next review: on any change to the source registry, and at least
+*Last reviewed: 2026-12-28. Next review: on any change to the source registry, and at least
 annually.*

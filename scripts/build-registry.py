@@ -235,6 +235,113 @@ def _checklist_id(doc) -> str:
     return metadata.value.strip() if metadata else ""
 
 
+def _orphan_row_problems(
+    control_id: str,
+    title: str,
+    checklist_id: str,
+    domain_code: str,
+    status: str,
+    first_published: str,
+    last_reviewed: str,
+) -> list[str]:
+    """Return integrity problems for a registry row no document defines.
+
+    Reserved allocations and retirements are exactly the rows no
+    document backs, so nothing else cross-checks them: a bogus title,
+    checklist, domain or date on such a row would otherwise pass both
+    ``--check`` and ``--update`` while the validator disagrees.
+    """
+    problems: list[str] = []
+    if not CONTROL_ID_RE.match(control_id) or (
+        control_id.split("-", 1)[0] not in DOMAIN_CODES
+    ):
+        problems.append(
+            f"registry control_id '{control_id}' is not a valid control "
+            "identifier (expected DOMAIN-TOPIC-NNN with a known domain code)"
+        )
+    if not title.strip():
+        problems.append(f"registry title for {control_id} is empty")
+    if not CHECKLIST_ID_RE.match(checklist_id) or (
+        checklist_id.split("-", 1)[0] not in DOMAIN_CODES
+    ):
+        problems.append(
+            f"registry checklist_id for {control_id} is "
+            f"'{checklist_id}', expected DOMAIN-TOPIC with a known "
+            "domain code"
+        )
+    if domain_code not in DOMAIN_CODES:
+        problems.append(
+            f"registry domain_code for {control_id} is '{domain_code}', "
+            "which is not a known domain code"
+        )
+    elif domain_code != control_id.split("-", 1)[0]:
+        problems.append(
+            f"registry domain_code for {control_id} is '{domain_code}', "
+            f"expected '{control_id.split('-', 1)[0]}'"
+        )
+    if status not in ALLOWED_CONTROL_STATUSES:
+        problems.append(
+            f"registry status for {control_id} is '{status}', "
+            f"expected one of {', '.join(ALLOWED_CONTROL_STATUSES)}"
+        )
+    first = _valid_iso_date(first_published)
+    last = _valid_iso_date(last_reviewed)
+    if first is None or last is None:
+        problems.append(
+            f"registry dates for {control_id} are malformed "
+            f"(first_published='{first_published}', "
+            f"last_reviewed='{last_reviewed}'); expected YYYY-MM-DD"
+        )
+    else:
+        if last < first:
+            problems.append(
+                f"registry dates for {control_id} move backwards "
+                f"(last_reviewed {last_reviewed} precedes "
+                f"first_published {first_published})"
+            )
+        for label, value in (
+            ("first_published", first_published),
+            ("last_reviewed", last_reviewed),
+        ):
+            if value > TODAY:
+                problems.append(
+                    f"registry {label} for {control_id} is "
+                    f"'{value}', which is in the future"
+                )
+    return problems
+
+
+def _atomic_write_text(path: Path, content: str) -> None:
+    """Write ``content`` to ``path`` atomically with mode 0644.
+
+    The temporary file is fsynced before the replace so a crash cannot
+    leave a truncated registry, and chmodded to 0644 first because
+    ``mkstemp`` creates it 0600 — the registry is a published,
+    world-readable artefact and must not silently become owner-only.
+    """
+    import os
+    import tempfile
+
+    fd, temporary = tempfile.mkstemp(
+        dir=str(path.parent), prefix=f".{path.name}-", suffix=".tmp"
+    )
+    committed = False
+    try:
+        with open(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        try:
+            os.chmod(temporary, 0o644)
+        except OSError:
+            pass  # Windows: chmod only toggles the read-only bit.
+        Path(temporary).replace(path)
+        committed = True
+    finally:
+        if not committed:
+            Path(temporary).unlink(missing_ok=True)
+
+
 def check(root: Path) -> int:
     """Compare the documents with the registry. Returns an exit code."""
     defined, duplicates, errors = collect_defined_controls_with_errors(root)
@@ -309,6 +416,17 @@ def check(root: Path) -> int:
                 f"first_published {record.first_published})"
             )
             problems += 1
+        else:
+            for label, value in (
+                ("first_published", record.first_published),
+                ("last_reviewed", record.last_reviewed),
+            ):
+                if value > TODAY:
+                    print(
+                        f"registry {label} for {control_id} is "
+                        f"'{value}', which is in the future"
+                    )
+                    problems += 1
 
     for control_id, record in sorted(registry.items()):
         # A Reserved-but-defined control is already reported above as a
@@ -330,6 +448,24 @@ def check(root: Path) -> int:
                 f"registry successor for {control_id} is the control itself"
             )
             problems += 1
+        elif (
+            record.successor_id
+            and record.successor_id in registry
+            and record.successor_id not in defined
+            and registry[record.successor_id].status
+            not in {"Draft", "Published"}
+        ):
+            # A successor must be a real, usable control: pointing at a
+            # Reserved allocation (or another retirement) sends readers
+            # to an identifier with no definition behind it.
+            print(
+                f"registry successor for {control_id} is "
+                f"'{record.successor_id}', which is "
+                f"{registry[record.successor_id].status} and not defined "
+                "in any document; a successor must be a defined or "
+                "Draft/Published control"
+            )
+            problems += 1
         # Orphan rows (Reserved allocations, retirements) get the same
         # integrity checks as defined rows; otherwise --check and the
         # validator disagree on bogus Reserved rows. Defined rows were
@@ -337,35 +473,16 @@ def check(root: Path) -> int:
         # to avoid duplicate reports.
         if control_id in defined:
             continue
-        if not CONTROL_ID_RE.match(control_id) or (
-            control_id.split("-", 1)[0] not in DOMAIN_CODES
+        for problem in _orphan_row_problems(
+            control_id,
+            record.title,
+            record.checklist_id,
+            record.domain_code,
+            record.status,
+            record.first_published,
+            record.last_reviewed,
         ):
-            print(
-                f"registry control_id '{control_id}' is not a valid control "
-                "identifier (expected DOMAIN-TOPIC-NNN with a known domain code)"
-            )
-            problems += 1
-        if record.status not in ALLOWED_CONTROL_STATUSES:
-            print(
-                f"registry status for {control_id} is '{record.status}', "
-                f"expected one of {', '.join(ALLOWED_CONTROL_STATUSES)}"
-            )
-            problems += 1
-        orphan_first = _valid_iso_date(record.first_published)
-        orphan_last = _valid_iso_date(record.last_reviewed)
-        if orphan_first is None or orphan_last is None or orphan_last < orphan_first:
-            print(
-                f"registry dates for {control_id} are malformed or move "
-                f"backwards (first_published='{record.first_published}', "
-                f"last_reviewed='{record.last_reviewed}')"
-            )
-            problems += 1
-        if record.domain_code != control_id.split("-", 1)[0]:
-            print(
-                f"registry domain_code for {control_id} is "
-                f"'{record.domain_code}', expected "
-                f"'{control_id.split('-', 1)[0]}'"
-            )
+            print(problem)
             problems += 1
 
     for control_id in sorted(successor_cycle_ids(registry)):
@@ -497,24 +614,66 @@ def update(root: Path) -> int:
             )
         return 1
 
-    # Dangling or self successors in existing rows abort the update:
-    # silently preserving them would exit 0 while the validator fails.
-    # Successors may legitimately point at controls appended in this
-    # same run, so the known set is existing rows plus defined controls.
+    # Future registry dates and corrupt orphan (Reserved/Retired) rows
+    # abort the update, exactly as --check rejects them: --update must
+    # not exit 0 preserving rows every other gate fails. Defined rows'
+    # malformed dates keep the repair behaviour below; a future date
+    # is not repaired, it is rejected as falsified history.
+    integrity_problems: list[str] = []
+    for row in rows[1:]:
+        if not row or len(row) != len(header):
+            continue
+        if row[0] not in defined and row[4] in {"Reserved", "Retired"}:
+            integrity_problems.extend(
+                _orphan_row_problems(row[0], row[1], row[2], row[3], row[4], row[5], row[6])
+            )
+        else:
+            for label, value in (
+                ("first_published", row[5]),
+                ("last_reviewed", row[6]),
+            ):
+                if _valid_iso_date(value) is not None and value > TODAY:
+                    integrity_problems.append(
+                        f"registry {label} for {row[0]} is '{value}', "
+                        "which is in the future"
+                    )
+    if integrity_problems:
+        for problem in integrity_problems:
+            print(f"error: {problem} (nothing was written)", file=sys.stderr)
+        return 1
+
+    # Dangling, self, or unusable successors in existing rows abort
+    # the update: silently preserving them would exit 0 while the
+    # validator fails. Successors may legitimately point at controls
+    # appended in this same run, so a defined control is always a
+    # valid target; otherwise the target row must be Draft/Published,
+    # never a Reserved allocation or another retirement.
     known_ids = set(existing) | set(defined)
-    bad_successor_rows = [
-        row
-        for row in rows[1:]
-        if row
-        and len(row) == len(header)
-        and row[7]
-        and (row[7] == row[0] or row[7] not in known_ids)
-    ]
+    bad_successor_rows = []
+    for row in rows[1:]:
+        if not row or len(row) != len(header) or not row[7]:
+            continue
+        if row[7] == row[0] or row[7] not in known_ids:
+            bad_successor_rows.append(
+                (row, "which is itself or not in the registry")
+            )
+        elif row[7] not in defined and existing[row[7]][4] not in {
+            "Draft",
+            "Published",
+        }:
+            bad_successor_rows.append(
+                (
+                    row,
+                    f"which is {existing[row[7]][4]} and not defined in "
+                    "any document; a successor must be a defined or "
+                    "Draft/Published control",
+                )
+            )
     if bad_successor_rows:
-        for row in bad_successor_rows:
+        for row, reason in bad_successor_rows:
             print(
                 f"error: control '{row[0]}' names successor '{row[7]}', "
-                "which is itself or not in the registry (nothing was written)",
+                f"{reason} (nothing was written)",
                 file=sys.stderr,
             )
         return 1
@@ -613,32 +772,22 @@ def update(root: Path) -> int:
             row[4] = entry["status"]
 
     if added or promoted or resynchronised:
-        # Write atomically: a crash mid-write must not truncate the
+        # Write atomically (fsynced temp file, mode 0644, then
+        # replace): a crash mid-write must not truncate the
         # append-only registry.
-        import tempfile
+        import io
 
-        temporary = ""
+        buffer = io.StringIO(newline="")
+        csv.writer(buffer, lineterminator="\n").writerows(rows)
         try:
-            fd, temporary = tempfile.mkstemp(
-                dir=str(path.parent), prefix=".control-registry-", suffix=".tmp"
-            )
-            with open(fd, "w", encoding="utf-8", newline="") as handle:
-                writer = csv.writer(handle, lineterminator="\n")
-                writer.writerows(rows)
-            Path(temporary).replace(path)
+            _atomic_write_text(path, buffer.getvalue())
         except OSError as error:
-            if temporary:
-                Path(temporary).unlink(missing_ok=True)
             print(
                 f"error: cannot write the registry ({error}); "
                 "nothing was changed",
                 file=sys.stderr,
             )
             return 1
-        except BaseException:
-            if temporary:
-                Path(temporary).unlink(missing_ok=True)
-            raise
         print(
             f"\n{added} control(s) appended, {promoted} reservation(s) promoted, "
             f"{resynchronised} control(s) re-synchronised in "
@@ -663,21 +812,8 @@ def build_sources_markdown(root: Path) -> int:
     content = build_source_markdown(sources)
     # Atomic write, matching the control-registry update: a crash or a
     # locked destination must not truncate the generated file.
-    import tempfile
-
     try:
-        fd, temporary = tempfile.mkstemp(
-            dir=str(target.parent), prefix=".source-registry-", suffix=".tmp"
-        )
-        committed = False
-        try:
-            with open(fd, "w", encoding="utf-8", newline="\n") as handle:
-                handle.write(content)
-            Path(temporary).replace(target)
-            committed = True
-        finally:
-            if not committed:
-                Path(temporary).unlink(missing_ok=True)
+        _atomic_write_text(target, content)
     except OSError as error:
         print(f"error: cannot write {target}: {error}", file=sys.stderr)
         return 1
@@ -699,11 +835,14 @@ def main(argv: list[str] | None = None) -> int:
         prog="build-registry.py",
         description="Build or verify the control registry and the documentation navigation.",
     )
-    parser.add_argument("--check", action="store_true", help="verify only")
-    parser.add_argument(
+    # --check is verify-only: combining it with a writing mode would
+    # let a CI gate mutate the tree it is supposed to be checking.
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="verify only")
+    mode.add_argument(
         "--update", action="store_true", help="append newly defined controls"
     )
-    parser.add_argument(
+    mode.add_argument(
         "--sources",
         action="store_true",
         help="regenerate docs/references/source-registry.md from the CSV",

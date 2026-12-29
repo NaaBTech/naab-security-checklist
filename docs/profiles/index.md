@@ -10,11 +10,16 @@ technology profiles are authored; independent technical review is pending for ev
 
 ## What a profile is
 
-A **profile** assembles controls from multiple security domains for a specific target
-environment. It answers the question *"what do I need to check for this thing?"* without
+An **environment profile** assembles controls from multiple security domains for a
+specific target environment, referencing the original control identifiers. A
+**technology profile** is a checklist in its own right: the database and cloud
+technology profiles in Domains 06/07 define their own controls, while the Cisco
+Catalyst profile references the `NET-DEV` controls and records platform notes. A
+profile answers the question *"what do I need to check for this thing?"* without
 duplicating anything.
 
-Every profile states:
+Every environment profile states (technology profiles follow the checklist structure
+or, for Cisco Catalyst, the same baseline sections without an Advanced section):
 
 | Element | Content |
 |---|---|
@@ -22,7 +27,7 @@ Every profile states:
 | **Applicable domains** | The security domains the profile draws controls from. |
 | **Required baseline controls** | The `Required` controls, referenced by identifier. |
 | **Recommended additional controls** | The `Recommended` controls, referenced by identifier. |
-| **Advanced controls** | The `Advanced` controls, referenced by identifier. |
+| **Advanced controls** | The `Advanced` controls, referenced by identifier, where the profile has any (the Cisco Catalyst technology profile has no Advanced section). |
 | **Important dependencies** | Controls that only work when another control is also implemented, and the order in which they must be applied. |
 | **Control references** | The original control identifiers, linked back to their defining checklist. |
 
@@ -89,9 +94,10 @@ independent technical review before publication):
 | [`azure-profile.md`](../07-cloud-security/azure-profile.md) | Microsoft Azure cloud environments | 07 (`CLD-AZURE`) | Draft / Authoring Complete |
 | [`gcp-profile.md`](../07-cloud-security/gcp-profile.md) | Google Cloud Platform environments | 07 (`CLD-GCP`) | Draft / Authoring Complete |
 
-Profiles are written after the checklists they reference exist.
-Writing a profile before its controls do would produce dangling references and a profile
-that cannot be assessed.
+Environment profiles are written after the checklists they reference exist.
+Writing one before its controls do would produce dangling references and a profile
+that cannot be assessed. Technology profiles that define their own controls are
+authored as checklists in their domain instead.
 
 ## How profiles will handle dependencies
 

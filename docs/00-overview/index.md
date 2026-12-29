@@ -16,6 +16,8 @@ the checklists.
 - [Control priorities](#control-priorities)
 - [Assessment statuses](#assessment-statuses)
 - [Control identifier scheme](#control-identifier-scheme)
+- [Checklist and control lifecycle](#checklist-and-control-lifecycle)
+- [Identifier taxonomy](#identifier-taxonomy)
 - [How to use a checklist](#how-to-use-a-checklist)
 - [How to read a control](#how-to-read-a-control)
 - [Verification safety](#verification-safety)
@@ -78,7 +80,7 @@ planned for it, the standards it draws on, and its honest development status.
 | `Researching` | The source material for the checklist is being gathered and verified. |
 | `In Progress` | Content is being authored; the checklist is not yet published. |
 | `Draft` | Content exists in full, but has not completed review. |
-| `Review` | Content is complete and is awaiting technical review. |
+| `Review` | Content is complete and is in technical review (`Review State: Technical Review`; see the lifecycle pairing below). |
 | `Published` | Content is complete, reviewed and validated. |
 
 No checklist document is created until its content is real. An empty file is never used to
@@ -134,7 +136,7 @@ a control does not apply has not finished the assessment.
 |---|---|
 | `DOMAIN-CODE` | Two to five uppercase letters mapped to exactly one domain directory. Domain 03 is subdivided into `SRV`, `LNX` and `WND`. |
 | `TOPIC-CODE` | Two to fifteen uppercase letters or digits for the subject. Vendor-specific subjects use the vendor, for example `DB-MYSQL-001` and `CLD-AWS-001`. The original two-to-five rule was expanded during Phase 2 and Domain 04 for identifiers such as `NET-WIRELESS`, `DB-ENCTRANSIT`, and `WEB-AUTHRECOVERY`. |
-| `NNN` | Three digits, monotonically increasing, **never reused**. |
+| `NNN` | Three digits, monotonically increasing within the topic code (`<DOMAIN-CODE>-<TOPIC-CODE>`), **never reused**. |
 
 Identifiers are **append-only**: a retired control is marked `Retired` in
 [`references/control-registry.csv`](../references/control-registry.csv) and points to its
@@ -261,6 +263,12 @@ an error.
    finding is accepted rather than fixed, the
    `templates/risk-acceptance-template.md`.
 
+**Evidence redaction.** Evidence must never contain live secrets: redact or hash
+session values, tokens, credentials, private keys and other secret material before
+recording it (record header/attribute names and configuration shape, not the secret
+values), and store the collected evidence securely with access limited to those who
+need it for the assessment.
+
 ## How to read a control
 
 Every control has the same eleven fields:
@@ -304,8 +312,9 @@ This project references authoritative material and does not reproduce it.
   identifiers are verified mechanically against the authoritative requirement list.
 - **CIS Controls and CIS Benchmarks** are member-gated. Only identifiers and names are
   referenced. No description, safeguard text, assessment procedure or guidance is reproduced,
-  and no derivative content is created from it. CIS Benchmark alignment is stated as
-  alignment, with the benchmark name and the verification date.
+  and no derivative content is created from it. A CIS Benchmark citation gives the
+  benchmark name and the canonical CIS URL; the verification date is recorded in the
+  source registry, not in each citation, and no CIS text is reproduced.
 - **Vendor documentation** is cited by page and last-updated date, never redistributed.
 
 Project-authored documentation is licensed **CC BY-SA 4.0**. The Python tooling is licensed

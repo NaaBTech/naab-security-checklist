@@ -106,7 +106,7 @@ Applicability binds across environments according to each control's scope:
   2. Query the alert queue metrics over the past 90 days for MTTA compliance and SLA breach counts across Critical and High alerts.
 
      ```bash
-     curl -s -X GET "https://soem.example.internal/api/v1/metrics/mtta?days=90&severity=critical,high" \
+     curl -s -X GET "https://siem.example.internal/api/v1/metrics/mtta?days=90&severity=critical,high" \
        -H "Authorization: Bearer ${SOAR_READ_TOKEN}"
      ```
 

@@ -13,8 +13,11 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import json
+import os
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -22,8 +25,12 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from naabcheck.model import REPO_ROOT  # noqa: E402
-from naabcheck.registry import load_source_registry  # noqa: E402
+from naabcheck.model import CONTROL_REGISTRY_CSV, REPO_ROOT  # noqa: E402
+from naabcheck.registry import (  # noqa: E402
+    load_control_registry,
+    load_source_registry,
+    read_csv_rows,
+)
 from naabcheck.report import load_documents  # noqa: E402
 
 CONTROL_CSV_FIELDS = (
@@ -56,6 +63,32 @@ MAPPING_CSV_FIELDS = (
     "notes",
 )
 
+#: Exact header every ``docs/mappings/*.csv`` input must declare. A
+#: renamed/reordered column must fail loudly instead of exporting
+#: empty strings for the fields it no longer recognises.
+MAPPING_SOURCE_FIELDS = (
+    "internal_control_id",
+    "external_standard",
+    "external_control_id",
+    "external_version",
+    "relationship",
+    "notes",
+)
+
+
+def _csv_safe(value: str) -> str:
+    """Neutralise spreadsheet formula injection in one CSV cell.
+
+    A cell starting with ``=``, ``+``, ``-``, ``@``, tab or CR (after
+    any leading spaces, which spreadsheet importers may trim) is
+    prefixed with an apostrophe so it imports as text, never as a
+    formula. JSON output keeps the original value; only the CSV
+    rendering is neutralised.
+    """
+    if value and value.lstrip(" ")[:1] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + value
+    return value
+
 
 def _field_text(control, key: str) -> str:
     """Return full normalized text of a control field (including continuations)."""
@@ -71,9 +104,22 @@ def _field_text(control, key: str) -> str:
 
 
 def build_catalog(root: Path) -> tuple[dict, list[dict], list[dict]]:
-    """Build structured JSON catalog plus flat control and mapping row lists."""
+    """Build structured JSON catalog plus flat control and mapping row lists.
+
+    Raises :class:`ValueError` on any input that cannot be exported
+    faithfully: an unreadable/invalid-UTF-8 document, a malformed
+    mapping CSV, a duplicate ``source_id``, or an exported control
+    count that disagrees with the control registry. Exporting a
+    silently truncated catalog is worse than exporting nothing.
+    """
     docs_dir = root / "docs"
-    documents = load_documents(root)
+    unreadable: list[str] = []
+    documents = load_documents(root, unreadable)
+    if unreadable:
+        raise ValueError(
+            "unreadable document(s) cannot be exported: "
+            + "; ".join(unreadable)
+        )
     sources = load_source_registry(root)
 
     controls_out: list[dict] = []
@@ -151,19 +197,42 @@ def build_catalog(root: Path) -> tuple[dict, list[dict], list[dict]]:
     mappings_dir = docs_dir / "mappings"
     if mappings_dir.is_dir():
         for csv_path in sorted(mappings_dir.glob("*.csv")):
-            with csv_path.open(encoding="utf-8", newline="") as handle:
-                for row in csv.DictReader(handle):
-                    mappings_out.append(
-                        {
-                            "source_file": csv_path.name,
-                            "internal_control_id": row.get("internal_control_id", ""),
-                            "external_standard": row.get("external_standard", ""),
-                            "external_control_id": row.get("external_control_id", ""),
-                            "external_version": row.get("external_version", ""),
-                            "relationship": row.get("relationship", ""),
-                            "notes": row.get("notes", ""),
-                        }
-                    )
+            # read_csv_rows validates the exact header, decodes
+            # utf-8-sig, and raises on truncated/extra-field rows or
+            # malformed quoting instead of exporting empty fields.
+            for row in read_csv_rows(csv_path, MAPPING_SOURCE_FIELDS):
+                mappings_out.append(
+                    {
+                        "source_file": csv_path.name,
+                        "internal_control_id": row["internal_control_id"],
+                        "external_standard": row["external_standard"],
+                        "external_control_id": row["external_control_id"],
+                        "external_version": row["external_version"],
+                        "relationship": row["relationship"],
+                        "notes": row["notes"],
+                    }
+                )
+
+    # Cross-check against the append-only registry when one is
+    # present: the exported (defined) controls must be exactly the
+    # registry's Draft/Published rows. A mismatch means the documents
+    # and registry have drifted and the catalog would publish that
+    # drift as fact.
+    if (root / CONTROL_REGISTRY_CSV).is_file():
+        registry = load_control_registry(root)
+        registered_defined = sum(
+            1
+            for record in registry.values()
+            if record.status in {"Draft", "Published"}
+        )
+        if registered_defined != len(controls_out):
+            raise ValueError(
+                f"exported {len(controls_out)} control(s) but the "
+                f"control registry holds {registered_defined} "
+                "Draft/Published row(s); run "
+                "'py -3 scripts/build-registry.py --check' and fix the "
+                "drift before exporting"
+            )
 
     sources_out = [
         {
@@ -204,34 +273,65 @@ def build_catalog(root: Path) -> tuple[dict, list[dict], list[dict]]:
     return catalog, controls_out, mappings_out
 
 
-def write_catalog(root: Path, out_dir: Path) -> dict:
-    """Write ``catalog.json``, ``controls.csv``, and ``mappings.csv`` to ``out_dir``."""
-    catalog, controls_out, mappings_out = build_catalog(root)
-    out_dir.mkdir(parents=True, exist_ok=True)
+def _render_csv(rows: list[dict], fields: tuple[str, ...]) -> str:
+    """Render rows as CSV text with formula-injection neutralisation."""
+    buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(buffer, fieldnames=fields, lineterminator="\n")
+    writer.writeheader()
+    for row in rows:
+        writer.writerow({field: _csv_safe(str(row.get(field, ""))) for field in fields})
+    return buffer.getvalue()
 
-    json_path = out_dir / "catalog.json"
-    json_path.write_text(
-        json.dumps(catalog, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-        newline="\n",
+
+def _atomic_write(path: Path, content: str) -> None:
+    """Write ``content`` to ``path`` via a fsynced temp file + replace.
+
+    A symlinked target is refused outright: following it would write
+    the catalog wherever the link points, outside the chosen out-dir.
+    """
+    if path.is_symlink():
+        raise ValueError(f"refusing to write through symlinked file: {path}")
+    fd, temporary = tempfile.mkstemp(
+        dir=str(path.parent), prefix=f".{path.name}-", suffix=".tmp"
     )
+    committed = False
+    try:
+        with open(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        try:
+            os.chmod(temporary, 0o644)
+        except OSError:
+            pass  # Windows: chmod only toggles the read-only bit.
+        Path(temporary).replace(path)
+        committed = True
+    finally:
+        if not committed:
+            Path(temporary).unlink(missing_ok=True)
 
-    controls_csv = out_dir / "controls.csv"
-    with controls_csv.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(
-            handle, fieldnames=CONTROL_CSV_FIELDS, lineterminator="\n"
-        )
-        writer.writeheader()
-        writer.writerows(controls_out)
 
-    mappings_csv = out_dir / "mappings.csv"
-    with mappings_csv.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(
-            handle, fieldnames=MAPPING_CSV_FIELDS, lineterminator="\n"
-        )
-        writer.writeheader()
-        writer.writerows(mappings_out)
+def write_catalog(root: Path, out_dir: Path) -> dict:
+    """Write ``catalog.json``, ``controls.csv``, and ``mappings.csv`` to ``out_dir``.
 
+    All three payloads are rendered before anything is written, and
+    each file is replaced atomically, so a failed export never leaves
+    a half-updated catalog behind.
+    """
+    catalog, controls_out, mappings_out = build_catalog(root)
+    payloads = {
+        "catalog.json": json.dumps(catalog, indent=2, ensure_ascii=False) + "\n",
+        "controls.csv": _render_csv(controls_out, CONTROL_CSV_FIELDS),
+        "mappings.csv": _render_csv(mappings_out, MAPPING_CSV_FIELDS),
+    }
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name in payloads:
+        if (out_dir / name).is_symlink():
+            raise ValueError(
+                f"refusing to write through symlinked file: {out_dir / name}"
+            )
+    for name, content in payloads.items():
+        _atomic_write(out_dir / name, content)
     return catalog["summary"]
 
 
@@ -242,23 +342,32 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--root",
         type=Path,
-        default=REPO_ROOT,
+        default=None,
         help="Repository root directory (default: auto-detected).",
     )
     parser.add_argument(
         "--out-dir",
         type=Path,
-        default=REPO_ROOT / "dist" / "catalog",
-        help="Output directory for catalog.json, controls.csv, and mappings.csv.",
+        default=None,
+        help="Output directory for catalog.json, controls.csv, and "
+        "mappings.csv (default: <root>/dist/catalog).",
     )
     args = parser.parse_args(argv)
-    summary = write_catalog(args.root.resolve(), args.out_dir.resolve())
+    root = (args.root or REPO_ROOT).resolve()
+    # The default out-dir follows --root: exporting a different tree
+    # must not overwrite this repository's dist/catalog.
+    out_dir = (args.out_dir or root / "dist" / "catalog").resolve()
+    try:
+        summary = write_catalog(root, out_dir)
+    except (ValueError, OSError) as error:
+        print(f"error: catalog export failed: {error}", file=sys.stderr)
+        return 1
     print(
         f"Exported {summary['controls']} controls, "
         f"{summary['checklists']} checklists, "
         f"{summary['profiles']} profiles, "
         f"{summary['mappings']} mappings, and "
-        f"{summary['sources']} sources to {args.out_dir.resolve()}"
+        f"{summary['sources']} sources to {out_dir}"
     )
     return 0
 

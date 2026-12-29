@@ -3,7 +3,7 @@
 ## Current State
 
 - **Branch:** `main`
-- **Last updated:** 2026-12-25
+- **Last updated:** 2026-12-28
 - **Working tree:** All 20 security domains (`01`–`20`), 13 composite profiles,
   10 technology profiles, and 9 standards mapping files authored (public pre-release `0.10.0-draft`,
   GitHub Pages live at `https://naabtech.github.io/naab-security-checklist/`)
@@ -52,10 +52,10 @@ Independent technical review is required before publication, and all checklists 
 
 | Check | Result |
 |---|---|
-| `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings; 393 docs) |
-| `pytest` | 245 passed |
+| `validate-checklists.py --strict` | PASSED (0 errors, 0 warnings; 396 docs) |
+| `pytest` | 426 tests (421 passed, 5 skipped on Windows) |
 | Markdown lint | 0 issues (384 applicable files) |
-| Internal links | 2867 resolve |
+| Internal links | 2881 resolve |
 | Registry consistency | 2165 defined / 2165 registered, consistent; 255 sources synced |
 | Navigation | 369 documents consistent |
 | Workflows | valid |
@@ -78,7 +78,7 @@ Independent technical review is required before publication, and all checklists 
   metadata, while recent commits use the maintainer's personal name and email. Before any
   public push, decide the publication identity deliberately (for example a project or
   `users.noreply.github.com` address for future commits); do not rewrite history casually —
-  see `GITHUB-PUBLICATION.md`.
+  see [`GITHUB-PUBLICATION.md`](../../GITHUB-PUBLICATION.md).
 
 ## Recommended Next Task
 

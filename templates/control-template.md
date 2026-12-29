@@ -25,7 +25,7 @@ of a checklist document.
 | **Verification Type** | Yes | `Manual`, `Automated` or `Hybrid`. |
 | **Verification Procedure** | Yes | Numbered, executable steps. State the required privilege level. |
 | **Expected Result** | Yes | The observable pass condition, phrased so two independent assessors agree. |
-| **Evidence** | Yes | The artefact to collect and where to store it. |
+| **Evidence** | Yes | The artefact to collect and where to store it, with secrets redacted or hashed (see below). |
 | **Remediation** | Yes | How to fix a failure, with prerequisites and validation of the fix. |
 | **References** | Yes | Source, version, exact section or requirement identifier, URL. |
 
@@ -54,6 +54,12 @@ of a checklist document.
 - Distinguish passive verification from active testing. Passive checks are safe to run at any
   time; active checks are only performed with authorisation.
 
+**Evidence redaction.** Evidence must never contain live secrets: redact or hash
+session values, tokens, credentials, private keys and other secret material before
+recording it (record header/attribute names and configuration shape, not the secret
+values), and store the collected evidence securely with access limited to those who
+need it for the assessment.
+
 ### Priorities
 
 | Priority | Meaning |
@@ -78,14 +84,17 @@ Use the fixed format so the validator can check it mechanically:
 Rules:
 
 - Always include the **version**. Identifiers are not stable across versions.
-- For ASVS, use the versioned form `v5.0.0-Vx.y.z`. The validator checks the identifier
-  against the vendored requirement list and fails on an unknown identifier.
+- For ASVS, use the comma form `OWASP ASVS v5.0.0, Vx.y.z` (the corpus-majority form,
+  as in the examples above). The validator checks the identifier against the vendored
+  requirement list and fails on an unknown identifier.
 - If the requirement expresses this project's **interpretation** rather than a direct
   requirement of the standard, say so: `**References:** ... — applied as an interpretation;
   the standard does not mandate a specific mechanism.`
 - If a control is **not** derived from any standard, say so explicitly and explain the basis.
-- CIS Benchmarks are referenced as **alignment only**, never as a requirement:
-  `**References:** Alignment — CIS Benchmark (Apache HTTP Server), verified 2026-11-12 — https://www.cisecurity.org/cis-benchmarks`
+- CIS Benchmarks are referenced by **benchmark name and canonical URL only**, never as
+  a reproduced requirement and with no CIS text copied; the verification date is
+  recorded in the source registry, not in each citation:
+  `**References:** CIS Benchmarks, Apache HTTP Server — https://www.cisecurity.org/cis-benchmarks`
 
 ### Statuses
 
@@ -123,8 +132,9 @@ written justification in the assessment record.
      transmitted over that path.
 - **Expected Result:** Every session-bearing cookie is issued with both `Secure` and
   `HttpOnly` attributes, on the authentication response as well as on subsequent responses.
-- **Evidence:** Screenshot or captured header excerpt showing the `Set-Cookie` header for
-  the authentication response and one subsequent response.
+- **Evidence:** Screenshot or captured header excerpt showing the `Set-Cookie` header
+  names and attributes for the authentication response and one subsequent response,
+  with cookie values redacted or hashed.
 - **Remediation:** Set both attributes in the framework's session configuration. Verify the
   change against the authentication flow and at least one post-authentication request. If
   the application relies on client-side access to a session value, replace that access with a

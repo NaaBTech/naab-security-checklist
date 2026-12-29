@@ -10,7 +10,7 @@
 
 - **Created:** [YYYY-MM-DD]
 - **Last Reviewed:** [YYYY-MM-DD]
-- **Review Frequency:** [Quarterly | Semiannual | Annual | On change]
+- **Review Frequency:** [Monthly | Quarterly | Semiannual | Annual | On change]
 - **Applicable Environments:** [e.g. Linux servers, Kubernetes clusters, all internet-facing services]
 - **Maintainer:** NaaB Security Checklist Maintainers
 
@@ -76,7 +76,10 @@ verifiable security requirement.
 - **Expected Result:** [What constitutes a successful result, stated so that two independent
   assessors would agree.]
 - **Evidence:** [What artefact to collect — configuration excerpt, command output, log
-  excerpt, ticket reference, screenshot — and any retention expectation.]
+  excerpt, ticket reference, screenshot — and any retention expectation. Evidence must
+  never contain live secrets: redact or hash session values, tokens, credentials,
+  private keys and other secret material before recording it, and store the collected
+  evidence securely with access limited to those who need it for the assessment.]
 - **Remediation:** [How to correct a failure, including prerequisites, validation of the fix
   and any rollback consideration.]
 - **References:** [Source name, version, exact section or requirement identifier, URL.]

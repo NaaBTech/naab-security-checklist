@@ -12,16 +12,31 @@ updates:
     commit-message:
       prefix: "build"
     groups:
+      # CodeQL actions bump together, separately from the other actions.
+      # The github-actions group must not also list "github/*": it would
+      # shadow this group. It must not list "NaaBTech/*" either — the
+      # reusable workflows are pinned by commit SHA and Dependabot cannot
+      # propose that bump (see .github/workflows/security.yml); the pin is
+      # checked deliberately at each review.
       codeql-actions:
         patterns:
           - "github/codeql-action*"
+      # Minor/patch bumps land as one pull request; major bumps stay
+      # separate, mirroring the pip mkdocs group below: one breaking
+      # major must not block an unrelated security patch behind it.
       github-actions:
         patterns:
           - "actions/*"
           - "DavidAnson/*"
           - "ossf/*"
-          - "NaaBTech/*"
-          - "github/*"
+        update-types:
+          - "minor"
+          - "patch"
+  # Dependabot bumps the direct pins in requirements-*.txt only; it does
+  # not regenerate the hash-locked requirements-*.lock files that CI
+  # actually installs from. The lock must be regenerated in the same
+  # pull request (pip-compile --generate-hashes) — scripts/
+  # check-requirements.py fails CI until the .txt and .lock agree.
   - package-ecosystem: pip
     directory: "/"
     schedule:

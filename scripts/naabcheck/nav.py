@@ -61,19 +61,31 @@ OVERVIEW_TITLES = {
 #: The overview pages, in the order they should appear.
 OVERVIEW_PAGES = tuple(OVERVIEW_TITLES)
 
+#: Maximum number of files one ``not_in_nav``/``exclude_docs`` pattern
+#: may match. Beyond this the pattern is a switch-off switch for the
+#: navigation checker rather than a deliberate exclusion list.
+MAX_EXCLUDED_PER_PATTERN = 25
+
 
 def _yaml_quote(value: str) -> str:
     """Quote a value for safe inclusion in a YAML scalar context.
 
-    Control characters are emitted as ``\\xNN`` escapes: a literal tab or
-    control byte inside a double-quoted YAML scalar is a scanner error.
+    Control characters are emitted as escapes: a literal tab or control
+    byte inside a double-quoted YAML scalar is a scanner error, and the
+    Unicode line separators U+2028/U+2029 and NEL U+0085 are YAML line
+    breaks that would split the scalar across lines.
     """
     escaped = value.replace("\\", "\\\\").replace('"', '\\"')
-    escaped = "".join(
-        char if 0x20 <= ord(char) != 0x7F else f"\\x{ord(char):02X}"
-        for char in escaped
-    )
-    return '"' + escaped + '"'
+    parts: list[str] = []
+    for char in escaped:
+        code = ord(char)
+        if code < 0x20 or 0x7F <= code <= 0x9F:
+            parts.append(f"\\x{code:02X}")
+        elif code in (0x2028, 0x2029, 0xFEFF):
+            parts.append(f"\\u{code:04X}")
+        else:
+            parts.append(char)
+    return '"' + "".join(parts) + '"'
 
 
 #: Plain scalars YAML would read back as a non-string (bool/null/number/date
@@ -105,8 +117,17 @@ def _yaml_title(value: str) -> str:
     needs_quote = (
         ": " in value
         or " #" in value
-        or any(ord(char) < 0x20 or ord(char) == 0x7F for char in value)
-        or value[0] in ("-", "?", "[", "]", "{", "}", "#", "&", "*", "!", "|", ">", "'", '"', "%", "@", "`")
+        or value != value.strip()
+        or value.endswith(":")
+        or any(
+            ord(char) < 0x20
+            or 0x7F <= ord(char) <= 0x9F
+            or ord(char) in (0x2028, 0x2029, 0xFEFF)
+            for char in value
+        )
+        # A leading comma is a flow-sequence indicator; unquoted it is
+        # at best ambiguous to YAML parsers in flow context.
+        or value[0] in ("-", "?", "[", "]", "{", "}", "#", "&", "*", "!", "|", ">", "'", '"', "%", "@", "`", ",")
         or _YAML_NON_STRING_RE.fullmatch(value.strip()) is not None
     )
     return _yaml_quote(value) if needs_quote else value
@@ -188,9 +209,13 @@ def _collect(root: Path, directory: str) -> list[tuple[str, str]]:
     docs_dir = root / "docs"
     entries: list[tuple[str, str]] = []
     for path in sorted(base.rglob("*.md")):
-        if path.name == "README.md":
-            continue
         relative = path.relative_to(docs_dir).as_posix()
+        # README.md files are directory indexes on GitHub, not nav pages —
+        # with one deliberate exception: the vendored-artefact provenance
+        # page is published content linked from the references index, so
+        # it belongs in the navigation like any other page.
+        if path.name == "README.md" and relative != "references/vendor/README.md":
+            continue
         entries.append((_document_title(path), relative))
     return entries
 
@@ -211,14 +236,14 @@ def build_nav_yaml(root: Path) -> str:
     # navigation entry for a missing index would produce a broken nav
     # instead of surfacing the real problem (the missing file).
     if (root / "docs" / "index.md").is_file():
-        lines.append("- Home: index.md")
+        lines.append(f"- Home: {_yaml_quote('index.md')}")
     if (root / "docs" / "00-overview" / "index.md").is_file():
-        lines.append("- Overview: 00-overview/index.md")
+        lines.append(f"- Overview: {_yaml_quote('00-overview/index.md')}")
 
     for name in OVERVIEW_PAGES:
         target = root / "docs" / name
         if target.is_file():
-            lines.append(f"- {_yaml_title(OVERVIEW_TITLES[name])}: {name}")
+            lines.append(f"- {_yaml_title(OVERVIEW_TITLES[name])}: {_yaml_quote(name)}")
 
     domain_lines: list[str] = []
     for domain in SECURITY_DOMAINS:
@@ -231,11 +256,11 @@ def build_nav_yaml(root: Path) -> str:
             continue
         domain_lines.append(f"  - {_yaml_title(title)}:")
         if has_index:
-            domain_lines.append(f"      - Overview: {domain}/index.md")
+            domain_lines.append(f"      - Overview: {_yaml_quote(domain + '/index.md')}")
         for entry_title, entry_path in entries:
             if Path(entry_path).name == "index.md":
                 continue
-            domain_lines.append(f"      - {_yaml_title(entry_title)}: {entry_path}")
+            domain_lines.append(f"      - {_yaml_title(entry_title)}: {_yaml_quote(entry_path)}")
     if domain_lines:
         # No Security Domains header at all when no domain produced
         # entries — a bare header would parse as a null section.
@@ -253,9 +278,9 @@ def build_nav_yaml(root: Path) -> str:
         lines.append(f"- {_yaml_title(title)}:")
         for entry_title, entry_path in entries:
             if Path(entry_path).name == "index.md":
-                lines.append(f"  - Overview: {entry_path}")
+                lines.append(f"  - Overview: {_yaml_quote(entry_path)}")
             else:
-                lines.append(f"  - {_yaml_title(entry_title)}: {entry_path}")
+                lines.append(f"  - {_yaml_title(entry_title)}: {_yaml_quote(entry_path)}")
 
     return "\n".join(lines) + "\n"
 
@@ -291,37 +316,84 @@ def navigation_problems(root: Path) -> list[str]:
     nav = config.get("nav")
     if not nav:
         return ["mkdocs.yml declares no 'nav'"]
+    if not isinstance(nav, list):
+        return ["mkdocs.yml 'nav' is not a list"]
 
-    def collect(node) -> tuple[list[str], list[tuple[str, str]]]:
-        """Collect ``(targets, (title, target) pairs)`` in document order."""
+    problems: list[str] = []
+
+    def collect(node, *, validate: bool = True) -> tuple[list[str], list[tuple[str, str]]]:
+        """Collect ``(targets, (title, target) pairs)`` in document order.
+
+        With ``validate``, malformed node shapes are recorded as
+        problems instead of being silently skipped: a non-string leaf
+        (``- 42``), a non-string title, an empty section (``- Section:``
+        or ``- Section: []``) and an empty target would otherwise drop
+        entries from every later comparison without a trace.
+        """
         targets: list[str] = []
         pairs: list[tuple[str, str]] = []
         if isinstance(node, str):
-            targets.append(node)
+            if validate and not node.strip():
+                problems.append("navigation entry has an empty target")
+            else:
+                targets.append(node)
         elif isinstance(node, list):
+            if validate and not node:
+                problems.append("navigation contains an empty section")
             for item in node:
-                sub_targets, sub_pairs = collect(item)
+                sub_targets, sub_pairs = collect(item, validate=validate)
                 targets.extend(sub_targets)
                 pairs.extend(sub_pairs)
         elif isinstance(node, dict):
+            if validate and not node:
+                problems.append("navigation contains an empty section")
             for key, value in node.items():
+                if validate and not isinstance(key, str):
+                    problems.append(
+                        f"navigation title {key!r} is not a string "
+                        f"({type(key).__name__})"
+                    )
                 if isinstance(value, str):
-                    targets.append(value)
-                    pairs.append((str(key), value))
-                else:
-                    sub_targets, sub_pairs = collect(value)
+                    if validate and not value.strip():
+                        problems.append(
+                            f"navigation entry '{key}' has an empty target"
+                        )
+                    else:
+                        targets.append(value)
+                        pairs.append((str(key), value))
+                elif value is None or value == []:
+                    if validate:
+                        problems.append(
+                            f"navigation section '{key}' is empty"
+                        )
+                elif isinstance(value, (list, dict)):
+                    sub_targets, sub_pairs = collect(value, validate=validate)
                     targets.extend(sub_targets)
                     pairs.extend(sub_pairs)
+                elif validate:
+                    problems.append(
+                        f"navigation entry '{key}' has an invalid target "
+                        f"{value!r} ({type(value).__name__}); expected a "
+                        "path string or a section list"
+                    )
+        elif validate:
+            problems.append(
+                f"navigation entry {node!r} is not a string, list or "
+                f"mapping ({type(node).__name__})"
+            )
         return targets, pairs
 
     declared, declared_pairs = collect(nav)
 
     # Anchors do not change which document an entry points at, and external
-    # URLs are not repository documents at all.
+    # URLs (any scheme) are not repository documents at all.
+    def _is_external_target(target: str) -> bool:
+        return re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target) is not None
+
     declared_targets = [
         target.split("#", 1)[0]
         for target in declared
-        if "://" not in target and target.split("#", 1)[0]
+        if not _is_external_target(target) and target.split("#", 1)[0]
     ]
 
     existing = {
@@ -356,39 +428,70 @@ def navigation_problems(root: Path) -> list[str]:
         )
 
     # The generator never lists README.md files (MkDocs serves them as their
-    # directory's index); mirror that here so generator and checker agree.
+    # directory's index), except the vendored-artefact provenance page;
+    # mirror that here so generator and checker agree.
     required = {
         document
         for document in existing
         if Path(document).name != "README.md"
+        or document == "references/vendor/README.md"
     }
-
-    problems: list[str] = []
 
     # Dead exclusion patterns are silent drift: an exclude_docs/not_in_nav
     # entry whose file was deleted (or never committed — e.g. an ADR added
     # to mkdocs.yml but not yet committed) matches nothing, and every
     # gate still passes while the intended exclusion quietly lapses.
+    # Broad patterns are the opposite failure: ``*.md`` in not_in_nav
+    # excludes every document and switches this checker off entirely
+    # while still passing. A pattern may therefore match at most
+    # MAX_EXCLUDED_PER_PATTERN files, and a *wildcard* pattern may not
+    # match any domain checklist/profile document at all — excluding
+    # one of those must be a deliberate, exact, reviewable path (the
+    # legitimate exclusions are individual internal/overview/vendor
+    # files), never a glob that silently grows with the tree.
     all_doc_files = {
         path.relative_to(docs_dir).as_posix()
         for path in docs_dir.rglob("*")
         if path.is_file()
     }
+
+    def _is_domain_or_profile(document: str) -> bool:
+        parts = document.split("/")
+        return len(parts) > 1 and (
+            parts[0] in SECURITY_DOMAINS or parts[0] == "profiles"
+        ) and document.endswith(".md")
+
     for setting in ("not_in_nav", "exclude_docs"):
         for pattern in _excluded_patterns(config.get(setting)):
-            if pattern in ("*", "**"):
-                problems.append(
-                    f"mkdocs.yml {setting} pattern '{pattern}' excludes every "
-                    "document and disables navigation checking"
-                )
-                continue
-            if not any(
-                fnmatch.fnmatchcase(candidate, pattern)
+            matches = [
+                candidate
                 for candidate in all_doc_files
-            ):
+                if fnmatch.fnmatchcase(candidate, pattern)
+            ]
+            if not matches:
                 problems.append(
                     f"mkdocs.yml {setting} pattern matches no document: {pattern}"
                 )
+                continue
+            if len(matches) > MAX_EXCLUDED_PER_PATTERN:
+                problems.append(
+                    f"mkdocs.yml {setting} pattern '{pattern}' matches "
+                    f"{len(matches)} documents (more than "
+                    f"{MAX_EXCLUDED_PER_PATTERN}); broad exclusion "
+                    "patterns disable navigation checking — list the "
+                    "excluded files explicitly"
+                )
+            if any(char in pattern for char in "*?["):
+                domain_matches = [
+                    match for match in matches if _is_domain_or_profile(match)
+                ]
+                if domain_matches:
+                    problems.append(
+                        f"mkdocs.yml {setting} wildcard pattern '{pattern}' "
+                        f"matches {len(domain_matches)} domain/profile "
+                        f"document(s) (e.g. {sorted(domain_matches)[0]}); "
+                        "exclude a checklist/profile only by its exact path"
+                    )
 
     seen_declared: set[str] = set()
     for target in declared_targets:
@@ -396,17 +499,26 @@ def navigation_problems(root: Path) -> list[str]:
             problems.append(f"duplicate navigation entry: {target}")
         seen_declared.add(target)
     for target in sorted(set(declared_targets)):
-        if target.endswith(".md") and target not in existing:
+        # Every local target must exist, not only .md ones: a nav entry
+        # pointing at a missing asset/page is a broken site link.
+        # Targets escaping docs/ (absolute or ../) are never valid.
+        if (
+            target.startswith(("/", "\\"))
+            or ".." in Path(target).parts
+            or not (docs_dir / target).is_file()
+        ):
             problems.append(f"navigation entry does not exist: {target}")
     declared_set = set(declared_targets)
     for document in sorted(required):
         if document not in declared_set and not _is_excluded(document):
             problems.append(f"document is not in the navigation: {document}")
 
-    # Order: the declared sequence must be the generated sequence. Only
-    # reported when both sequences hold the same targets, so a missing or
-    # extra document is not reported twice. The generated nav is parsed
-    # as YAML (not regex-scraped) so quoted titles containing ": " cannot
+    # Order: the declared sequence must follow the generated sequence.
+    # The comparison runs on the intersection of the two target sets,
+    # so a missing or extra document (reported separately above) does
+    # not also switch the order check off — previously any set
+    # difference silently skipped it. The generated nav is parsed as
+    # YAML (not regex-scraped) so quoted titles containing ": " cannot
     # corrupt the extraction and silently disable this check.
     try:
         generated_config = yaml.load(build_nav_yaml(root), Loader=_build_loader())
@@ -416,16 +528,31 @@ def navigation_problems(root: Path) -> list[str]:
         ]
     if not isinstance(generated_config, list):
         return problems + ["generated navigation is not a YAML list"]
-    generated_all, _generated_pairs = (
-        collect(generated_config) if isinstance(generated_config, list) else ([], [])
-    )
+    generated_all, _generated_pairs = collect(generated_config, validate=False)
     generated = [
         target.split("#", 1)[0]
         for target in generated_all
-        if "://" not in target and target.split("#", 1)[0]
+        if not _is_external_target(target) and target.split("#", 1)[0]
     ]
-    if generated and sorted(generated) == sorted(declared_targets) and generated != declared_targets:
-        for position, (expected, actual) in enumerate(zip(generated, declared_targets)):
+
+    def _dedupe(sequence: list[str]) -> list[str]:
+        seen: set[str] = set()
+        result: list[str] = []
+        for item in sequence:
+            if item not in seen:
+                seen.add(item)
+                result.append(item)
+        return result
+
+    generated_unique = _dedupe(generated)
+    declared_unique = _dedupe(declared_targets)
+    common = set(generated_unique) & set(declared_unique)
+    expected_order = [t for t in generated_unique if t in common]
+    actual_order = [t for t in declared_unique if t in common]
+    if expected_order != actual_order:
+        for position, (expected, actual) in enumerate(
+            zip(expected_order, actual_order)
+        ):
             if expected != actual:
                 problems.append(
                     f"navigation order diverges at entry {position + 1}: "

@@ -48,11 +48,16 @@ Every control applies to every web application that uses cookies.
 - **Access required:** the application's cookie configuration and the source code.
 - **Permissions:** read access to the source code.
 - **Preparation:** record the cookies in use.
-- **Authorisation:** all verification procedures are passive.
+- **Authorisation:** `WEB-COOKIE-001` to `WEB-COOKIE-006` are passive header and
+  configuration inspection. `WEB-COOKIE-007` is **active**: it tampers with a cookie
+  value and submits it, so it requires explicit written authorisation, a defined
+  scope, and a test account/session that may be invalidated.
 
 ### Verification safety
 
-All controls are read-only.
+`WEB-COOKIE-001` to `WEB-COOKIE-006` are read-only. `WEB-COOKIE-007` is an active
+tampering test and must only be run within the authorised scope, against a test
+session, never against another user's live session.
 
 ## 5. Security Checklist
 
@@ -71,7 +76,8 @@ All controls are read-only.
   2. Confirm that every sensitive cookie has the Secure attribute.
   3. Confirm that the attribute is set server-side.
 - **Expected Result:** All sensitive cookies have the Secure attribute.
-- **Evidence:** The Set-Cookie headers.
+- **Evidence:** The `Set-Cookie` header names and attributes, with cookie values
+  redacted or hashed — never the live session values.
 - **Remediation:** Set the `Secure` attribute on every session, auth, and sensitive
   cookie globally in framework session settings and edge proxy rules so browsers never
   transmit them over plaintext HTTP; assert the attribute in CI response checks.
@@ -93,7 +99,8 @@ All controls are read-only.
   2. Confirm that every sensitive cookie has the HttpOnly attribute.
   3. Confirm that the attribute is set server-side.
 - **Expected Result:** All sensitive cookies have the HttpOnly attribute.
-- **Evidence:** The Set-Cookie headers.
+- **Evidence:** The `Set-Cookie` header names and attributes, with cookie values
+  redacted or hashed — never the live session values.
 - **Remediation:** Set the `HttpOnly` attribute on all session and authentication cookies
   so client-side JavaScript (`document.cookie`) cannot read or exfiltrate them during an
   XSS condition, and keep CSRF tokens separate when script access is needed.
@@ -103,7 +110,9 @@ All controls are read-only.
 ### WEB-COOKIE-003 Cookies Have the SameSite Attribute
 
 - **Requirement:** Every cookie that carries a session identifier or other
-  sensitive data has the SameSite attribute set to Lax or Strict.
+  sensitive data has the SameSite attribute set to Lax or Strict. `SameSite=None`
+  (with `Secure`) is permitted only for a documented cross-site flow that cannot work
+  otherwise, paired with full CSRF token defences.
 - **Security Objective:** Sensitive cookies are withheld from cross-site requests
   (Strict always; Lax except on top-level GET navigations, by design).
 - **Risk:** A cookie without SameSite is sent on every request to the domain,
@@ -114,9 +123,12 @@ All controls are read-only.
 - **Verification Procedure:**
   1. Inspect the Set-Cookie headers.
   2. Confirm that every sensitive cookie has the SameSite attribute.
-  3. Confirm that the value is Lax or Strict.
-- **Expected Result:** All sensitive cookies have SameSite set to Lax or Strict.
-- **Evidence:** The Set-Cookie headers.
+  3. Confirm that the value is Lax or Strict, or that any `SameSite=None; Secure`
+     exception is documented for a cross-site flow and paired with CSRF defences.
+- **Expected Result:** All sensitive cookies have SameSite set to Lax or Strict, apart
+  from documented `SameSite=None; Secure` cross-site exceptions with CSRF defences.
+- **Evidence:** The `Set-Cookie` header names and attributes, with cookie values
+  redacted or hashed — never the live session values.
 - **Remediation:** Set `SameSite=Lax` (or `SameSite=Strict` for high-sensitivity apps
   and admin portals) on session and auth cookies; only use `SameSite=None; Secure` for
   documented cross-site flows paired with full CSRF token defenses.
@@ -125,8 +137,11 @@ All controls are read-only.
 
 ### WEB-COOKIE-004 Cookie Scope Is Minimal
 
-- **Requirement:** The cookie's Domain and Path attributes are set to the narrowest
-  scope that the application requires.
+- **Requirement:** The cookie's scope is the narrowest the application requires: the
+  `Domain` attribute is omitted (host-only cookie) unless a cross-subdomain need is
+  documented, and `Path` is set to the narrowest path required — except that
+  `__Host-` prefixed cookies must use `Path=/` with no `Domain` (see
+  `WEB-COOKIE-006`), which is the required form for that prefix, not a broadening.
 - **Security Objective:** A cookie is sent only to the paths and domains that need
   it.
 - **Risk:** A cookie with a broad Domain or Path is sent to more of the
@@ -137,11 +152,14 @@ All controls are read-only.
 - **Verification Type:** Manual
 - **Verification Procedure:**
   1. Inspect the Set-Cookie headers.
-  2. Confirm that the Domain and Path attributes are set.
-  3. Confirm that they are the narrowest scope required.
-- **Expected Result:** Sensitive cookies omit overly broad `Domain` attributes and specify the
-  narrowest required `Path`.
-- **Evidence:** The Set-Cookie headers.
+  2. Confirm that `Domain` is omitted unless a cross-subdomain need is documented.
+  3. Confirm that `Path` is the narrowest scope required, or `Path=/` where the
+     `__Host-` prefix requires it.
+- **Expected Result:** Sensitive cookies omit `Domain` unless a documented
+  cross-subdomain need requires it, and specify the narrowest required `Path`
+  (`Path=/` for `__Host-` cookies).
+- **Evidence:** The `Set-Cookie` header names and attributes, with cookie values
+  redacted or hashed — never the live session values.
 - **Remediation:** Omit the `Domain` attribute so cookies bind strictly to the issuing
   host (avoiding broad parent-domain exposure across subdomains), and set `Path` to the
   narrowest subpath required by the application.
@@ -156,8 +174,12 @@ All controls are read-only.
   Max-Age attribute — are acceptable only when the server-side session they
   reference has enforced inactivity and absolute lifetimes.
 - **Security Objective:** A stolen cookie has a limited lifetime.
-- **Risk:** A persistent cookie with no expiration is a credential that never
-  expires. The theft of such a cookie is a permanent compromise.
+- **Risk:** A persistent cookie (one with `Expires` or `Max-Age`) whose lifetime is
+  excessive — or a session cookie (no `Expires`/`Max-Age`) whose server-side session
+  has no enforced inactivity or absolute lifetime — remains a usable credential long
+  after theft. The longer either lifetime, the longer a stolen cookie can be replayed;
+  a persistent cookie by definition carries an expiry, so the failure is an unbounded
+  or excessive one, not a missing attribute.
 - **Applicability:** Applies to every web application.
 - **Priority:** Required
 - **Verification Type:** Manual
@@ -170,7 +192,9 @@ All controls are read-only.
      (see the session-control checklist), so the credential still expires.
 - **Expected Result:** Cookie expiration is limited, directly for persistent
   cookies and through server-side session lifetimes for session cookies.
-- **Evidence:** The Set-Cookie headers and the session timeout configuration.
+- **Evidence:** The `Set-Cookie` header names and attributes, with cookie values
+  redacted or hashed — never the live session values — and the session timeout
+  configuration.
 - **Remediation:** Bound persistent-cookie expiration; bound session lifetimes
   server-side.
 - **References:** NIST SP 800-53 Rev. 5, AC-12 — <https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final>; OWASP
@@ -191,7 +215,8 @@ All controls are read-only.
   2. Confirm that sensitive cookies use the `__Secure-` or `__Host-` prefix.
   3. Confirm that the prefix requirements are met.
 - **Expected Result:** Sensitive cookies use a prefix.
-- **Evidence:** The Set-Cookie headers.
+- **Evidence:** The `Set-Cookie` header names and attributes, with cookie values
+  redacted or hashed — never the live session values.
 - **Remediation:** Rename sensitive cookies with the `__Host-` prefix (requiring
   `Secure`, `Path=/`, and no `Domain`) or `__Secure-` prefix when subdomain scoping is
   strictly required, so browsers reject downgrade or cookie-tossing overrides.
@@ -201,7 +226,9 @@ All controls are read-only.
 ### WEB-COOKIE-007 Cookie Integrity Is Protected
 
 - **Requirement:** Cookies that carry sensitive data are protected against
-  tampering — by a signature, by encryption, or by server-side storage.
+  tampering — by a signature (HMAC), by authenticated encryption (AEAD), or by
+  server-side storage. Encryption without authentication does not satisfy this
+  requirement.
 - **Security Objective:** A tampered cookie is detected and rejected.
 - **Risk:** A cookie that is not integrity-protected can be modified by the client.
   The modification is the path to privilege escalation.
@@ -210,7 +237,8 @@ All controls are read-only.
 - **Verification Type:** Manual
 - **Verification Procedure:**
   1. Identify the cookie integrity mechanism.
-  2. Confirm that it uses a signature, encryption, or server-side storage.
+  2. Confirm that it uses a signature (HMAC), authenticated encryption (AEAD), or
+     server-side storage — not unauthenticated encryption alone.
   3. Attempt to tamper with a cookie.
   4. Confirm that the tampered cookie is rejected.
 - **Expected Result:** Cookie integrity is protected.

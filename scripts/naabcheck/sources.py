@@ -325,8 +325,50 @@ PUBLISHER_GROUPS = (
 
 
 def _escape(value: str) -> str:
-    """Escape a value for inclusion in a Markdown table cell."""
-    return (value or "").replace("|", "\\|").replace("\n", " ")
+    """Escape a value for inclusion in a Markdown table cell.
+
+    Registry fields are data, not Markdown: a value must not be able to
+    break out of its cell (``|``, newline), open a code span (backtick),
+    or inject a link/image (``[text](url)``). Brackets are always
+    escaped, which alone neutralises link syntax; the parenthesis of a
+    ``](`` sequence is escaped as well. Parentheses elsewhere are left
+    alone — they are inert without brackets, and escaping them would
+    rewrite the many legitimate source names that contain them
+    (``… (DNS) Deployment Guide``) and churn the generated registry.
+    """
+    text = value or ""
+    text = text.replace("\\", "\\\\")
+    text = text.replace("\r\n", " ").replace("\r", " ").replace("\n", " ")
+    text = text.replace("|", "\\|")
+    # Entity form: a backslash-escaped backtick is literal inside the
+    # code span the status cell is wrapped in, while &#96; is inert in
+    # both plain and code-span contexts.
+    text = text.replace("`", "&#96;")
+    text = text.replace("[", "\\[").replace("]", "\\]")
+    text = text.replace("\\](", "\\]\\(")
+    return text
+
+
+def _escape_url(url: str) -> str:
+    """Return ``url`` safe as a Markdown link destination in a table cell.
+
+    Characters that would terminate the destination or the cell —
+    whitespace, ``<>{}`` angle/brace delimiters, parentheses, pipe,
+    backtick, quotes and backslash (which browsers read as ``/``) —
+    are percent-encoded. Brackets are kept: an IPv6 literal needs
+    them, and the angle-bracket form used when any special character
+    is present keeps them unambiguous.
+    """
+    encoded = []
+    for char in url or "":
+        if char in ' \t\r\n<>()|{}`"\\':
+            encoded.append("".join(f"%{byte:02X}" for byte in char.encode()))
+        else:
+            encoded.append(char)
+    result = "".join(encoded)
+    if any(char in result for char in "[]"):
+        result = f"<{result}>"
+    return result
 
 
 def _wrap(text: str, width: int = 96, indent: str = "") -> list[str]:
@@ -370,15 +412,11 @@ def _render_table(sources: list[SourceRecord]) -> list[str]:
         "|---|---|---|---|---|---|",
     ]
     for source in sources:
-        # A URL containing a space or a parenthesis would break the
-        # Markdown link; the angle-bracket destination form stays valid.
-        # A literal ">" inside the URL would close the angle form early,
-        # so percent-encode it; brackets in the link text are escaped so
-        # they cannot terminate the link label.
-        url = source.canonical_url.replace(">", "%3E")
-        if any(char in url for char in " ()<>"):
-            url = f"<{url}>"
-        link_name = _escape(source.name).replace("[", "\\[").replace("]", "\\]")
+        # Percent-encode anything that would break the Markdown link
+        # destination or the table cell; brackets in the link text are
+        # escaped by _escape so they cannot terminate the link label.
+        url = _escape_url(source.canonical_url)
+        link_name = _escape(source.name)
         lines.append(
             "| [{name}]({url}) | {version} | {published} | {verified} | `{status}` | {license} |".format(
                 name=link_name,

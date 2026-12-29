@@ -20,6 +20,7 @@ Usage
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 import subprocess
 import sys
@@ -68,16 +69,19 @@ def discover(root: Path) -> tuple[list[Path], list[tuple[Path, str]]]:
     applicable: list[Path] = []
     ignored: list[tuple[Path, str]] = []
 
-    for path in sorted(root.rglob("*.md")):
-        if path.is_symlink() and not path.exists():
-            # A dangling symlink is a broken file a reader cannot open;
-            # account for it explicitly instead of silently skipping it.
-            ignored.append(
-                (path.relative_to(root), "broken symlink (target missing)")
-            )
-            continue
-        if not path.is_file():
-            continue
+    # Case-insensitive extension match: ``NOTES.MD`` is Markdown a
+    # reader (and GitHub) will render, so a ``*.md`` glob that misses
+    # it on a case-sensitive filesystem is a lint-coverage hole.
+    candidates = sorted(
+        (
+            path
+            for path in root.rglob("*")
+            if path.suffix.lower() == ".md"
+            and (path.is_file() or path.is_symlink())
+        ),
+        key=lambda path: path.as_posix(),
+    )
+    for path in candidates:
         relative = path.relative_to(root)
         if any(part in EXCLUDED_DIRS for part in relative.parts):
             # Counted as ignored (with the reason) rather than dropped, so
@@ -95,10 +99,35 @@ def discover(root: Path) -> tuple[list[Path], list[tuple[Path, str]]]:
         )
         if reason:
             ignored.append((relative, reason))
-        else:
+        elif path.is_symlink() and not path.exists():
+            # A dangling symlink in lintable territory is a broken file
+            # a reader cannot open. It is accounted for here with its
+            # reason, and main() fails on it: "ignored by policy" must
+            # not become a way for a broken document to pass the gate.
+            ignored.append((relative, BROKEN_SYMLINK_REASON))
+        elif path.is_file():
             applicable.append(relative)
 
     return applicable, ignored
+
+
+#: Reason recorded for a dangling Markdown symlink; main() treats any
+#: such entry as a failure rather than a policy exclusion.
+BROKEN_SYMLINK_REASON = "broken symlink (target missing)"
+
+
+def _glob_escape(path: str) -> str:
+    """Escape glob metacharacters in a file path for markdownlint-cli2.
+
+    cli2 interprets every argument as a glob pattern, so a file named
+    ``#hash.md`` is read as a comment/pattern and silently skipped, and
+    ``[draft].md`` matches a character class instead of itself.
+    Backslash-escaping the micromatch metacharacters makes each
+    argument match exactly the one file it names.
+    """
+    escaped = re.sub(r"([\\*?{}\[\]()!#])", r"\\\1", path)
+    # A leading dash would be parsed as a cli2 option, not a file.
+    return f"./{escaped}" if escaped.startswith("-") else escaped
 
 
 def _find_npx() -> str | None:
@@ -160,6 +189,16 @@ def main(argv: list[str] | None = None) -> int:
         print("ERROR: no Markdown files were discovered for linting.", file=sys.stderr)
         return 1
 
+    broken = [path for path, reason in ignored if reason == BROKEN_SYMLINK_REASON]
+    if broken:
+        for path in broken:
+            print(
+                f"ERROR: {path.as_posix()} is a broken symlink "
+                "(target missing); fix or remove it.",
+                file=sys.stderr,
+            )
+        return 1
+
     if args.list:
         for path in applicable:
             print(path.as_posix())
@@ -198,15 +237,25 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     failed = False
+    linted_total = 0
     for batch in batches:
         command = [
             npx,
             "--yes",
             MARKDOWNLINT_PACKAGE,
-            *[path.as_posix() for path in batch],
+            *[_glob_escape(path.as_posix()) for path in batch],
         ]
         try:
-            result = subprocess.run(command, cwd=root, check=False, timeout=600)
+            result = subprocess.run(
+                command,
+                cwd=root,
+                check=False,
+                timeout=600,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
         except subprocess.TimeoutExpired:
             print("ERROR: markdownlint-cli2 timed out after 600 seconds.", file=sys.stderr)
             failed = True
@@ -219,8 +268,48 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR: cannot run markdownlint-cli2: {error}", file=sys.stderr)
             failed = True
             continue
+        if result.stdout:
+            print(result.stdout, end="" if result.stdout.endswith("\n") else "\n")
+        if result.stderr:
+            print(
+                result.stderr,
+                end="" if result.stderr.endswith("\n") else "\n",
+                file=sys.stderr,
+            )
+        # cli2 reports "Linting: N file(s)" per run. Verify it against
+        # the batch size: a glob that silently matched nothing (the
+        # `#hash.md` failure mode) exits 0 having linted fewer files
+        # than were applicable, and only this count exposes it.
+        counts = re.findall(
+            r"^Linting:\s*(\d+)\s+file", result.stdout + result.stderr, re.MULTILINE
+        )
+        if len(counts) != 1:
+            print(
+                "ERROR: could not parse markdownlint-cli2 'Linting: N "
+                "file(s)' output; cannot verify lint coverage.",
+                file=sys.stderr,
+            )
+            failed = True
+        else:
+            linted_total += int(counts[0])
+            if int(counts[0]) != len(batch):
+                print(
+                    f"ERROR: markdownlint-cli2 linted {counts[0]} file(s) "
+                    f"in a batch of {len(batch)}; some files were "
+                    "silently skipped.",
+                    file=sys.stderr,
+                )
+                failed = True
         if result.returncode != 0:
             failed = True
+
+    if not failed and linted_total != len(applicable):
+        print(
+            f"ERROR: markdownlint-cli2 linted {linted_total} file(s) in "
+            f"total, expected {len(applicable)}.",
+            file=sys.stderr,
+        )
+        failed = True
 
     if failed:
         print("Markdown lint failed.", file=sys.stderr)

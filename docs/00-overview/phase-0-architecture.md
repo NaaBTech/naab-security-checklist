@@ -6,8 +6,8 @@
 > environment ("not yet initialised", "no Git remote") describe that starting
 > point. The implementation that followed is recorded in `project-status.md`
 > (maintained alongside this file, excluded from the built site), and the
-> directory tree in §5 shows the as-designed structure: `owasp-masvs.csv` and
-> the two CIS mapping files
+> directory tree in §5 shows the as-designed structure: `owasp-masvs.csv` is now
+> present (as is `owasp-llm-top10.csv`); only the two CIS mapping files
 > remain planned, `cisco-catalyst-switching.md` was added to `docs/profiles/`
 > during Phase 2, and `scripts/check-markdown.py` / `scripts/check-workflows.py`
 > were added alongside the tree below.
@@ -300,7 +300,9 @@ Security properties enforced:
 
 - Third-party actions pinned to commit SHA with the version in a trailing comment.
 - Default `permissions: contents: read`; every job that needs more declares it explicitly.
-- No secrets are exposed to pull-request-triggered workflows, especially not to `pull_request_target`.
+- No pull-request code executes with write permissions. (As implemented, the
+  `pull_request_target` labeler and first-interaction workflows use the
+  `GITHUB_TOKEN` without checking out pull-request code.)
 - `pip install` in CI uses pinned versions from `requirements-dev.txt`.
 - The build workflow does not execute untrusted PR code with write permissions; the Pages
   deploy job runs only on `main`.

@@ -68,10 +68,11 @@ def main(argv: list[str] | None = None) -> int:
         prog="build-nav.py",
         description="Verify that the MkDocs navigation matches the documentation tree.",
     )
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--check", action="store_true", help="verify the navigation (default)"
     )
-    parser.add_argument(
+    mode.add_argument(
         "--print",
         dest="print_expected",
         action="store_true",

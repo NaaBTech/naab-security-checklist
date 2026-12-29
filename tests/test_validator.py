@@ -1273,7 +1273,7 @@ class TestNavigation:
         from naabcheck.nav import build_nav_yaml, navigation_problems
 
         generated = re.findall(
-            r":\s*(\S+\.md)\s*$", build_nav_yaml(REPO_ROOT), re.MULTILINE
+            r":\s*\"?(\S+\.md)\"?\s*$", build_nav_yaml(REPO_ROOT), re.MULTILINE
         )
 
         config = load_workflow(REPO_ROOT / "mkdocs.yml")
@@ -2709,7 +2709,7 @@ class TestInlineCodeAndLinkHardening:
         check_internal_links(tmp_path, {"a.md": doc}, report)
         assert "EMPTY-LINK" in codes(report)
 
-    def test_fake_asvs_citation_in_inline_code_is_ignored(
+    def test_fake_asvs_citation_in_inline_code_is_flagged(
         self, tmp_path: Path
     ) -> None:
         doc = parse(tmp_path, "a.md", "Example: `ASVS v5.0.0-V9.9.9` only.\n")
@@ -2717,7 +2717,7 @@ class TestInlineCodeAndLinkHardening:
         check_asvs_citations(
             {doc.rel_path: doc}, load_asvs_requirements(REPO_ROOT), report
         )
-        assert "ASVS-UNKNOWN-REQUIREMENT" not in codes(report)
+        assert "ASVS-UNKNOWN-REQUIREMENT" in codes(report)  # backticked citations are verified too
 
     def test_space_separated_wrong_asvs_version_is_caught(
         self, tmp_path: Path
@@ -2727,13 +2727,14 @@ class TestInlineCodeAndLinkHardening:
         check_asvs_citations({doc.rel_path: doc}, load_asvs_requirements(REPO_ROOT), report)
         assert "ASVS-UNKNOWN-VERSION" in codes(report)
 
-    def test_fake_control_reference_in_inline_code_is_ignored(
+    def test_fake_control_reference_in_inline_code_is_flagged(
         self, tmp_path: Path
     ) -> None:
         doc = parse(tmp_path, "a.md", "Example: `WEB-FAKE-001` only.\n")
         report = Report()
         check_control_references({doc.rel_path: doc}, {}, report)
-        assert "UNKNOWN-CONTROL-REFERENCE" not in codes(report)
+        # Backticked citations are the house style; they are verified too.
+        assert "UNKNOWN-CONTROL-REFERENCE" in codes(report)
 
     def test_wrong_case_link_target_is_broken_on_any_platform(
         self, tmp_path: Path
@@ -3042,6 +3043,10 @@ class TestCheckLinksHardening:
         from unittest.mock import patch
 
         module = self._module()
+        # Destination validation resolves DNS; stub it (no real network).
+        monkeypatch.setattr(
+            module, "_resolve_host", lambda host, port: ["93.184.216.34"]
+        )
         captured = {}
 
         class FakeResponse:
@@ -3080,6 +3085,9 @@ class TestCheckLinksHardening:
         assert not module._is_github_url("https://github.com.evil.example/x")
         assert not module._is_github_url("http://github.com/NaaBTech/x")
 
+        monkeypatch.setattr(
+            module, "_resolve_host", lambda host, port: ["93.184.216.34"]
+        )
         captured = {}
 
         class FakeResponse:
@@ -3107,6 +3115,7 @@ class TestCheckLinksHardening:
         from urllib.request import Request
 
         module = self._module()
+        module._resolve_host = lambda host, port: ["93.184.216.34"]
         handler = module._StripAuthorizationOnRedirect()
         request = Request(
             "https://github.com/NaaBTech/naab-security-checklist/releases/download/x",
@@ -3380,11 +3389,17 @@ class TestCliSmoke:
         def write_fake_npx(exit_code: int) -> None:
             if sys.platform == "win32":
                 (bin_dir / "npx.cmd").write_text(
-                    f"@echo off\r\nexit /b {exit_code}\r\n", encoding="utf-8"
+                    "@echo off\r\n"
+                    "echo Linting: 1 files\r\n"
+                    f"exit /b {exit_code}\r\n",
+                    encoding="utf-8",
                 )
             else:
                 fake = bin_dir / "npx"
-                fake.write_text(f"#!/bin/sh\nexit {exit_code}\n", encoding="utf-8")
+                fake.write_text(
+                    f"#!/bin/sh\necho 'Linting: 1 files'\nexit {exit_code}\n",
+                    encoding="utf-8",
+                )
                 fake.chmod(0o755)
 
         monkeypatch.setenv(

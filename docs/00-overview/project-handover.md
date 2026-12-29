@@ -41,7 +41,9 @@ No domain is Published. All require independent technical review.
 
 ## C. Development History
 
-Complete chronological history (`git log --reverse`), reproduced verbatim.
+Chronological history (`git log --reverse`) as recorded at commit `6aeb133`
+(last updated 2026-12-25); commits after that point are not listed here — run
+`git log` for the current, complete history.
 Early subjects use “Publish” loosely; every domain nevertheless remains at
 `Draft / Authoring Complete` (see §B) — passing automated validation has never
 promoted a checklist. Full commit bodies are available via `git show <hash>`.
@@ -175,7 +177,7 @@ See `docs/00-overview/phase-0-architecture.md` for full details.
 - Mapping rows: 808 across 9 CSV files (`owasp-asvs.csv`, `owasp-top10.csv`, `owasp-api-top10.csv`,
   `owasp-wstg.csv`, `owasp-masvs.csv`, `owasp-llm-top10.csv`, `nist-csf.csv`, `nist-sp-800-53.csv`,
   `nist-ssdf.csv`)
-- Automated tests: 245
+- Automated tests: 426
 - Control registry: 2165 rows (2165 defined + 0 reserved)
 
 ## F. Known Limitations

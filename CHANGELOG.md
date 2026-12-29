@@ -12,6 +12,35 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Changed
 
+- **Org consistency (2026-12-28):** README brand header (light/dark logo
+  SVGs under `assets/brand/`, licensed in the `LICENSE` component table)
+  and "Part of NaaB Tech" footer; `.gitignore` no longer ignores the
+  tracked `dist/catalog/` export (only other `dist/*` output and
+  `*manual-apply*.zip`). The validator enforces the header/footer,
+  hygiene files and gitignore rule (`ORG-CONSISTENCY-*`) so they cannot
+  drift back. The stale gitignored `site/` build on the maintainer PC was
+  deliberately not rewritten.
+
+- **Complete deep review (2026-12-28):** Validator now verifies backticked control/ASVS
+  citations, rejects raw-HTML injection, publishable web files under `docs/`, citations of
+  undefined (Reserved/Retired) controls, root-absolute links and future registry dates, and
+  scans `AGENTS.md`, `GITHUB-PUBLICATION.md` and `LICENSES/README.md` (396 documents);
+  quadratic link/autolink regexes bounded. `check-links --external` refuses non-global
+  destinations and redirects (SSRF guard) and redacts credentials in output; navigation
+  `not_in_nav` globs can no longer switch the checker off; Markdown lint verifies the
+  linted-file count; catalog export validates mapping headers, neutralises CSV formula
+  cells and writes atomically; workflow checker flags `pull_request_target` head checkout,
+  expression injection in `run:`, `secrets: inherit` and unpinned container images.
+  CI: `pip-audit` now audits both hash-pinned lockfiles, new
+  `scripts/check-requirements.py` gates txt/lock drift, Dependabot grouping fixed,
+  validate matrix covers Python 3.11 + 3.12. Site: Roboto/Roboto Mono self-hosted
+  (`docs/assets/fonts/`, Apache-2.0) — zero load-time external requests; dark-mode header
+  contrast fixed; vendored-artefact provenance page added to navigation. Content:
+  `WND-LSP-004` aligned with `IAM-PASSWORD-003` (no composition quotas, no periodic
+  expiry), `WEB-COOKIE` contradictions and evidence redaction fixed, evidence-handling
+  rule added, mapping-coverage and licence/CIS-policy claims corrected. Test suite:
+  245 → 426 tests. Catalog export regenerated.
+
 - **Deep audit fixes & metadata alignment:** Updated stale mapping counts (`657` → `808`) on
   the live documentation home (`docs/index.md`) and `docs/00-overview/roadmap.md`; updated stale
   Phase 4 wording in `README.md` and `roadmap.md`; added missing
@@ -651,8 +680,6 @@ Initial release. Establishes the repository foundation and the documentation arc
   can navigate them; `templates/` stays at the repository root because MkDocs reserves the
   name `docs/templates/` for theme template overrides. No document is duplicated anywhere.
 
-<!-- Release links are intentionally omitted: no canonical repository URL exists yet.
-     Add them here once the remote repository is published. -->
-
 [Unreleased]: ./CHANGELOG.md#unreleased
+[0.10.0-draft]: ./CHANGELOG.md#0100-draft--2026-12-07
 [0.1.0]: ./CHANGELOG.md#010--2026-11-12

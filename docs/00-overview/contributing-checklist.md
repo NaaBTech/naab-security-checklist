@@ -42,7 +42,9 @@ Add the checklist to the domain index with its identifier and status.
   vendor-specific content: `DB-MYSQL-001`, `CLD-AWS-001`. The original bound was expanded
   during Phase 2 and Domain 04 for published identifiers such as `NET-REMOTE`, `NET-WIRELESS`,
   `DB-ENCTRANSIT`, and `WEB-AUTHRECOVERY`.
-- `NNN` is the next free three-digit number within the domain code. **Never reuse a
+- `NNN` is the next free three-digit number within the topic code
+  (`<DOMAIN-CODE>-<TOPIC-CODE>`), not within the domain as a whole — each topic
+  numbers its controls independently. **Never reuse a
   number.** If a control is withdrawn, mark it `Retired` in the registry and leave the
   number unused.
 - The checklist identifier is the domain and topic code without the numeric suffix:
@@ -215,7 +217,8 @@ append-only and is the project's ledger of identifiers. After authoring a contro
 py -3 scripts/build-registry.py --update
 ```
 
-This appends newly defined controls. It never removes or rewrites an existing row. If the
+This appends newly defined controls and never removes a row; its one in-place change
+is promoting a `Reserved` row when the reserved control is authored. If the
 validator reports a control as missing from the registry, run this command and include the
 resulting diff in your pull request.
 

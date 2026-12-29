@@ -59,9 +59,13 @@ will communicate reasons for moderation decisions when appropriate.
 
 ## Reporting a concern
 
-If you observe or experience behaviour that violates this Code of Conduct, report it to the
-project maintainers through the private reporting channel described in
-[`SECURITY.md`](SECURITY.md).
+If you observe or experience behaviour that violates this Code of Conduct, report it
+privately to the project maintainers — do not open a public issue. Note the scope of
+the channels: [`SECURITY.md`](SECURITY.md) describes the private channel for
+**security issues in this repository**; a Code of Conduct concern is a conduct
+report, not a security vulnerability, so mark it clearly as a Code of Conduct report
+if you use that private channel to reach the maintainers, and include no security
+detail that belongs in a vulnerability report (and vice versa).
 
 All reports will be reviewed and investigated promptly and fairly. Maintainers will respect
 the privacy and security of the reporter of any incident.
@@ -109,7 +113,10 @@ disparagement of classes of individuals.
 
 This Code of Conduct is adapted from the [Contributor Covenant][contributor-covenant-home],
 version 2.1, available at
-<https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>.
+<https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>. The
+Contributor Covenant is licensed under the Creative Commons Attribution 4.0
+International licence (CC BY 4.0); this attribution satisfies that licence for the
+adapted text.
 
 Community Impact Guidelines were inspired by
 [Mozilla's community impact guidelines][mozilla-impact].

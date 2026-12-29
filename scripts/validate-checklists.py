@@ -137,6 +137,7 @@ def validate(root: Path, strict: bool = False) -> Report:
     report.stats["controls defined in documents"] = defined_controls
 
     checks.check_repository_structure(root, report)
+    checks.check_org_consistency(root, report)
     checks.check_domain_indexes(root, documents, report)
     checks.check_checklist_structure(root, documents, report)
     checks.check_assessment_statuses(documents, report)
@@ -160,6 +161,7 @@ def validate(root: Path, strict: bool = False) -> Report:
         report,
         sources,
     )
+    checks.check_publishable_web_files(root, report)
     checks.check_markdown_hygiene(root, documents, report)
     checks.check_empty_documents(documents, report)
     checks.check_filenames(root, report)

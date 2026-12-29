@@ -55,11 +55,16 @@ def match_fence_open(line: str) -> str | None:
         return None
     return fence
 
-#: An ATX heading, e.g. ``## 1. Purpose``.
-ATX_HEADING_RE = re.compile(r"^\s{0,3}(?P<hashes>#{1,6})\s+(?P<text>.+?)\s*#*\s*$")
+#: An ATX heading, e.g. ``## 1. Purpose``. The gap after the hashes is
+#: spaces/tabs only: ``\s`` also matches a non-breaking space, and
+#: ``##\u00a0Title`` does not render as a heading, so it must not count
+#: as one here either.
+ATX_HEADING_RE = re.compile(
+    r"^[ ]{0,3}(?P<hashes>#{1,6})[ \t]+(?P<text>.+?)[ \t]*#*[ \t]*$"
+)
 
 #: A setext heading underline.
-SETEXT_RE = re.compile(r"^\s{0,3}(?P<underline>=+|-+)\s*$")
+SETEXT_RE = re.compile(r"^[ ]{0,3}(?P<underline>=+|-+)[ \t]*$")
 
 #: Characters GitHub strips when building a heading anchor.
 def blank_inline_code(text: str) -> str:
@@ -134,6 +139,72 @@ def blank_inline_code_lines(lines: list[str]) -> list[str]:
         blanked, open_run = _blank_line_stateful(line, open_run)
         result.append(blanked)
     return result
+
+
+def inline_code_spans(lines: list[str]) -> list[tuple[int, str]]:
+    """Return ``(line_number, text)`` for inline code-span contents.
+
+    Fenced blocks and HTML comments are excluded. Spans may wrap across
+    lines (CommonMark allows it); each line's segment is returned with
+    its own line number so a citation on the second line of a wrapped
+    span is attributed correctly. This is the complement of
+    :func:`blank_inline_code_lines`: prose scans blank code spans so
+    syntax examples are not mistaken for links, but identifiers cited
+    inside backticks still display to readers and must be verified.
+    """
+    spans: list[tuple[int, str]] = []
+    fence: str | None = None
+    open_run = 0
+    for index, line in enumerate(blank_html_comments_lines(lines)):
+        if fence is None:
+            opened = match_fence_open(line)
+            if opened is not None:
+                fence = opened
+                open_run = 0
+                continue
+        else:
+            if _is_fence_end(line, fence):
+                fence = None
+            continue
+        position = 0
+        while position < len(line):
+            if open_run:
+                close = None
+                for candidate in re.finditer(r"`+", line[position:]):
+                    if len(candidate.group(0)) == open_run:
+                        close = candidate
+                        break
+                if close is None:
+                    spans.append((index + 1, line[position:]))
+                    position = len(line)
+                else:
+                    spans.append(
+                        (index + 1, line[position : position + close.start()])
+                    )
+                    position += close.end()
+                    open_run = 0
+                continue
+            opening = re.search(r"`+", line[position:])
+            if opening is None:
+                break
+            run_start = position + opening.start()
+            run_len = len(opening.group(0))
+            close = None
+            for candidate in re.finditer(r"`+", line[run_start + run_len :]):
+                if len(candidate.group(0)) == run_len:
+                    close = candidate
+                    break
+            if close is None:
+                spans.append((index + 1, line[run_start + run_len :]))
+                open_run = run_len
+                position = len(line)
+            else:
+                content_start = run_start + run_len
+                spans.append(
+                    (index + 1, line[content_start : content_start + close.start()])
+                )
+                position = content_start + close.end()
+    return spans
 
 
 def blank_html_comments_lines(lines: list[str]) -> list[str]:
@@ -220,7 +291,16 @@ def parse_document(path: Path, rel_path: str, text: str) -> Document:
     # that survives (or a doubly-marked file) must not hide the first heading.
     if text.startswith("\ufeff"):
         text = text[1:]
-    lines = text.splitlines()
+    # Split only on real line boundaries. str.splitlines() also splits on
+    # U+2028/U+2029/U+0085/\v/\f, which Markdown renderers treat as
+    # ordinary characters inside a line — a control heading or field
+    # smuggled after a U+2028 would be seen by the validator but render
+    # as mid-paragraph text (and vice versa for line numbers).
+    lines = re.split(r"\r\n|\r|\n", text)
+    if lines and lines[-1] == "" and text[-1:] in ("\n", "\r"):
+        lines.pop()
+    if not text:
+        lines = []
     doc = Document(path=path, rel_path=rel_path, lines=lines)
 
     body_start = _frontmatter_end(lines)
@@ -414,11 +494,17 @@ def _collect_field_bullets(lines: list[str], start: int, end: int) -> list[Field
                 current.continuation_lines.append("")
             continue
 
-        bullet = FIELD_BULLET_RE.match(raw)
+        # A tab in the leading indentation makes the line an indented
+        # code block when rendered, not a list item: a tab-indented
+        # ``- **Requirement:**`` must not count as the field.
+        tab_indented = bool(re.match(r"^[ ]*\t", raw))
+        bullet = None if tab_indented else FIELD_BULLET_RE.match(raw)
         # Only a bullet at the field indent (0-1 spaces) starts a fresh
         # list item; an indented sub-bullet (for example a URL list under
         # References) is continuation content of the current field.
-        is_top_level_bullet = bool(re.match(r"^\s{0,1}[-*]\s+", raw))
+        is_top_level_bullet = not tab_indented and bool(
+            re.match(r"^[ ]{0,1}[-*][ \t]+", raw)
+        )
 
         # Field-shaped bullets count as fields only at the field indent
         # (0-1 spaces); an indented ``- **Requirement:**``-shaped line is

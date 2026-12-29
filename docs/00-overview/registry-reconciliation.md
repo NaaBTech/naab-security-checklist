@@ -2,7 +2,7 @@
 
 > **Historical record (Domains 02–04 bootstrap, November 2026).** The counts in
 > this document (85 checklists, 706 defined controls) describe that bootstrap
-> scope at that time. Current repository totals are **225 checklists, 1,692
+> scope at that time. Current repository totals are **304 checklists, 2,165
 > defined and registered controls, 0 reserved** — see
 > [`project-status.md`](project-status.md). This file is retained as the audit
 > trail of the original Domain 04 heading-pattern discrepancy and is not a

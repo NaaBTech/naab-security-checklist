@@ -21,6 +21,8 @@ from urllib.parse import unquote, urlparse
 
 from .model import (
     ALLOWED_ASSESSMENT_STATUSES,
+    ALLOWED_CONTROL_FIELD_KEYS,
+    ALLOWED_REVIEW_FREQUENCIES,
     ALLOWED_BRACKET_SLOTS,
     ALLOWED_CHECKLIST_REVIEW_STATES,
     ALLOWED_CHECKLIST_STATUSES,
@@ -41,6 +43,8 @@ from .model import (
     CONTROL_ID_RE,
     CONTROL_ID_TOKEN_RE,
     DOMAIN_CODES,
+    DOMAIN_DIRECTORY_CODES,
+    EXCLUDED_DIR_NAMES,
     INLINE_LINK_RE,
     MAX_LINE_LENGTH,
     PLACEHOLDER_TOKENS,
@@ -48,6 +52,7 @@ from .model import (
     REQUIRED_CONTROL_FIELD_KEYS,
     REQUIRED_CONTROL_FIELDS,
     REVIEW_STATE_CONTROL_STATUS,
+    ROOT_DOCUMENTS,
     SECURITY_DOMAINS,
     Control,
     Document,
@@ -56,6 +61,7 @@ from .model import (
 from .parser import (
     blank_html_comments_lines,
     blank_inline_code,
+    inline_code_spans,
     match_fence_open,
 )
 from .registry import (
@@ -178,6 +184,27 @@ def _prose_lines(doc: Document) -> list[str]:
     return doc.prose_cache
 
 
+#: Zero-width and bidi/format characters that render invisibly. Left in
+#: place they split identifier/citation tokens (``WEB-AUTH-\u200b999``,
+#: ``ASVS v5.0.0\u200b-V98.98.98``) so token scans miss them while
+#: readers still see the citation.
+_ZERO_WIDTH_RE = re.compile("[\u200b-\u200f\u202a-\u202e\u2060\ufeff]")
+
+
+def _strip_zero_width(text: str) -> str:
+    """Remove invisible format characters before token scanning."""
+    return _ZERO_WIDTH_RE.sub("", text)
+
+
+def _defined_control_ids(documents: dict[str, Document]) -> set[str]:
+    """Return identifiers of controls actually defined in documents."""
+    return {
+        control.control_id
+        for doc in documents.values()
+        for control in doc.controls
+    }
+
+
 # --------------------------------------------------------------------------- #
 # Check: repository structure
 # --------------------------------------------------------------------------- #
@@ -210,6 +237,9 @@ def check_repository_structure(root: Path, report: Report) -> None:
         "LICENSE",
         "NOTICE",
         "THIRD_PARTY_NOTICES.md",
+        "AGENTS.md",
+        "GITHUB-PUBLICATION.md",
+        "LICENSES/README.md",
         "mkdocs.yml",
         "requirements-dev.txt",
         "LICENSES/CC-BY-SA-4.0.txt",
@@ -228,6 +258,11 @@ def check_repository_structure(root: Path, report: Report) -> None:
         "docs/00-overview/index.md",
         "scripts/validate-checklists.py",
         ".github/PULL_REQUEST_TEMPLATE.md",
+        ".editorconfig",
+        ".gitattributes",
+        ".gitignore",
+        "assets/brand/naab-security-checklist-logo-light.svg",
+        "assets/brand/naab-security-checklist-logo-dark.svg",
     ]
 
     for relative in expected_dirs:
@@ -245,6 +280,43 @@ def check_repository_structure(root: Path, report: Report) -> None:
                 f"expected file is missing: {relative}",
                 relative,
             )
+
+
+def check_org_consistency(root: Path, report: Report) -> None:
+    """NaaBTech org consistency (2026-12-28): README brand header/footer
+    and a .gitignore that does not ignore tracked artifacts."""
+    readme_path = root / "README.md"
+    if readme_path.is_file():
+        readme = readme_path.read_text(encoding="utf-8", errors="replace")
+        for needle in (
+            'srcset="assets/brand/naab-security-checklist-logo-dark.svg"',
+            'src="assets/brand/naab-security-checklist-logo-light.svg" '
+            'alt="NaaB Security Checklist" width="520"',
+            "Part of [NaaB Tech](https://github.com/NaaBTech)",
+        ):
+            if needle not in readme:
+                report.error(
+                    "ORG-CONSISTENCY-README",
+                    f"README.md org-consistency element missing: {needle!r}",
+                    "README.md",
+                )
+    gitignore_path = root / ".gitignore"
+    if gitignore_path.is_file():
+        lines = {
+            ln.strip()
+            for ln in gitignore_path.read_text(
+                encoding="utf-8", errors="replace").splitlines()
+            if ln.strip() and not ln.strip().startswith("#")
+        }
+        for banned in ("dist/", "dist", "*.zip"):
+            if banned in lines:
+                report.error(
+                    "ORG-CONSISTENCY-GITIGNORE",
+                    f".gitignore ignores tracked artifacts via {banned!r} "
+                    "(dist/catalog/ is tracked; only *manual-apply*.zip "
+                    "may be ignored)",
+                    ".gitignore",
+                )
 
 
 # --------------------------------------------------------------------------- #
@@ -500,6 +572,144 @@ def _check_checklist_sections(doc: Document, report: Report) -> None:
                     "which is in the future",
                     relative,
                     date_field.line,
+                )
+
+    created_field = doc.metadata.get("Created")
+    reviewed_field = doc.metadata.get("Last Reviewed")
+    if (
+        created_field
+        and reviewed_field
+        and _is_iso_date(created_field.value.strip())
+        and _is_iso_date(reviewed_field.value.strip())
+        and reviewed_field.value.strip() < created_field.value.strip()
+    ):
+        report.error(
+            "CHECKLIST-DATE-ORDER",
+            f"checklist metadata 'Last Reviewed' "
+            f"({reviewed_field.value.strip()}) precedes 'Created' "
+            f"({created_field.value.strip()})",
+            relative,
+            reviewed_field.line,
+        )
+
+    version_field = doc.metadata.get("Version")
+    if version_field and version_field.value.strip():
+        version_value = version_field.value.strip()
+        if not re.fullmatch(
+            r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?",
+            version_value,
+        ):
+            report.error(
+                "CHECKLIST-VERSION-FORMAT",
+                f"checklist metadata 'Version' is '{version_value}', "
+                "expected a semantic version such as 1.0.0",
+                relative,
+                version_field.line,
+            )
+
+    frequency_field = doc.metadata.get("Review Frequency")
+    if frequency_field and frequency_field.value.strip():
+        frequency_value = frequency_field.value.strip()
+        if frequency_value not in ALLOWED_REVIEW_FREQUENCIES:
+            report.error(
+                "CHECKLIST-REVIEW-FREQUENCY-VALUE",
+                f"invalid review frequency '{frequency_value}'",
+                relative,
+                frequency_field.line,
+                hint="allowed values: " + ", ".join(ALLOWED_REVIEW_FREQUENCIES),
+            )
+
+    # Domain metadata and the checklist-ID domain code must agree with
+    # the numbered domain directory the document lives in; a checklist
+    # filed under the wrong domain (or mislabelled) misleads readers
+    # and breaks domain-scoped reporting.
+    directory_match = re.match(r"docs/(\d{2})-[^/]+/", relative)
+    if directory_match and checklist_id_field:
+        number = directory_match.group(1)
+        allowed_codes = DOMAIN_DIRECTORY_CODES.get(number, ())
+        checklist_code = checklist_id_field.value.strip().split("-", 1)[0]
+        if allowed_codes and checklist_code not in allowed_codes:
+            report.error(
+                "CHECKLIST-DOMAIN-MISMATCH",
+                f"checklist '{checklist_id_field.value.strip()}' uses domain "
+                f"code '{checklist_code}' but lives in domain {number} "
+                f"(expected {' or '.join(allowed_codes)})",
+                relative,
+                checklist_id_field.line,
+            )
+        domain_field = doc.metadata.get("Domain")
+        if domain_field and domain_field.value.strip():
+            domain_value = domain_field.value.strip()
+            if not domain_value.startswith(number + " "):
+                report.error(
+                    "CHECKLIST-DOMAIN-MISMATCH",
+                    f"checklist metadata 'Domain' is '{domain_value}' but "
+                    f"the document lives in domain {number}",
+                    relative,
+                    domain_field.line,
+                    hint=f"Domain must start with '{number} \u00b7 '",
+                )
+
+    # The Purpose section must say something; an empty one is a stub
+    # that presence-only section checks cannot see.
+    for position, (level, text, line) in enumerate(doc.headings):
+        if level == 2 and text == "1. Purpose":
+            end_line = next(
+                (
+                    later_line - 1
+                    for later_level, _later_text, later_line in doc.headings[
+                        position + 1 :
+                    ]
+                    if later_level == 2
+                ),
+                len(doc.lines),
+            )
+            body = [
+                prose_line
+                for prose_line in _prose_lines(doc)[line:end_line]
+                if prose_line.strip()
+            ]
+            if not body:
+                report.error(
+                    "CHECKLIST-EMPTY-PURPOSE",
+                    "checklist '1. Purpose' section is empty",
+                    relative,
+                    line,
+                )
+            break
+
+    # Controls belong in section 5. A control defined in the Purpose or
+    # References section is still parsed and registered, but readers
+    # (and the assessment summary) expect it in the checklist proper.
+    section_five = next(
+        (
+            line
+            for level, text, line in doc.headings
+            if level == 2 and text == "5. Security Checklist"
+        ),
+        None,
+    )
+    section_six = next(
+        (
+            line
+            for level, text, line in doc.headings
+            if level == 2 and text == "6. Assessment Summary"
+        ),
+        None,
+    )
+    if section_five is not None:
+        for control in doc.controls:
+            if control.line < section_five or (
+                section_six is not None and control.line > section_six
+            ):
+                report.error(
+                    "CONTROL-OUTSIDE-CHECKLIST-SECTION",
+                    f"control '{control.control_id}' is defined outside "
+                    "the '5. Security Checklist' section",
+                    relative,
+                    control.line,
+                    hint="move the control heading and its fields into "
+                    "section 5, before '6. Assessment Summary'",
                 )
 
     status = doc.metadata.get("Status")
@@ -827,6 +1037,17 @@ def _check_control_fields(doc: Document, control: Control, report: Report) -> No
 
     seen: dict[str, int] = {}
     for field in control.fields:
+        if field.key not in ALLOWED_CONTROL_FIELD_KEYS:
+            report.error(
+                "CONTROL-UNKNOWN-FIELD",
+                f"control {control.control_id} defines the unknown field "
+                f"'{field.name}'; only the eleven required fields (plus "
+                "the optional 'Remediation Note') are permitted",
+                doc.rel_path,
+                field.line,
+                hint="remove the field or fold its content into a "
+                "required field",
+            )
         if field.key in seen:
             report.error(
                 "CONTROL-DUPLICATE-FIELD",
@@ -869,7 +1090,14 @@ def _check_control_fields(doc: Document, control: Control, report: Report) -> No
 
     procedure = control.field("Verification Procedure")
     if procedure:
-        body = "\n".join([procedure.value] + procedure.continuation_lines)
+        # Numbered steps inside fenced code or inline code are examples,
+        # not the procedure itself; blank them before looking for a step.
+        raw_lines = [procedure.value] + procedure.continuation_lines
+        body_mask = _strip_code_segments(raw_lines)
+        body = "\n".join(
+            "" if body_mask[i] else blank_inline_code(raw_line)
+            for i, raw_line in enumerate(raw_lines)
+        )
         if not re.search(r"^\s*\d+\.\s+\S", body, re.MULTILINE):
             report.error(
                 "CONTROL-WEAK-PROCEDURE",
@@ -1124,6 +1352,13 @@ def check_control_ids(
         # in the builder.
         first = getattr(record, "first_published", "") or ""
         last = getattr(record, "last_reviewed", "") or ""
+        if _is_future_iso_date(first) or _is_future_iso_date(last):
+            report.error(
+                "REGISTRY-FUTURE-DATES",
+                f"control '{control_id}' has registry dates in the future "
+                f"(first_published='{first}', last_reviewed='{last}')",
+                "references/control-registry.csv",
+            )
         if not _is_iso_date(first) or not _is_iso_date(last) or last < first:
             report.error(
                 "REGISTRY-INVALID-DATES",
@@ -1284,29 +1519,66 @@ def check_control_references(
     registered domain code are treated as control identifiers. This prevents
     unrelated three-part uppercase tokens — source identifiers, publication
     numbers, placeholder examples — from being misread as control references.
+
+    Inline code spans are scanned as well as prose: a citation in
+    backticks (`` `WEB-AUTH-999` ``) still displays to readers, so
+    blanking code spans must not make it invisible. Fenced blocks remain
+    exempt (worked examples). No template exemption is needed: the
+    templates' example identifiers either name defined controls
+    (``WEB-AUTH-001``) or use non-domain placeholders (``DOMAIN-TOPIC-001``).
+
+    A reference must resolve to a control *defined in a document*, not
+    merely to a registry row: citing a ``Reserved`` (allocated, unwritten)
+    or ``Retired`` (withdrawn) identifier points readers at a control
+    that does not exist.
     """
-    known = set(control_registry)
+    defined = _defined_control_ids(documents)
     for relative, doc in sorted(documents.items()):
         if not relative.endswith(".md"):
             continue
-        prose = _prose_lines(doc)
-        for index, line in enumerate(prose):
-            for match in CONTROL_ID_TOKEN_RE.finditer(line):
+        seen: set[tuple[str, int]] = set()
+
+        def _scan(text: str, line_number: int) -> None:
+            for match in CONTROL_ID_TOKEN_RE.finditer(_strip_zero_width(text)):
                 control_id = match.group(1)
                 if control_id.split("-")[0] not in DOMAIN_CODES:
                     continue
-                if control_id in known:
+                if control_id in defined:
                     continue
-                report.error(
-                    "UNKNOWN-CONTROL-REFERENCE",
-                    f"reference to undefined control identifier '{control_id}'",
-                    relative,
-                    index + 1,
-                    hint=(
-                        "define the control in a checklist and append it to "
-                        "references/control-registry.csv"
-                    ),
-                )
+                if (control_id, line_number) in seen:
+                    continue
+                seen.add((control_id, line_number))
+                record = control_registry.get(control_id)
+                if record is not None:
+                    report.error(
+                        "REFERENCE-TO-UNDEFINED-CONTROL",
+                        f"reference to control identifier '{control_id}' "
+                        f"which is registered as '{record.status}' but is "
+                        "not defined in any document; only defined "
+                        "controls may be cited",
+                        relative,
+                        line_number,
+                        hint=(
+                            "cite a defined control instead, or define "
+                            "this control before referencing it"
+                        ),
+                    )
+                else:
+                    report.error(
+                        "UNKNOWN-CONTROL-REFERENCE",
+                        f"reference to undefined control identifier '{control_id}'",
+                        relative,
+                        line_number,
+                        hint=(
+                            "define the control in a checklist and append it to "
+                            "references/control-registry.csv"
+                        ),
+                    )
+
+        for index, line in enumerate(_prose_lines(doc)):
+            _scan(line, index + 1)
+        for line_number, span_text in inline_code_spans(doc.lines):
+            _scan(span_text, line_number)
 
 
 # --------------------------------------------------------------------------- #
@@ -1334,6 +1606,24 @@ def _check_internal_target(
         )
         return
     if _is_external(target):
+        return
+    if target.startswith("/"):
+        # Root-absolute links resolve differently on GitHub, on the
+        # MkDocs site (which may be served under a sub-path) and on a
+        # local checkout; require an explicit relative path.
+        report.error(
+            "ROOT-ABSOLUTE-LINK",
+            f"link target is root-absolute: {target}; use a relative path",
+            relative,
+            line,
+        )
+        if _resolve_link(root, doc.path, target) is None:
+            report.error(
+                "BROKEN-LINK",
+                f"internal link target does not exist: {target}",
+                relative,
+                line,
+            )
         return
     resolved = _resolve_link(root, doc.path, target)
     if resolved is None:
@@ -1401,7 +1691,9 @@ def _check_internal_target(
                         line,
                     )
                 else:
-                    report.warning(
+                    # Promoted from warning: the corpus is clean under
+                    # --strict, so a broken anchor is simply a defect.
+                    report.error(
                         "BROKEN-ANCHOR",
                         f"anchor '{target}' does not match any heading in "
                         f"{_rel(root, resolved)}",
@@ -1753,7 +2045,9 @@ def check_source_registry(
                 continue
             if _url_is_registered_under_root(normalised, known_urls):
                 continue
-            report.warning(
+            # Promoted from warning: the corpus is clean under
+            # --strict, and every cited URL must be registered.
+            report.error(
                 "UNREGISTERED-SOURCE-URL",
                 f"external URL is not recorded in the source registry: {url}",
                 relative,
@@ -1817,7 +2111,12 @@ def _url_is_registered_under_root(url: str, known_urls: set[str]) -> bool:
 def check_asvs_citations(
     documents: dict[str, Document], asvs_requirements: dict[str, str], report: Report
 ) -> None:
-    """Verify that every ASVS citation names a real requirement."""
+    """Verify that every ASVS citation names a real requirement.
+
+    Prose and inline code spans are both scanned (a backticked citation
+    still displays to readers); fenced blocks remain exempt. Zero-width
+    characters are stripped first so they cannot split a citation token.
+    """
     if not asvs_requirements:
         report.error(
             "ASVS-EXPORT-MISSING",
@@ -1832,37 +2131,27 @@ def check_asvs_citations(
 
     vendored_path = f"references/vendor/asvs-{ASVS_VERSION}-requirements.csv"
     for relative, doc in sorted(documents.items()):
-        # Search the joined prose so a citation wrapped across physical
-        # lines (the norm at the repository's line width) is still seen.
-        prose_lines = _prose_lines(doc)
-        joined = "\n".join(prose_lines)
-        line_starts: list[int] = []
-        offset = 0
-        for prose_line in prose_lines:
-            line_starts.append(offset)
-            offset += len(prose_line) + 1
+        seen_citations: set[tuple[str | None, str, int]] = set()
 
-        def _line_of(position: int) -> int:
-            import bisect
-
-            return bisect.bisect_right(line_starts, position)
-
-        seen_citations: set[tuple[str | None, str]] = set()
-        for match in ASVS_CITATION_RE.finditer(joined):
-            groups = match.groupdict()
-            version = groups.get("version") or groups.get("version_bare")
-            requirement = (
-                groups.get("req")
-                or groups.get("req_bare")
-                or groups.get("req_bare2")
-            )
-            if not requirement:
-                continue
-            seen_citations.add((version, "V" + requirement[1:]))
-            line_number = _line_of(match.start())
-            # A bare citation (``ASVS V6.2.1``) names no version; it is read
-            # against the vendored edition. Any version that is named must
-            # be the vendored one.
+        def _verify(
+            version: str | None, requirement: str, line_number: int
+        ) -> None:
+            # A bare lowercase ``ASVS v5.0.0`` names the vendored
+            # edition itself, not requirement V5.0.0; it is the one
+            # bare form that is a version mention, not a citation.
+            if (
+                version is None
+                and requirement == "v" + ASVS_VERSION
+            ):
+                return
+            normalised = "V" + requirement[1:]
+            key = (version, normalised, line_number)
+            if key in seen_citations:
+                return
+            seen_citations.add(key)
+            # A bare citation (``ASVS V6.2.1``) names no version; it is
+            # read against the vendored edition. Any version that is
+            # named must be the vendored one.
             if version is not None and version != ASVS_VERSION:
                 report.error(
                     "ASVS-UNKNOWN-VERSION",
@@ -1871,11 +2160,11 @@ def check_asvs_citations(
                     relative,
                     line_number,
                 )
-                continue
-            # Requirement identifiers are canonical with an uppercase V;
-            # a lowercase citation of a real requirement verifies, while
-            # an invented one is still reported.
-            if ("V" + requirement[1:]) not in asvs_requirements:
+            elif normalised not in asvs_requirements:
+                # Requirement identifiers are canonical with an
+                # uppercase V; a lowercase citation of a real
+                # requirement verifies, while an invented one (or a
+                # four-part form such as V1.1.1.4) is reported.
                 report.error(
                     "ASVS-UNKNOWN-REQUIREMENT",
                     f"ASVS requirement '{requirement}' does not exist in "
@@ -1888,31 +2177,8 @@ def check_asvs_citations(
                     ),
                 )
 
-        # Secondary scan: citations written inside inline code spans are
-        # blanked from the prose above (deliberately, for syntax examples),
-        # but a code-spanned citation in a control's References field still
-        # displays to readers — verify those too (fences remain masked).
-        for control in doc.controls:
-            references = control.field("References")
-            if not references:
-                continue
-            raw_lines = [references.value] + references.continuation_lines
-            raw_mask = _strip_code_segments(raw_lines)
-            raw_text = "\n".join(
-                "" if raw_mask[i] else raw_line
-                for i, raw_line in enumerate(raw_lines)
-            )
-            code_spans = [
-                span_match.span()
-                for span_match in re.finditer(r"(`+)(?:.+?)\1", raw_text, re.S)
-            ]
-            if not code_spans:
-                continue
-            for match in ASVS_CITATION_RE.finditer(raw_text):
-                if not any(
-                    start <= match.start() < end for start, end in code_spans
-                ):
-                    continue
+        def _scan(text: str, line_of) -> None:
+            for match in ASVS_CITATION_RE.finditer(_strip_zero_width(text)):
                 groups = match.groupdict()
                 version = groups.get("version") or groups.get("version_bare")
                 requirement = (
@@ -1922,31 +2188,39 @@ def check_asvs_citations(
                 )
                 if not requirement:
                     continue
-                normalised = "V" + requirement[1:]
-                if (version, normalised) in seen_citations:
-                    continue
-                seen_citations.add((version, normalised))
-                ref_line = references.line + raw_text[: match.start()].count("\n")
-                if version is not None and version != ASVS_VERSION:
-                    report.error(
-                        "ASVS-UNKNOWN-VERSION",
-                        f"ASVS citation uses version {version}, but the "
-                        f"vendored requirement list is version {ASVS_VERSION}",
-                        relative,
-                        ref_line,
-                    )
-                elif normalised not in asvs_requirements:
-                    report.error(
-                        "ASVS-UNKNOWN-REQUIREMENT",
-                        f"ASVS requirement '{requirement}' does not exist in "
-                        f"ASVS {ASVS_VERSION}",
-                        relative,
-                        ref_line,
-                        hint=(
-                            "check the requirement identifier against "
-                            + vendored_path
-                        ),
-                    )
+                # ``ASVS V6.2.5/V6.2.10`` is two bare requirements,
+                # not version 6.2.5: an uppercase-V "version" that is
+                # not the vendored edition is really a requirement,
+                # and both sides must verify.
+                if (
+                    groups.get("vmark") == "V"
+                    and version is not None
+                    and version != ASVS_VERSION
+                    and groups.get("req")
+                ):
+                    _verify(None, "V" + version, line_of(match.start()))
+                    _verify(None, requirement, line_of(match.start()))
+                else:
+                    _verify(version, requirement, line_of(match.start()))
+
+        # Search the joined prose so a citation wrapped across physical
+        # lines (the norm at the repository's line width) is still seen.
+        prose_lines = [_strip_zero_width(line) for line in _prose_lines(doc)]
+        joined = "\n".join(prose_lines)
+        line_starts: list[int] = []
+        offset = 0
+        for prose_line in prose_lines:
+            line_starts.append(offset)
+            offset += len(prose_line) + 1
+
+        def _line_of(position: int) -> int:
+            import bisect
+
+            return bisect.bisect_right(line_starts, position)
+
+        _scan(joined, _line_of)
+        for line_number, span_text in inline_code_spans(doc.lines):
+            _scan(span_text, lambda _pos, ln=line_number: ln)
 
 
 # --------------------------------------------------------------------------- #
@@ -1982,6 +2256,7 @@ def check_mappings(
     standard_names = (
         {source.name for source in sources} if sources is not None else None
     )
+    defined_control_ids = _defined_control_ids(documents)
 
     docs_mapping_dir = root / "docs" / "mappings"
     root_mapping_dir = root / "mappings"
@@ -2054,6 +2329,24 @@ def check_mappings(
                 report.error(
                     "MAPPING-UNKNOWN-CONTROL",
                     f"mapping references unknown internal control '{internal}'",
+                    relative,
+                    line_number,
+                )
+            elif (
+                control_registry is not None
+                and internal not in defined_control_ids
+            ):
+                # A registry row alone is not mappable: Reserved means
+                # allocated-but-unwritten and Retired means withdrawn,
+                # so mapping either points at a control that does not
+                # exist for readers.
+                record = control_registry[internal]
+                report.error(
+                    "MAPPING-UNDEFINED-CONTROL",
+                    f"mapping references internal control '{internal}' "
+                    f"which is registered as '{record.status}' but is "
+                    "not defined in any document; only defined controls "
+                    "may be mapped",
                     relative,
                     line_number,
                 )
@@ -2139,7 +2432,19 @@ def check_mappings(
 #: the same way that a table row and a fenced code block are.
 _URL_ONLY_LINE_RE = re.compile(r'^\s*<?https?://\S+>?\s*$')
 _INLINE_CODE_SPAN_RE = re.compile(r"`+[^`]*`+")
-_MALFORMED_AUTOLINK_RE = re.compile(r"<(?P<url>https?://[^>\s]+[;,.:])>")
+# The URL body may not contain ``<``: uncapped, repeated ``<https://a``
+# fragments make every start position scan to end-of-line (quadratic).
+_MALFORMED_AUTOLINK_RE = re.compile(r"<(?P<url>https?://[^<>\s]+[;,.:])>")
+
+#: Raw HTML that must never appear in published Markdown outside code:
+#: script/iframe/object/embed elements, event-handler attributes inside
+#: a tag, and ``javascript:`` URLs. MkDocs renders raw HTML verbatim, so
+#: any of these is a stored-XSS vector on the published site.
+_UNSAFE_RAW_HTML_RES = (
+    re.compile(r"<\s*(?:script|iframe|object|embed)\b", re.IGNORECASE),
+    re.compile(r"<[^<>]*\son[a-z]+\s*=", re.IGNORECASE),
+    re.compile(r"javascript\s*:", re.IGNORECASE),
+)
 
 
 def check_markdown_hygiene(root: Path, documents: dict[str, Document], report: Report) -> None:
@@ -2159,6 +2464,13 @@ def check_markdown_hygiene(root: Path, documents: dict[str, Document], report: R
                 "structural checks",
                 relative,
                 hint="close the fence with a matching ``` line",
+            )
+        if not any(level == 1 for level, _text, _line in doc.headings):
+            report.error(
+                "MISSING-H1",
+                "document has no level-one heading",
+                relative,
+                hint="start the document with a single '# Title' heading",
             )
         prose = _prose_lines(doc)
         code_mask = _code_mask(doc)
@@ -2204,6 +2516,20 @@ def check_markdown_hygiene(root: Path, documents: dict[str, Document], report: R
                 autolink_text = (
                     _INLINE_CODE_SPAN_RE.sub("", stripped) if "`" in stripped else stripped
                 )
+                for pattern in _UNSAFE_RAW_HTML_RES:
+                    if pattern.search(stripped):
+                        report.error(
+                            "UNSAFE-RAW-HTML",
+                            "raw HTML with script-capable content "
+                            "(script/iframe/object/embed element, "
+                            "event-handler attribute or javascript: URL) "
+                            "is not permitted in published Markdown; "
+                            "show it inside a code span or fence if it "
+                            "is an example",
+                            relative,
+                            number,
+                        )
+                        break
                 for match in _MALFORMED_AUTOLINK_RE.finditer(autolink_text):
                     report.error(
                         "MALFORMED-AUTOLINK",
@@ -2223,7 +2549,9 @@ def _strip_markdown_links(text: str) -> str:
     """
     text = INLINE_LINK_RE.sub(r"\g<text>", text)
     # Reference-style links: [text][label] and collapsed [label][].
-    text = re.sub(r"\[([^\]\n]*)\]\[[^\]\n]*\]", r"\1", text)
+    # Label lengths capped for the same quadratic-input reason as
+    # REF_LINK_USE_RE.
+    text = re.sub(r"\[([^\]\n]{0,100})\]\[[^\]\n]{0,100}\]", r"\1", text)
     text = REF_LINK_DEF_RE.sub("", text)
     return text
 
@@ -2301,6 +2629,42 @@ def _check_placeholders(doc: Document, prose: list[str], report: Report) -> None
                     number,
                     hint="published content must not contain placeholders",
                 )
+
+
+# --------------------------------------------------------------------------- #
+# Check: publishable web files under docs/
+# --------------------------------------------------------------------------- #
+
+
+def check_publishable_web_files(root: Path, report: Report) -> None:
+    """Reject HTML/JS files under ``docs/`` outside ``docs/assets/``.
+
+    MkDocs copies non-Markdown files under ``docs/`` verbatim into the
+    published site, but the document scan only parses Markdown/CSV/YAML:
+    an ``.html`` or ``.js`` file dropped into a domain directory would
+    be published completely unchecked (script included). Static assets
+    belong in ``docs/assets/``, where stylesheets already live.
+    """
+    docs_dir = root / "docs"
+    if not docs_dir.is_dir():
+        return
+    for path in sorted(docs_dir.rglob("*")):
+        if not path.is_file() and not path.is_symlink():
+            continue
+        if path.suffix.lower() not in (".html", ".htm", ".js", ".mjs"):
+            continue
+        relative = _rel(root, path)
+        if relative.startswith("docs/assets/"):
+            continue
+        if any(part in EXCLUDED_DIR_NAMES for part in path.relative_to(root).parts):
+            continue
+        report.error(
+            "PUBLISHABLE-WEB-FILE",
+            f"publishable web file '{relative}' sits under docs/ outside "
+            "docs/assets/; MkDocs would copy it to the site unchecked",
+            relative,
+            hint="move static assets to docs/assets/ or remove the file",
+        )
 
 
 # --------------------------------------------------------------------------- #
@@ -2401,7 +2765,9 @@ def check_orphaned_documents(
                 linked.add(resolved_rel)
 
     for relative in sorted(documents):
-        if relative in ("README.md", "CHANGELOG.md"):
+        # Root documents are entry points (README, AGENTS, licence
+        # index, ...), not site pages that need an inbound link.
+        if relative in ROOT_DOCUMENTS:
             continue
         if relative.endswith("/index.md"):
             continue
@@ -2412,7 +2778,9 @@ def check_orphaned_documents(
         if relative.startswith("templates/"):
             continue
         if relative not in linked:
-            report.warning(
+            # Promoted from warning: the corpus is clean under
+            # --strict, so an unlinked document is simply unreachable.
+            report.error(
                 "ORPHAN-DOCUMENT",
                 "document is not linked from any other document",
                 relative,
