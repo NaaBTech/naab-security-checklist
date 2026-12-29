@@ -16,6 +16,7 @@ import csv
 import io
 import json
 import os
+import stat
 import sys
 import tempfile
 from collections import Counter
@@ -288,9 +289,17 @@ def _atomic_write(path: Path, content: str) -> None:
 
     A symlinked target is refused outright: following it would write
     the catalog wherever the link points, outside the chosen out-dir.
+    Preserves the existing target file's permission bits when replacing;
+    new files keep ``mkstemp``'s owner-only default mode.
     """
     if path.is_symlink():
         raise ValueError(f"refusing to write through symlinked file: {path}")
+    existing_mode: int | None = None
+    if path.exists():
+        try:
+            existing_mode = stat.S_IMODE(path.stat().st_mode)
+        except OSError:
+            existing_mode = None
     fd, temporary = tempfile.mkstemp(
         dir=str(path.parent), prefix=f".{path.name}-", suffix=".tmp"
     )
@@ -300,10 +309,11 @@ def _atomic_write(path: Path, content: str) -> None:
             handle.write(content)
             handle.flush()
             os.fsync(handle.fileno())
-        try:
-            os.chmod(temporary, 0o644)
-        except OSError:
-            pass  # Windows: chmod only toggles the read-only bit.
+        if existing_mode is not None:
+            try:
+                os.chmod(temporary, existing_mode)
+            except OSError:
+                pass  # Windows: chmod only toggles the read-only bit.
         Path(temporary).replace(path)
         committed = True
     finally:
