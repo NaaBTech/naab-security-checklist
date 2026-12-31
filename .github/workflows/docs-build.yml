@@ -11,6 +11,7 @@
 name: Documentation
 
 on:
+  pull_request:
   push:
     branches: ["main"]
   workflow_dispatch:
@@ -19,8 +20,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: documentation
-  cancel-in-progress: false
+  group: documentation-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -58,13 +59,13 @@ jobs:
       # workflow_dispatch run from another branch still validates and
       # builds, but must not leave an undeployable artifact behind.
       - name: Upload the built site
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
         with:
           path: site
 
       - name: Note that this build will not be deployed
-        if: github.ref != 'refs/heads/main'
+        if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
         run: |
           echo "::notice::Built from ${GITHUB_REF}, not main: validation" \
             "and the strict build ran, but no Pages artifact was" \
@@ -74,9 +75,10 @@ jobs:
     name: Deploy to GitHub Pages
     needs: build
     # GitHub Pages is unavailable on private repositories on the Free plan.
-    # The ref guard makes "deploy only from main" true by construction,
-    # including for manual `workflow_dispatch` runs from another branch.
-    if: github.repository_visibility == 'public' && github.ref == 'refs/heads/main'
+    # The event and ref guards make "deploy only from main" true by
+    # construction, including for pull requests and manual
+    # `workflow_dispatch` runs from another branch.
+    if: github.repository_visibility == 'public' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # The deploy job needs to publish the artifact. It runs only after a
