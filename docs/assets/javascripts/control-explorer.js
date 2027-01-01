@@ -12,7 +12,12 @@
     /* file is docs/<domain>/<page>.md; the explorer lives at
        00-overview/control-explorer/, so strip docs/ and .md and
        walk up two levels. */
-    if (typeof file !== "string" || !/^docs\/.+\.md$/.test(file)) {
+    if (
+      typeof file !== "string" ||
+      !/^docs\/.+\.md$/.test(file) ||
+      file.indexOf("\\") !== -1 ||
+      file.split("/").indexOf("..") !== -1
+    ) {
       return "#";
     }
     return "../../" + file.replace(/^docs\//, "").replace(/\.md$/, "/");
@@ -20,6 +25,7 @@
 
   function fillOptions(select, values) {
     values.sort().forEach(function (value) {
+      if (!value) return;
       var option = document.createElement("option");
       option.value = value;
       option.textContent = value;

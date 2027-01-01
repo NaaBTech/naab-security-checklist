@@ -204,12 +204,13 @@ def _permission_problems(
     return problems
 
 
-#: ``${{ ... github.event... }}`` interpolated into a ``run:`` script.
+#: ``${{ ... github.event... }}`` or ``${{ ... github.head_ref ... }}``
+#: interpolated into a ``run:`` script.
 #: Event payload fields (issue/PR titles, branch names, comment bodies)
 #: are attacker-controlled; interpolating them into shell is the classic
 #: Actions script-injection hole. They belong in ``env:`` instead.
 _EVENT_INTERPOLATION_RE = re.compile(
-    r"\$\{\{[^}]*\bgithub\.event\b", re.IGNORECASE
+    r"\$\{\{[^}]*\b(?:github\.event|github\.head_ref)\b", re.IGNORECASE
 )
 
 #: A checkout ``ref:`` naming the pull-request head.

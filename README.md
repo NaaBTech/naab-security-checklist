@@ -567,7 +567,6 @@ Third-party material retains its original licence — see [`LICENSE`](LICENSE) a
 - [NaaB Tools](https://naabtools.ir) — browser-based everyday and developer tools.
 - [NaaB Gate](https://github.com/NaaBTech/naab-gate) — lightweight web request firewall for Apache and Nginx.
 - [NaaB SysCheck](https://github.com/NaaBTech/naab-syscheck) — single-file PHP server and hosting diagnostics.
-- [NaaB Smurf](https://github.com/NaaBTech/naab-smurf) — explainable Dota 2 draft workbench.
 
 ---
 
