@@ -1,7 +1,7 @@
 # Technical Review Tracker — NaaB Security Checklist
 
 **Status:** Open — awaiting independent human technical review
-**Last updated:** 2026-12-25
+**Last updated:** 2027-01-01
 **Scope:** All 20 security domains (`01`–`20`), 304 checklists, 23 profiles, 2,165 controls
 
 > **Important:** Automated validation gates (`validate-checklists.py --strict`, `pytest`,
@@ -59,7 +59,7 @@ Every reviewer must verify each checklist and profile against these criteria:
 | 07 — Cloud Security | 14 | 3 | 119 | Draft / Authoring Complete | Unassigned | — | Pending (Issue #16) |
 | 08 — Container & Orchestration Security | 17 | 0 | 119 | Draft / Authoring Complete | Unassigned | — | Pending (Issue #17) |
 | 09 — DevSecOps & Software Development Security | 17 | 0 | 119 | Draft / Authoring Complete | Unassigned | — | Pending |
-| 10 — Identity & Access Management | 12 | 0 | 72 | Draft / Authoring Complete | Unassigned | — | Pending (Issue #18) |
+| 10 — Identity & Access Management | 12 | 0 | 72 | Draft / Authoring Complete | Unassigned | — | Pending — first review pack prepared 2027-01-01 (Issue #18) |
 | 11 — Data Protection & Privacy | 10 | 0 | 60 | Draft / Authoring Complete | Unassigned | — | Pending |
 | 12 — Cryptography & Secrets Management | 10 | 0 | 60 | Draft / Authoring Complete | Unassigned | — | Pending |
 | 13 — Logging, Monitoring & SIEM | 12 | 0 | 72 | Draft / Authoring Complete | Unassigned | — | Pending |
@@ -110,3 +110,105 @@ any document beyond `Draft / Authoring Complete`.
   and `17` RFC/IEEE/Cisco baseline entries retained for reference coverage.
 - **Standards mappings:** `808` verified traceability rows across `9` CSVs, with full
   20-domain (`01`–`20`) coverage in `nist-csf.csv` (`198`) and `nist-sp-800-53.csv` (`247`).
+
+## First Independent Review Pack — Domain 10 (prepared 2027-01-01)
+
+**Decision (maintainer, 2027-01-01):** independent technical review starts with
+**one domain only** — Domain **10, Identity & Access Management** (12 checklists,
+72 controls). The project stays at `0.10.0-draft` with changes in Unreleased.
+No checklist changes state by preparing this pack, and **no Stable claim** is made
+for the domain or the project.
+
+### Why Domain 10 first
+
+- **Bounded and finishable:** 12 checklists / 72 controls is a realistic single
+  reviewer assignment, unlike Domain 04 (38 / 312) or Domain 03 (30 / 231).
+- **High reuse:** identity, MFA, privileged access, service accounts and access
+  reviews apply to almost every other domain and to NaaB products directly
+  (WordPress administration, gate/syscheck access, service credentials), so the
+  review standard set here transfers.
+- **Checkable against primary sources:** NIST SP 800-63 family and vendor IAM
+  documentation give concrete, current references for passwords, MFA, SSO and
+  lifecycle claims — including the known alignment point that `IAM-PASSWORD-003`
+  follows NIST guidance (no composition quotas, no periodic expiry).
+- **Risk if wrong is visible:** incorrect IAM guidance causes lockouts or silent
+  privilege exposure, so errors found here calibrate reviewer strictness early.
+
+### Scope of this pack
+
+All 12 checklists under `docs/10-identity-access-security/`:
+`identity-and-access-management`, `user-lifecycle-management`,
+`password-policies`, `multi-factor-authentication`, `single-sign-on`,
+`role-based-access-control`, `attribute-based-access-control`,
+`privileged-access-management`, `service-accounts`, `machine-identities`,
+`access-reviews`, `account-recovery-security` (plus the domain `index.md`).
+Out of scope: other domains, profiles, CIS mapping completion, and any
+executable CLI.
+
+### Reviewer requirements
+
+- Independent of the author: the reviewer must not be the person (or agent
+  session) that authored the content; self-review does not count.
+- Named reviewer, review date and conflicts of interest recorded in the
+  evidence template below before work starts.
+- Reviewer checks claims against primary sources, not against this
+  repository's own summaries.
+
+### Exit criteria — leaving draft for this domain
+
+Domain 10 may move `Authoring Complete` → `Technical Review` → `Published`
+only when **all** of the following hold:
+
+1. Every one of the 72 controls was individually checked for technical
+   accuracy, version/edition scope, verifiability, source traceability,
+   independence and mapping accuracy (the per-document criteria above).
+2. Every finding is recorded with severity; all Critical/High findings are
+   fixed and re-verified, Medium findings are fixed or explicitly
+   risk-accepted by the maintainer in writing.
+3. Cited sources resolve to the registered primary source; any
+   `under-review`/`draft`/`obsolete` citation is labeled at the point of use.
+4. No control text reproduces third-party material verbatim; CIS references,
+   if any, are identifiers only.
+5. All 8 automated gates pass again after fixes
+   (`validate-checklists.py --strict`, `pytest`, `mkdocs build --strict`,
+   `check-markdown.py`, `check-links.py`, `build-registry.py --check`,
+   `build-nav.py --check`, `check-workflows.py`).
+6. Reviewer sign-off is recorded here and in each document's
+   `Review State` / `Status` header; the matrix row for Domain 10 is updated
+   with reviewer, date and decision.
+7. Even then, only Domain 10 is `Published`; the project version stays
+   `0.10.0-draft` and no `v1.0.0` tag or Stable label is used until the
+   majority of domains are `Published`.
+
+### Reviewer checklist (per checklist document)
+
+- [ ] Commands, settings, API names and defaults match current vendor docs.
+- [ ] Password/MFA guidance matches current NIST SP 800-63 guidance.
+- [ ] Privilege, break-glass and recovery procedures cannot lock out all admins.
+- [ ] Service-account and machine-identity guidance covers rotation and ownership.
+- [ ] Each Verification Procedure is reproducible with stated privileges and
+      expected evidence; no step requires undisclosed tooling.
+- [ ] Evidence examples contain no real secrets, tokens or personal data.
+- [ ] Mappings (CSF / SP 800-53 / ASVS where present) align without claiming
+      false equivalence.
+- [ ] Cross-references to other domains resolve and do not restate control text.
+
+### Evidence template (copy per review)
+
+```text
+Domain: 10 — Identity & Access Management
+Reviewer (name/handle):
+Independence statement / conflicts:
+Review dates:
+Repository state reviewed (commit or archive hash):
+Checklists reviewed (12/12 list):
+Controls reviewed (72/72):
+Primary sources consulted:
+Findings: Critical __ / High __ / Medium __ / Low __
+Findings fixed and re-verified:
+Risk-accepted findings (maintainer sign-off):
+Automated gates re-run (8/8, date, result):
+Decision: Published / Return to Authoring Complete
+Reviewer sign-off:
+Maintainer sign-off:
+```

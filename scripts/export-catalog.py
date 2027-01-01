@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Export the NaaB Security Checklist catalog to machine-readable JSON and CSV.
+"""Export the NaaB Security Checklist catalog to JSON, CSV and Excel.
 
 Licensed under the Apache License, Version 2.0.
 
@@ -19,6 +19,8 @@ import os
 import stat
 import sys
 import tempfile
+import zipfile
+from xml.sax.saxutils import escape as _xml_escape
 from collections import Counter
 from pathlib import Path
 
@@ -321,10 +323,165 @@ def _atomic_write(path: Path, content: str) -> None:
             Path(temporary).unlink(missing_ok=True)
 
 
-def write_catalog(root: Path, out_dir: Path) -> dict:
-    """Write ``catalog.json``, ``controls.csv``, and ``mappings.csv`` to ``out_dir``.
+def _column_letter(index: int) -> str:
+    """Return the spreadsheet column letters for a 1-based index."""
+    letters = ""
+    while index:
+        index, remainder = divmod(index - 1, 26)
+        letters = chr(65 + remainder) + letters
+    return letters
 
-    All three payloads are rendered before anything is written, and
+
+def _sheet_xml(rows: list[dict], fields: tuple[str, ...]) -> str:
+    """Render one worksheet as inline-string cells.
+
+    Every cell is an inline string, never a formula, so a value that
+    starts with ``=``/``+``/``@`` imports as text (the spreadsheet
+    formula-injection guard the CSV rendering applies with an
+    apostrophe is structural here). Control characters Excel cannot
+    store are dropped; tab/newline/carriage-return are kept.
+    """
+    def clean(value: str) -> str:
+        return "".join(
+            ch for ch in value if ch in "\t\n\r" or ord(ch) >= 0x20
+        )
+
+    last = f"{_column_letter(len(fields))}{len(rows) + 1}"
+    parts = [
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+        '<worksheet xmlns="http://schemas.openxmlformats.org/'
+        'spreadsheetml/2006/main">',
+        f'<dimension ref="A1:{last}"/>',
+        '<sheetViews><sheetView workbookViewId="0">'
+        '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" '
+        'state="frozen"/></sheetView></sheetViews>',
+        "<sheetData>",
+    ]
+    all_rows = [dict(zip(fields, fields)), *rows]
+    for row_number, row in enumerate(all_rows, start=1):
+        parts.append(f'<row r="{row_number}">')
+        for column, field in enumerate(fields, start=1):
+            value = _xml_escape(clean(str(row.get(field, ""))))
+            ref = f"{_column_letter(column)}{row_number}"
+            parts.append(
+                f'<c r="{ref}" t="inlineStr"><is>'
+                f'<t xml:space="preserve">{value}</t></is></c>'
+            )
+        parts.append("</row>")
+    parts.append("</sheetData>")
+    parts.append(f'<autoFilter ref="A1:{last}"/>')
+    parts.append("</worksheet>")
+    return "".join(parts)
+
+
+def _render_xlsx(sheets: list[tuple[str, list[dict], tuple[str, ...]]]) -> bytes:
+    """Render a minimal, deterministic .xlsx workbook (stdlib only).
+
+    No third-party dependency (openpyxl) is added for one export
+    format; the workbook is the standard zip of XML parts with a
+    fixed timestamp so identical input gives identical bytes.
+    """
+    content_types = [
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/'
+        'content-types">',
+        '<Default Extension="rels" ContentType="application/vnd.'
+        'openxmlformats-package.relationships+xml"/>',
+        '<Default Extension="xml" ContentType="application/xml"/>',
+        '<Override PartName="/xl/workbook.xml" ContentType="application/'
+        'vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>',
+    ]
+    workbook_sheets = []
+    workbook_rels = [
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+        '<Relationships xmlns="http://schemas.openxmlformats.org/'
+        'package/2006/relationships">',
+    ]
+    parts: dict[str, str] = {}
+    for index, (name, rows, fields) in enumerate(sheets, start=1):
+        content_types.append(
+            f'<Override PartName="/xl/worksheets/sheet{index}.xml" '
+            'ContentType="application/vnd.openxmlformats-officedocument.'
+            'spreadsheetml.worksheet+xml"/>'
+        )
+        workbook_sheets.append(
+            f'<sheet name="{_xml_escape(name, {chr(34): "&quot;"})}" '
+            f'sheetId="{index}" r:id="rId{index}"/>'
+        )
+        workbook_rels.append(
+            f'<Relationship Id="rId{index}" Type="http://schemas.'
+            'openxmlformats.org/officeDocument/2006/relationships/'
+            f'worksheet" Target="worksheets/sheet{index}.xml"/>'
+        )
+        parts[f"xl/worksheets/sheet{index}.xml"] = _sheet_xml(rows, fields)
+    content_types.append("</Types>")
+    workbook_rels.append("</Relationships>")
+    parts["[Content_Types].xml"] = "".join(content_types)
+    parts["_rels/.rels"] = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/'
+        'package/2006/relationships"><Relationship Id="rId1" '
+        'Type="http://schemas.openxmlformats.org/officeDocument/2006/'
+        'relationships/officeDocument" Target="xl/workbook.xml"/>'
+        "</Relationships>"
+    )
+    parts["xl/workbook.xml"] = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<workbook xmlns="http://schemas.openxmlformats.org/'
+        'spreadsheetml/2006/main" xmlns:r="http://schemas.'
+        'openxmlformats.org/officeDocument/2006/relationships">'
+        f"<sheets>{''.join(workbook_sheets)}</sheets></workbook>"
+    )
+    parts["xl/_rels/workbook.xml.rels"] = "".join(workbook_rels)
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name in sorted(parts):
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.create_system = 3
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, parts[name].encode("utf-8"))
+    return buffer.getvalue()
+
+
+def _atomic_write_bytes(path: Path, content: bytes) -> None:
+    """Bytes twin of :func:`_atomic_write` (same symlink/mode rules)."""
+    if path.is_symlink():
+        raise ValueError(f"refusing to write through symlinked file: {path}")
+    existing_mode: int | None = None
+    if path.exists():
+        try:
+            existing_mode = stat.S_IMODE(path.stat().st_mode)
+        except OSError:
+            existing_mode = None
+    fd, temporary = tempfile.mkstemp(
+        dir=str(path.parent), prefix=f".{path.name}-", suffix=".tmp"
+    )
+    committed = False
+    try:
+        with open(fd, "wb") as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        if existing_mode is not None:
+            try:
+                os.chmod(temporary, existing_mode)
+            except OSError:
+                pass  # Windows: chmod only toggles the read-only bit.
+        Path(temporary).replace(path)
+        committed = True
+    finally:
+        if not committed:
+            Path(temporary).unlink(missing_ok=True)
+
+
+def write_catalog(root: Path, out_dir: Path) -> dict:
+    """Write the catalog exports to ``out_dir``.
+
+    Writes ``catalog.json``, ``controls.csv``, ``mappings.csv`` and
+    ``controls.xlsx`` (Controls + Mappings sheets, for spreadsheet
+    assessment work). All payloads are rendered before anything is
+    written, and
     each file is replaced atomically, so a failed export never leaves
     a half-updated catalog behind.
     """
@@ -334,20 +491,27 @@ def write_catalog(root: Path, out_dir: Path) -> dict:
         "controls.csv": _render_csv(controls_out, CONTROL_CSV_FIELDS),
         "mappings.csv": _render_csv(mappings_out, MAPPING_CSV_FIELDS),
     }
+    xlsx_payload = _render_xlsx(
+        [
+            ("Controls", controls_out, CONTROL_CSV_FIELDS),
+            ("Mappings", mappings_out, MAPPING_CSV_FIELDS),
+        ]
+    )
     out_dir.mkdir(parents=True, exist_ok=True)
-    for name in payloads:
+    for name in [*payloads, "controls.xlsx"]:
         if (out_dir / name).is_symlink():
             raise ValueError(
                 f"refusing to write through symlinked file: {out_dir / name}"
             )
     for name, content in payloads.items():
         _atomic_write(out_dir / name, content)
+    _atomic_write_bytes(out_dir / "controls.xlsx", xlsx_payload)
     return catalog["summary"]
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Export the NaaB Security Checklist catalog to JSON and CSV."
+        description="Export the NaaB Security Checklist catalog to JSON, CSV and Excel."
     )
     parser.add_argument(
         "--root",
@@ -359,8 +523,8 @@ def main(argv: list[str] | None = None) -> int:
         "--out-dir",
         type=Path,
         default=None,
-        help="Output directory for catalog.json, controls.csv, and "
-        "mappings.csv (default: <root>/dist/catalog).",
+        help="Output directory for catalog.json, controls.csv, "
+        "mappings.csv and controls.xlsx (default: <root>/dist/catalog).",
     )
     args = parser.parse_args(argv)
     root = (args.root or REPO_ROOT).resolve()

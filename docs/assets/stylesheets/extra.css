@@ -232,3 +232,42 @@
 .md-typeset h3 {
   font-weight: 600;
 }
+
+/* Printable assessment report: printing a checklist or profile page
+   (browser Print -> PDF) drops the site chrome, keeps every control
+   heading with its body, and shows link targets so a printed copy
+   stays traceable to its sources. */
+@media print {
+  .md-header,
+  .md-tabs,
+  .md-sidebar,
+  .md-footer,
+  .md-search,
+  .md-top {
+    display: none !important;
+  }
+
+  .md-main__inner {
+    margin: 0;
+  }
+
+  .md-content {
+    max-width: none;
+  }
+
+  .md-typeset h2,
+  .md-typeset h3 {
+    break-after: avoid;
+  }
+
+  .md-typeset table,
+  .md-typeset pre {
+    break-inside: avoid;
+  }
+
+  .md-typeset a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+}

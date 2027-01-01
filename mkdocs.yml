@@ -100,6 +100,9 @@ extra:
 extra_css:
   - assets/stylesheets/extra.css
 
+extra_javascript:
+  - assets/javascripts/control-explorer.js
+
 plugins:
   - search:
       lang: en
@@ -137,6 +140,7 @@ nav:
 # Regenerate with: py -3 scripts/build-nav.py --print
 - Home: index.md
 - Overview: 00-overview/index.md
+- Control Explorer: 00-overview/control-explorer.md
 - Authoring a Checklist: 00-overview/contributing-checklist.md
 - Roadmap: 00-overview/roadmap.md
 - Phase 0 Architecture: 00-overview/phase-0-architecture.md

@@ -43,6 +43,21 @@ procedure** including the privilege level required, the **expected result**, the
 to collect, how to **remediate** a failure, and the **authoritative source** it derives from
 — with the version and the exact requirement identifier.
 
+> **Status: Alpha (draft) — 0.10.0-draft.** All domains are authored
+> (`Draft / Authoring Complete`); none is `Published` yet, because independent technical
+> review has not promoted them. Use it as a structured draft, not as a certified standard.
+> **Start here:** [How to use the checklists](#how-to-use-the-checklists) ·
+> [Documentation website](https://naabtech.github.io/naab-security-checklist/) ·
+> [Project status](#project-status)
+
+**Why not just use a bigger control list?** Raw control counts are easy to inflate and hard
+to act on. The value here is that each control is executable as written — requirement,
+verification procedure with privilege level, expected result, evidence, remediation, and the
+exact source requirement it derives from — so an assessor can run it and record a defensible
+pass/fail instead of interpreting a one-line slogan. The honest limit is maturity: until
+independent review promotes checklists to `Published`, treat the content as a well-validated
+draft and re-check safety-critical controls against their cited sources.
+
 ---
 
 ## Table of contents
@@ -348,7 +363,8 @@ The live documentation site is published via GitHub Pages at
 ### Machine-readable catalog export
 
 Export all `2,165` controls (11-field model), `304` checklists, `23` profiles, `808`
-mappings, and `255` registered sources to `catalog.json`, `controls.csv`, and
+mappings, and `255` registered sources to `catalog.json`, `controls.csv`,
+`controls.xlsx` (Excel workbook with Controls and Mappings sheets), and
 `mappings.csv`:
 
 ```text
@@ -543,6 +559,13 @@ Do not assume previous conversation context is available.
 *Licensed under a split model: documentation under CC BY-SA 4.0, tooling under Apache-2.0.
 Third-party material retains its original licence — see [`LICENSE`](LICENSE) and
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).*
+
+## More from NaaB Tech
+
+- [NaaB Tools](https://naabtools.ir) — browser-based everyday and developer tools.
+- [NaaB Gate](https://github.com/NaaBTech/naab-gate) — lightweight web request firewall for Apache and Nginx.
+- [NaaB SysCheck](https://github.com/NaaBTech/naab-syscheck) — single-file PHP server and hosting diagnostics.
+- [NaaB Smurf](https://github.com/NaaBTech/naab-smurf) — explainable Dota 2 draft workbench.
 
 ---
 

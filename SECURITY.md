@@ -43,7 +43,10 @@ Use the private reporting channel for this project:
    [Report a vulnerability](https://github.com/NaaBTech/naab-security-checklist/security/advisories/new)
    (accessible from the repository's
    [Security tab](https://github.com/NaaBTech/naab-security-checklist/security)), or
-2. If that channel is unavailable, open a regular issue via
+2. If that channel is unavailable, email
+   [security@naabtech.ir](mailto:security@naabtech.ir) with the subject line
+   `Security report — naab-security-checklist` (avoid putting sensitive detail in
+   the subject line), or open a regular issue via
    [GitHub Issues](https://github.com/NaaBTech/naab-security-checklist/issues/new) that
    contains **no technical detail**, title it `security-report`, and ask a maintainer for
    a private contact method.
