@@ -349,12 +349,16 @@ def _sheet_xml(rows: list[dict], fields: tuple[str, ...]) -> str:
     last = f"{_column_letter(len(fields))}{len(rows) + 1}"
     parts = [
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
-        '<worksheet xmlns="http://schemas.openxmlformats.org/'
-        'spreadsheetml/2006/main">',
+        (
+            '<worksheet xmlns="http://schemas.openxmlformats.org/'
+            'spreadsheetml/2006/main">'
+        ),
         f'<dimension ref="A1:{last}"/>',
-        '<sheetViews><sheetView workbookViewId="0">'
-        '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" '
-        'state="frozen"/></sheetView></sheetViews>',
+        (
+            '<sheetViews><sheetView workbookViewId="0">'
+            '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" '
+            'state="frozen"/></sheetView></sheetViews>'
+        ),
         "<sheetData>",
     ]
     all_rows = [dict(zip(fields, fields)), *rows]
@@ -383,19 +387,27 @@ def _render_xlsx(sheets: list[tuple[str, list[dict], tuple[str, ...]]]) -> bytes
     """
     content_types = [
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
-        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/'
-        'content-types">',
-        '<Default Extension="rels" ContentType="application/vnd.'
-        'openxmlformats-package.relationships+xml"/>',
+        (
+            '<Types xmlns="http://schemas.openxmlformats.org/package/2006/'
+            'content-types">'
+        ),
+        (
+            '<Default Extension="rels" ContentType="application/vnd.'
+            'openxmlformats-package.relationships+xml"/>'
+        ),
         '<Default Extension="xml" ContentType="application/xml"/>',
-        '<Override PartName="/xl/workbook.xml" ContentType="application/'
-        'vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>',
+        (
+            '<Override PartName="/xl/workbook.xml" ContentType="application/'
+            'vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+        ),
     ]
     workbook_sheets = []
     workbook_rels = [
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
-        '<Relationships xmlns="http://schemas.openxmlformats.org/'
-        'package/2006/relationships">',
+        (
+            '<Relationships xmlns="http://schemas.openxmlformats.org/'
+            'package/2006/relationships">'
+        ),
     ]
     parts: dict[str, str] = {}
     for index, (name, rows, fields) in enumerate(sheets, start=1):
