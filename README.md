@@ -322,8 +322,9 @@ whole tree.
 |---|---|---|
 | Project-authored documentation, checklists, profiles, mappings, templates, repository documentation | `docs/`, `docs/profiles/`, `docs/mappings/`, `docs/references/` (except `docs/references/vendor/`), `templates/`, root Markdown files | **CC BY-SA 4.0** |
 | Original Python scripts, validators and tooling | `scripts/`, `tests/` | **Apache-2.0** |
-| Project configuration and CI artefacts | `.github/`, `mkdocs.yml`, `requirements-dev.txt`, `requirements-audit.txt`, `requirements-dev.lock`, `requirements-audit.lock`, `pytest.ini`, listed dotfiles | **Apache-2.0** |
-| Generated catalog export (from the CC BY-SA 4.0 documentation) | `dist/catalog/` | **CC BY-SA 4.0** |
+| Project configuration and CI artefacts | `.github/`, `VERSION`, `mkdocs.yml`, `requirements-dev.txt`, `requirements-audit.txt`, `requirements-dev.lock`, `requirements-audit.lock`, `pytest.ini`, listed dotfiles | **Apache-2.0** |
+| Brand logo SVGs | `assets/brand/` | **All rights reserved** (brand/trademark asset; unmodified display only, per organization [`TRADEMARK.md`](https://github.com/NaaBTech/.github/blob/main/TRADEMARK.md)) |
+| Generated catalog export (from the CC BY-SA 4.0 documentation) | `dist/catalog/` (`catalog.json`, `controls.csv`, `controls.xlsx`, `mappings.csv`) | **CC BY-SA 4.0** |
 | Licence/notice documents | `LICENSE`, `NOTICE`, `LICENSES/README.md` | **CC BY-SA 4.0** |
 | Unmodified licence texts | `LICENSES/CC-BY-SA-4.0.txt`, `LICENSES/Apache-2.0.txt` | **Their own terms** |
 | Vendored OWASP ASVS 5.0.0 requirement export | `docs/references/vendor/` | **CC BY-SA 4.0** (upstream terms, unmodified) |
@@ -394,7 +395,7 @@ naab-security-checklist/
 ├── requirements-audit.txt     # pip-audit pin
 ├── requirements-audit.lock    # SHA-256 hash-pinned lockfile for pip-audit
 ├── pytest.ini                 # test runner configuration
-├── dist/                      # generated catalog export (gitignored)
+├── dist/                      # tracked catalog export (dist/catalog/: catalog.json, controls.csv, controls.xlsx, mappings.csv)
 ├── templates/                 # checklist, control, report and memo templates
 ├── scripts/                   # validator, link checker, exporter, build helpers
 │   └── naabcheck/             # shared validation library
@@ -474,6 +475,7 @@ py -3 -m pytest tests -q
 | `scorecard.yml` | push to `main` only, schedule, `workflow_dispatch`, branch-protection-rule | OpenSSF Scorecard supply-chain analysis (public repositories) |
 | `first-interaction.yml` | issue opened, `pull_request_target` opened | Welcome message for first-time contributors |
 | `labeler.yml` | `pull_request_target` | Automatic pull-request labels from changed files |
+| `auto-merge.yml` | `pull_request_target` | Org reusable Dependabot auto-merge gate (patch and `>=1.0` minor updates after named required checks pass) |
 
 All workflows run with minimal permissions (`contents: read` by default), third-party
 actions are pinned to reviewed commit SHAs, and no pull request can execute code with

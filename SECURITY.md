@@ -70,8 +70,8 @@ production system is not, and belongs with that system's owner.
 
 | Stage | What happens |
 |---|---|
-| Acknowledgement | Within 7 days of receiving a complete report. |
-| Triage | Within 14 days: the report is confirmed, categorised as a security issue or redirected to a normal content issue, and you are told which. |
+| Acknowledgement | Best-effort target of 7 days for a complete report (no binding SLA). |
+| Triage | Best-effort target of 14 days (no binding SLA): the report is confirmed, categorised as a security issue or redirected to a normal content issue, and you are told which. |
 | Fix | A pull request is prepared with a regression test where the issue is in the tooling. If the issue is in content, the affected control is corrected and the reference is re-verified. |
 | Disclosure | You are notified when the fix is merged. If you requested a credit, it appears in the changelog entry. |
 

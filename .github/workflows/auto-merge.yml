@@ -11,6 +11,15 @@ name: Auto-merge Dependabot PRs
 # version comment together). Enforcement lives in the org reusable
 # workflow; this caller only names the required checks.
 #
+# Pin status: currently pinned to `dbc9c068`, which enforces
+# comma-separated `required-checks` via explicit polling (no native
+# auto-merge when `required-checks` is set), Dependabot eligibility,
+# and stale-queue revocation. Additional hardening from NaaBTech/.github
+# `caaca4a`+ (PR-diff SHA-pinning verification for github-actions updates,
+# unconditional native auto-merge revocation, commit-status checks, and
+# newline-separated `required-checks` parsing) activates once `.github`
+# is pushed and this SHA pin is bumped.
+#
 # No caller-side author/actor gate: the reusable re-verifies
 # eligibility itself, and its stale-queue revocation job must also
 # run when a maintainer pushes, edits, reopens, or converts the PR
