@@ -97,6 +97,24 @@ Version numbering applies to the **content release** of the knowledge base. The 
 
 ### Added
 
+- **First independent review pack (2027-01-01):** Domain 10 (Identity &
+  Access Management, 12 checklists / 72 controls) selected as the first
+  one-domain independent technical review, with rationale, draft-exit
+  criteria, reviewer checklist and evidence template in
+  `docs/00-overview/technical-review-tracker.md`. No checklist changed
+  state, version stays `0.10.0-draft`, and no Stable claim was added.
+
+- **Control Explorer, Excel export and printable pages (2027-01-01):**
+  `docs/00-overview/control-explorer.md` filters all 2,165 controls by
+  domain, priority, verification type and text over a same-site generated
+  index (`docs/assets/data/controls-index.json`, sync-tested against the
+  catalog); `scripts/export-catalog.py` also writes `controls.xlsx`
+  (stdlib-only, deterministic, formula-safe inline-string cells) beside
+  the JSON/CSV exports; print CSS drops site chrome and shows link
+  targets for Print → PDF assessment reports. A curated short profile is
+  documented as a concept pending independent technical review — no
+  checklist changed state and no Stable label was added.
+
 - **Machine-readable catalog exporter (`scripts/export-catalog.py`):** Exports all `2,165`
   controls (11-field model), `304` checklists, `23` profiles, `808` mappings, and `255` sources
   to deterministic `catalog.json`, `controls.csv`, and `mappings.csv` (tested in

@@ -1418,6 +1418,42 @@ class TestWorkflowChecks:
         problems = check_workflow(path)
         assert any("write access" in problem for problem in problems)
 
+    def test_auto_merge_contents_write_exception_is_narrowly_scoped(
+        self, tmp_path: Path
+    ) -> None:
+        wf_dir = tmp_path / ".github" / "workflows"
+        wf_dir.mkdir(parents=True)
+        body = (
+            "name: Auto-merge\n"
+            "on: [pull_request_target]\n"
+            "permissions:\n"
+            "  contents: read\n"
+            "jobs:\n"
+            "  {job}:\n"
+            "    permissions:\n"
+            "      contents: write\n"
+            "      pull-requests: write\n"
+            "      checks: read\n"
+            "    runs-on: ubuntu-latest\n"
+            "    steps:\n"
+            "      - run: echo ok\n"
+        )
+        allowed = wf_dir / "auto-merge.yml"
+        allowed.write_text(body.format(job="auto-merge"), encoding="utf-8")
+        assert check_workflow(allowed) == []
+
+        wrong_job = wf_dir / "auto-merge.yml"
+        wrong_job.write_text(body.format(job="other-job"), encoding="utf-8")
+        assert any("write access" in p for p in check_workflow(wrong_job))
+
+        wrong_file = wf_dir / "other.yml"
+        wrong_file.write_text(body.format(job="auto-merge"), encoding="utf-8")
+        assert any("write access" in p for p in check_workflow(wrong_file))
+
+        outside_dir = tmp_path / "auto-merge.yml"
+        outside_dir.write_text(body.format(job="auto-merge"), encoding="utf-8")
+        assert any("write access" in p for p in check_workflow(outside_dir))
+
     def test_unpinned_action_is_rejected(self, tmp_path: Path) -> None:
         path = tmp_path / "unpinned.yml"
         path.write_text(

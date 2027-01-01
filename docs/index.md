@@ -16,6 +16,7 @@ repository root, not here.
 | If you want to… | Go to |
 |---|---|
 | Understand the model, the priorities and the assessment statuses | [Overview](00-overview/index.md) |
+| Filter controls by domain, priority or type | [Control Explorer](00-overview/control-explorer.md) |
 | Find the controls for a system or environment | [Profiles](profiles/index.md) |
 | Find the controls for a technology area | [Security Domains](00-overview/index.md) |
 | Trace a control to an external standard | [Standards Mappings](mappings/index.md) |

@@ -58,6 +58,14 @@ ALLOWED_WRITE_SCOPES = frozenset(
     {"security-events", "pages", "id-token", "actions", "pull-requests", "issues", "checks", "statuses"}
 )
 
+#: Narrowly scoped per-workflow/per-job write exceptions outside
+#: ``ALLOWED_WRITE_SCOPES``. Each entry maps ``(workflow_filename, job_id)``
+#: under ``.github/workflows/`` to the extra write scope(s) permitted for that
+#: single job only.
+SCOPED_WRITE_EXCEPTIONS: dict[tuple[str, str], frozenset[str]] = {
+    ("auto-merge.yml", "auto-merge"): frozenset({"contents"}),
+}
+
 #: The expected top-level permission block for every workflow.
 REQUIRED_TOP_LEVEL_PERMISSIONS = {"contents": "read"}
 
@@ -147,13 +155,31 @@ def load_workflow(path: Path):
         return yaml.load(handle, Loader=_build_loader())
 
 
-def _permission_problems(workflow_name: str, permissions, scope: str) -> list[str]:
+def _is_github_workflow(path: Path, filename: str) -> bool:
+    """Return True when ``path`` is ``.github/workflows/<filename>``."""
+    parts = path.parts
+    return (
+        len(parts) >= 3
+        and parts[-1] == filename
+        and parts[-2] == "workflows"
+        and parts[-3] == ".github"
+    )
+
+
+def _permission_problems(
+    workflow_name: str,
+    permissions,
+    scope: str,
+    *,
+    extra_write_scopes: frozenset[str] = frozenset(),
+) -> list[str]:
     """Return the problems with one permission block."""
     problems: list[str] = []
     if permissions is None:
         return problems
     if not isinstance(permissions, dict):
         return [f"{workflow_name}: {scope} permissions must be a mapping"]
+    allowed_write = ALLOWED_WRITE_SCOPES | extra_write_scopes
     for name, value in permissions.items():
         if name in FORBIDDEN_JOB_PERMISSIONS:
             problems.append(
@@ -165,7 +191,7 @@ def _permission_problems(workflow_name: str, permissions, scope: str) -> list[st
                 f"{workflow_name}: {scope} requests the unknown permission "
                 f"'{name}'"
             )
-        elif value == "write" and name not in ALLOWED_WRITE_SCOPES:
+        elif value == "write" and name not in allowed_write:
             problems.append(
                 f"{workflow_name}: {scope} requests write access to "
                 f"'{name}', which is not in the write allow-list"
@@ -178,12 +204,13 @@ def _permission_problems(workflow_name: str, permissions, scope: str) -> list[st
     return problems
 
 
-#: ``${{ ... github.event... }}`` interpolated into a ``run:`` script.
+#: ``${{ ... github.event... }}`` or ``${{ ... github.head_ref ... }}``
+#: interpolated into a ``run:`` script.
 #: Event payload fields (issue/PR titles, branch names, comment bodies)
 #: are attacker-controlled; interpolating them into shell is the classic
 #: Actions script-injection hole. They belong in ``env:`` instead.
 _EVENT_INTERPOLATION_RE = re.compile(
-    r"\$\{\{[^}]*\bgithub\.event\b", re.IGNORECASE
+    r"\$\{\{[^}]*\b(?:github\.event|github\.head_ref)\b", re.IGNORECASE
 )
 
 #: A checkout ``ref:`` naming the pull-request head.
@@ -374,8 +401,18 @@ def check_workflow(path: Path, document=_NOT_LOADED) -> list[str]:
         if not isinstance(job, dict):
             problems.append(f"{name}: job '{job_name}' is not a mapping")
             continue
+        extra_write = (
+            SCOPED_WRITE_EXCEPTIONS.get((path.name, job_name), frozenset())
+            if _is_github_workflow(path, path.name)
+            else frozenset()
+        )
         problems.extend(
-            _permission_problems(name, job.get("permissions"), f"job '{job_name}'")
+            _permission_problems(
+                name,
+                job.get("permissions"),
+                f"job '{job_name}'",
+                extra_write_scopes=extra_write,
+            )
         )
         if job.get("secrets") == "inherit":
             problems.append(

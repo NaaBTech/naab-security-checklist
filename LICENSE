@@ -8,11 +8,11 @@ and third-party material retains its original licence.
 
 | Component | Path | Licence | Full text |
 |---|---|---|---|
-| Project-authored documentation, checklists, profiles, mappings and repository documentation | `docs/`, `docs/profiles/`, `docs/mappings/`, `docs/references/` (excluding `docs/references/vendor/`), `templates/`, `LICENSES/README.md`, and the repository-root Markdown files (except the Apache-licensed configuration component below) | **CC BY-SA 4.0** — Creative Commons Attribution-ShareAlike 4.0 International | [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt) |
+| Project-authored documentation, checklists, profiles, mappings and repository documentation | `docs/`, `docs/profiles/`, `docs/mappings/`, `docs/references/` (excluding `docs/references/vendor/`), `templates/`, and the repository-root Markdown files (except the Apache-licensed configuration component below) | **CC BY-SA 4.0** — Creative Commons Attribution-ShareAlike 4.0 International | [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt) |
 | Original Python scripts, validators and other tooling | `scripts/`, `tests/` | **Apache License 2.0** | [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt) |
-| Project configuration and CI artefacts | `.github/`, `mkdocs.yml`, `requirements-dev.txt`, `requirements-audit.txt`, `requirements-dev.lock`, `requirements-audit.lock`, `pytest.ini`, `.editorconfig`, `.gitattributes`, `.gitignore`, `.gitleaks.toml`, `.markdownlint-cli2.yaml` | **Apache License 2.0** | [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt) |
-| Brand logo SVGs (NaaB Tech brand kit) | `assets/brand/` | **CC BY-SA 4.0** (project documentation component) | [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt) |
-| Generated catalog export (generated from the CC BY-SA 4.0 documentation, mappings and registries) | `dist/catalog/` (`catalog.json`, `controls.csv`, `mappings.csv`) | **CC BY-SA 4.0** | [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt) |
+| Project configuration and CI artefacts | `.github/`, `VERSION`, `mkdocs.yml`, `requirements-dev.txt`, `requirements-audit.txt`, `requirements-dev.lock`, `requirements-audit.lock`, `pytest.ini`, `.editorconfig`, `.gitattributes`, `.gitignore`, `.gitleaks.toml`, `.markdownlint-cli2.yaml` | **Apache License 2.0** | [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt) |
+| Brand logo SVGs (NaaB Tech logo assets) | `assets/brand/` | **All rights reserved** (brand/trademark asset; unmodified display only, per organization `TRADEMARK.md`) | [`NaaBTech/.github/TRADEMARK.md`](https://github.com/NaaBTech/.github/blob/main/TRADEMARK.md) |
+| Generated catalog export (generated from the CC BY-SA 4.0 documentation, mappings and registries) | `dist/catalog/` (`catalog.json`, `controls.csv`, `controls.xlsx`, `mappings.csv`) | **CC BY-SA 4.0** | [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt) |
 | Licence and notice documents themselves | `LICENSE`, `NOTICE`, `LICENSES/README.md` | **CC BY-SA 4.0** | [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt) |
 | Unmodified licence texts | `LICENSES/CC-BY-SA-4.0.txt`, `LICENSES/Apache-2.0.txt` | **Their own terms** (byte-for-byte copies; not project-licensed) | the files themselves |
 | Vendored third-party artefact (OWASP ASVS 5.0.0 requirement export) | `docs/references/vendor/` | **CC BY-SA 4.0** (upstream terms, unmodified) | [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt) and [`docs/references/vendor/README.md`](docs/references/vendor/README.md) |
@@ -72,4 +72,4 @@ component type. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
 
-*Last reviewed: 2026-12-28.*
+*Last reviewed: 2027-01-01.*

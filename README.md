@@ -43,6 +43,21 @@ procedure** including the privilege level required, the **expected result**, the
 to collect, how to **remediate** a failure, and the **authoritative source** it derives from
 — with the version and the exact requirement identifier.
 
+> **Status: Alpha (draft) — 0.10.0-draft.** All domains are authored
+> (`Draft / Authoring Complete`); none is `Published` yet, because independent technical
+> review has not promoted them. Use it as a structured draft, not as a certified standard.
+> **Start here:** [How to use the checklists](#how-to-use-the-checklists) ·
+> [Documentation website](https://naabtech.github.io/naab-security-checklist/) ·
+> [Project status](#project-status)
+
+**Why not just use a bigger control list?** Raw control counts are easy to inflate and hard
+to act on. The value here is that each control is executable as written — requirement,
+verification procedure with privilege level, expected result, evidence, remediation, and the
+exact source requirement it derives from — so an assessor can run it and record a defensible
+pass/fail instead of interpreting a one-line slogan. The honest limit is maturity: until
+independent review promotes checklists to `Published`, treat the content as a well-validated
+draft and re-check safety-critical controls against their cited sources.
+
 ---
 
 ## Table of contents
@@ -307,8 +322,9 @@ whole tree.
 |---|---|---|
 | Project-authored documentation, checklists, profiles, mappings, templates, repository documentation | `docs/`, `docs/profiles/`, `docs/mappings/`, `docs/references/` (except `docs/references/vendor/`), `templates/`, root Markdown files | **CC BY-SA 4.0** |
 | Original Python scripts, validators and tooling | `scripts/`, `tests/` | **Apache-2.0** |
-| Project configuration and CI artefacts | `.github/`, `mkdocs.yml`, `requirements-dev.txt`, `requirements-audit.txt`, `requirements-dev.lock`, `requirements-audit.lock`, `pytest.ini`, listed dotfiles | **Apache-2.0** |
-| Generated catalog export (from the CC BY-SA 4.0 documentation) | `dist/catalog/` | **CC BY-SA 4.0** |
+| Project configuration and CI artefacts | `.github/`, `VERSION`, `mkdocs.yml`, `requirements-dev.txt`, `requirements-audit.txt`, `requirements-dev.lock`, `requirements-audit.lock`, `pytest.ini`, listed dotfiles | **Apache-2.0** |
+| Brand logo SVGs | `assets/brand/` | **All rights reserved** (brand/trademark asset; unmodified display only, per organization [`TRADEMARK.md`](https://github.com/NaaBTech/.github/blob/main/TRADEMARK.md)) |
+| Generated catalog export (from the CC BY-SA 4.0 documentation) | `dist/catalog/` (`catalog.json`, `controls.csv`, `controls.xlsx`, `mappings.csv`) | **CC BY-SA 4.0** |
 | Licence/notice documents | `LICENSE`, `NOTICE`, `LICENSES/README.md` | **CC BY-SA 4.0** |
 | Unmodified licence texts | `LICENSES/CC-BY-SA-4.0.txt`, `LICENSES/Apache-2.0.txt` | **Their own terms** |
 | Vendored OWASP ASVS 5.0.0 requirement export | `docs/references/vendor/` | **CC BY-SA 4.0** (upstream terms, unmodified) |
@@ -348,7 +364,8 @@ The live documentation site is published via GitHub Pages at
 ### Machine-readable catalog export
 
 Export all `2,165` controls (11-field model), `304` checklists, `23` profiles, `808`
-mappings, and `255` registered sources to `catalog.json`, `controls.csv`, and
+mappings, and `255` registered sources to `catalog.json`, `controls.csv`,
+`controls.xlsx` (Excel workbook with Controls and Mappings sheets), and
 `mappings.csv`:
 
 ```text
@@ -378,7 +395,7 @@ naab-security-checklist/
 ├── requirements-audit.txt     # pip-audit pin
 ├── requirements-audit.lock    # SHA-256 hash-pinned lockfile for pip-audit
 ├── pytest.ini                 # test runner configuration
-├── dist/                      # generated catalog export (gitignored)
+├── dist/                      # tracked catalog export (dist/catalog/: catalog.json, controls.csv, controls.xlsx, mappings.csv)
 ├── templates/                 # checklist, control, report and memo templates
 ├── scripts/                   # validator, link checker, exporter, build helpers
 │   └── naabcheck/             # shared validation library
@@ -458,6 +475,7 @@ py -3 -m pytest tests -q
 | `scorecard.yml` | push to `main` only, schedule, `workflow_dispatch`, branch-protection-rule | OpenSSF Scorecard supply-chain analysis (public repositories) |
 | `first-interaction.yml` | issue opened, `pull_request_target` opened | Welcome message for first-time contributors |
 | `labeler.yml` | `pull_request_target` | Automatic pull-request labels from changed files |
+| `auto-merge.yml` | `pull_request_target` | Org reusable Dependabot auto-merge gate (patch and `>=1.0` minor updates after named required checks pass) |
 
 All workflows run with minimal permissions (`contents: read` by default), third-party
 actions are pinned to reviewed commit SHAs, and no pull request can execute code with
@@ -543,6 +561,12 @@ Do not assume previous conversation context is available.
 *Licensed under a split model: documentation under CC BY-SA 4.0, tooling under Apache-2.0.
 Third-party material retains its original licence — see [`LICENSE`](LICENSE) and
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).*
+
+## More from NaaB Tech
+
+- [NaaB Tools](https://naabtools.ir) — browser-based everyday and developer tools.
+- [NaaB Gate](https://github.com/NaaBTech/naab-gate) — lightweight web request firewall for Apache and Nginx.
+- [NaaB SysCheck](https://github.com/NaaBTech/naab-syscheck) — single-file PHP server and hosting diagnostics.
 
 ---
 

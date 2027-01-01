@@ -53,6 +53,7 @@ SECTION_TITLES = {
 #: mapping so the two can never drift apart (a page added to one list but
 #: not the other previously crashed the generator with a KeyError).
 OVERVIEW_TITLES = {
+    "00-overview/control-explorer.md": "Control Explorer",
     "00-overview/contributing-checklist.md": "Authoring a Checklist",
     "00-overview/roadmap.md": "Roadmap",
     "00-overview/phase-0-architecture.md": "Phase 0 Architecture",
